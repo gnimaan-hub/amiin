@@ -246,6 +246,28 @@ turquoise pour agir, ocre pour s'informer, plus logo, alertes et succès.
 
 ---
 
+## 4 bis. Widget Android « Aujourd'hui »
+
+Le widget est natif (XML + Kotlin), il ne réutilise pas les composants
+Flutter : le style « vitrine » y est transposé à l'identique.
+
+- **Fond** (`res/drawable/widget_background*.xml`) : dégradé encre de nuit
+  haut-gauche → bas-droite comme le bandeau d'accueil, halo turquoise
+  (30 %, Ø 170 dp) en haut à droite, halo ocre (14 %, Ø 150 dp) en bas à
+  gauche, liseré blanc 8 %, rayon 24 dp.
+- **En-tête** : logo « A » turquoise de l'app (`drawable-nodpi/widget_logo.png`),
+  « Amiin » blanc cassé gras, « AUJOURD'HUI » en ocre.
+- **Verre dépoli** (`widget_pill`, `widget_flip_card`, `widget_chip`) : voile
+  blanc 12 % → 5 %, bord 16 %, comme le champ de saisie de l'accueil.
+- **Micro** (`widget_mic_bg`) : anneau turquoise translucide + disque en
+  dégradé turquoise, icône blanche — le micro de l'accueil en miniature.
+- **Thèmes** : `widget_bridge.dart` pousse l'id du thème de l'app
+  (`widget_theme`) ; `AmiinBriefWidgetProvider.applyTheme` choisit le fond
+  (Sel d'Assal, Encre de Nuit plus profond, Lacté blanc cassé) et, pour
+  Lacté, le verre et les couleurs de texte foncés. Couleurs dans
+  `res/values/colors.xml` (le widget ne suit plus le mode sombre du système,
+  mais le thème choisi dans l'app).
+
 ## 5. Méthode pour appliquer la refonte à toutes les pages
 
 ### Phase A — Factoriser (avant toute page)

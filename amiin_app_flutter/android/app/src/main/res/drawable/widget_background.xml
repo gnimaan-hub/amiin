@@ -1,31 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fond de la carte widget : dégradé de marque (turquoise → encre nuit)
-     + reflet lumineux venant du haut pour un rendu « verre » moderne. -->
+<!-- Fond du widget — thème Sel d'Assal (défaut) : encre de nuit.
+     Refonte « vitrine » : même construction que le bandeau d'accueil de l'app —
+     dégradé haut-gauche → bas-droite, halo turquoise en haut à droite, halo
+     ocre en bas à gauche, liseré de lumière. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Dégradé principal diagonal -->
+    <!-- Dégradé principal -->
     <item>
         <shape android:shape="rectangle">
             <gradient
                 android:type="linear"
-                android:angle="305"
+                android:angle="315"
                 android:startColor="@color/widget_card_start"
-                android:centerColor="@color/widget_card_mid"
                 android:endColor="@color/widget_card_end" />
-            <corners android:radius="22dp" />
-            <stroke android:width="1dp" android:color="@color/widget_hair" />
+            <corners android:radius="24dp" />
         </shape>
     </item>
 
-    <!-- Reflet supérieur (haut lumineux → transparent) -->
+    <!-- Halo turquoise, en haut à droite -->
     <item>
         <shape android:shape="rectangle">
             <gradient
-                android:type="linear"
-                android:angle="270"
-                android:startColor="@color/widget_sheen"
-                android:endColor="#00FFFFFF" />
-            <corners android:radius="22dp" />
+                android:type="radial"
+                android:centerX="0.92"
+                android:centerY="0.0"
+                android:gradientRadius="170dp"
+                android:startColor="@color/widget_glow_turq"
+                android:endColor="@color/widget_glow_none" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+
+    <!-- Halo ocre, plus discret, en bas à gauche -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.0"
+                android:centerY="1.0"
+                android:gradientRadius="150dp"
+                android:startColor="@color/widget_glow_ocre"
+                android:endColor="@color/widget_glow_none_ocre" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+
+    <!-- Liseré de lumière -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+            <stroke android:width="1dp" android:color="@color/widget_hair" />
+            <corners android:radius="24dp" />
         </shape>
     </item>
 </layer-list>
