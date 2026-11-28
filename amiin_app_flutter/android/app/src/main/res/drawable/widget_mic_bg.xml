@@ -1,8 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fond du bouton vocal — repris du chat : cercle turquoise doux + anneau fin.
-     (au repos, comme l'état « mic_none » de la barre de saisie du chat). -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="oval">
-    <solid android:color="@color/widget_voice_bg" />
-    <stroke android:width="0.8dp" android:color="@color/widget_hair" />
-</shape>
+<!-- Bouton vocal — repris du micro de l'accueil : anneau turquoise translucide
+     autour d'un disque en dégradé turquoise (plus clair en haut). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/widget_mic_ring_fill" />
+            <stroke android:width="1dp" android:color="@color/widget_mic_ring_stroke" />
+        </shape>
+    </item>
+    <item android:top="3dp" android:bottom="3dp" android:left="3dp" android:right="3dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="linear"
+                android:angle="270"
+                android:startColor="@color/widget_mic_top"
+                android:endColor="@color/widget_mic_bottom" />
+            <stroke android:width="0.8dp" android:color="#38FFFFFF" />
+        </shape>
+    </item>
+</layer-list>
