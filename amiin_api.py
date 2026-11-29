@@ -407,7 +407,7 @@ def _json_len(v) -> int:
     return len(json.dumps(v, ensure_ascii=False, default=str))
 
 class HistoryAction(BaseModel):
-    """Action que l'app a exécutée à la suite d'un message d'Amiin."""
+    """Action ou consultation que l'app a faite pour un message d'Amiin."""
     name: str = Field(max_length=40)
     input: Dict[str, Any] = Field(default_factory=dict)
 
@@ -985,6 +985,9 @@ def _build_system(context: str, system_override: str = None, preferences_text: s
 
 _TOOL_NAMES = frozenset(t["name"] for t in TOOLS)
 _ACTION_DONE = "Action exécutée par l'application."
+_READ_TOOL_NAMES = frozenset({"get_events", "get_notes", "get_demarche_detail"})
+# Sans cette trace, Claude croit avoir inventé ce qu'il avait lu
+_READ_DONE = "Consultation faite à ce moment-là ; son contenu n'est pas conservé dans l'historique."
 
 def _shorten(value):
     """Raccourcit les textes d'une action passée : Claude a besoin de savoir ce
@@ -998,9 +1001,9 @@ def _shorten(value):
     return value
 
 def _build_messages(query: str, history, pending_tool_uses=None, tool_results=None) -> list:
-    """Messages envoyés à Claude. Les actions déjà exécutées sont rendues comme
-    des appels d'outils suivis de leur résultat : sans cela, Claude ne voit que
-    sa promesse (« je crée la note ») et la nie ou la refait au message suivant."""
+    """Messages envoyés à Claude. Les actions et consultations passées sont
+    rendues comme des appels d'outils suivis de leur résultat : sans cela, Claude
+    ne voit que son texte et nie ou refait au message suivant ce qu'il a fait."""
     msgs = []
     done: list = []    # résultats dus au prochain message utilisateur
 
@@ -1026,7 +1029,8 @@ def _build_messages(query: str, history, pending_tool_uses=None, tool_results=No
             call_id = f"hist_{i}_{j}"
             blocks.append({"type": "tool_use", "id": call_id, "name": call.name,
                            "input": _shorten(call.input)})
-            done.append({"type": "tool_result", "tool_use_id": call_id, "content": _ACTION_DONE})
+            done.append({"type": "tool_result", "tool_use_id": call_id,
+                         "content": _READ_DONE if call.name in _READ_TOOL_NAMES else _ACTION_DONE})
         msgs.append({"role": "assistant", "content": blocks})
     msgs.append(user_turn(query))
 

@@ -144,6 +144,16 @@ def test_historique_action_inconnue_ignoree_et_champs_raccourcis(api):
     assert len(appels[0]["input"]["tags"][0]) == api.MAX_ACTION_FIELD_CHARS
 
 
+def test_historique_consultation_distinguee_d_une_action(api):
+    h = _historique(api, {"role": "user", "content": "mes notes ?"},
+                    {"role": "assistant", "content": "Voici ta note.", "actions": [
+                        {"name": "get_notes", "input": {}}, _note()]})
+    msgs = api._build_messages("merci", h)
+    lecture, action = [b["content"] for b in msgs[2]["content"] if b["type"] == "tool_result"]
+    assert lecture.startswith("Consultation faite")
+    assert action.startswith("Action exécutée")
+
+
 def test_historique_puis_passe_de_suivi(api):
     h = _historique(api, {"role": "user", "content": "a"},
                     {"role": "assistant", "content": "b", "actions": [_note()]})

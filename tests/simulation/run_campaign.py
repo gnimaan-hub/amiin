@@ -135,13 +135,14 @@ class AppUser:
         reply, passes, tools_used = "", 0, []
         texts, all_calls = [], []                  # détail gardé avec --save-replies
         actions, turn_calls, turn_results = [], [], []
+        consultations = []
 
         def detail(out):
             if self.save_replies:
                 out.update(message=message, reponses=texts, appels_outils=all_calls)
             return out
 
-        for _ in range(3):
+        for num in range(1, 4):
             status, text, done = self._stream(body)
             if text:
                 texts.append(text)
@@ -167,17 +168,19 @@ class AppUser:
                     self.actions.append((datetime.now().isoformat(),
                                          "Démarche suivie : " + c["input"]["demarche_id"]))
             reads = [c for c in calls if c["name"] in READ_TOOLS]
-            if not reads:
+            if not reads or num == 3:
                 break
             turn_calls += calls
             turn_results += [self._run_read_tool(c) if c["name"] in READ_TOOLS
                              else {"tool_use_id": c["id"], "content": ACTION_ACCEPTED}
                              for c in calls]
+            consultations += [{"name": c["name"], "input": c.get("input") or {}} for c in reads]
             body = {**body, "pending_tool_uses": turn_calls[-10:],
                     "tool_results": turn_results[-10:]}
         answer = {"role": "assistant", "content": reply}
+        if consultations or actions:
+            answer["actions"] = (consultations + actions)[-10:]
         if actions:
-            answer["actions"] = actions[:10]
             if not reply:                          # confirmation affichée par l'app
                 labels = dict.fromkeys(ACTION_LABELS.get(a["name"], a["name"]) for a in actions)
                 answer["content"] = " et ".join(labels) + ". C'est fait !"

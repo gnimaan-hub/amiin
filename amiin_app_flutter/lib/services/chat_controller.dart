@@ -239,6 +239,8 @@ class ChatController extends ChangeNotifier {
     final streamId = _uuid.v4();
     final msgTimestamp = DateTime.now();
     final allActions = <AgentAction>[];
+    // Lectures faites pour ce message : gardées avec lui, sans leur contenu
+    final consultations = <AgentAction>[];
     bool bubbleCreated = false;
     String base = ''; // texte des passes précédentes
     String content = ''; // texte cumulé affiché
@@ -303,11 +305,7 @@ class ChatController extends ChangeNotifier {
             .toList();
         for (final tc in calls) {
           if (_readTools.contains(tc['name'])) continue;
-          final action = AgentAction(
-            id: tc['id'] as String? ?? _uuid.v4(),
-            name: tc['name'] as String? ?? '',
-            input: (tc['input'] as Map?)?.cast<String, dynamic>() ?? {},
-          );
+          final action = _toAction(tc);
           // La même action demandée deux fois n'est exécutée qu'une fois
           if (!allActions.any((a) => isSameAction(a, action))) {
             allActions.add(action);
@@ -331,6 +329,7 @@ class ChatController extends ChangeNotifier {
         final readResults = await _executeReadToolCalls(reads);
         turnCalls.addAll(calls);
         turnResults.addAll(followUpResults(calls, readResults));
+        consultations.addAll(reads.map(_toAction));
       }
 
       if (_cancelled) {
@@ -345,6 +344,8 @@ class ChatController extends ChangeNotifier {
 
       // ── Finalisation inconditionnelle (même si la connexion est tombée) ──
       final reply = content;
+      // Enregistrées avec le message ; seules les actions sont exécutées
+      final record = [...consultations, ...allActions];
       if (bubbleCreated) {
         _updateLastMessage(
           ChatMessage(
@@ -352,7 +353,7 @@ class ChatController extends ChangeNotifier {
             role: 'agent',
             content: reply,
             timestamp: msgTimestamp,
-            actions: allActions.isNotEmpty ? allActions : null,
+            actions: record.isNotEmpty ? record : null,
           ),
           persist: true,
         );
@@ -375,7 +376,7 @@ class ChatController extends ChangeNotifier {
           role: 'agent',
           content: _buildActionConfirmation(allActions),
           timestamp: msgTimestamp,
-          actions: allActions,
+          actions: record,
         ));
       }
       _loading = false;
@@ -450,7 +451,7 @@ class ChatController extends ChangeNotifier {
   // ── Ce qui est envoyé à Amiin ────────────────────────────────────────────
 
   /// Historique envoyé au serveur : le texte de chaque message et, pour ceux
-  /// d'Amiin, les actions exécutées.
+  /// d'Amiin, les consultations faites et les actions exécutées.
   @visibleForTesting
   static List<Map<String, dynamic>> buildApiHistory(
     List<ChatMessage> history, {
@@ -458,12 +459,13 @@ class ChatController extends ChangeNotifier {
   }) {
     return history.map((m) {
       final isUser = m.role == 'user';
+      // Au-delà de la borne, les dernières priment : les actions suivent les
+      // consultations.
       final done = isUser
           ? const <AgentAction>[]
-          : (m.actions ?? const <AgentAction>[])
+          : _lastItems((m.actions ?? const <AgentAction>[])
               .where((a) => !notExecuted.contains(a.id))
-              .take(_maxToolItems)
-              .toList();
+              .toList());
       return <String, dynamic>{
         'role': isUser ? 'user' : 'assistant',
         'content': _clip(m.content, _maxHistoryChars),
@@ -489,6 +491,18 @@ class ChatController extends ChangeNotifier {
         byId[tc['id']] ?? {'tool_use_id': tc['id'], 'content': _actionAccepted},
     ];
   }
+
+  /// Ce que la bulle affiche : les actions, pas les consultations.
+  static List<AgentAction> shownActions(ChatMessage m) =>
+      (m.actions ?? const <AgentAction>[])
+          .where((a) => !_readTools.contains(a.name))
+          .toList();
+
+  AgentAction _toAction(Map<String, dynamic> tc) => AgentAction(
+        id: tc['id'] as String? ?? _uuid.v4(),
+        name: tc['name'] as String? ?? '',
+        input: (tc['input'] as Map?)?.cast<String, dynamic>() ?? {},
+      );
 
   @visibleForTesting
   static bool isSameAction(AgentAction a, AgentAction b) =>

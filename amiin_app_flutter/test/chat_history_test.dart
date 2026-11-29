@@ -44,6 +44,18 @@ void main() {
       expect(history.single.containsKey('actions'), isFalse);
     });
 
+    test('les consultations sont transmises mais pas affichées', () {
+      final message = _message('agent', 'Voici ta note.', [
+        AgentAction(id: 'l1', name: 'get_notes', input: {}),
+        _note('a1'),
+      ]);
+      final history = ChatController.buildApiHistory([message]);
+      expect((history.single['actions'] as List).map((a) => (a as Map)['name']),
+          ['get_notes', 'create_note']);
+      expect(ChatController.shownActions(message).map((a) => a.name),
+          ['create_note']);
+    });
+
     test('textes raccourcis et dix actions au plus', () {
       final history = ChatController.buildApiHistory([
         _message('agent', 'ok', [

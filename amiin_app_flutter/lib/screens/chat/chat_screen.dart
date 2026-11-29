@@ -913,8 +913,7 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
                           ),
                           selectable: true,
                         ),
-                        if (msg.actions != null)
-                          ...msg.actions!.map(
+                        ...ChatController.shownActions(msg).map(
                             (action) => Padding(
                               padding: const EdgeInsets.only(top: Spacing.sm),
                               child: Container(
