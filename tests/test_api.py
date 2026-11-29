@@ -84,6 +84,94 @@ def test_preferences_sources_et_devise(api):
     assert "DJF" not in api._build_preferences_fragment({"currency": "DJF"})
 
 
+# ── Historique : actions déjà exécutées ──────────────────────────────────────
+
+def _historique(api, *messages):
+    return api.ChatRequest(message="Quelles sont mes notes ?", history=list(messages)).history
+
+
+def _note(**champs):
+    return {"name": "create_note", "input": {"title": "Passeport", **champs}}
+
+
+def test_historique_sans_action_inchange(api):
+    h = _historique(api, {"role": "user", "content": "salut"},
+                    {"role": "assistant", "content": "bonjour"})
+    assert api._build_messages("ok", h) == [
+        {"role": "user", "content": "salut"},
+        {"role": "assistant", "content": "bonjour"},
+        {"role": "user", "content": "ok"}]
+
+
+def test_historique_action_rendue_comme_appel_et_resultat(api):
+    h = _historique(api, {"role": "user", "content": "crée une note"},
+                    {"role": "assistant", "content": "Je la crée.", "actions": [_note()]})
+    msgs = api._build_messages("merci", h)
+    texte, appel = msgs[1]["content"]
+    assert texte == {"type": "text", "text": "Je la crée."}
+    assert appel["type"] == "tool_use" and appel["name"] == "create_note"
+    resultat, question = msgs[2]["content"]
+    assert resultat["type"] == "tool_result" and resultat["tool_use_id"] == appel["id"]
+    assert question == {"type": "text", "text": "merci"}
+    assert [m["role"] for m in msgs] == ["user", "assistant", "user"]
+
+
+def test_historique_action_sans_texte_et_messages_consecutifs(api):
+    h = _historique(api, {"role": "user", "content": "note ça"},
+                    {"role": "assistant", "content": "", "actions": [_note(), _note()]},
+                    {"role": "assistant", "content": "Autre chose ?"},
+                    {"role": "user", "content": "non"})
+    msgs = api._build_messages("au revoir", h)
+    assert [b["type"] for b in msgs[1]["content"]] == ["tool_use", "tool_use"]
+    ids = [b["id"] for b in msgs[1]["content"]]
+    assert len(set(ids)) == 2
+    # Les résultats suivent immédiatement les appels
+    assert msgs[2]["role"] == "user"
+    assert [b["tool_use_id"] for b in msgs[2]["content"]] == ids
+    assert msgs[3] == {"role": "assistant", "content": "Autre chose ?"}
+    assert msgs[4:] == [{"role": "user", "content": "non"},
+                        {"role": "user", "content": "au revoir"}]
+
+
+def test_historique_action_inconnue_ignoree_et_champs_raccourcis(api):
+    h = _historique(api, {"role": "user", "content": "x"},
+                    {"role": "assistant", "content": "y", "actions": [
+                        {"name": "effacer_tout", "input": {}},
+                        _note(content="z" * 5000, tags=["a" * 900])]})
+    appels = [b for b in api._build_messages("ok", h)[1]["content"] if b["type"] == "tool_use"]
+    assert [a["name"] for a in appels] == ["create_note"]
+    assert len(appels[0]["input"]["content"]) == api.MAX_ACTION_FIELD_CHARS
+    assert len(appels[0]["input"]["tags"][0]) == api.MAX_ACTION_FIELD_CHARS
+
+
+def test_historique_consultation_distinguee_d_une_action(api):
+    h = _historique(api, {"role": "user", "content": "mes notes ?"},
+                    {"role": "assistant", "content": "Voici ta note.", "actions": [
+                        {"name": "get_notes", "input": {}}, _note()]})
+    msgs = api._build_messages("merci", h)
+    lecture, action = [b["content"] for b in msgs[2]["content"] if b["type"] == "tool_result"]
+    assert lecture.startswith("Consultation faite")
+    assert action.startswith("Action exécutée")
+
+
+def test_historique_puis_passe_de_suivi(api):
+    h = _historique(api, {"role": "user", "content": "a"},
+                    {"role": "assistant", "content": "b", "actions": [_note()]})
+    msgs = api._build_messages(
+        "mes notes ?", h,
+        pending_tool_uses=[{"id": "t1", "name": "get_notes", "input": {}}],
+        tool_results=[{"tool_use_id": "t1", "content": "[]"}])
+    assert msgs[-3]["content"][0]["type"] == "tool_result"      # action passée
+    assert msgs[-2]["content"][0]["id"] == "t1"
+    assert msgs[-1]["content"][0]["tool_use_id"] == "t1"
+
+
+@pytest.mark.parametrize("actions", [[_note()] * 11, [_note(content="x" * 21000)]])
+def test_historique_actions_bornees(api, actions):
+    with pytest.raises(ValidationError):
+        _historique(api, {"role": "assistant", "content": "", "actions": actions})
+
+
 # ── HTTP : taille, erreurs, logs ──────────────────────────────────────────────
 
 def test_corps_trop_gros_413(client):

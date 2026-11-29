@@ -49,12 +49,25 @@ class _DemarchesScreenState extends State<DemarchesScreen> {
   void initState() {
     super.initState();
     _loadData();
+    // L'onglet reste en mémoire : sans cet abonnement, une démarche lancée
+    // depuis le chat n'apparaîtrait pas.
+    demarchesService.userChanges.addListener(_reloadUserDemarches);
   }
 
   @override
   void dispose() {
+    demarchesService.userChanges.removeListener(_reloadUserDemarches);
     _debounce?.cancel();
     super.dispose();
+  }
+
+  Future<void> _reloadUserDemarches() async {
+    try {
+      final list = await demarchesService.getUserDemarches();
+      if (mounted) setState(() => _userDemarches = list);
+    } catch (e) {
+      debugPrint('Rechargement des démarches suivies : $e');
+    }
   }
 
   Future<void> _loadData() async {

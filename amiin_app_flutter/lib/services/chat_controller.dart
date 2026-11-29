@@ -12,6 +12,7 @@
 // L'écran (ChatScreen) ne garde que : STT/TTS, scroll, rendu.
 
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
@@ -27,6 +28,8 @@ import 'connectivity_service.dart';
 import 'demarches_service.dart';
 import 'location_service.dart';
 import 'memory_service.dart';
+import 'usage_service.dart';
+import 'user_scope.dart';
 import 'notes_service.dart';
 import 'settings_service.dart';
 
@@ -55,7 +58,26 @@ class ChatController extends ChangeNotifier {
   ChatController({AmiinApiService? api}) : _api = api ?? AmiinApiService() {
     _messages.addAll(
         MemoryService().getRecentMessages(limit: loadedHistoryLimit));
+    userScope.addListener(_onAccountChanged);
     unawaited(_refreshEnvContextIfStale());
+  }
+
+  /// Changement de compte : on quitte la conversation affichée (celle de
+  /// l'ancien compte) et on charge l'historique du compte actif.
+  void _onAccountChanged() {
+    _api.cancelStream();
+    _messages
+      ..clear()
+      ..addAll(MemoryService().getRecentMessages(limit: loadedHistoryLimit));
+    noteResults.clear();
+    eventResults.clear();
+    _clearNoteSuggestion(notify: false);
+    pendingDeletions.clear();
+    pendingDeletionMsgId = null;
+    _loading = false;
+    _streaming = false;
+    _streamStatus = '';
+    notifyListeners();
   }
 
   final AmiinApiService _api;
@@ -94,6 +116,10 @@ class ChatController extends ChangeNotifier {
   String? noteSuggestionText;
   String? _noteSuggestionContent;
 
+  // Actions échouées, en attente de confirmation ou refusées : elles ne sont pas
+  // présentées à Amiin comme faites. En mémoire seulement.
+  final Set<String> _notExecuted = {};
+
   // Actions destructives en attente de confirmation (attachées à un message)
   String? pendingDeletionMsgId;
   final List<PendingDeletion> pendingDeletions = [];
@@ -113,6 +139,7 @@ class ChatController extends ChangeNotifier {
 
   @override
   void dispose() {
+    userScope.removeListener(_onAccountChanged);
     _notices.close();
     _api.cancelStream();
     super.dispose();
@@ -180,17 +207,17 @@ class ChatController extends ChangeNotifier {
       return null;
     }
 
+    if (usageService.exhausted) {
+      _notice("Limite d'utilisation du jour atteinte — elle se recharge à minuit.",
+          success: false);
+      return null;
+    }
+
     // Historique AVANT d'ajouter le nouveau message
     final history = _messages.length <= promptHistoryLimit
         ? _messages
         : _messages.sublist(_messages.length - promptHistoryLimit);
-    final apiHistory = history
-        .map((m) => {
-              'role': m.role == 'user' ? 'user' : 'assistant',
-              'content': _clip(m.content, _maxHistoryChars),
-            })
-        .toList()
-        .cast<Map<String, String>>();
+    final apiHistory = buildApiHistory(history, notExecuted: _notExecuted);
 
     _addMessage(ChatMessage(
       id: _uuid.v4(),
@@ -212,12 +239,15 @@ class ChatController extends ChangeNotifier {
     final streamId = _uuid.v4();
     final msgTimestamp = DateTime.now();
     final allActions = <AgentAction>[];
+    // Lectures faites pour ce message : gardées avec lui, sans leur contenu
+    final consultations = <AgentAction>[];
     bool bubbleCreated = false;
     String base = ''; // texte des passes précédentes
     String content = ''; // texte cumulé affiché
 
-    List<Map<String, dynamic>>? pendingReads;
-    List<Map<String, dynamic>>? toolResults;
+    // Appels et résultats de toutes les passes précédentes de ce message
+    final turnCalls = <Map<String, dynamic>>[];
+    final turnResults = <Map<String, dynamic>>[];
     ChatStreamDone? lastDone; // conserve le dernier done pour les métriques
 
     try {
@@ -229,8 +259,8 @@ class ChatController extends ChangeNotifier {
           message: text,
           history: apiHistory,
           clientContext: clientContext,
-          pendingToolUses: pendingReads,
-          toolResults: toolResults,
+          pendingToolUses: turnCalls.isEmpty ? null : _lastItems(turnCalls),
+          toolResults: turnResults.isEmpty ? null : _lastItems(turnResults),
           lat: _lat,
           lon: _lon,
           userPreferences: settingsService.userPreferencesPayload,
@@ -273,14 +303,14 @@ class ChatController extends ChangeNotifier {
         final reads = calls
             .where((tc) => _readTools.contains(tc['name']))
             .toList();
-        allActions.addAll(calls
-            .where((tc) => !_readTools.contains(tc['name']))
-            .map((tc) => AgentAction(
-                  id: tc['id'] as String? ?? _uuid.v4(),
-                  name: tc['name'] as String? ?? '',
-                  input:
-                      (tc['input'] as Map?)?.cast<String, dynamic>() ?? {},
-                )));
+        for (final tc in calls) {
+          if (_readTools.contains(tc['name'])) continue;
+          final action = _toAction(tc);
+          // La même action demandée deux fois n'est exécutée qu'une fois
+          if (!allActions.any((a) => isSameAction(a, action))) {
+            allActions.add(action);
+          }
+        }
 
         // Fin de boucle : stream coupé sans `done`, pas d'outils de lecture,
         // ou plafond de passes atteint.
@@ -294,8 +324,12 @@ class ChatController extends ChangeNotifier {
         _streamStatus = 'Récupération des données…';
         notifyListeners();
 
-        toolResults = await _executeReadToolCalls(reads);
-        pendingReads = reads;
+        // Les actions de cette passe sont renvoyées avec les lectures : sinon
+        // Amiin les oublie et les redemande à la passe suivante.
+        final readResults = await _executeReadToolCalls(reads);
+        turnCalls.addAll(calls);
+        turnResults.addAll(followUpResults(calls, readResults));
+        consultations.addAll(reads.map(_toAction));
       }
 
       if (_cancelled) {
@@ -310,6 +344,8 @@ class ChatController extends ChangeNotifier {
 
       // ── Finalisation inconditionnelle (même si la connexion est tombée) ──
       final reply = content;
+      // Enregistrées avec le message ; seules les actions sont exécutées
+      final record = [...consultations, ...allActions];
       if (bubbleCreated) {
         _updateLastMessage(
           ChatMessage(
@@ -317,7 +353,7 @@ class ChatController extends ChangeNotifier {
             role: 'agent',
             content: reply,
             timestamp: msgTimestamp,
-            actions: allActions.isNotEmpty ? allActions : null,
+            actions: record.isNotEmpty ? record : null,
           ),
           persist: true,
         );
@@ -340,7 +376,7 @@ class ChatController extends ChangeNotifier {
           role: 'agent',
           content: _buildActionConfirmation(allActions),
           timestamp: msgTimestamp,
-          actions: allActions,
+          actions: record,
         ));
       }
       _loading = false;
@@ -351,7 +387,9 @@ class ChatController extends ChangeNotifier {
       // Suggestion proactive de note
       final hasNoteAction = allActions
           .any((a) => a.name == 'create_note' || a.name == 'update_note');
-      if (!hasNoteAction && _shouldSuggestNote(reply, text)) {
+      if (settingsService.proactiveSuggestions &&
+          !hasNoteAction &&
+          _shouldSuggestNote(reply, text)) {
         noteSuggestionMsgId = streamId;
         noteSuggestionText = _getSuggestionText(reply);
         _noteSuggestionContent = reply;
@@ -362,6 +400,8 @@ class ChatController extends ChangeNotifier {
         await _executeActions(allActions, contextText: text, msgId: streamId);
       }
 
+      // Jauge du jour : le coût de cette réponse vient d'être enregistré
+      unawaited(usageService.refresh());
       return reply.isEmpty ? null : reply;
     } catch (e) {
       if (_cancelled ||
@@ -377,9 +417,7 @@ class ChatController extends ChangeNotifier {
       _addMessage(ChatMessage(
         id: _uuid.v4(),
         role: 'agent',
-        content:
-            "Désolé, je n'arrive pas à joindre le service Amiin pour le moment. "
-            'Vérifiez votre connexion et réessayez.',
+        content: _errorMessageFor(e),
         timestamp: DateTime.now(),
       ));
       _loading = false;
@@ -388,6 +426,99 @@ class ChatController extends ChangeNotifier {
       notifyListeners();
       return null;
     }
+  }
+
+  /// Message affiché dans le fil quand l'appel au serveur échoue.
+  static String _errorMessageFor(Object e) {
+    final status = e is DioException ? e.response?.statusCode : null;
+    switch (status) {
+      case 402:
+        usageService.markExhausted();
+        return "Vous avez atteint la limite d'utilisation du jour. "
+            'Elle se recharge à minuit (heure de Djibouti).';
+      case 403:
+        return "Votre adresse e-mail n'est pas encore vérifiée. "
+            "Saisissez le code reçu par e-mail pour discuter avec Amiin.";
+      case 429:
+        return 'Une réponse est déjà en préparation. '
+            'Patientez un instant puis réessayez.';
+      default:
+        return "Désolé, je n'arrive pas à joindre le service Amiin pour le moment. "
+            'Vérifiez votre connexion et réessayez.';
+    }
+  }
+
+  // ── Ce qui est envoyé à Amiin ────────────────────────────────────────────
+
+  /// Historique envoyé au serveur : le texte de chaque message et, pour ceux
+  /// d'Amiin, les consultations faites et les actions exécutées.
+  @visibleForTesting
+  static List<Map<String, dynamic>> buildApiHistory(
+    List<ChatMessage> history, {
+    Set<String> notExecuted = const {},
+  }) {
+    return history.map((m) {
+      final isUser = m.role == 'user';
+      // Au-delà de la borne, les dernières priment : les actions suivent les
+      // consultations.
+      final done = isUser
+          ? const <AgentAction>[]
+          : _lastItems((m.actions ?? const <AgentAction>[])
+              .where((a) => !notExecuted.contains(a.id))
+              .toList());
+      return <String, dynamic>{
+        'role': isUser ? 'user' : 'assistant',
+        'content': _clip(m.content, _maxHistoryChars),
+        if (done.isNotEmpty)
+          'actions': [
+            for (final a in done)
+              {'name': a.name, 'input': _clipValue(a.input)},
+          ],
+      };
+    }).toList();
+  }
+
+  /// Un résultat par appel, dans l'ordre : le contenu lu pour les lectures, un
+  /// accusé pour les actions (exécutées après la réponse).
+  @visibleForTesting
+  static List<Map<String, dynamic>> followUpResults(
+    List<Map<String, dynamic>> calls,
+    List<Map<String, dynamic>> readResults,
+  ) {
+    final byId = {for (final r in readResults) r['tool_use_id']: r};
+    return [
+      for (final tc in calls)
+        byId[tc['id']] ?? {'tool_use_id': tc['id'], 'content': _actionAccepted},
+    ];
+  }
+
+  /// Ce que la bulle affiche : les actions, pas les consultations.
+  static List<AgentAction> shownActions(ChatMessage m) =>
+      (m.actions ?? const <AgentAction>[])
+          .where((a) => !_readTools.contains(a.name))
+          .toList();
+
+  AgentAction _toAction(Map<String, dynamic> tc) => AgentAction(
+        id: tc['id'] as String? ?? _uuid.v4(),
+        name: tc['name'] as String? ?? '',
+        input: (tc['input'] as Map?)?.cast<String, dynamic>() ?? {},
+      );
+
+  @visibleForTesting
+  static bool isSameAction(AgentAction a, AgentAction b) =>
+      a.name == b.name && jsonEncode(a.input) == jsonEncode(b.input);
+
+  static List<T> _lastItems<T>(List<T> items) => items.length <= _maxToolItems
+      ? List.of(items)
+      : items.sublist(items.length - _maxToolItems);
+
+  static dynamic _clipValue(dynamic v) {
+    if (v is String) return _clip(v, _maxActionFieldChars);
+    if (v is List) return v.take(_maxToolItems).map(_clipValue).toList();
+    if (v is Map) {
+      return {for (final e in v.entries) '${e.key}': _clipValue(e.value)};
+    }
+    return v;
   }
 
   // ── Outils de lecture (exécutés localement sur Hive) ─────────────────────
@@ -612,6 +743,7 @@ class ChatController extends ChangeNotifier {
           // ── Actions destructives : confirmation utilisateur requise ──────
           case 'delete_event':
             final eventId = action.input['event_id'] as String;
+            _notExecuted.add(action.id); // faite seulement après confirmation
             try {
               final event = await agendaService.getEvent(eventId);
               pendingDeletions.add(PendingDeletion(
@@ -624,6 +756,7 @@ class ChatController extends ChangeNotifier {
 
           case 'delete_note':
             final noteId = action.input['note_id'] as String;
+            _notExecuted.add(action.id); // faite seulement après confirmation
             try {
               final note = await notesService.getNote(noteId);
               pendingDeletions
@@ -725,6 +858,7 @@ class ChatController extends ChangeNotifier {
             }
         }
       } catch (e) {
+        _notExecuted.add(action.id);
         debugPrint('Erreur action ${action.name}: $e');
         _notice('Erreur lors de l\'action : ${actionLabel(action.name)}',
             success: false);
@@ -768,6 +902,7 @@ class ChatController extends ChangeNotifier {
             ));
             _notice('Note supprimée : ${note.title}');
         }
+        _notExecuted.remove(p.action.id);
       } catch (e) {
         debugPrint('Erreur suppression confirmée: $e');
         _notice('Impossible de supprimer ${p.description}', success: false);
@@ -788,6 +923,10 @@ class ChatController extends ChangeNotifier {
   // rejetterait la requête.
   static const int _maxHistoryChars = 12000;
   static const int _maxToolResultChars = 15000;
+  static const int _maxActionFieldChars = 300;
+  static const int _maxToolItems = 10; // borne du serveur
+  static const String _actionAccepted =
+      "Action enregistrée : l'application l'exécute après cette réponse.";
 
   static String _clip(String s, int max) =>
       s.length <= max ? s : '${s.substring(0, max - 1)}…';
@@ -795,7 +934,10 @@ class ChatController extends ChangeNotifier {
   /// Données structurées seulement : le backend formule lui-même le texte
   /// injecté dans le prompt (le catalogue des démarches y est déjà).
   Map<String, dynamic> _buildClientContext() {
-    final actions = MemoryService().getRecentActions(limit: 8);
+    // Mémoire long terme désactivée : Amiin ne reçoit pas les actions passées.
+    final actions = settingsService.memoryEnabled
+        ? MemoryService().getRecentActions(limit: 8)
+        : const <UserAction>[];
     return {
       'now': DateTime.now().toIso8601String(),
       'profile': settingsService.profileContextPayload,
