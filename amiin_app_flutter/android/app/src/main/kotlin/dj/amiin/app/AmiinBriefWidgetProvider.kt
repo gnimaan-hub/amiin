@@ -21,7 +21,7 @@ import java.util.Calendar
 import java.util.Locale
 
 /**
- * Widget « Aujourd'hui » v3 — compact 4×2 :
+ * Widget « Aujourd'hui » v6 — refonte « vitrine », compact 4×2 :
  *   fixe    : température héros + chip prochaine prière
  *   rotatif : ViewFlipper 5 s — RDV ⇄ démarches ⇄ taux €/$ (chaque page
  *             est tappable vers l'écran correspondant de l'app)
@@ -31,6 +31,10 @@ import java.util.Locale
  * ou par la tâche WorkManager horaire. Le provider recalcule à chaque
  * rafraîchissement (~30 min) ce qui dépend de l'heure : prochaine prière et
  * RDV pertinent — un RDV passé disparaît donc tout seul.
+ *
+ * Thème : suit celui de l'app (clé « widget_theme » écrite par
+ * widget_bridge.dart) — Sel d'Assal (défaut) et Encre de Nuit en encre de
+ * nuit, Lacté en blanc cassé. Voir [applyTheme].
  */
 class AmiinBriefWidgetProvider : AppWidgetProvider() {
 
@@ -40,9 +44,11 @@ class AmiinBriefWidgetProvider : AppWidgetProvider() {
         appWidgetIds: IntArray,
     ) {
         val data = HomeWidgetPlugin.getData(context)
+        val theme = data.getString("widget_theme", THEME_TERRE) ?: THEME_TERRE
 
         for (widgetId in appWidgetIds) {
             val views = RemoteViews(context.packageName, R.layout.amiin_brief_widget)
+            applyTheme(context, views, theme)
 
             // ── Zone fixe : météo héros + prière ──
             views.setTextViewText(
@@ -54,8 +60,8 @@ class AmiinBriefWidgetProvider : AppWidgetProvider() {
             views.setTextViewText(R.id.widget_prayer_chip, "🕌 $prayerName · $prayerTime")
 
             // ── Zone rotative ──
-            views.setTextViewText(R.id.widget_event_line, eventLine(context, data))
-            views.setTextViewText(R.id.widget_demarche_line, demarcheLine(context, data))
+            views.setTextViewText(R.id.widget_event_line, eventLine(context, data, theme))
+            views.setTextViewText(R.id.widget_demarche_line, demarcheLine(context, data, theme))
             views.setTextViewText(
                 R.id.widget_fx_line,
                 data.getString("widget_fx_line", "💱  Taux du jour indisponible"))
@@ -74,6 +80,40 @@ class AmiinBriefWidgetProvider : AppWidgetProvider() {
             appWidgetManager.updateAppWidget(widgetId, views)
         }
     }
+
+    // ── Thème ─────────────────────────────────────────────────────────────────
+
+    /**
+     * Le layout porte la palette foncée (Sel d'Assal). Encre de Nuit ne change
+     * que le fond ; Lacté remplace fond, verre et couleurs de texte.
+     */
+    private fun applyTheme(context: Context, views: RemoteViews, theme: String) {
+        val background = when (theme) {
+            THEME_LACTE -> R.drawable.widget_background_lacte
+            THEME_NUIT -> R.drawable.widget_background_nuit
+            else -> R.drawable.widget_background
+        }
+        views.setInt(R.id.widget_root, "setBackgroundResource", background)
+        if (theme != THEME_LACTE) return
+
+        views.setInt(R.id.widget_prayer_chip, "setBackgroundResource", R.drawable.widget_chip_lacte)
+        views.setInt(R.id.widget_ask_pill, "setBackgroundResource", R.drawable.widget_pill_lacte)
+        for (id in FLIP_LINES) {
+            views.setInt(id, "setBackgroundResource", R.drawable.widget_flip_card_lacte)
+        }
+
+        val ink = ContextCompat.getColor(context, R.color.widget_lacte_ink)
+        val muted = ContextCompat.getColor(context, R.color.widget_lacte_muted)
+        for (id in listOf(R.id.widget_title, R.id.widget_weather_value, R.id.widget_prayer_chip) + FLIP_LINES) {
+            views.setTextColor(id, ink)
+        }
+        views.setTextColor(R.id.widget_weather_label, muted)
+        views.setTextColor(R.id.widget_ask_pill, muted)
+        views.setTextColor(R.id.widget_label, ContextCompat.getColor(context, R.color.widget_lacte_label))
+    }
+
+    private fun accentColor(context: Context, theme: String, dark: Int, lacte: Int): Int =
+        ContextCompat.getColor(context, if (theme == THEME_LACTE) lacte else dark)
 
     /** "prefix" normal + "strong" coloré et gras + "rest" normal. */
     private fun accentLine(
@@ -119,7 +159,7 @@ class AmiinBriefWidgetProvider : AppWidgetProvider() {
 
     // ── Rendez-vous : celui du jour à venir, sinon le prochain de la semaine ──
 
-    private fun eventLine(context: Context, data: SharedPreferences): CharSequence {
+    private fun eventLine(context: Context, data: SharedPreferences, theme: String): CharSequence {
         val raw = data.getString("widget_events_json", "") ?: ""
         if (raw.isEmpty()) return "📅  Aucun rendez-vous à venir"
         return try {
@@ -156,7 +196,8 @@ class AmiinBriefWidgetProvider : AppWidgetProvider() {
                 "${days[chosen.get(Calendar.DAY_OF_WEEK) - 1]} $hm"
             }
             accentLine("📅  ", prefix,
-                " · $bestTitle", ContextCompat.getColor(context, R.color.widget_secretariat))
+                " · $bestTitle",
+                accentColor(context, theme, R.color.widget_secretariat, R.color.widget_lacte_secretariat))
         } catch (e: Exception) {
             "📅  Aucun rendez-vous à venir"
         }
@@ -164,7 +205,7 @@ class AmiinBriefWidgetProvider : AppWidgetProvider() {
 
     // ── Démarches en cours ────────────────────────────────────────────────────
 
-    private fun demarcheLine(context: Context, data: SharedPreferences): CharSequence {
+    private fun demarcheLine(context: Context, data: SharedPreferences, theme: String): CharSequence {
         val raw = data.getString("widget_demarches_json", "") ?: ""
         if (raw.isEmpty()) return "📋  Aucune démarche en cours"
         return try {
@@ -174,12 +215,21 @@ class AmiinBriefWidgetProvider : AppWidgetProvider() {
             val title = first.optString("title", "")
             val step = first.optInt("step", 0)
             val total = first.optInt("total", 0)
-            val ocre = ContextCompat.getColor(context, R.color.widget_accent)
+            val ocre = accentColor(context, theme, R.color.widget_accent, R.color.widget_lacte_accent)
             val strong = if (total > 0) "$step/$total" else "en cours"
             val prefix = if (list.length() > 1) "📋  ${list.length()} en cours · " else "📋  "
             accentLine(prefix, strong, "  $title", ocre)
         } catch (e: Exception) {
             "📋  Aucune démarche en cours"
         }
+    }
+
+    private companion object {
+        const val THEME_TERRE = "terre"
+        const val THEME_NUIT = "nuit"
+        const val THEME_LACTE = "lacte"
+        val FLIP_LINES = listOf(
+            R.id.widget_event_line, R.id.widget_demarche_line, R.id.widget_fx_line,
+        )
     }
 }

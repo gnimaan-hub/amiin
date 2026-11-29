@@ -1,20 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Widget « Aujourd'hui » v5 — carte de marque Amiin, compacte 4×2 :
+<!-- Widget « Aujourd'hui » v6 — refonte « vitrine », compacte 4×2 :
      • EN-TÊTE : logo Amiin + « Aujourd'hui », température héros, chip prière
      • ROTATIF : ViewFlipper (5 s, glissement + fondu) — RDV ⇄ démarches ⇄ taux €/$
                  chaque page est une petite carte translucide, tappable vers l'app
      • ACTIONS : pilule « Demander à Amiin… » + bouton vocal (repris du chat)
-     Fond dégradé turquoise → encre nuit + reflet (drawable/widget_background). -->
+     Fond encre de nuit + halos turquoise/ocre comme le bandeau d'accueil
+     (drawable/widget_background*), éléments en verre dépoli. Les couleurs
+     sont adaptées au thème de l'app par AmiinBriefWidgetProvider. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@drawable/widget_background"
-    android:paddingStart="13dp"
-    android:paddingEnd="13dp"
-    android:paddingTop="11dp"
-    android:paddingBottom="11dp">
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp">
 
     <!-- ── En-tête : marque + météo héros + prière ── -->
     <LinearLayout
@@ -24,10 +26,11 @@
         android:gravity="center_vertical">
 
         <ImageView
-            android:layout_width="27dp"
-            android:layout_height="27dp"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
             android:layout_marginEnd="8dp"
-            android:src="@mipmap/launcher_icon"
+            android:src="@drawable/widget_logo"
+            android:scaleType="fitCenter"
             android:contentDescription="Amiin" />
 
         <LinearLayout
@@ -37,22 +40,25 @@
             android:orientation="vertical">
 
             <TextView
+                android:id="@+id/widget_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Amiin"
-                android:textColor="@color/widget_gold"
+                android:textColor="@color/widget_ink"
                 android:textSize="15sp"
-                android:letterSpacing="0.01"
-                android:fontFamily="sans-serif-medium" />
+                android:textStyle="bold"
+                android:letterSpacing="0.02"
+                android:fontFamily="sans-serif" />
 
             <TextView
+                android:id="@+id/widget_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="AUJOURD'HUI"
-                android:textColor="@color/widget_muted"
+                android:textColor="@color/widget_label"
                 android:textSize="9sp"
-                android:letterSpacing="0.18"
-                android:fontFamily="sans-serif" />
+                android:letterSpacing="0.16"
+                android:fontFamily="sans-serif-medium" />
         </LinearLayout>
 
         <LinearLayout
@@ -95,7 +101,7 @@
             android:paddingTop="5dp"
             android:paddingBottom="5dp"
             android:text="🕌 —"
-            android:textColor="@color/widget_chip_text"
+            android:textColor="@color/widget_ink"
             android:textSize="11sp"
             android:fontFamily="sans-serif-medium"
             android:maxLines="1" />
@@ -174,10 +180,10 @@
             android:layout_weight="1"
             android:background="@drawable/widget_pill"
             android:gravity="center_vertical"
-            android:paddingStart="14dp"
+            android:paddingStart="15dp"
             android:paddingEnd="14dp"
-            android:text="💬  Demander à Amiin…"
-            android:textColor="@color/widget_ink"
+            android:text="Demander à Amiin…"
+            android:textColor="@color/widget_muted"
             android:textSize="12sp"
             android:fontFamily="sans-serif-medium"
             android:maxLines="1"
@@ -185,11 +191,11 @@
 
         <ImageView
             android:id="@+id/widget_mic_button"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
             android:layout_marginStart="9dp"
             android:background="@drawable/widget_mic_bg"
-            android:padding="8dp"
+            android:padding="10dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_widget_mic"
             android:contentDescription="Dicter une question" />

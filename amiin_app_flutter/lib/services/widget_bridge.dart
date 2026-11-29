@@ -6,6 +6,8 @@
 //   • pushEvents   — rendez-vous des 7 prochains jours (le natif filtre par
 //                    l'heure courante : RDV du jour, sinon prochain)
 //   • pushDemarches— démarches en cours (titre + progression)
+//   • pushTheme    — thème de l'app (Sel d'Assal / Encre de Nuit / Lacté),
+//                    pour que le widget suive la refonte « vitrine »
 //
 // Deux canaux de mise à jour :
 //   1. L'app ouverte : chaque changement (brief rafraîchi, agenda modifié,
@@ -34,6 +36,8 @@ import 'api_client.dart';
 import 'auth_service.dart';
 import 'chat_controller.dart';
 import 'home_brief_service.dart';
+import 'settings_service.dart';
+import '../theme/themes.dart';
 
 /// Doit correspondre au nom de classe Kotlin et au <receiver> du manifest.
 const kWidgetAndroidName = 'AmiinBriefWidgetProvider';
@@ -89,9 +93,34 @@ class WidgetBridge {
       agendaService.listenable.addListener(() => unawaited(pushEvents()));
       unawaited(pushEvents());
 
+      // Thème : le widget adopte celui de l'app, dès qu'il change.
+      settingsService.addListener(() => unawaited(pushTheme()));
+      unawaited(pushTheme());
+
       _wireWidgetTaps();
     } catch (e) {
       debugPrint('Init widget bridge échouée : $e');
+    }
+  }
+
+  // ── Thème ───────────────────────────────────────────────────────────────────
+
+  static String? _lastTheme;
+
+  /// Pousse l'id du thème courant (normalisé : les anciens « ocean » et
+  /// « foret » deviennent « terre » et « nuit »). Ne redessine le widget que
+  /// si le thème a réellement changé — settingsService notifie pour tout
+  /// réglage, pas seulement le thème.
+  static Future<void> pushTheme() async {
+    if (!_supported) return;
+    final id = AmiinThemeVariantExt.fromId(settingsService.themeVariant).id;
+    if (id == _lastTheme) return;
+    _lastTheme = id;
+    try {
+      await HomeWidget.saveWidgetData<String>('widget_theme', id);
+      await HomeWidget.updateWidget(androidName: kWidgetAndroidName);
+    } catch (e) {
+      debugPrint('Thème du widget non transmis : $e');
     }
   }
 
