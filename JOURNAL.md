@@ -887,3 +887,13 @@ Accord du propriétaire. 8 comptes, quota 0,005 $.
   `JWT_SECRET_KEY` inchangée.
 - PR #12 passée de brouillon à **prête** : fusionnable, sans conflit. **Fusion : décision du
   propriétaire.**
+- PR #12 **fusionnée** dans `master` (accord du propriétaire, commit `e1e95e7`). Render a redéployé
+  en une minute environ : `/v1/chat/health` répond `ok`, 3 548 extraits, modèle
+  `claude-haiku-5-5`. Une connexion factice reçoit 401 : la base et ses migrations sont en place.
+- Serveur local et PostgreSQL de test arrêtés. APK recompilé vers Render (10 minutes) : l'adresse
+  du serveur local n'y figure plus. Archivé dans `D:\projet\apk_archives` avec les symboles
+  `1.1.0+2`. App de test désinstallée, nouvel APK installé à la main.
+- **Vérifié sur le téléphone** : compte du propriétaire « Administrateur » après vérification de
+  l'adresse, chat fonctionnel. Journaux Render non consultés (`LOG_SECRET` reste chez le
+  propriétaire).
+- **Étape 5 close.**
