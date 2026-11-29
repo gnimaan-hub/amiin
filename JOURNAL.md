@@ -24,6 +24,8 @@ Feuille de route en cours (priorités avant l'intégration des paiements) :
 
 **Build et tests de l'app**
 - [ ] `flutter clean && flutter pub get && flutter analyze` sur ta version de Flutter (déjà propre avec 3.50.1 ici) (étapes 1-2)
+      — 29/11 : `pub get` et `analyze` faits sur 3.44.6, aucune erreur ; `flutter clean` à faire
+      juste avant la compilation de l'APK
 - [ ] Désinstaller l'ancienne app (`com.example…`) des téléphones de test (étape 1)
 - [ ] `tool/build_release.sh apk` avec `key.properties` : l'app démarre, un rappel d'agenda
       s'affiche avec son icône, le widget d'accueil s'ajoute et se met à jour (étape 1)
@@ -57,7 +59,8 @@ Feuille de route en cours (priorités avant l'intégration des paiements) :
       sera refusé en `enforce`, sauf pour les adresses de `ADMIN_EMAILS`
 
 **Publication**
-- [ ] Confirmer l'identifiant `dj.amiin.app` avant la première publication (étape 1)
+- [x] Confirmer l'identifiant `dj.amiin.app` avant la première publication (étape 1)
+      — confirmé le 29/11
 - [ ] Générer la clé d'upload, la sauvegarder hors du dépôt, créer `android/key.properties` :
       `keytool -genkey -v -keystore ~/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload` (étape 1)
 - [ ] Play Console : activer Play App Signing (étape 1)
@@ -656,3 +659,49 @@ doit les laisser bloqués.
   Elles couvrent : récupération et vérification de l'environnement, clé de signature, tests de
   bout en bout avec les vraies clés (campagne réduite et qualité de Haiku 5.5), APK sur le
   téléphone via `adb reverse`, mise en production, Play Integrity et décisions ouvertes.
+
+---
+
+## 2026-11-29 — Session locale, étape 1 : récupération et vérification de l'environnement (Windows 10)
+
+### Récupération
+- Branche `ccr-3074fd75-c0o8hp` récupérée (dernier commit `cecbc84`). Le premier `git fetch` a été
+  coupé par le réseau ; il est passé en ne demandant que la branche, en HTTP/1.1.
+- Fichiers locaux non committés (`annuaire_enrichi.json` modifié, scripts et notes non suivis) :
+  intacts. Ils ne doivent pas entrer dans les commits de la PR.
+
+### Python et tests serveur
+- Le Python 3.12 déclaré sur `C:` n'existe plus. Utilisé : Python 3.12.8
+  (`D:\Program Files\Python\Python312`), nouvel environnement `D:\projet\venv_amiin312`, hors du
+  dépôt. `amiin_env` (Python 3.10) n'a pas été touché.
+- **Incident corrigé** : les fichiers `pip.ini` du PC imposent `target = D:/pip/packages`. La
+  première installation est donc allée dans ce dossier partagé. Les 32 entrées ajoutées ont été
+  déplacées dans `D:\Temp\amiin_pip_annulation_2026-11-29` (supprimable) ; aucun fichier plus
+  ancien n'avait été réécrit. Pour installer dans un environnement virtuel, définir
+  `PIP_CONFIG_FILE=nul`. Les `pip.ini` ne sont pas modifiés.
+- `pip check` : aucune dépendance cassée.
+- `pytest` sans base : 66 réussis, 21 ignorés.
+- `pytest` avec base : **87/87 réussis**. Base jetable créée avec les binaires PostgreSQL 12.4
+  fournis avec Odoo (dossier `D:\Temp\amiin_pg_test`, port 55432, rôle `amiin_test`, écoute locale
+  seulement), arrêtée après les tests. Le serveur et les données d'Odoo ne sont pas touchés.
+  PostgreSQL 12 demande `CREATE EXTENSION pgcrypto` (pour `gen_random_uuid()`), intégré à partir
+  de la version 13.
+- Tests lancés avec de fausses clés et le réseau externe bloqué : aucun crédit consommé.
+
+### Flutter
+- Version installée : **Flutter 3.44.6** (Dart 3.12.2), et non 3.38.10. Ses seuils de version
+  acceptent Gradle 8.14, AGP 8.11.1 et Kotlin 2.2.20 du projet : pas de mise à jour de Gradle
+  prévue. La compilation de l'APK reste à vérifier (étape 4).
+- `flutter pub get` : réussi, aucun fichier suivi modifié.
+- `flutter analyze` : **aucune erreur** ; 3 avertissements (API « expérimentale » dans
+  `cloud_tts_service.dart`) et 7 remarques de style. La commande sort donc avec le code 1.
+- `flutter test` : **22/22**. Les icônes de `assets/` ne sont pas modifiées.
+- SDK Android 36, build-tools 36.0.0, NDK 28.2.13676358 et `adb` présents sur `D:`.
+
+### À noter pour la suite
+- `.env` présent à la racine (ignoré par git) avec les clés Anthropic, Jina, Qdrant, Groq et OWM.
+  Il n'a pas `JWT_SECRET_KEY`, `DATABASE_URL` ni `BREVO_API_KEY` (étape 3).
+- `android/key.properties` absent (étape 2).
+- `*.jks` et `*.keystore` ne sont ignorés que sous `amiin_app_flutter/android/`, pas à la racine
+  du dépôt. La clé doit de toute façon rester hors du dépôt.
+- `C:` n'a que 2,8 Go libres.
