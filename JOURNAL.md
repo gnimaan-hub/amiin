@@ -23,11 +23,11 @@ Feuille de route en cours (priorités avant l'intégration des paiements) :
 À faire en une seule fois. Chaque ligne renvoie à l'étape qui l'a ajoutée.
 
 **Build et tests de l'app**
-- [ ] `flutter clean && flutter pub get && flutter analyze` sur ta version de Flutter (déjà propre avec 3.50.1 ici) (étapes 1-2)
+- [x] `flutter clean && flutter pub get && flutter analyze` sur ta version de Flutter (déjà propre avec 3.50.1 ici) (étapes 1-2)
       — 29/11 : `pub get` et `analyze` faits sur 3.44.6, aucune erreur ; `flutter clean` à faire
-      juste avant la compilation de l'APK
-- [ ] Désinstaller l'ancienne app (`com.example…`) des téléphones de test (étape 1)
-- [ ] `tool/build_release.sh apk` avec `key.properties` : l'app démarre, un rappel d'agenda
+      juste avant la compilation de l'APK. `clean` fait le 29/11 avant la compilation
+- [x] Désinstaller l'ancienne app (`com.example…`) des téléphones de test (étape 1)
+- [x] `tool/build_release.sh apk` avec `key.properties` : l'app démarre, un rappel d'agenda
       s'affiche avec son icône, le widget d'accueil s'ajoute et se met à jour (étape 1)
 - [ ] Sans `key.properties`, le build release doit échouer avec le message prévu (étape 1)
 - [ ] Parcours inscription → écran « Vérifiez votre e-mail » → code reçu → accès à l'app ;
@@ -827,3 +827,45 @@ Accord du propriétaire. 8 comptes, quota 0,005 $.
 - 96/96 tests serveur, `flutter test` 28/28, `flutter analyze` sans erreur, essai gratuit réussi.
   Pas rejoué avec le vrai modèle (à observer sur le téléphone).
 - **Étape 3 close.**
+
+---
+
+## 2026-11-29 — Session locale, étape 4 (en cours) : APK pour le téléphone
+
+- Téléphone Xiaomi 2312DRA50I, Android 13, arm64. L'ancienne app `com.example.amiin_app_flutter`
+  ne contenait rien à garder (confirmé) : désinstallée. Les autres applications ne sont pas touchées.
+- Anciens APK copiés dans `D:\projet\apk_archives` avant `flutter clean`.
+- `AMIIN_API_URL=http://127.0.0.1:8000/v1 tool/build_release.sh apk` avec Flutter 3.44.6 et
+  Gradle 8.14 : **réussi** en 69 minutes (première compilation, réseau lent, mémoire presque pleine).
+  APK de 60,6 Mo. La clé d'upload et son mot de passe fonctionnent.
+- Vérifié dans l'APK : `dj.amiin.app` 1.1.0 (code 2), SDK cible 36, signature autre que la clé de
+  débogage, `allowBackup=false`, `fullBackupContent=false`, `dataExtractionRules` présent,
+  `USE_EXACT_ALARM` absent, R8 actif. Symboles dans `symbols/1.1.0+2/` (à archiver).
+- Première installation par `adb` refusée par le téléphone (`INSTALL_FAILED_USER_RESTRICTED`,
+  réglage « Installer via USB » de Xiaomi), puis appareil passé hors ligne : à reprendre.
+- Serveur local démarré (vraies clés, base `amiin_phone`, envoi par Brevo, quota 0,005 $, admin
+  `…+admin`) : santé `ok`. Accord du propriétaire pour les essais.
+- **Liaison résolue** : le téléphone fournissait aussi l'internet du PC (partage USB), et la liaison
+  de débogage tombait pendant les gros transferts. PC passé en Wi-Fi ; APK copié dans les
+  Téléchargements (empreinte vérifiée) et installé à la main.
+- **Test 1 sur le téléphone** (compte A, adresse du propriétaire) : l'app se lance ; inscription,
+  code reçu par e-mail, adresse vérifiée ; 2 messages de chat réussis (0,115 puis 0,050 centime,
+  9,2 s puis 3,4 s), cache lu au second ; aucune erreur serveur. **Pas encore essayés** : mauvais
+  code, « Renvoyer le code ».
+- **Test 2** (compte A) : note créée puis relue sans doublon ni démenti, rappel d'agenda avec son
+  icône, widget : tout passe.
+- **Test 3** (compte admin) : mauvais code refusé, renvoi accepté, « Administrateur » et
+  utilisation illimitée, données du compte A invisibles puis retrouvées au retour : tout passe.
+  - Les e-mails vers l'adresse `+admin` ont été **remis 4 minutes après la demande** (journal
+    Brevo). Un domaine propre à Amiin est souhaitable avant le lancement.
+  - **Défaut** : Amiin confirme le suivi d'une démarche, mais elle n'apparaît pas dans « Mes
+    démarches ». Cause lue dans le code : l'onglet, gardé en mémoire, ne recharge pas sa liste.
+    Corrigé (`DemarchesService.userChanges`, `demarches_screen.dart`) ; `flutter analyze` sans
+    erreur, 28/28. **À confirmer sur le téléphone** (nouvel APK).
+- **Second APK** (même version, avec la correction) : compilé en 11 minutes, signature vérifiée.
+  Ancienne app et ancien APK supprimés du téléphone ; nouveau copié par morceaux vérifiés
+  (empreinte identique) dans les Téléchargements, puis installé à la main.
+- **Confirmé sur le téléphone** : la démarche suivie par Amiin apparaît dans « Mes démarches »
+  sans rafraîchir.
+- **Test 4** (quota à 0,005 $) : compte A bloqué au chat et au micro, jauge pleine ; compte admin
+  non bloqué. Les réglages de chaque compte restent séparés. **Tout passe.**

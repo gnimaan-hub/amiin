@@ -1,6 +1,7 @@
 // ─── Démarches Service (local Hive + egouv JSON) ────────────────────────────
 
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:hive/hive.dart';
 import 'package:uuid/uuid.dart';
@@ -425,6 +426,10 @@ class DemarchesService {
   // user_scope.dart). Le catalogue, public, reste commun à l'appareil.
   final _userScoped = ScopedBox<UserDemarche>('user_demarches');
   Future<void>? _catalogReady;
+
+  /// Notifie quand les démarches suivies changent (lancées par Amiin, depuis
+  /// une fiche, ou au changement de compte).
+  Listenable get userChanges => _userScoped.changes;
 
   Future<void> _init() async {
     if (!Hive.isAdapterRegistered(12)) Hive.registerAdapter(DemarcheAdapter());
