@@ -818,7 +818,8 @@ def _send_email(to: str, subject: str, body: str) -> None:
                 server.login(user, password or "")
             server.send_message(msg)
     except Exception:
-        logging.exception("Envoi d'e-mail impossible (%s)", subject)
+        # Ne pas journaliser l'objet : celui de la vérification contient le code
+        logging.exception("Envoi d'e-mail impossible")
 
 
 def _send_reset_email(to: str, code: str) -> None:

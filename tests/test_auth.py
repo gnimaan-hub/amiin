@@ -132,8 +132,21 @@ def test_nom_affiche_normalise():
         auth.UpdateProfileRequest(display_name="   ")
 
 
+def test_echec_d_envoi_sans_code_dans_le_journal(monkeypatch, caplog):
+    def refus(*a, **kw):
+        raise OSError("serveur injoignable")
+    monkeypatch.delenv("BREVO_API_KEY", raising=False)
+    monkeypatch.setenv("SMTP_FROM", "Amiin <a@b.dj>")
+    monkeypatch.setenv("SMTP_HOST", "smtp.invalid")
+    monkeypatch.setattr(auth.smtplib, "SMTP", refus)
+    auth._send_verification_email("x@b.dj", "482913")
+    assert "Envoi d'e-mail impossible" in caplog.text
+    assert "482913" not in caplog.text
+
+
 def test_mot_de_passe_oublie_sans_smtp_503(api, monkeypatch):
     from fastapi.testclient import TestClient
-    monkeypatch.delenv("SMTP_HOST", raising=False)
+    for var in ("SMTP_HOST", "SMTP_FROM", "BREVO_API_KEY"):   # peuvent venir du .env
+        monkeypatch.delenv(var, raising=False)
     resp = TestClient(api.app).post("/v1/auth/forgot-password", json={"email": "a@b.dj"})
     assert resp.status_code == 503

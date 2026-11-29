@@ -401,13 +401,27 @@ MAX_HISTORY_CHARS     = 12000   # une réponse de 2048 tokens tient en ~9000 car
 MAX_TOOL_ITEMS        = 10
 MAX_TOOL_PAYLOAD_CHARS = 20000  # par élément sérialisé (tool_use ou tool_result)
 MAX_PREFS_CHARS       = 1000
+MAX_ACTION_FIELD_CHARS = 300    # champ d'une action passée, raccourci au-delà
 
 def _json_len(v) -> int:
     return len(json.dumps(v, ensure_ascii=False, default=str))
 
+class HistoryAction(BaseModel):
+    """Action que l'app a exécutée à la suite d'un message d'Amiin."""
+    name: str = Field(max_length=40)
+    input: Dict[str, Any] = Field(default_factory=dict)
+
+    @field_validator("input")
+    @classmethod
+    def _input_size(cls, v):
+        if _json_len(v) > MAX_TOOL_PAYLOAD_CHARS:
+            raise ValueError("Action trop volumineuse.")
+        return v
+
 class ChatMessage(BaseModel):
     role: Literal["user", "assistant"]
     content: str = Field(max_length=MAX_HISTORY_CHARS)
+    actions: Optional[List[HistoryAction]] = Field(None, max_length=MAX_TOOL_ITEMS)
 
 class ClientProfile(BaseModel):
     """Profil saisi dans les paramètres de l'app. Champs typés et bornés :
@@ -969,12 +983,52 @@ def _build_system(context: str, system_override: str = None, preferences_text: s
         blocks.append({"type": "text", "text": "\n\n".join(dynamic_parts)})
     return blocks
 
+_TOOL_NAMES = frozenset(t["name"] for t in TOOLS)
+_ACTION_DONE = "Action exécutée par l'application."
+
+def _shorten(value):
+    """Raccourcit les textes d'une action passée : Claude a besoin de savoir ce
+    qui a été fait, pas de relire une longue note à chaque message."""
+    if isinstance(value, str):
+        return value if len(value) <= MAX_ACTION_FIELD_CHARS else value[:MAX_ACTION_FIELD_CHARS - 1] + "…"
+    if isinstance(value, list):
+        return [_shorten(v) for v in value[:MAX_TOOL_ITEMS]]
+    if isinstance(value, dict):
+        return {k: _shorten(v) for k, v in value.items()}
+    return value
+
 def _build_messages(query: str, history, pending_tool_uses=None, tool_results=None) -> list:
+    """Messages envoyés à Claude. Les actions déjà exécutées sont rendues comme
+    des appels d'outils suivis de leur résultat : sans cela, Claude ne voit que
+    sa promesse (« je crée la note ») et la nie ou la refait au message suivant."""
     msgs = []
-    if history:
-        for msg in history[-6:]:
-            msgs.append({"role": msg.role, "content": msg.content})
-    msgs.append({"role": "user", "content": query})
+    done: list = []    # résultats dus au prochain message utilisateur
+
+    def user_turn(text: str) -> dict:
+        if not done:
+            return {"role": "user", "content": text}
+        blocks = done + ([{"type": "text", "text": text}] if text.strip() else [])
+        done.clear()
+        return {"role": "user", "content": blocks}
+
+    for i, msg in enumerate((history or [])[-6:]):
+        if msg.role == "user":
+            msgs.append(user_turn(msg.content))
+            continue
+        if done:       # deux messages d'Amiin de suite : les résultats d'abord
+            msgs.append(user_turn(""))
+        calls = [a for a in (msg.actions or []) if a.name in _TOOL_NAMES]
+        if not calls:
+            msgs.append({"role": "assistant", "content": msg.content})
+            continue
+        blocks = [{"type": "text", "text": msg.content}] if msg.content.strip() else []
+        for j, call in enumerate(calls):
+            call_id = f"hist_{i}_{j}"
+            blocks.append({"type": "tool_use", "id": call_id, "name": call.name,
+                           "input": _shorten(call.input)})
+            done.append({"type": "tool_result", "tool_use_id": call_id, "content": _ACTION_DONE})
+        msgs.append({"role": "assistant", "content": blocks})
+    msgs.append(user_turn(query))
 
     if pending_tool_uses and tool_results:
         # 2e passe : ajouter le message assistant avec tool_use + le résultat utilisateur

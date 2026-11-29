@@ -96,7 +96,7 @@ class AmiinApiService {
 
   Future<({String reply, List<Map<String, dynamic>> toolCalls})> sendMessage({
     required String message,
-    required List<Map<String, String>> history,
+    required List<Map<String, dynamic>> history,
     Map<String, dynamic>? clientContext,
     bool expand = true,
     CancelToken? cancelToken,
@@ -150,7 +150,7 @@ class AmiinApiService {
   /// Appeler [cancelStream] pour annuler à tout moment.
   Stream<ChatStreamEvent> sendMessageStream({
     required String message,
-    required List<Map<String, String>> history,
+    required List<Map<String, dynamic>> history,
     Map<String, dynamic>? clientContext,
     bool expand = true,
     List<Map<String, dynamic>>? pendingToolUses,
