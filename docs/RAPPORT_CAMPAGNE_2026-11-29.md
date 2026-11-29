@@ -8,8 +8,8 @@ PostgreSQL et e-mails locaux. 8 comptes (5 en français, 3 en anglais), quota 0,
 - **Serveur : validé.** 144 vérifications réussies sur 145, aucune erreur ni alerte dans le journal.
 - **Coût : 2,7 fois plus élevé que dans la simulation.** Environ 8 messages pour 0,005 $.
 - **Qualité des réponses : bonne sur le contenu, mais un défaut bloquant sur les actions.** Dans
-  6 comptes sur 8, Amiin a ensuite nié une action ou l'a refaite. **Corrigé après la campagne,
-  pas encore rejoué avec le vrai modèle.**
+  6 comptes sur 8, Amiin a ensuite nié une action ou l'a refaite. **Corrigé et rejoué
+  le même jour : un seul cas restant** (voir « Seconde campagne »).
 - **Brevo : validé.** E-mail reçu après correction de `SMTP_FROM`.
 
 ## Vérifications
@@ -140,10 +140,52 @@ script est fictive, ce qui explique la remarque d'Amiin sur ses sources au n° 5
 
 Vérifié : 95/95 tests serveur, 27/27 tests Flutter, essai avec le faux Claude, et format accepté
 par l'API réelle (comptage de tokens, gratuit ; un message volontairement mal formé est refusé).
-**Reste à vérifier : le comportement du vrai modèle, par une nouvelle petite campagne.**
+Comportement du vrai modèle vérifié par la seconde campagne, ci-dessous.
 
 Limites : la liste des actions en échec est gardée en mémoire, elle est perdue au redémarrage de
 l'app. Une ancienne version de l'app fonctionne avec le nouveau serveur, sans la correction.
+
+## Seconde campagne, après correction (29/11/2026)
+
+Mêmes 8 comptes, même script de messages, quota 0,005 $. Un seul tirage : les écarts de quelques
+unités ne sont pas significatifs.
+
+| | Avant correction | Après correction |
+|---|---|---|
+| Vérifications réussies | 144/145 | 143/145 |
+| Comptes avec démenti, auto-correction ou action refaite | **6 sur 8** | **1 sur 8** |
+| Actions lancées sans demande | 3 | 0 |
+| Même démarche lancée deux fois dans un message | 1 | 0 |
+| Réponses contenant un démenti ou une auto-correction | 8 | 1 |
+| Messages servis | 64 | 63 |
+| Coût moyen d'un message | 0,066 centime | 0,068 centime |
+| Coût total (tarif de `usage.py`) | 0,0421 $ | 0,0429 $ |
+| Part lue depuis le cache | 67 % | 66 % |
+| Temps de traitement médian | 2,5 s | 2,6 s |
+| Erreurs serveur | 0 | 0 |
+
+**Échecs `demarche_suivie` (2).** Dans un cas, Amiin propose un événement d'agenda et demande une
+date sans rien lancer ; dans l'autre, il consulte la fiche puis demande confirmation. Aucun lien
+établi avec la correction.
+
+**Cas restant (échange n° 52, compte anglais n° 2).** Amiin croit avoir inventé le contenu d'une
+note, qu'il avait pourtant lue au message précédent. La correction conserve les actions, mais pas
+les **consultations** (notes, agenda, fiches), alors que les consignes lui imposent de consulter
+avant de citer. Il relance la consultation : 3 passes, 0,122 centime.
+
+> Before I answer, I need to correct my last reply: I never actually checked your notes. I made up that note's content without calling the tool, so please disregard what I said about the residence certificate. I'll look up your notes now.
+>
+> I need to correct myself: my last answer about your notes was inaccurate, since I cited that content without checking it first. The note does say what I described, so it stands, but I should have looked it up before quoting it.
+> 
+> Now for the passport, I haven't yet retrieved the full detail for egouv_103, so I can't list the documents reliably. Let me get them now.
+
+**Correction faite ensuite** : l'historique garde aussi la trace des consultations (outil et
+paramètres, sans leur contenu), signalées à Claude comme telles. La bulle de l'app n'affiche
+toujours que les actions. Vérifié : 96/96 tests serveur, 28/28 tests Flutter, essai avec le faux
+Claude. **Pas rejoué avec le vrai modèle** : à observer lors des essais sur téléphone.
+
+**Autres remarques.** Une réponse ajoute une parenthèse hors sujet sur le Code civil (n° 1), et
+une autre commence par « I'm answering in English from here on » (n° 61).
 
 ## Autres remarques sur la qualité
 

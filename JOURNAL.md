@@ -803,3 +803,27 @@ Accord du propriétaire. Rapport complet : `docs/RAPPORT_CAMPAGNE_2026-11-29.md`
 - Essai gratuit (faux Claude), 3 comptes : tous les contrôles réussis.
 - Format des messages accepté par l'API réelle (`count_tokens`, gratuit) ; témoin mal formé refusé.
 - **Reste à faire** : petite campagne réelle de contrôle (accord à demander, environ 0,04 $).
+
+---
+
+## 2026-11-29 — Session locale, étape 3 : seconde campagne réelle (après correction)
+
+Accord du propriétaire. 8 comptes, quota 0,005 $.
+- 143/145 vérifications (deux démarches non suivies), aucune erreur serveur.
+- Démentis ou actions refaites : **1 compte sur 8** (6 avant) ; plus aucune action non demandée ni
+  démarche lancée deux fois.
+- Coût : 0,0429 $, 0,068 centime par message (0,066 avant). Dépense réelle du jour pour les deux
+  campagnes : environ 0,085 $ (tarif codé dans `usage.py`).
+- **Cas restant** : les consultations (notes, agenda, fiches) ne sont pas dans l'historique ;
+  Amiin peut croire avoir inventé ce qu'il avait lu. Correction proposée, pas encore faite.
+- Comptes de test supprimés ; bases `amiin_e2e`, `amiin_sim` et `amiin_brevo` effacées. La base
+  `amiin_test` (tests unitaires) est conservée. PostgreSQL arrêté.
+
+### Corrigé ensuite : trace des consultations
+- L'app enregistre avec chaque message les consultations (`get_notes`, `get_events`,
+  `get_demarche_detail`) et les joint à l'historique ; la bulle n'affiche que les actions.
+- Le serveur les signale à Claude comme des consultations dont le contenu n'est pas conservé.
+- `run_campaign.py` imite ce comportement.
+- 96/96 tests serveur, `flutter test` 28/28, `flutter analyze` sans erreur, essai gratuit réussi.
+  Pas rejoué avec le vrai modèle (à observer sur le téléphone).
+- **Étape 3 close.**
