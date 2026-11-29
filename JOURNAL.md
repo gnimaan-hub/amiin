@@ -869,3 +869,10 @@ Accord du propriétaire. 8 comptes, quota 0,005 $.
   sans rafraîchir.
 - **Test 4** (quota à 0,005 $) : compte A bloqué au chat et au micro, jauge pleine ; compte admin
   non bloqué. Les réglages de chaque compte restent séparés. **Tout passe.**
+- **Appareils connectés** : un seul appareil réel pour l'instant. Vérifié côté serveur sur la base
+  de test (`test_auth_db.py`, 4/4) : liste par appareil, session en cours marquée, fermeture à
+  distance (l'autre appareil reçoit 401, sans délai de grâce), compte d'autrui intouchable,
+  changement de mot de passe qui ferme les autres appareils. L'app appelle bien
+  `/auth/sessions`. **Test physique à refaire avec un second appareil.**
+- APK `amiin-1.1.0-test-refonte.apk` (28/11) supprimé des Téléchargements (accord du propriétaire).
+- **Étape 4 close.**
