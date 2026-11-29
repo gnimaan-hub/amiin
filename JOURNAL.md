@@ -876,3 +876,14 @@ Accord du propriétaire. 8 comptes, quota 0,005 $.
   `/auth/sessions`. **Test physique à refaire avec un second appareil.**
 - APK `amiin-1.1.0-test-refonte.apk` (28/11) supprimé des Téléchargements (accord du propriétaire).
 - **Étape 4 close.**
+
+---
+
+## 2026-11-29 — Session locale, étape 5 (en cours) : mise en production
+
+- Décisions du propriétaire : un seul administrateur (son adresse principale), quota de
+  **0,02 $ par jour et par compte**, personne d'autre n'utilise l'ancienne app.
+- Variables réglées sur Render par le propriétaire (`ADMIN_EMAILS`, `QUOTA_DAILY_USD`, Brevo).
+  `JWT_SECRET_KEY` inchangée.
+- PR #12 passée de brouillon à **prête** : fusionnable, sans conflit. **Fusion : décision du
+  propriétaire.**
