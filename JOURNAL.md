@@ -61,8 +61,11 @@ Feuille de route en cours (priorités avant l'intégration des paiements) :
 **Publication**
 - [x] Confirmer l'identifiant `dj.amiin.app` avant la première publication (étape 1)
       — confirmé le 29/11
-- [ ] Générer la clé d'upload, la sauvegarder hors du dépôt, créer `android/key.properties` :
+- [x] Générer la clé d'upload, la sauvegarder hors du dépôt, créer `android/key.properties` :
       `keytool -genkey -v -keystore ~/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload` (étape 1)
+      — fait le 29/11 (`D:\projet\cles_amiin\upload-keystore.jks`)
+- [ ] Copier le `.jks` et son mot de passe **hors de ce PC** (clé USB, gestionnaire de mots de
+      passe) (session locale, étape 2)
 - [ ] Play Console : activer Play App Signing (étape 1)
 
 **Serveur (Render › amiin-api › Environment)**
@@ -705,3 +708,17 @@ doit les laisser bloqués.
 - `*.jks` et `*.keystore` ne sont ignorés que sous `amiin_app_flutter/android/`, pas à la racine
   du dépôt. La clé doit de toute façon rester hors du dépôt.
 - `C:` n'a que 2,8 Go libres.
+
+---
+
+## 2026-11-29 — Session locale, étape 2 : clé de signature Android
+
+- Identifiant d'application `dj.amiin.app` **confirmé** par le propriétaire.
+- Clé d'upload générée par le propriétaire (alias `upload`), hors du dépôt :
+  `D:\projet\cles_amiin\upload-keystore.jks`.
+- `amiin_app_flutter/android/key.properties` créé par le propriétaire. Vérifié : ignoré par git
+  (`android/.gitignore`), non suivi, sans BOM, les quatre propriétés présentes. Les mots de passe
+  n'ont pas été affichés.
+- **Pas encore vérifié** : que le mot de passe ouvre bien la clé. Ce sera le cas à la première
+  compilation signée (étape 4).
+- **À faire** : sauvegarder le `.jks` et le mot de passe hors du PC (voir la liste en haut).
