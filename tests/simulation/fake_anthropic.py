@@ -130,7 +130,9 @@ def _last_user(messages) -> tuple:
                 has_tool = True
             elif b.get("type") == "text":
                 texts.append(b.get("text", ""))
-        return " ".join(texts), has_tool
+        # Une question peut suivre les résultats d'actions passées : seuls des
+        # résultats sans texte annoncent une passe de suivi.
+        return " ".join(texts), has_tool and not texts
     return "", False
 
 

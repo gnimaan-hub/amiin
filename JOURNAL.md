@@ -722,3 +722,84 @@ doit les laisser bloqués.
 - **Pas encore vérifié** : que le mot de passe ouvre bien la clé. Ce sera le cas à la première
   compilation signée (étape 4).
 - **À faire** : sauvegarder le `.jks` et le mot de passe hors du PC (voir la liste en haut).
+
+---
+
+## 2026-11-29 — Session locale, étape 3 (préparation) : campagne réelle prête à lancer
+
+- `tests/simulation/run_campaign.py` : `--fake-log` devient facultatif ; nouvelle option
+  `--save-replies`, qui enregistre dans `results.json` chaque question, les réponses d'Amiin et
+  les appels d'outils. `README.md` de la simulation complété.
+- Essai gratuit sous Windows (faux Claude, réseau externe bloqué, base jetable `amiin_sim`,
+  quota 0,005 $) : 3 comptes, tous les contrôles réussis, 22 à 24 messages par compte avant
+  blocage, 2/2 comptes recréés toujours bloqués, aucune erreur serveur.
+- `aiosmtpd` installé dans `D:\projet\venv_amiin312` (serveur d'e-mails local).
+- Qdrant : le serveur ne fait que lire (`search`, `scroll`, `get_collection`).
+- **Aucun crédit consommé.** La campagne réelle et le démarrage du serveur avec les vraies clés
+  attendent l'accord du propriétaire. L'envoi réel par Brevo attend `BREVO_API_KEY` et
+  `SMTP_FROM` dans `.env`.
+
+---
+
+## 2026-11-29 — Session locale, étape 3 : campagne réelle réduite (Haiku 5.5)
+
+Accord du propriétaire. Rapport complet : `docs/RAPPORT_CAMPAGNE_2026-11-29.md`.
+
+- Santé du serveur : `ok`, 3 548 documents dans Qdrant, modèle `claude-haiku-5-5`.
+- 8 comptes (5 fr, 3 en), quota 0,005 $ : **144 vérifications sur 145**, aucune erreur serveur.
+  Seul échec : une démarche non suivie (événement d'agenda créé à la place).
+- Coût : **0,0421 $** (tarif codé dans `usage.py`) ; 0,068 centime par message en français, 0,063 en
+  anglais, soit environ 8 messages pour 0,005 $. La simulation prévoyait 0,024 centime.
+- Cache lu : 67 % du texte envoyé, sur 81 requêtes sur 82.
+- **Défaut à corriger** : l'historique envoyé au serveur ne contient pas les actions exécutées ;
+  Amiin les nie ensuite ou les refait (6 comptes sur 8, en partie amplifié par le script de test).
+- **Constat de sécurité** : en cas d'échec d'envoi, le code de vérification apparaît dans le
+  journal (objet de l'e-mail).
+- Comptes de test supprimés. Les bases jetables (`amiin_e2e`, `amiin_sim`, `amiin_brevo`) restent à
+  effacer à la fin de l'étape ; PostgreSQL est arrêté.
+
+### Envoi par Brevo : à refaire
+- Essai vers l'adresse du propriétaire : Brevo répond 400 « valid sender email required ».
+- Cause : `SMTP_FROM` contient une clé SMTP Brevo au lieu de `Amiin <adresse validée>`.
+  `BREVO_API_KEY` est bien une clé API v3.
+- **Second essai à 11:52, après correction de `SMTP_FROM` : accepté par Brevo (201).** Réception à
+  confirmer par le propriétaire. Sortie ajoutée au rapport.
+
+### Analyse du coût et du cache (à la demande du propriétaire, sans dépense)
+- Écart avec la simulation : surtout les documents de Qdrant (environ 70 % de l'écart), absents
+  de la simulation ; le cache de la partie fixe fonctionne (81 requêtes sur 82).
+- Pistes : pas de recherche ni de reformulation pour les commandes ; durée de cache d'une heure
+  selon le trafic réel. Détail dans le rapport. **Aucune modification du serveur pour l'instant.**
+
+---
+
+## 2026-11-29 — Session locale, étape 3 (suite) : e-mail reçu, décisions et correction des deux défauts
+
+### Brevo
+- **E-mail de vérification bien reçu** (confirmé par le propriétaire). Envoi réel validé.
+
+### Décisions du propriétaire
+- Trafic réel difficile à prévoir pendant les tests : **cache de 5 minutes, recherche de documents
+  et reformulation laissés en l'état**. À réexaminer avec des données d'usage (rapport).
+
+### Corrigé : Amiin oubliait ou refaisait les actions
+- **App** (`chat_controller.dart`) : l'historique joint les actions exécutées (pas celles en échec,
+  en attente ou refusées) ; la passe de suivi renvoie aussi les actions, cumulées sur les passes ;
+  une action identique n'est exécutée qu'une fois.
+- **Serveur** (`amiin_api.py`) : champ `history[].actions` (10 au plus), rendu en appel d'outil
+  suivi de son résultat ; actions inconnues ignorées ; textes limités à 300 caractères.
+- **Tests de simulation** : `run_campaign.py` imite l'app ; `fake_anthropic.py` ne prend plus des
+  résultats passés suivis d'une question pour une passe de suivi.
+- Limite : les actions en échec sont retenues en mémoire seulement.
+
+### Corrigé : code de vérification dans les journaux
+- `auth.py` : l'échec d'envoi ne journalise plus l'objet de l'e-mail.
+- Test `test_mot_de_passe_oublie_sans_smtp_503` rendu indépendant du `.env` (il échouait depuis
+  l'ajout des réglages Brevo et tentait alors de joindre la base par défaut).
+
+### Vérifications
+- **95/95 tests serveur** ; `flutter test` **27/27** ; `flutter analyze` sans erreur ni nouvelle
+  remarque.
+- Essai gratuit (faux Claude), 3 comptes : tous les contrôles réussis.
+- Format des messages accepté par l'API réelle (`count_tokens`, gratuit) ; témoin mal formé refusé.
+- **Reste à faire** : petite campagne réelle de contrôle (accord à demander, environ 0,04 $).

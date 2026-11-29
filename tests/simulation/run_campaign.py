@@ -10,6 +10,8 @@ Les comptes sont joués l'un après l'autre (« en chaîne »).
 Résultats : results.json (détail) — le rapport est rédigé à partir de ce fichier.
 Usage : python run_campaign.py --api http://127.0.0.1:8000/v1 --mailbox mailbox.jsonl \
           --db postgresql://... --fake-log calls.jsonl --accounts 20
+Avec le vrai Claude : ne pas passer --fake-log ; --save-replies enregistre les
+questions et les réponses dans results.json pour juger leur qualité.
 """
 import argparse
 import json
@@ -51,14 +53,21 @@ SCRIPT_EN = [
     ("lecture", "Remind me of my notes"),
 ]
 READ_TOOLS = {"get_events", "get_notes", "get_demarche_detail"}
+# Mêmes textes que l'app (chat_controller.dart)
+ACTION_ACCEPTED = "Action enregistrée : l'application l'exécute après cette réponse."
+ACTION_LABELS = {"create_event": "Rendez-vous créé", "update_event": "Rendez-vous mis à jour",
+                 "delete_event": "Rendez-vous supprimé", "create_note": "Note enregistrée",
+                 "update_note": "Note mise à jour", "delete_note": "Note supprimée",
+                 "start_demarche": "Démarche démarrée", "search_services": "Annuaire consulté"}
 
 
 class AppUser:
     """État local de l'app pour un compte (notes, démarches, historique, mémoire)."""
 
-    def __init__(self, api, idx, run_id, lang="fr"):
+    def __init__(self, api, idx, run_id, lang="fr", save_replies=False):
         self.api = api
         self.lang = lang
+        self.save_replies = save_replies
         self.idx = idx
         self.email = f"sim{idx:02d}.{run_id}@amiin-test.dj"
         self.name = f"Testeur {idx:02d}"
@@ -117,22 +126,39 @@ class AppUser:
 
     def send(self, kind, message):
         """Un message utilisateur, avec jusqu'à 3 passes d'outils. Retourne un résumé."""
-        history = [{"role": h[0], "content": h[1][:12000]} for h in self.history[-10:]]
+        history = [{**h, "content": h["content"][:12000]} for h in self.history[-10:]]
         body = {"message": message, "history": history, "client_context": self._context(),
                 "expand": True,
                 "user_preferences": {"tone": "neutral", "response_length": "balanced",
                                      "expertise_level": "standard", "ai_language": self.lang,
                                      "show_sources": False, "currency": "DJF"}}
         reply, passes, tools_used = "", 0, []
+        texts, all_calls = [], []                  # détail gardé avec --save-replies
+        actions, turn_calls, turn_results = [], [], []
+
+        def detail(out):
+            if self.save_replies:
+                out.update(message=message, reponses=texts, appels_outils=all_calls)
+            return out
+
         for _ in range(3):
             status, text, done = self._stream(body)
+            if text:
+                texts.append(text)
             if status != 200:
-                return {"kind": kind, "status": status, "passes": passes, "tools": tools_used}
+                return detail({"kind": kind, "status": status, "passes": passes,
+                               "tools": tools_used})
             passes += 1
             reply += text
             calls = (done or {}).get("tool_calls") or []
             tools_used += [c["name"] for c in calls]
+            all_calls += [{"name": c["name"], "input": c.get("input")} for c in calls]
             for c in calls:                        # actions exécutées par l'app
+                if c["name"] not in READ_TOOLS:
+                    action = {"name": c["name"], "input": c.get("input") or {}}
+                    if action in actions:          # demandée deux fois : une seule fois
+                        continue
+                    actions.append(action)
                 if c["name"] == "create_note":
                     self.notes.append({"id": str(uuid.uuid4()), **c["input"]})
                     self.actions.append((datetime.now().isoformat(), "Note : " + c["input"]["title"]))
@@ -143,11 +169,21 @@ class AppUser:
             reads = [c for c in calls if c["name"] in READ_TOOLS]
             if not reads:
                 break
-            body = {**body, "pending_tool_uses": reads,
-                    "tool_results": [self._run_read_tool(c) for c in reads]}
-        self.history += [("user", message), ("assistant", reply)]
-        return {"kind": kind, "status": 200, "passes": passes, "tools": tools_used,
-                "reply_chars": len(reply)}
+            turn_calls += calls
+            turn_results += [self._run_read_tool(c) if c["name"] in READ_TOOLS
+                             else {"tool_use_id": c["id"], "content": ACTION_ACCEPTED}
+                             for c in calls]
+            body = {**body, "pending_tool_uses": turn_calls[-10:],
+                    "tool_results": turn_results[-10:]}
+        answer = {"role": "assistant", "content": reply}
+        if actions:
+            answer["actions"] = actions[:10]
+            if not reply:                          # confirmation affichée par l'app
+                labels = dict.fromkeys(ACTION_LABELS.get(a["name"], a["name"]) for a in actions)
+                answer["content"] = " et ".join(labels) + ". C'est fait !"
+        self.history += [{"role": "user", "content": message}, answer]
+        return detail({"kind": kind, "status": 200, "passes": passes, "tools": tools_used,
+                       "reply_chars": len(reply)})
 
 
 def wait_mail(path, email, after_ts, timeout=15):
@@ -191,7 +227,7 @@ def wait_events(db, uid, n_expected, timeout=5):
 
 
 def run_account(args, idx, run_id):
-    u = AppUser(args.api, idx, run_id, args.lang)
+    u = AppUser(args.api, idx, run_id, args.lang, args.save_replies)
     script = SCRIPT_EN if args.lang == "en" else SCRIPT
     res = {"idx": idx, "email": u.email, "checks": {}, "messages": []}
     chk = res["checks"]
@@ -314,7 +350,9 @@ def main():
     ap.add_argument("--api", default="http://127.0.0.1:8000/v1")
     ap.add_argument("--mailbox", required=True)
     ap.add_argument("--db", required=True)
-    ap.add_argument("--fake-log", required=True)
+    ap.add_argument("--fake-log", help="journal du faux Claude (absent avec le vrai Claude)")
+    ap.add_argument("--save-replies", action="store_true",
+                    help="enregistrer questions et réponses dans --out")
     ap.add_argument("--accounts", type=int, default=20)
     ap.add_argument("--quota", type=float, default=0.02)
     ap.add_argument("--max-messages", type=int, default=200)
@@ -333,6 +371,8 @@ def main():
         u, res = run_account(args, i, run_id)
         users.append(u)
         results.append(res)
+        with open(args.out, "w", encoding="utf-8") as f:     # gardé si la suite échoue
+            json.dump({"partiel": True, "comptes": results}, f, ensure_ascii=False, indent=1)
         bad = [k for k, v in res["checks"].items() if not v]
         print(f"compte {i:02d} : {len(res['messages'])} messages, {res['total_usd']:.4f} $"
               f" — {'OK' if not bad else 'ÉCHECS : ' + ', '.join(bad)}", flush=True)
@@ -340,7 +380,8 @@ def main():
     # Rapprochement : coût enregistré par Amiin vs consommation vue par le faux Claude
     uids = [r["user_id"] for r in results]
     db_total = sum(r["total_usd"] for r in results)
-    calls = [json.loads(l) for l in open(args.fake_log, encoding="utf-8")]
+    calls = ([json.loads(l) for l in open(args.fake_log, encoding="utf-8")]
+             if args.fake_log else [])
 
     # Suppression des comptes par l'API (parcours « Supprimer le compte »)
     deletions = []
@@ -359,7 +400,7 @@ def main():
     summary = {"run_id": run_id, "duree_s": round(time.time() - started, 1),
                "comptes": len(results), "quota_usd": args.quota,
                "total_usd_enregistre": round(db_total, 6),
-               "appels_claude": len(calls),
+               "appels_claude": len(calls) if args.fake_log else None,
                "suppressions": {str(c): deletions.count(c) for c in set(deletions)},
                "apres_suppression_me": after, "lignes_restantes": left}
     with open(args.out, "w", encoding="utf-8") as f:

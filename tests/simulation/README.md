@@ -19,6 +19,11 @@ démarches, tâches en plusieurs passes) jusqu'au blocage par le quota →
 contrôles (jauge, 402, sessions) → suppression du compte. Résultats détaillés
 dans `results.json` (dossier `$WORK`, temporaire par défaut).
 
+Avec le **vrai serveur et les vraies clés** (consomme des crédits) : lancer
+`smtp_sink.py` et `uvicorn amiin_api:app`, puis `run_campaign.py` **sans**
+`--fake-log` et avec `--save-replies` pour relire les réponses. Utiliser une base
+de test, un quota faible et `--max-messages` comme plafond de sécurité.
+
 Fichiers : `fake_anthropic.py`, `smtp_sink.py`, `run_server.py`,
 `run_campaign.py`, `simulate.sh`. Les noms ne commencent pas par `test_` :
 pytest ne les collecte pas.
