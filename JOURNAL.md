@@ -643,3 +643,16 @@ doit les laisser bloqués.
 - **87 tests serveur passent.**
 - `flutter analyze` (Flutter 3.38.10) : aucun problème sur le code modifié. Un « getter
   récursif » de `user_scope.dart` a été réécrit en boucle. `flutter test` : 22/22.
+
+---
+
+## 2026-11-29 — Passage à la session locale (VS Code)
+
+- **Corrigé** : en local, avec un simple fichier `.env`, le serveur refusait de démarrer
+  (« JWT_SECRET_KEY manquante »). `auth.py`, importé avant le `load_dotenv()` d'`amiin_api.py`,
+  lisait ses variables trop tôt. Ce défaut existait avant cette branche, sans effet sur Render.
+  `auth.py` charge maintenant lui-même le `.env`. 87 tests passent.
+- **Nouveau** : `docs/SESSION_LOCALE.md`, les consignes pour la session de code locale.
+  Elles couvrent : récupération et vérification de l'environnement, clé de signature, tests de
+  bout en bout avec les vraies clés (campagne réduite et qualité de Haiku 5.5), APK sur le
+  téléphone via `adb reverse`, mise en production, Play Integrity et décisions ouvertes.

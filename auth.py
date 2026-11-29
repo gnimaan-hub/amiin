@@ -41,6 +41,12 @@ from contextlib import contextmanager
 from pydantic import BaseModel, EmailStr, Field, field_validator
 import bcrypt
 import jwt
+from dotenv import load_dotenv
+
+# Charger .env AVANT de lire JWT_SECRET_KEY / DATABASE_URL ci-dessous : auth est
+# importé par amiin_api avant son propre load_dotenv(). Sans effet sur Render
+# (variables injectées), indispensable en local avec un simple fichier .env.
+load_dotenv()
 import psycopg2
 import requests
 
