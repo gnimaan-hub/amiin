@@ -1041,3 +1041,47 @@ Les cinq derniers lots s'appuient sur le module commun `lot_commun.py`. L'ancien
 
 ### Non versionné
 Les dossiers `data_*/` (PDF et pages téléchargés, `chunks.jsonl`, rapports), `cnss/` et `guichet-unique/` restent hors de git : ils sont volumineux et contiennent des documents tiers.
+
+### APK 1.2.0+3 compilé et installé sur le téléphone
+- **Version passée de 1.1.0+2 à 1.2.0+3.** Nécessaire : recompiler sous le même numéro aurait
+  écrasé `symbols/1.1.0+2/`, les seuls symboles permettant de déchiffrer une trace de plantage du
+  build actuellement en production.
+- Compilation : 42,5 minutes, APK de 60,9 Mo (63 908 858 octets),
+  empreinte `df9c1914b953bd3c52b89a3c5559c6f37f12994fe583217516601783c0706735`.
+- Vérifié dans l'APK : `dj.amiin.app` 1.2.0 (code 3), SDK cible 36, signé par la clé d'upload
+  (`CN=Gouled Nimaan, OU=Amiin`, SHA-256 `38b369…`) et non par la clé de débogage, catalogue des
+  démarches de 940 731 octets présent, et les quatre déclarations `<queries>` (`https`, `geo`,
+  `tel`, `mailto`) bien dans le manifeste fusionné.
+- **Même incident que le 29/11** : le téléphone est passé hors ligne pendant le transfert
+  (`device offline`), et six tentatives de reconnexion plus un redémarrage du serveur adb n'ont
+  rien donné. Résolu par un débranchement/rebranchement du câble par le propriétaire ; la seconde
+  tentative d'installation a réussi du premier coup.
+- **Installé et lancé** : version 1.2.0 (code 3) confirmée par `dumpsys`, `MainActivity` au premier
+  plan, aucune trace de plantage dans `logcat`.
+- Archivé dans `D:\projet\apk_archives` : `amiin-1.2.0-3.apk` et `symbols-1.2.0+3`.
+  `symbols/1.1.0+2/` est intact.
+- `AMIIN_CLOUD_PROJECT_NUMBER` toujours absent du `.env` : Play Integrity part à `0` et l'app
+  n'envoie pas d'attestation. Inchangé depuis le build du 29/11, **à régler avant publication**.
+
+### Ce qui marche sur le téléphone, et ce qui attend un déploiement
+L'APK pointe sur Render (`https://amiin.onrender.com/v1`), qui exécute encore `master`, c'est-à-dire
+l'ancien serveur. Donc :
+- **Actifs tout de suite** (côté app) : le changement de police, la page Démarches à 478 fiches,
+  l'ouverture d'une adresse de l'annuaire dans Google Maps, et l'écran « Mon profil » enrichi.
+- **En attente du déploiement** : la prise en compte du profil par le chat. La règle qui l'autorise
+  vit dans `SYSTEM_PROMPT_BASE`, côté serveur, ainsi que les nouveaux champs de `ClientProfile`.
+- **Aucune régression en attendant** : vérifié que les modèles Pydantic n'ont pas `extra="forbid"`,
+  donc l'ancien serveur **ignore** les champs qu'il ne connaît pas (`nickname`, `city`, `district`,
+  `family_status`, `children_count`, `sector`, `languages`, `reading_level`, `address_style`,
+  `about`) au lieu de rejeter la requête. Les champs déjà connus (nom, âge, profession, situation,
+  langue maternelle, centres d'intérêt) continuent de passer.
+- Santé Render au moment du test : `ok`, 9 051 extraits, `claude-haiku-5-5`.
+
+### Dépôt
+- Commit `caaeabc` poussé sur `ccr-3074fd75-c0o8hp`. **Pas de PR ouverte** : à la décision du
+  propriétaire, comme pour la PR #12.
+- Laissés hors du commit car antérieurs à cette session et relevant du lot base de connaissances :
+  `.gitignore`, `indexer_annuaire_qdrant.py`, `migrate_to_qdrant.py`.
+- `tools/generer_demarches_app.py` est versionné mais dépend de `scraper_egouv.py` et de
+  `data_egouv/raw/services.json`, qui ne le sont pas encore : il n'est pas rejouable depuis un
+  clone propre en l'état.
