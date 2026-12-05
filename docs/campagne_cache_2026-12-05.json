@@ -1,0 +1,4567 @@
+{
+ "debut": "2026-12-05T15:33:01",
+ "plafond_usd": 0.6,
+ "attente_s": 380,
+ "modele": "claude-haiku-5-5",
+ "volet_a0": {
+  "questions": [
+   {
+    "proc": "PROC-9",
+    "titre": "Demande de la Carte d'Identité Nationale (CIN)",
+    "question": "Je dois faire ma première carte d'identité nationale. Où est-ce que je vais et ça prend combien de temps ?",
+    "rang_top4": 1,
+    "top4": [
+     {
+      "titre": "Demande de la Carte d'Identité Nationale (CIN) (PROC-9)",
+      "distance": 0.4136
+     },
+     {
+      "titre": "Carte d'Identité Nationale",
+      "distance": 0.4809
+     },
+     {
+      "titre": "Délivrance du Certificat de Nationalité (PROC-195)",
+      "distance": 0.5539
+     },
+     {
+      "titre": "Demande de Obtention Numéro National d'Identification (PROC-27)",
+      "distance": 0.5624
+     }
+    ],
+    "rang_top25": 1
+   },
+   {
+    "proc": "PROC-1",
+    "titre": "Demande de visa",
+    "question": "Un cousin étranger veut venir me voir à Djibouti, comment est-ce qu'il obtient un visa ?",
+    "rang_top4": 4,
+    "top4": [
+     {
+      "titre": "Visa et formalités d'entrée à Djibouti (partie 1)",
+      "distance": 0.3306
+     },
+     {
+      "titre": "Demande d'une attestation d'Accueil (PROC-24)",
+      "distance": 0.3825
+     },
+     {
+      "titre": "Demande de Permis de séjour (PROC-92)",
+      "distance": 0.4021
+     },
+     {
+      "titre": "Demande de visa (PROC-1)",
+      "distance": 0.404
+     }
+    ],
+    "rang_top25": 4
+   },
+   {
+    "proc": "PROC-21",
+    "titre": "Demande de Légalisation des Documents",
+    "question": "J'ai besoin de faire légaliser la copie d'un document officiel, où dois-je aller ?",
+    "rang_top4": 1,
+    "top4": [
+     {
+      "titre": "Demande de Légalisation des Documents (PROC-21)",
+      "distance": 0.3812
+     },
+     {
+      "titre": "Légalisation",
+      "distance": 0.4377
+     },
+     {
+      "titre": "Demande de légalisation des documents Administratifs (Diplômes, actes) (PROC-75)",
+      "distance": 0.4629
+     },
+     {
+      "titre": "Articles L.635-1 a L.635-8 | LA DELIVRANCE DE COPIES D’ACTES ET DE REGISTRES | Article L.635-3 La décision est exécutoire à titre provisoire",
+      "distance": 0.5223
+     }
+    ],
+    "rang_top25": 1
+   },
+   {
+    "proc": "PROC-30",
+    "titre": "Dépôt d'une plainte",
+    "question": "On m'a volé mon téléphone, comment je dépose une plainte ?",
+    "rang_top4": 4,
+    "top4": [
+     {
+      "titre": "Porter plainte à Djibouti (vol, agression, escroquerie, menaces) : où, comment, et quelles suites (1/2)",
+      "distance": 0.4406
+     },
+     {
+      "titre": "Porter plainte à Djibouti (vol, agression, escroquerie, menaces) : où, comment, et quelles suites (2/2)",
+      "distance": 0.5265
+     },
+     {
+      "titre": "Accident de la route ou vol de véhicule à Djibouti : que faire, qui prévenir, assurance et indemnisation (2/2)",
+      "distance": 0.5759
+     },
+     {
+      "titre": "Dépôt d'une plainte (PROC-30)",
+      "distance": 0.6062
+     }
+    ],
+    "rang_top25": 4
+   },
+   {
+    "proc": "PROC-32",
+    "titre": "Demande du permis de construire",
+    "question": "Je veux construire une maison. Comment j'obtiens le permis de construire et en combien de temps ?",
+    "rang_top4": 4,
+    "top4": [
+     {
+      "titre": "Permis de Construire Simplifié",
+      "distance": 0.3731
+     },
+     {
+      "titre": "Arrêté n° 2015-228 relatif au permis de construire (4/10)",
+      "distance": 0.496
+     },
+     {
+      "titre": "Demande de Permis de Construire Simplifié (PROC-36)",
+      "distance": 0.4985
+     },
+     {
+      "titre": "Demande du permis de construire (PROC-32)",
+      "distance": 0.5112
+     }
+    ],
+    "rang_top25": 4
+   },
+   {
+    "proc": "PROC-41",
+    "titre": "Demander de certificat d’urbanisme",
+    "question": "C'est quoi un certificat d'urbanisme et quel est le délai pour l'obtenir ?",
+    "rang_top4": 2,
+    "top4": [
+     {
+      "titre": "Demander de certificat d’urbanisme (PROC-410)",
+      "distance": 0.3305
+     },
+     {
+      "titre": "Demander de certificat d’urbanisme (PROC-41)",
+      "distance": 0.3407
+     },
+     {
+      "titre": "Certificat de Conformité Générale",
+      "distance": 0.4926
+     },
+     {
+      "titre": "Permis de Construire Simplifié",
+      "distance": 0.5126
+     }
+    ],
+    "rang_top25": 2
+   },
+   {
+    "proc": "PROC-20",
+    "titre": "Enregistrement des Structures Associatives",
+    "question": "Je veux créer une association, quelles sont les démarches pour l'enregistrer ?",
+    "rang_top4": 2,
+    "top4": [
+     {
+      "titre": "Demande d'enregistrement des associations (PROC-118)",
+      "distance": 0.3948
+     },
+     {
+      "titre": "Enregistrement des Structures Associatives (PROC-20)",
+      "distance": 0.4106
+     },
+     {
+      "titre": "Obtention de la patente",
+      "distance": 0.4888
+     },
+     {
+      "titre": "Déclaration d'une association civile (PROC-125)",
+      "distance": 0.4958
+     }
+    ],
+    "rang_top25": 2
+   },
+   {
+    "proc": "PROC-188",
+    "titre": "Demande d'extrait ou copie de jugement",
+    "question": "Comment obtenir la copie d'un jugement rendu par le tribunal ?",
+    "rang_top4": 1,
+    "top4": [
+     {
+      "titre": "Demande d'extrait ou copie de jugement (PROC-188)",
+      "distance": 0.4159
+     },
+     {
+      "titre": "Articles L.350-7 a L.350-10 | L’OBTENTION DES PIECES DETENUES PAR LES TIERS | Article L.350-9 La décision du juge est exécutoire à titre provisoire, sur minute s’il y a lieu",
+      "distance": 0.5807
+     },
+     {
+      "titre": "Demande de casier Judiciaire pour les particuliers (PROC-187)",
+      "distance": 0.591
+     },
+     {
+      "titre": "Extrait B3 du casier judiciaire",
+      "distance": 0.6115
+     }
+    ],
+    "rang_top25": 1
+   },
+   {
+    "proc": "PROC-190",
+    "titre": "Acquisition de la nationalité Djiboutienne",
+    "question": "Quelles sont les démarches pour acquérir la nationalité djiboutienne, et le délai ?",
+    "rang_top4": 1,
+    "top4": [
+     {
+      "titre": "Acquisition de la nationalité Djiboutienne (PROC-190)",
+      "distance": 0.1981
+     },
+     {
+      "titre": "Articles 47 a 54 | Actes relatifs à l’acquisition par naturalisation de la n... | Article 47 Toute demande en vue d’obtenir la naturalisation est déposée et adressée au ministère de...",
+      "distance": 0.2609
+     },
+     {
+      "titre": "Articles 33 a 44 | Nationalité djiboutienne par acquisition | Article 33 La nationalité djiboutienne peut s’acquérir par décision de l’autorité publique",
+      "distance": 0.2611
+     },
+     {
+      "titre": "Délivrance du Certificat de Nationalité (PROC-195)",
+      "distance": 0.297
+     }
+    ],
+    "rang_top25": 1
+   },
+   {
+    "proc": "PROC-144",
+    "titre": "Demande d'une allocation familiale",
+    "question": "Je viens d'avoir un enfant, comment demander l'allocation familiale ?",
+    "rang_top4": 1,
+    "top4": [
+     {
+      "titre": "Demande d'une allocation familiale (PROC-144)",
+      "distance": 0.366
+     },
+     {
+      "titre": "Allocations Familiales",
+      "distance": 0.4256
+     },
+     {
+      "titre": "Formulaire CNSS | Formulaire de demande de prestations familiales (version 2022)",
+      "distance": 0.4585
+     },
+     {
+      "titre": "Formulaire CNSS | Formulaire de demande de prestations familiales (version 2022)",
+      "distance": 0.4798
+     }
+    ],
+    "rang_top25": 1
+   },
+   {
+    "proc": "PROC-146",
+    "titre": "Demande d'une Pension de Retraite Anticipée",
+    "question": "Comment demander une pension de retraite anticipée ?",
+    "rang_top4": 1,
+    "top4": [
+     {
+      "titre": "Demande d'une Pension de Retraite Anticipée (PROC-146)",
+      "distance": 0.3113
+     },
+     {
+      "titre": "Pension de Retraite Anticipée",
+      "distance": 0.3605
+     },
+     {
+      "titre": "Pension de Retraite Anticipée",
+      "distance": 0.379
+     },
+     {
+      "titre": "Pension de Retraite Proportionnelle",
+      "distance": 0.4599
+     }
+    ],
+    "rang_top25": 1
+   },
+   {
+    "proc": "PROC-106",
+    "titre": "Demande de Délivrance de relevés de notes",
+    "question": "Je dois récupérer un relevé de notes de mon lycée, comment faire et en combien de temps ?",
+    "rang_top4": 1,
+    "top4": [
+     {
+      "titre": "Demande de Délivrance de relevés de notes (PROC-106)",
+      "distance": 0.378
+     },
+     {
+      "titre": "Demande de Consultation des copies d'examen (PROC-111)",
+      "distance": 0.5462
+     },
+     {
+      "titre": "Consultation des résultats d'examen et concours (PROC-103)",
+      "distance": 0.6102
+     },
+     {
+      "titre": "Demande de duplicata (PROC-109)",
+      "distance": 0.6159
+     }
+    ],
+    "rang_top25": 1
+   },
+   {
+    "proc": "PROC-67",
+    "titre": "Demande d'un rapport médical",
+    "question": "Comment obtenir un rapport médical officiel ?",
+    "rang_top4": 1,
+    "top4": [
+     {
+      "titre": "Demande d'un rapport médical (PROC-67)",
+      "distance": 0.3629
+     },
+     {
+      "titre": "Demande d'un Certificat médical (PROC-71)",
+      "distance": 0.5189
+     },
+     {
+      "titre": "Demande d'une Accréditation les programmes médicaux (PROC-297)",
+      "distance": 0.5305
+     },
+     {
+      "titre": "Demande d'ambulance/l'unité médicale (PROC-68)",
+      "distance": 0.5319
+     }
+    ],
+    "rang_top25": 1
+   },
+   {
+    "proc": "PROC-167",
+    "titre": "Demande d'une licence de pêche non professionnelle",
+    "question": "Je voudrais pêcher en amateur. Faut-il une licence et comment l'obtenir ?",
+    "rang_top4": 3,
+    "top4": [
+     {
+      "titre": "Demande d'une licence de pêche professionnelle (PROC-374)",
+      "distance": 0.4523
+     },
+     {
+      "titre": "Décret n° 2007-0014/PR/MAEM pris en application de la Loi n° 187/AN/02/4ème L du 09 septembre 2002 portant Code des | Art. 17 à 18",
+      "distance": 0.468
+     },
+     {
+      "titre": "Demande d'une licence de pêche non professionnelle (PROC-167)",
+      "distance": 0.4685
+     },
+     {
+      "titre": "Art. 14 a 15 | L’enregistrement | Après instruction du dossier, la Direction des Pê- ches délivre l’avis technique nécessaire à l’enregistrement du...",
+      "distance": 0.4977
+     }
+    ],
+    "rang_top25": 3
+   },
+   {
+    "proc": "PROC-174",
+    "titre": "Demande de traitement pour animaux",
+    "question": "Mes chèvres sont malades. Est-ce qu'il existe un service public pour soigner les animaux ?",
+    "rang_top4": 1,
+    "top4": [
+     {
+      "titre": "Demande de traitement pour animaux (PROC-174)",
+      "distance": 0.4632
+     },
+     {
+      "titre": "Traitement de l'infertilité (pour les chameaux, vaches, moutons et chèvres) (PROC-173)",
+      "distance": 0.4916
+     },
+     {
+      "titre": "Demande de pulvérisation préventive du bétail (PROC-172)",
+      "distance": 0.5502
+     },
+     {
+      "titre": "Demande de castration pour animaux d'élevage (PROC-175)",
+      "distance": 0.5794
+     }
+    ],
+    "rang_top25": 1
+   },
+   {
+    "proc": "PROC-74",
+    "titre": "Demande de carte consulaire",
+    "question": "C'est quoi une carte consulaire et comment l'obtenir ?",
+    "rang_top4": 1,
+    "top4": [
+     {
+      "titre": "Demande de carte consulaire (PROC-74)",
+      "distance": 0.4106
+     },
+     {
+      "titre": "Demande d'établissement ou prorogation de carte consulaire (PROC-86)",
+      "distance": 0.4479
+     },
+     {
+      "titre": "Prorogation ou renouvellement de la carte consulaires (PROC-80)",
+      "distance": 0.4592
+     },
+     {
+      "titre": "Établissement ou prorogation de carte diplomatique (PROC-88)",
+      "distance": 0.4924
+     }
+    ],
+    "rang_top25": 1
+   },
+   {
+    "proc": "PROC-76",
+    "titre": "Demande d’un acte de naissance provisoire au niveau des services consulaires",
+    "question": "Je suis né à l'étranger. Comment obtenir un acte de naissance provisoire ?",
+    "rang_top4": 1,
+    "top4": [
+     {
+      "titre": "Demande d’un acte de naissance provisoire au niveau des services consulaires (PROC-76)",
+      "distance": 0.3179
+     },
+     {
+      "titre": "Déclaration de naissance [Diaspora] (PROC-84)",
+      "distance": 0.401
+     },
+     {
+      "titre": "Délivrance d’un Acte de Naissance (PROC-10)",
+      "distance": 0.4221
+     },
+     {
+      "titre": "Demande de Obtention Numéro National d'Identification (PROC-27)",
+      "distance": 0.4643
+     }
+    ],
+    "rang_top25": 1
+   },
+   {
+    "proc": "PROC-94",
+    "titre": "Demande d’ Accès aux financements et aides publiques",
+    "question": "Comment accéder aux financements et aux aides publiques pour monter un projet ?",
+    "rang_top4": 1,
+    "top4": [
+     {
+      "titre": "Demande d’ Accès aux financements et aides publiques (PROC-94)",
+      "distance": 0.4894
+     },
+     {
+      "titre": "Demande de financement (PROC-119)",
+      "distance": 0.5134
+     },
+     {
+      "titre": "Proposition des projets de développement local pour obtenir des financements (PROC-123)",
+      "distance": 0.5228
+     },
+     {
+      "titre": "Participer à des partenariats public-privé (PROC-398)",
+      "distance": 0.5241
+     }
+    ],
+    "rang_top25": 1
+   },
+   {
+    "proc": "PROC-55",
+    "titre": "Demandes de licence audiovisuelle",
+    "question": "Je veux lancer une radio. Quelle licence faut-il et quel est le délai ?",
+    "rang_top4": 1,
+    "top4": [
+     {
+      "titre": "Demandes de licence audiovisuelle (PROC-55)",
+      "distance": 0.4879
+     },
+     {
+      "titre": "Demande de licence d'exploitation d'une agence de promotion et d'information (PROC-313)",
+      "distance": 0.5458
+     },
+     {
+      "titre": "Loi n° 88/AN/15/7éme L portant réglementation des activités des producteurs indépendants d’électricité. | Art. 19 à 21",
+      "distance": 0.5465
+     },
+     {
+      "titre": "Obtention de la patente",
+      "distance": 0.5563
+     }
+    ],
+    "rang_top25": 1
+   },
+   {
+    "proc": "PROC-219",
+    "titre": "Programme de soutien",
+    "question": "Mon club sportif cherche un soutien public, quelle est la démarche ?",
+    "rang_top4": 2,
+    "top4": [
+     {
+      "titre": "Soutien aux Clubs et Associations Sportives (PROC-222)",
+      "distance": 0.4098
+     },
+     {
+      "titre": "Programme de soutien (PROC-219)",
+      "distance": 0.4478
+     },
+     {
+      "titre": "Demande de reconnaissance d'association sportive (PROC-425)",
+      "distance": 0.4945
+     },
+     {
+      "titre": "Demande d’accès aux infrastructures sportives publiques (PROC-422)",
+      "distance": 0.5011
+     }
+    ],
+    "rang_top25": 2
+   }
+  ],
+  "dans_top4": 20,
+  "dans_top25": 20,
+  "total": 20,
+  "jina_tokens": 1286
+ },
+ "volet_a": {
+  "complet": {
+   "config": {
+    "catalog_mode": "complet",
+    "cache_ttl": "5m",
+    "cache_control": {
+     "type": "ephemeral"
+    },
+    "catalog_chars": 42144,
+    "catalog_entries": 478,
+    "proc_entries": 432,
+    "model": "claude-haiku-5-5"
+   },
+   "questions": [
+    {
+     "cle": "PROC-9",
+     "titre": "Demande de la Carte d'Identité Nationale (CIN)",
+     "question": "Je dois faire ma première carte d'identité nationale. Où est-ce que je vais et ça prend combien de temps ?",
+     "temoin": false,
+     "reponse": "Pour une première CIN, tu te présentes en personne au guichet de la Direction Générale de la Population et de la Famille (DGPF) à Djibouti-Ville, du dimanche au jeudi de 8h à 17h. Compte environ trois à quatre semaines après le dépôt du dossier, et les frais pour une première attribution sont de 2 500 DJF. Veux-tu que je te liste les pièces à apporter ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 4.6,
+     "sources": [
+      "Demande de la Carte d'Identité Nationale (CIN) (PROC-9)",
+      "Carte d'Identité Nationale",
+      "Délivrance du Certificat de Nationalité (PROC-195)",
+      "Articles 47 a 54 | Actes relatifs à l’acquisition par naturalisation de la n... | Article 47 Toute demande en vue d’obtenir la naturalisation est déposée et adressée au ministère de..."
+     ],
+     "usage": {
+      "cout_usd": 0.00063342,
+      "entree": 3068,
+      "sortie": 147,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 2,
+      "pieces_total": 8,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 3,
+      "vide": false,
+      "jetons_attendus": [
+       "dgpf",
+       "population famille",
+       "population",
+       "famille"
+      ],
+      "demarche_id": "egouv_100009",
+      "nomme_guichet": true,
+      "nomme_delai": false,
+      "fidele": true,
+      "utile": false,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-1",
+     "titre": "Demande de visa",
+     "question": "Un cousin étranger veut venir me voir à Djibouti, comment est-ce qu'il obtient un visa ?",
+     "temoin": false,
+     "reponse": "Pour un visa touristique, votre cousin doit fournir un passeport valable au moins 6 mois, une photo d'identité, une copie du billet d'avion aller-retour, et les formulaires de demande (ou passer par l'e-visa en ligne). Il peut aussi l'obtenir à l'arrivée à l'aéroport, mais il vaut mieux préparer le dossier à l'avance. Le visa coûte 12 USD pour un séjour de 1 à 14 jours, et 23 USD au-delà de 15 jours, avec un délai de traitement d'environ 3 jours (Direction Générale de la Police Nationale, PROC-1). Voulez-vous que je vous explique comment se passe l'attestation d'accueil si son séjour doit dépasser 3 mois ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 4.4,
+     "sources": [
+      "Visa et formalités d'entrée à Djibouti (partie 1)",
+      "Demande d'une attestation d'Accueil (PROC-24)",
+      "Demande de Permis de séjour (PROC-92)",
+      "Demande de visa (PROC-1)"
+     ],
+     "usage": {
+      "cout_usd": 0.00072712,
+      "entree": 3395,
+      "sortie": 269,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 3,
+      "pieces_total": 4,
+      "proc_cite": true,
+      "proc_rang_sources": 4,
+      "outil_appele": false,
+      "sources_egouv": 3,
+      "vide": false,
+      "jetons_attendus": [
+       "dgpn",
+       "police"
+      ],
+      "demarche_id": "egouv_100001",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-21",
+     "titre": "Demande de Légalisation des Documents",
+     "question": "J'ai besoin de faire légaliser la copie d'un document officiel, où dois-je aller ?",
+     "temoin": false,
+     "reponse": "Pour faire légaliser la copie d'un document officiel, rendez-vous au guichet de la Préfecture de Djibouti & Collectivités Locales, au centre de Djibouti-Ville, avec l'original et la copie du document ainsi que votre pièce d'identité originale. Il vous faudra un timbre de 1000 DJF, et le délai de délivrance est d'environ 1 jour après dépôt, avec dépôt possible du dimanche au jeudi de 8h à 17h. Est-ce qu'il s'agit d'un diplôme ou plutôt d'un acte d'état civil ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 4.2,
+     "sources": [
+      "Demande de Légalisation des Documents (PROC-21)",
+      "Légalisation",
+      "Demande de légalisation des documents Administratifs (Diplômes, actes) (PROC-75)",
+      "Copie Conforme du Diplôme"
+     ],
+     "usage": {
+      "cout_usd": 0.00054662,
+      "entree": 1900,
+      "sortie": 207,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 2,
+      "pieces_total": 2,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "prefecture"
+      ],
+      "demarche_id": "egouv_100021",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-30",
+     "titre": "Dépôt d'une plainte",
+     "question": "On m'a volé mon téléphone, comment je dépose une plainte ?",
+     "temoin": false,
+     "reponse": "Désolé pour le vol, c'est pénible. Vous pouvez déposer plainte gratuitement au commissariat de police le plus proche, ou à la brigade de gendarmerie si vous êtes hors de la ville : une lettre de plainte ou une déclaration orale suffit, et elle est enregistrée dans la journée (Code de procédure pénale, art. 20). Pensez à apporter l'IMEI du téléphone si vous l'avez, et la facture ou le récépissé si vous en disposez. Voulez-vous que je vous indique comment faire opposition à la ligne auprès de votre opérateur ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.0,
+     "sources": [
+      "Porter plainte à Djibouti (vol, agression, escroquerie, menaces) : où, comment, et quelles suites (1/2)",
+      "Porter plainte à Djibouti (vol, agression, escroquerie, menaces) : où, comment, et quelles suites (2/2)",
+      "Accident de la route ou vol de véhicule à Djibouti : que faire, qui prévenir, assurance et indemnisation (2/2)",
+      "Art. L.2262-525 a L.2262-526 | – DES ACTIVITES BANCAIRES | L.2262-525 Contenu des demandes Les demandes doivent préciser : 1"
+     ],
+     "usage": {
+      "cout_usd": 0.00072352,
+      "entree": 3649,
+      "sortie": 211,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": false,
+      "proc_rang_sources": 0,
+      "outil_appele": false,
+      "sources_egouv": 3,
+      "vide": false,
+      "jetons_attendus": [
+       "dgpn",
+       "police"
+      ],
+      "demarche_id": "egouv_100030",
+      "nomme_guichet": true,
+      "nomme_delai": false,
+      "fidele": true,
+      "utile": false,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-32",
+     "titre": "Demande du permis de construire",
+     "question": "Je veux construire une maison. Comment j'obtiens le permis de construire et en combien de temps ?",
+     "temoin": false,
+     "reponse": "Pour le permis de construire, tu te présentes au guichet de la Direction de l'Aménagement du Territoire et de l'Urbanisme (DATUH) à Djibouti-ville, avec tes pièces : une copie du certificat d'inscription, une copie du plan de situation, une copie du plan de masse cadastral, et la taxe d'extraction des matériaux. Le formulaire se retire auprès de la Direction des Domaines et de la Conservation Foncière. La démarche est gratuite et le délai de délivrance annoncé est de 7 jours, même si l'arrêté n° 2015-228 prévoit jusqu'à 10 jours d'instruction à partir de la réception du dossier (Arrêté n° 2015-228/PR/MHUE, art. 9). Tu veux que je te donne le détail complet de la démarche, avec les coûts et les étapes ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.3,
+     "sources": [
+      "Arrêté n° 2015-228 relatif au permis de construire (1/10)",
+      "Demande du permis de construire (PROC-32)",
+      "Arrêté n° 2015-228 relatif au permis de construire (6/10)",
+      "Décret n° 2017-142/PR/MHUE définissant les compétences et expériences requises pour la conception des plans ar | Art. 9"
+     ],
+     "usage": {
+      "cout_usd": 0.00081412,
+      "entree": 4115,
+      "sortie": 299,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 5,
+      "pieces_total": 5,
+      "proc_cite": false,
+      "proc_rang_sources": 2,
+      "outil_appele": false,
+      "sources_egouv": 1,
+      "vide": false,
+      "jetons_attendus": [
+       "datuh",
+       "l'amenagement territoire",
+       "l'amenagement",
+       "territoire",
+       "l'urbanisme"
+      ],
+      "demarche_id": "egouv_100032",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-41",
+     "titre": "Demander de certificat d’urbanisme",
+     "question": "C'est quoi un certificat d'urbanisme et quel est le délai pour l'obtenir ?",
+     "temoin": false,
+     "reponse": "Un certificat d'urbanisme, c'est le document officiel qui vous dit quelles règles d'urbanisme s'appliquent à un terrain donné et ce que vous pouvez y construire. Pour un particulier, le délai de délivrance est de 10 jours ouvrés, et la démarche se fait au guichet de la DATUH à Djibouti-Ville avec votre acte de propriété, la demande officielle étant gratuite. Voulez-vous que je vous détaille les démarches pour un permis de construire aussi ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.5,
+     "sources": [
+      "Demander de certificat d’urbanisme (PROC-410)",
+      "Demander de certificat d’urbanisme (PROC-41)",
+      "Certificat de Conformité Générale",
+      "Permis de Construire Simplifié"
+     ],
+     "usage": {
+      "cout_usd": 0.00054912,
+      "entree": 2060,
+      "sortie": 180,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": false,
+      "proc_rang_sources": 2,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "datuh",
+       "l'amenagement territoire",
+       "l'amenagement",
+       "territoire",
+       "l'urbanisme"
+      ],
+      "demarche_id": "egouv_100041",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-20",
+     "titre": "Enregistrement des Structures Associatives",
+     "question": "Je veux créer une association, quelles sont les démarches pour l'enregistrer ?",
+     "temoin": false,
+     "reponse": "Pour enregistrer une association à Djibouti, le plus direct est de passer par la Préfecture de Djibouti & Collectivités Locales, au guichet physique, avec vos pièces justificatives : une pièce d'identité des responsables et les statuts de l'association, pour un timbre de 1000 DJF et un délai d'environ 3 jours. Le Ministère Délégué chargé de la Décentralisation propose aussi une demande d'enregistrement (gratuite, 1 jour, pièce demandée : copie de la CNI), donc vérifiez auprès de l'un ou l'autre guichet lequel correspond à votre cas. Je ne peux pas citer ici l'article exact de la loi régissant les associations, car je ne l'ai pas dans ma base, donc je préfère ne pas risquer un numéro erroné. Voulez-vous que je vous détaille les documents à préparer pour les statuts ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 6.2,
+     "sources": [
+      "Enregistrement des Structures Associatives (PROC-20)",
+      "Demande d'enregistrement des associations (PROC-118)",
+      "Loi n° 179/AN/07/5ème L portant réglementation des activités de Micro finance sur le Territoire de la République de | Art. 8 à 9",
+      "Loi n° 40/AN/99/4éme L fixant la réglementation applicable aux entreprises d’assurance. | Art. 21"
+     ],
+     "usage": {
+      "cout_usd": 0.00070342,
+      "entree": 2943,
+      "sortie": 312,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 2,
+      "pieces_total": 2,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 2,
+      "vide": false,
+      "jetons_attendus": [
+       "prefecture"
+      ],
+      "demarche_id": "egouv_100020",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-188",
+     "titre": "Demande d'extrait ou copie de jugement",
+     "question": "Comment obtenir la copie d'un jugement rendu par le tribunal ?",
+     "temoin": false,
+     "reponse": "Pour obtenir la copie ou l'extrait d'un jugement, il faut vous présenter au guichet du Ministère de la Justice & Greffe du Tribunal à Djibouti-Ville, avec une demande écrite et une pièce d'identité. Les frais dépendent du type de document demandé, et le délai de délivrance est en général de 3 à 7 jours. Si vous avez besoin de ce document pour une procédure en cours, je peux aussi vous expliquer comment demander au juge sa délivrance (Code de procédure civile, art. L.350-8).",
+     "erreur": null,
+     "outils": [],
+     "secondes": 3.1,
+     "sources": [
+      "Demande d'extrait ou copie de jugement (PROC-188)",
+      "Articles L.350-7 a L.350-10 | L’OBTENTION DES PIECES DETENUES PAR LES TIERS | Article L.350-9 La décision du juge est exécutoire à titre provisoire, sur minute s’il y a lieu",
+      "Demande de casier Judiciaire pour les particuliers (PROC-187)",
+      "Extrait B3 du casier judiciaire"
+     ],
+     "usage": {
+      "cout_usd": 0.00056872,
+      "entree": 2191,
+      "sortie": 193,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 3,
+      "vide": false,
+      "jetons_attendus": [
+       "justice greffe",
+       "justice",
+       "greffe",
+       "tribunal"
+      ],
+      "demarche_id": "egouv_100188",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-190",
+     "titre": "Acquisition de la nationalité Djiboutienne",
+     "question": "Quelles sont les démarches pour acquérir la nationalité djiboutienne, et le délai ?",
+     "temoin": false,
+     "reponse": "Pour acquérir la nationalité djiboutienne par naturalisation, il faut d'abord avoir résidé habituellement à Djibouti pendant dix ans avant le dépôt, ou cinq ans si vous avez rendu des services importants au pays, avec un certificat médical et un casier judiciaire vierge (Code civil djiboutien, art. 39, 40, 42). Le dossier se dépose au ministère de l'Intérieur, direction de la Population, qui remet un récépissé, puis une enquête de police est menée et la commission de naturalisation donne son avis (Code civil djiboutien, art. 47, 50, 38). Le délai global de délivrance est en général de 30 à 60 jours selon le catalogue egouv.dj, et la démarche est payante, avec dépôt au guichet du Ministère de la Justice et du Greffe du Tribunal à Djibouti-Ville. Voulez-vous que je vous détaille les pièces exactes à réunir ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.4,
+     "sources": [
+      "Acquisition de la nationalité Djiboutienne (PROC-190)",
+      "Articles 33 a 44 | Nationalité djiboutienne par acquisition | Article 33 La nationalité djiboutienne peut s’acquérir par décision de l’autorité publique",
+      "Articles 47 a 54 | Actes relatifs à l’acquisition par naturalisation de la n... | Article 47 Toute demande en vue d’obtenir la naturalisation est déposée et adressée au ministère de...",
+      "Délivrance du Certificat de Nationalité (PROC-195)"
+     ],
+     "usage": {
+      "cout_usd": 0.00077172,
+      "entree": 3521,
+      "sortie": 333,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 2,
+      "vide": false,
+      "jetons_attendus": [
+       "justice greffe",
+       "justice",
+       "greffe",
+       "tribunal"
+      ],
+      "demarche_id": "egouv_100190",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-144",
+     "titre": "Demande d'une allocation familiale",
+     "question": "Je viens d'avoir un enfant, comment demander l'allocation familiale ?",
+     "temoin": false,
+     "reponse": "Félicitations pour la naissance de votre enfant ! Pour l'allocation familiale, vous devez être salarié et déposer votre demande à la CNSS (boulevard de la République, Djibouti-Ville), du dimanche au jeudi de 8h à 17h, la démarche est gratuite. Il vous faudra la copie de votre CIN avec l'original, une attestation de présence au travail signée par votre employeur, le formulaire de demande de prestation familiale dûment complété, et l'extrait d'acte de naissance de l'enfant (Code de la sécurité sociale djiboutien, art. à vérifier auprès de la CNSS). Voulez-vous que je vous indique le formulaire à télécharger ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 4.7,
+     "sources": [
+      "Allocations Familiales",
+      "CNSS | Prestations familiales",
+      "Formulaire CNSS | Formulaire de demande de prestations familiales (version 2022)",
+      "Demande d'une allocation familiale (PROC-144)"
+     ],
+     "usage": {
+      "cout_usd": 0.00072872,
+      "entree": 3531,
+      "sortie": 245,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 4,
+      "pieces_total": 10,
+      "proc_cite": false,
+      "proc_rang_sources": 4,
+      "outil_appele": false,
+      "sources_egouv": 2,
+      "vide": false,
+      "jetons_attendus": [
+       "travail charge",
+       "travail",
+       "charge",
+       "formalisation"
+      ],
+      "demarche_id": "egouv_100144",
+      "nomme_guichet": true,
+      "nomme_delai": false,
+      "fidele": true,
+      "utile": false,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-146",
+     "titre": "Demande d'une Pension de Retraite Anticipée",
+     "question": "Comment demander une pension de retraite anticipée ?",
+     "temoin": false,
+     "reponse": "Pour la pension de retraite anticipée, il faut avoir au moins 50 ans et être inapte au travail suite à un accident ou une maladie professionnelle. La demande se fait auprès de la CNSS, et elle doit être formulée par l'employeur, accompagnée d'un rapport médical du médecin conseil de la CNSS, qui statue dans les 6 mois. Vous aurez besoin du formulaire rempli, des certificats de travail, de votre carte CNSS, de votre carte d'identité nationale, de 6 photos d'identité et du certificat d'inaptitude (Loi n°154/AN/02/4ème L portant codification du régime général de retraite des travailleurs salariés, art. 63 et 69). La démarche est gratuite, et le dépôt se fait du dimanche au jeudi, de 8h à 17h. Voulez-vous que je vous indique comment calculer le montant estimé de la pension ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.9,
+     "sources": [
+      "Demande d'une Pension de Retraite Anticipée (PROC-146)",
+      "Pension de Retraite Anticipée",
+      "Pension de Retraite Anticipée",
+      "Pension de Retraite Proportionnelle"
+     ],
+     "usage": {
+      "cout_usd": 0.00074212,
+      "entree": 3305,
+      "sortie": 317,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 6,
+      "pieces_total": 6,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "travail charge",
+       "travail",
+       "charge",
+       "formalisation"
+      ],
+      "demarche_id": "egouv_100146",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-106",
+     "titre": "Demande de Délivrance de relevés de notes",
+     "question": "Je dois récupérer un relevé de notes de mon lycée, comment faire et en combien de temps ?",
+     "temoin": false,
+     "reponse": "Pour un relevé de notes, il faut vous présenter au guichet du Ministère de l'Éducation Nationale et de la Formation Professionnelle à Djibouti-Ville, avec une pièce d'identité, votre numéro de matricule ou la référence de l'examen, un justificatif d'inscription et le formulaire de demande rempli. La démarche est gratuite et le relevé est délivré en 2 à 3 jours ouvrés. Vous voulez que je vous indique les pièces à préparer en détail ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 4.8,
+     "sources": [
+      "Demande de Délivrance de relevés de notes (PROC-106)",
+      "Copie Conforme du Diplôme",
+      "Demande de Copie Conforme du Diplôme (PROC-26)",
+      "Décret n° 2014-122/PR/MENSUR fixant les conditions et la procédure d’octroi des équivalences/reconnaissances d | Art. 10"
+     ],
+     "usage": {
+      "cout_usd": 0.00061572,
+      "entree": 2741,
+      "sortie": 177,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 4,
+      "pieces_total": 4,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 3,
+      "vide": false,
+      "jetons_attendus": [
+       "l'education formation",
+       "l'education",
+       "formation",
+       "professionnelle"
+      ],
+      "demarche_id": "egouv_100106",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-67",
+     "titre": "Demande d'un rapport médical",
+     "question": "Comment obtenir un rapport médical officiel ?",
+     "temoin": false,
+     "reponse": "Pour un rapport médical officiel, il faut vous présenter au guichet du Ministère de la Santé à Djibouti-Ville avec votre pièce d'identité, le dossier médical du patient et une lettre de demande, ainsi qu'un justificatif expliquant pourquoi vous en avez besoin (assurance, dossier de travail, etc.). Le délai de délivrance est immédiat, entre 24 et 72 heures, et les frais varient selon le barème en vigueur. Voulez-vous que je cherche aussi les coordonnées exactes du guichet ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.9,
+     "sources": [
+      "Demande d'un rapport médical (PROC-67)",
+      "Demande d'un Certificat médical (PROC-71)",
+      "Demande d'une Accréditation les programmes médicaux (PROC-297)",
+      "Demande d'ambulance/l'unité médicale (PROC-68)"
+     ],
+     "usage": {
+      "cout_usd": 0.00054002,
+      "entree": 1889,
+      "sortie": 196,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 3,
+      "pieces_total": 3,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "sante"
+      ],
+      "demarche_id": "egouv_100067",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-167",
+     "titre": "Demande d'une licence de pêche non professionnelle",
+     "question": "Je voudrais pêcher en amateur. Faut-il une licence et comment l'obtenir ?",
+     "temoin": false,
+     "reponse": "Oui, pour pêcher en amateur (pêche de plaisance ou de subsistance, sans vente), il faut une licence de pêche non professionnelle. Elle s'obtient au guichet du Ministère des Affaires Étrangères et de la Coopération Internationale (MAECI) à Djibouti-Ville, en général sous 24 à 48 heures. Il faut apporter le formulaire de demande dûment rempli, une copie de votre CNI, l'avis technique de la Direction de la pêche, 2 photos d'identité récentes, et si vous pêchez en bateau, la carte de circulation et les documents techniques de l'embarcation. Le tarif est de 25 000 FDJ pour une personne physique (Arrêté n°2007-0036/PR/MAEM ; Décret n° 2007-0014/PR/MAEM, art. 9 et 14). Voulez-vous que je vous indique comment obtenir l'avis technique de la Direction de la pêche ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.9,
+     "sources": [
+      "Demande d'une licence de pêche professionnelle (PROC-374)",
+      "Décret n° 2007-0014/PR/MAEM pris en application de la Loi n° 187/AN/02/4ème L du 09 septembre 2002 portant Code des | Art. 17 à 18",
+      "Demande d'une licence de pêche non professionnelle (PROC-167)",
+      "Décret n° 2007-0014/PR/MAEM pris en application de la Loi n° 187/AN/02/4ème L du 09 septembre 2002 portant Code des | Art. 4 à 16"
+     ],
+     "usage": {
+      "cout_usd": 0.00080962,
+      "entree": 3900,
+      "sortie": 333,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 8,
+      "pieces_total": 8,
+      "proc_cite": false,
+      "proc_rang_sources": 3,
+      "outil_appele": false,
+      "sources_egouv": 2,
+      "vide": false,
+      "jetons_attendus": [
+       "maeci",
+       "affaires etrangeres",
+       "affaires",
+       "etrangeres",
+       "cooperation"
+      ],
+      "demarche_id": "egouv_100167",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-174",
+     "titre": "Demande de traitement pour animaux",
+     "question": "Mes chèvres sont malades. Est-ce qu'il existe un service public pour soigner les animaux ?",
+     "temoin": false,
+     "reponse": "Oui, à Djibouti il existe le service de l'Élevage (services vétérinaires nationaux) qui peut soigner les animaux malades, et la démarche officielle est la demande de traitement pour animaux (PROC-174), qui se fait par guichet physique auprès du ministère compétent à Djibouti-Ville, avec un certificat vétérinaire et une preuve de vaccination. Le délai est d'environ 5 à 10 jours, et les frais varient selon le soin demandé. Une précision importante : pour les animaux d'élevage destinés à la production, les soins, médicaments et vaccins sont gratuits selon l'arrêté n°80-0143/PR/MADR, qui modifie l'arrêté n°75-144/SG/CG (article 1er). Voulez-vous que je vous donne les détails sur ce qu'il faut apporter au guichet ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 6.8,
+     "sources": [
+      "Demande de traitement pour animaux (PROC-174)",
+      "Arrêté n°80-0143/PR/MADR et du développement Rural Portant modification de l'arrêté n° 75-144/SG/CG du 29/1/75 et s | Art. 1er",
+      "Réglementation du secteur Agriculture, pêche et élevage : textes applicables (1/2)",
+      "Décret n° 2004-0015/PRE portant Création du Centre Régional d’Exportation de Bétail. | Art. 1 à 6"
+     ],
+     "usage": {
+      "cout_usd": 0.00090032,
+      "entree": 4987,
+      "sortie": 297,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": false,
+      "delai_ok": true,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": true,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 1,
+      "vide": false,
+      "jetons_attendus": [
+       "maeci",
+       "affaires etrangeres",
+       "affaires",
+       "etrangeres",
+       "cooperation"
+      ],
+      "demarche_id": "egouv_100174",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-74",
+     "titre": "Demande de carte consulaire",
+     "question": "C'est quoi une carte consulaire et comment l'obtenir ?",
+     "temoin": false,
+     "reponse": "Une carte consulaire est un document délivré par le consulat de Djibouti qui atteste de votre inscription auprès de lui, surtout utile pour les Djiboutiens qui vivent à l'étranger : elle facilite l'accès aux services consulaires et à la protection consulaire. Pour l'obtenir ou la renouveler, il faut vous présenter au guichet du Ministère des Affaires Étrangères et de la Coopération Internationale (MAECI) à Djibouti-Ville avec une pièce d'identité, des photos d'identité, un justificatif de domicile et une copie de votre passeport, et la démarche est gratuite (délai généralement de 48 heures à 10 jours selon le cas). Vous êtes actuellement à Djibouti-Ville : voulez-vous que je vous indique les détails de la démarche de prorogation si vous avez déjà une carte à renouveler ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 3.6,
+     "sources": [
+      "Demande de carte consulaire (PROC-74)",
+      "Demande d'établissement ou prorogation de carte consulaire (PROC-86)",
+      "Prorogation ou renouvellement de la carte consulaires (PROC-80)",
+      "Établissement ou prorogation de carte diplomatique (PROC-88)"
+     ],
+     "usage": {
+      "cout_usd": 0.00062792,
+      "entree": 2218,
+      "sortie": 306,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "maeci",
+       "affaires etrangeres",
+       "affaires",
+       "etrangeres",
+       "cooperation"
+      ],
+      "demarche_id": "egouv_100074",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-76",
+     "titre": "Demande d’un acte de naissance provisoire au niveau des services consulaires",
+     "question": "Je suis né à l'étranger. Comment obtenir un acte de naissance provisoire ?",
+     "temoin": false,
+     "reponse": "Pour un acte de naissance provisoire pris à l'étranger, la démarche passe par le consulat ou les services consulaires de Djibouti, où il faut présenter votre certificat de naissance et une pièce d'identité. C'est gratuit et le délai est d'environ 48 heures (procédure PROC-76 du MAECI). Vous êtes né à l'étranger, est-ce que vous avez déjà votre certificat de naissance local en main ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.3,
+     "sources": [
+      "Déclaration de naissance [Diaspora] (PROC-84)",
+      "Demande d’un acte de naissance provisoire au niveau des services consulaires (PROC-76)",
+      "Délivrance d’un Acte de Naissance (PROC-10)",
+      "Obtention Numéro National d'Identification"
+     ],
+     "usage": {
+      "cout_usd": 0.00067072,
+      "entree": 3406,
+      "sortie": 154,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 2,
+      "pieces_total": 2,
+      "proc_cite": true,
+      "proc_rang_sources": 2,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "maeci",
+       "affaires etrangeres",
+       "affaires",
+       "etrangeres",
+       "cooperation"
+      ],
+      "demarche_id": "egouv_100076",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-94",
+     "titre": "Demande d’ Accès aux financements et aides publiques",
+     "question": "Comment accéder aux financements et aux aides publiques pour monter un projet ?",
+     "temoin": false,
+     "reponse": "Pour accéder aux financements et aides publiques, le point d'entrée est l'Agence Nationale pour la Promotion des Investissements (ANPI) à Djibouti-Ville, où il faut vous présenter au guichet physique avec votre business plan, votre plan de financement et votre demande écrite. La démarche est gratuite et le délai de délivrance est d'environ 5 jours. Voulez-vous que je vous détaille le contenu d'un business plan pour ce type de dossier ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 3.0,
+     "sources": [
+      "Demande d’ Accès aux financements et aides publiques (PROC-94)",
+      "Demande de financement (PROC-119)",
+      "Proposition des projets de développement local pour obtenir des financements (PROC-123)",
+      "Participer à des partenariats public-privé (PROC-398)"
+     ],
+     "usage": {
+      "cout_usd": 0.00052012,
+      "entree": 1830,
+      "sortie": 168,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "anpi",
+       "agence promotion",
+       "agence",
+       "promotion",
+       "investissements"
+      ],
+      "demarche_id": "egouv_100094",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-55",
+     "titre": "Demandes de licence audiovisuelle",
+     "question": "Je veux lancer une radio. Quelle licence faut-il et quel est le délai ?",
+     "temoin": false,
+     "reponse": "Pour une radio, la démarche est la licence audiovisuelle, gérée par la Direction de la Communication et des Médias (MCPT) à Djibouti-Ville. Il faut déposer une demande au guichet avec une pièce d'identité et une lettre de demande, c'est gratuit, et le délai de délivrance est d'environ une semaine ouvrable. Par contre, les conditions précises pour une station (type de fréquence, statut de l'entreprise) peuvent être plus exigeantes, donc je te conseille de confirmer le dossier complet auprès du MCPT avant de te déplacer. Tu veux que je cherche les coordonnées du ministère ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 6.8,
+     "sources": [
+      "Demande d'une licence d'implantation (PROC-336)",
+      "Loi n° 88/AN/15/7éme L portant réglementation des activités des producteurs indépendants d’électricité. | Art. 19 à 21",
+      "Loi n° 88/AN/15/7éme L portant réglementation des activités des producteurs indépendants d’électricité. | Art. 15",
+      "Demandes de licence audiovisuelle (PROC-55)"
+     ],
+     "usage": {
+      "cout_usd": 0.00066962,
+      "entree": 3025,
+      "sortie": 228,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 2,
+      "pieces_total": 2,
+      "proc_cite": false,
+      "proc_rang_sources": 4,
+      "outil_appele": false,
+      "sources_egouv": 2,
+      "vide": false,
+      "jetons_attendus": [
+       "mcpt",
+       "communication medias",
+       "communication",
+       "medias"
+      ],
+      "demarche_id": "egouv_100055",
+      "nomme_guichet": true,
+      "nomme_delai": false,
+      "fidele": true,
+      "utile": false,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-219",
+     "titre": "Programme de soutien",
+     "question": "Mon club sportif cherche un soutien public, quelle est la démarche ?",
+     "temoin": false,
+     "reponse": "Pour un soutien public à un club sportif, la démarche la plus directe est la PROC-222, « Soutien aux Clubs et Associations Sportives », gérée par le Ministère du Sport à Djibouti-Ville. Il faut vous présenter au guichet avec les statuts du club, le budget et la liste des membres, c'est gratuit et le délai est de 15 à 30 jours. Voulez-vous que je vous donne aussi la démarche pour un programme d'initiation des jeunes, qui demande un budget prévisionnel en plus ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.9,
+     "sources": [
+      "Soutien aux Clubs et Associations Sportives (PROC-222)",
+      "Programme de soutien (PROC-219)",
+      "Demande de reconnaissance d'association sportive (PROC-425)",
+      "Demande d’accès aux infrastructures sportives publiques (PROC-422)"
+     ],
+     "usage": {
+      "cout_usd": 0.00052112,
+      "entree": 1740,
+      "sortie": 188,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": false,
+      "proc_rang_sources": 2,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "sport"
+      ],
+      "demarche_id": "egouv_100219",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "egouv_103",
+     "titre": "Passeport",
+     "question": "Quels documents faut-il pour un passeport et combien ça coûte ?",
+     "temoin": true,
+     "reponse": "Pour un passeport ordinaire à Djibouti, il faut être de nationalité djiboutienne et présenter une carte d'identité nationale (pour les adultes), deux photos 35x45 mm, et un certificat de scolarité si vous êtes étudiant ou un certificat de travail si vous êtes fonctionnaire ou employé. Pour un mineur, il faut l'acte de naissance, une autorisation parentale et les copies des pièces d'identité des parents. Le coût est d'un timbre de 15 000 DJF, et le délai de délivrance est de 3 jours, au guichet de la Direction Générale de la Police Nationale à Djibouti-Ville (Décret n° 2017-053/PR/MI). Voulez-vous que je vous indique les horaires de dépôt ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 4.9,
+     "sources": [
+      "Passeport",
+      "Demande de passeport ordinaire (PROC-5)",
+      "Autorisation de l'Accompagnement",
+      "Visa et formalités d'entrée à Djibouti (partie 1)"
+     ],
+     "usage": {
+      "cout_usd": 0.00070012,
+      "entree": 3115,
+      "sortie": 271,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": false,
+      "delai_ok": true,
+      "pieces_vues": 7,
+      "pieces_total": 7,
+      "proc_cite": false,
+      "proc_rang_sources": 0,
+      "outil_appele": false,
+      "sources_egouv": 3,
+      "vide": false,
+      "jetons_attendus": [
+       "l'immigration renseignements",
+       "l'immigration",
+       "renseignements",
+       "generaux"
+      ],
+      "demarche_id": "egouv_103",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "egouv_105",
+     "titre": "Certificat de vie",
+     "question": "Comment obtenir un certificat de vie ?",
+     "temoin": true,
+     "reponse": "Pour obtenir un certificat de vie à Djibouti, il faut vous présenter au guichet de la Préfecture de Djibouti & Collectivités Locales à Djibouti-Ville, avec une pièce d'identité (carte d'identité ou passeport) et un justificatif de domicile, comme une facture EDD ou ONEAD. Comptez un timbre de 1000 DJF, et le document est délivré en 1 jour après dépôt, du dimanche au jeudi de 8h à 17h. Voulez-vous savoir comment faire si vous êtes à l'étranger ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 3.1,
+     "sources": [
+      "Demande de Certificat de vie (durée un an renouvelable) (PROC-22)",
+      "Certificat de vie",
+      "Demande d’un acte de naissance provisoire au niveau des services consulaires (PROC-76)",
+      "Demande d'un Certificat médical (PROC-71)"
+     ],
+     "usage": {
+      "cout_usd": 0.00053222,
+      "entree": 1786,
+      "sortie": 201,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 2,
+      "pieces_total": 2,
+      "proc_cite": false,
+      "proc_rang_sources": 0,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "prefecture"
+      ],
+      "demarche_id": "egouv_105",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "egouv_102",
+     "titre": "Obtention du numéro national d'identification",
+     "question": "Comment obtenir le numéro national d'identification ?",
+     "temoin": true,
+     "reponse": "Pour obtenir le numéro national d'identification, il faut vous présenter au guichet de la Direction Générale de la Population et de la Famille (DGPF) à Djibouti-ville, avec vos pièces justificatives. Le délai de délivrance est d'environ 2 à 3 jours ouvrés, et la déclaration doit être faite dans les 3 jours suivant la naissance. Voulez-vous que je vous détaille les pièces exactes à apporter ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 3.1,
+     "sources": [
+      "Demande de la Carte d'Identité Nationale (CIN) (PROC-9)",
+      "Demande d'attestation de numéro d'immatriculation fiscale (NIF) (PROC-274)",
+      "Demande de Obtention Numéro National d'Identification (PROC-27)",
+      "Demande d'attestation de numéro d'immatriculation fiscale (PROC-229)"
+     ],
+     "usage": {
+      "cout_usd": 0.00059902,
+      "entree": 2659,
+      "sortie": 160,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 3,
+      "pieces_total": 10,
+      "proc_cite": false,
+      "proc_rang_sources": 0,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "mairie ville",
+       "mairie",
+       "ville",
+       "ansie"
+      ],
+      "demarche_id": "egouv_102",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "egouv_117",
+     "titre": "Carte grise",
+     "question": "Comment obtenir une carte grise pour ma voiture ?",
+     "temoin": true,
+     "reponse": "Pour une carte grise à Djibouti, il faut vous présenter au guichet de la Direction Générale de la Population et de la Famille (DGPF) à Djibouti-Ville, avec une copie de votre pièce d'identité et les papiers complets du véhicule. Si la voiture est importée, il vous faudra l'attestation de dédouanement et le procès-verbal de visite technique ; si elle est d'occasion achetée sur place, la carte grise barrée « Vendu le… » et l'attestation de vente. Comptez 4 500 FDJ par cheval fiscal (45 000 FDJ pour une voiture de 10 chevaux), avec un délai de 3 jours à une semaine (PROC-16, egouv.dj). Voulez-vous que je vous indique comment faire si la carte grise est perdue ou volée ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 3.4,
+     "sources": [
+      "Carte grise",
+      "Demande de Carte Grise (PROC-16)",
+      "Immatriculation, carte grise et plaques d'un véhicule à Djibouti : démarche, coût, séries de plaques (1/2)",
+      "Immatriculation, carte grise et plaques d'un véhicule à Djibouti : démarche, coût, séries de plaques (2/2)"
+     ],
+     "usage": {
+      "cout_usd": 0.00065722,
+      "entree": 2621,
+      "sortie": 284,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": false,
+      "delai_ok": true,
+      "pieces_vues": 2,
+      "pieces_total": 2,
+      "proc_cite": false,
+      "proc_rang_sources": 0,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "mines securite",
+       "mines",
+       "securite",
+       "routiere"
+      ],
+      "demarche_id": "egouv_117",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    }
+   ]
+  },
+  "titres": {
+   "config": {
+    "catalog_mode": "titres",
+    "cache_ttl": "5m",
+    "cache_control": {
+     "type": "ephemeral"
+    },
+    "catalog_chars": 34412,
+    "catalog_entries": 478,
+    "proc_entries": 432,
+    "model": "claude-haiku-5-5"
+   },
+   "questions": [
+    {
+     "cle": "PROC-9",
+     "titre": "Demande de la Carte d'Identité Nationale (CIN)",
+     "question": "Je dois faire ma première carte d'identité nationale. Où est-ce que je vais et ça prend combien de temps ?",
+     "temoin": false,
+     "reponse": "Pour une première CIN, tu te présentes en personne au guichet de la Direction Générale de la Population et de la Famille (DGPF) à Djibouti-Ville, du dimanche au jeudi de 8h à 17h. Compte environ trois à quatre semaines pour la délivrance, et les frais sont de 2 500 DJF pour une première attribution. Tu veux que je te liste les pièces à apporter ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.1,
+     "sources": [
+      "Demande de la Carte d'Identité Nationale (CIN) (PROC-9)",
+      "Carte d'Identité Nationale",
+      "Articles 47 a 54 | Actes relatifs à l’acquisition par naturalisation de la n... | Article 47 Toute demande en vue d’obtenir la naturalisation est déposée et adressée au ministère de...",
+      "Demande du certificat de résidence (PROC-2)"
+     ],
+     "usage": {
+      "cout_usd": 0.0028297,
+      "entree": 3253,
+      "sortie": 143,
+      "cache_lu": 1752,
+      "cache_ecrit": 19323,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 2,
+      "pieces_total": 8,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 3,
+      "vide": false,
+      "jetons_attendus": [
+       "dgpf",
+       "population famille",
+       "population",
+       "famille"
+      ],
+      "demarche_id": "egouv_100009",
+      "nomme_guichet": true,
+      "nomme_delai": false,
+      "fidele": true,
+      "utile": false,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-1",
+     "titre": "Demande de visa",
+     "question": "Un cousin étranger veut venir me voir à Djibouti, comment est-ce qu'il obtient un visa ?",
+     "temoin": false,
+     "reponse": "Pour un visa touristique, votre cousin doit fournir un passeport valable au moins 6 mois, des photos d'identité, une copie de son billet d'avion aller-retour, et le formulaire de demande. Il peut le demander en ligne via l'e-visa (12 USD pour un séjour de 1 à 14 jours, 23 USD au-delà de 15 jours, délai d'environ 3 jours), ou l'obtenir à l'arrivée à l'aéroport. S'il vient pour plus de 3 mois, il faudra plutôt une attestation d'accueil établie par vous à la Préfecture de Djibouti, avec sa copie de passeport, votre pièce d'identité et votre bulletin de paie ou patente.\n\nEst-ce qu'il compte rester moins de deux semaines ou plus longtemps ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.0,
+     "sources": [
+      "Visa et formalités d'entrée à Djibouti (partie 1)",
+      "Demande d'une attestation d'Accueil (PROC-24)",
+      "Demande de visa (PROC-1)",
+      "Demande de Permis de séjour (PROC-92)"
+     ],
+     "usage": {
+      "cout_usd": 0.00069125,
+      "entree": 3395,
+      "sortie": 282,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": false,
+      "delai_ok": true,
+      "pieces_vues": 3,
+      "pieces_total": 4,
+      "proc_cite": false,
+      "proc_rang_sources": 3,
+      "outil_appele": false,
+      "sources_egouv": 3,
+      "vide": false,
+      "jetons_attendus": [
+       "dgpn",
+       "police"
+      ],
+      "demarche_id": "egouv_100001",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-21",
+     "titre": "Demande de Légalisation des Documents",
+     "question": "J'ai besoin de faire légaliser la copie d'un document officiel, où dois-je aller ?",
+     "temoin": false,
+     "reponse": "Pour faire légaliser une copie d'un document officiel, rendez-vous au Service de Légalisation et de Certification de la Préfecture de Djibouti, à Djibouti-Ville (Préfecture de Djibouti & Collectivités Locales, PROC-21). Apportez l'original et une copie du document, ainsi que votre pièce d'identité originale pour le retrait, et prévoyez un timbre de 1000 DJF. Le dépôt se fait du dimanche au jeudi de 8h à 17h, et le document est délivré en 1 jour. S'agit-il d'un diplôme destiné à l'étranger ? Dans ce cas, le MAECI peut aussi s'en charger.",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.6,
+     "sources": [
+      "Demande de Légalisation des Documents (PROC-21)",
+      "Légalisation",
+      "Demande de légalisation des documents Administratifs (Diplômes, actes) (PROC-75)",
+      "Copie Conforme du Diplôme"
+     ],
+     "usage": {
+      "cout_usd": 0.00052125,
+      "entree": 1900,
+      "sortie": 241,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 2,
+      "pieces_total": 2,
+      "proc_cite": true,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "prefecture"
+      ],
+      "demarche_id": "egouv_100021",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-30",
+     "titre": "Dépôt d'une plainte",
+     "question": "On m'a volé mon téléphone, comment je dépose une plainte ?",
+     "temoin": false,
+     "reponse": "Désolé pour ce vol ! Vous pouvez déposer plainte gratuitement au commissariat de police le plus proche (ou à la brigade de gendarmerie si vous êtes hors de la ville), en apportant une lettre de plainte ou une déclaration orale qui sera consignée dans un procès-verbal (Code de procédure pénale, art. 20). Pensez à noter le numéro IMEI de votre téléphone si vous l'avez, il aidera à la recherche. Voulez-vous que je vous indique comment rédiger la lettre de plainte ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.8,
+     "sources": [
+      "Porter plainte à Djibouti (vol, agression, escroquerie, menaces) : où, comment, et quelles suites (1/2)",
+      "Porter plainte à Djibouti (vol, agression, escroquerie, menaces) : où, comment, et quelles suites (2/2)",
+      "Accident de la route ou vol de véhicule à Djibouti : que faire, qui prévenir, assurance et indemnisation (2/2)",
+      "Accident de la route ou vol de véhicule à Djibouti : que faire, qui prévenir, assurance et indemnisation (1/2)"
+     ],
+     "usage": {
+      "cout_usd": 0.00065235,
+      "entree": 3446,
+      "sortie": 194,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": false,
+      "proc_rang_sources": 0,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "dgpn",
+       "police"
+      ],
+      "demarche_id": "egouv_100030",
+      "nomme_guichet": true,
+      "nomme_delai": false,
+      "fidele": true,
+      "utile": false,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-32",
+     "titre": "Demande du permis de construire",
+     "question": "Je veux construire une maison. Comment j'obtiens le permis de construire et en combien de temps ?",
+     "temoin": false,
+     "reponse": "Pour un permis de construire à Djibouti, le dossier se dépose auprès de la Direction de l'Aménagement du Territoire, de l'Urbanisme et de l'Habitat (DATUH) à Djibouti-Ville, et la démarche est gratuite. Il faut notamment une copie du certificat d'inscription, le plan de situation, le plan de masse cadastral, et le formulaire à retirer auprès de la Direction des Domaines et de la Conservation foncière, plus la taxe d'extraction des matériaux (PROC-32). Côté délais, l'instruction dure 10 jours à compter de la réception du dossier par la DATUH (Arrêté n°2015-228/PR/MHUE, art. 8), et la délivrance est annoncée en 7 jours sur la fiche officielle. Veux-tu que je te détaille les étapes du dossier ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.2,
+     "sources": [
+      "Arrêté n° 2015-228 relatif au permis de construire (1/10)",
+      "Demande du permis de construire (PROC-32)",
+      "Arrêté n° 2015-228 relatif au permis de construire (6/10)",
+      "Décret n° 2017-142/PR/MHUE définissant les compétences et expériences requises pour la conception des plans ar | Art. 9"
+     ],
+     "usage": {
+      "cout_usd": 0.00077125,
+      "entree": 4115,
+      "sortie": 298,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 5,
+      "pieces_total": 5,
+      "proc_cite": true,
+      "proc_rang_sources": 2,
+      "outil_appele": false,
+      "sources_egouv": 1,
+      "vide": false,
+      "jetons_attendus": [
+       "datuh",
+       "l'amenagement territoire",
+       "l'amenagement",
+       "territoire",
+       "l'urbanisme"
+      ],
+      "demarche_id": "egouv_100032",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-41",
+     "titre": "Demander de certificat d’urbanisme",
+     "question": "C'est quoi un certificat d'urbanisme et quel est le délai pour l'obtenir ?",
+     "temoin": false,
+     "reponse": "Un certificat d'urbanisme, c'est le document délivré par la Direction de l'Aménagement du Territoire et de l'Urbanisme (DATUH) qui vous indique les règles d'urbanisme applicables à un terrain donné et ce que vous pouvez y construire. Pour les particuliers, le délai de délivrance est de 10 jours ouvrés, la démarche est gratuite et se fait au guichet de la DATUH à Djibouti-Ville avec votre acte de propriété. Voulez-vous que je vous détaille les pièces exactes à apporter ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.1,
+     "sources": [
+      "Demander de certificat d’urbanisme (PROC-410)",
+      "Demander de certificat d’urbanisme (PROC-41)",
+      "Certificat de Conformité Générale",
+      "Permis de Construire Simplifié"
+     ],
+     "usage": {
+      "cout_usd": 0.00051575,
+      "entree": 2060,
+      "sortie": 198,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": false,
+      "proc_rang_sources": 2,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "datuh",
+       "l'amenagement territoire",
+       "l'amenagement",
+       "territoire",
+       "l'urbanisme"
+      ],
+      "demarche_id": "egouv_100041",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-20",
+     "titre": "Enregistrement des Structures Associatives",
+     "question": "Je veux créer une association, quelles sont les démarches pour l'enregistrer ?",
+     "temoin": false,
+     "reponse": "Pour enregistrer une association à Djibouti, il faut vous présenter au guichet du Ministère Délégué chargé de la Décentralisation (MDD) à Djibouti-Ville, avec une copie de votre CNI et les statuts de l'association, ainsi que le procès-verbal de l'assemblée constitutive et les coordonnées des membres fondateurs. La démarche est gratuite et le délai de délivrance est d'environ un jour (Décret sur les associations, à confirmer). Vous pouvez aussi passer par la Préfecture de Djibouti & Collectivités Locales, où l'enregistrement coûte un timbre de 1000 DJF et prend 3 jours. Voulez-vous que je vous détaille les étapes pour rédiger les statuts ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.8,
+     "sources": [
+      "Enregistrement des Structures Associatives (PROC-20)",
+      "Demande d'enregistrement des associations (PROC-118)",
+      "Créer une entreprise à Djibouti : étapes, pièces à fournir, coûts et délais au Guichet unique (1/3)",
+      "Déclaration d'une association civile (PROC-125)"
+     ],
+     "usage": {
+      "cout_usd": 0.00062565,
+      "entree": 2819,
+      "sortie": 266,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 1,
+      "pieces_total": 2,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 3,
+      "vide": false,
+      "jetons_attendus": [
+       "prefecture"
+      ],
+      "demarche_id": "egouv_100020",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-188",
+     "titre": "Demande d'extrait ou copie de jugement",
+     "question": "Comment obtenir la copie d'un jugement rendu par le tribunal ?",
+     "temoin": false,
+     "reponse": "Pour obtenir une copie ou un extrait d'un jugement, il faut vous présenter au guichet du Ministère de la Justice et Greffe du Tribunal à Djibouti-Ville, avec une demande écrite et une pièce d'identité. Les frais dépendent du type de document demandé, et le délai de délivrance est généralement de 3 à 7 jours (Code de procédure civile, art. L.350-8 si la copie doit servir dans une instance en cours). Voulez-vous que je vous indique le détail de la démarche ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.8,
+     "sources": [
+      "Demande d'extrait ou copie de jugement (PROC-188)",
+      "Articles L.350-7 a L.350-10 | L’OBTENTION DES PIECES DETENUES PAR LES TIERS | Article L.350-9 La décision du juge est exécutoire à titre provisoire, sur minute s’il y a lieu",
+      "Demande de casier Judiciaire pour les particuliers (PROC-187)",
+      "Extrait B3 du casier judiciaire"
+     ],
+     "usage": {
+      "cout_usd": 0.00052185,
+      "entree": 2191,
+      "sortie": 184,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 3,
+      "vide": false,
+      "jetons_attendus": [
+       "justice greffe",
+       "justice",
+       "greffe",
+       "tribunal"
+      ],
+      "demarche_id": "egouv_100188",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-190",
+     "titre": "Acquisition de la nationalité Djiboutienne",
+     "question": "Quelles sont les démarches pour acquérir la nationalité djiboutienne, et le délai ?",
+     "temoin": false,
+     "reponse": "Pour acquérir la nationalité djiboutienne par naturalisation, il faut une résidence habituelle à Djibouti pendant les dix ans précédant la demande, réduite à cinq ans si vous rendez des services importants au pays (Code civil, art. 39 et 40), avoir au moins 18 ans, être de bonne vie et mœurs, et justifier d'une connaissance suffisante d'une langue nationale (Code civil, art. 41, 42 et 43). Le dossier se dépose au ministère de l'Intérieur, direction de la Population, avec les actes d'état civil, un certificat médical et un justificatif de non-condamnation, puis une enquête de police est menée et une commission rend son avis (Code civil, art. 47 à 50). Le délai de délivrance indiqué est de 30 à 60 jours, mais la loi laisse jusqu'à six mois au ministre pour transmettre le dossier (Code civil, art. 51). Voulez-vous que je vous détaille les pièces exactes à réunir ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.9,
+     "sources": [
+      "Acquisition de la nationalité Djiboutienne (PROC-190)",
+      "Articles 33 a 44 | Nationalité djiboutienne par acquisition | Article 33 La nationalité djiboutienne peut s’acquérir par décision de l’autorité publique",
+      "Articles 47 a 54 | Actes relatifs à l’acquisition par naturalisation de la n... | Article 47 Toute demande en vue d’obtenir la naturalisation est déposée et adressée au ministère de...",
+      "Délivrance du Certificat de Nationalité (PROC-195)"
+     ],
+     "usage": {
+      "cout_usd": 0.00073835,
+      "entree": 3521,
+      "sortie": 351,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": false,
+      "delai_ok": true,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 2,
+      "vide": false,
+      "jetons_attendus": [
+       "justice greffe",
+       "justice",
+       "greffe",
+       "tribunal"
+      ],
+      "demarche_id": "egouv_100190",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-144",
+     "titre": "Demande d'une allocation familiale",
+     "question": "Je viens d'avoir un enfant, comment demander l'allocation familiale ?",
+     "temoin": false,
+     "reponse": "Félicitations pour votre enfant ! Pour l'allocation familiale, vous devez être salarié et avoir des enfants à charge résidant à Djibouti. Il vous faut votre CIN (original et copie lisible), une attestation de présence au travail signée par votre employeur, le formulaire de demande de prestation familiale, et l'extrait d'acte de naissance de l'enfant (Code de la sécurité sociale, art. ; je ne suis pas certain du numéro exact d'article). La demande est gratuite, à déposer à la CNSS, boulevard de la République, du dimanche au jeudi de 8h à 17h, et elle vous rapporte 1 400 DJF par mois et par enfant, versés chaque trimestre. Voulez-vous que je vous indique comment obtenir l'extrait d'acte de naissance ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.7,
+     "sources": [
+      "Formulaire CNSS | Formulaire de demande de prestations familiales (version 2022)",
+      "Allocations Familiales",
+      "Demande d'une allocation familiale (PROC-144)",
+      "CNSS | Prestations familiales"
+     ],
+     "usage": {
+      "cout_usd": 0.00070635,
+      "entree": 3531,
+      "sortie": 285,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 6,
+      "pieces_total": 10,
+      "proc_cite": false,
+      "proc_rang_sources": 3,
+      "outil_appele": false,
+      "sources_egouv": 2,
+      "vide": false,
+      "jetons_attendus": [
+       "travail charge",
+       "travail",
+       "charge",
+       "formalisation"
+      ],
+      "demarche_id": "egouv_100144",
+      "nomme_guichet": true,
+      "nomme_delai": false,
+      "fidele": true,
+      "utile": false,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-146",
+     "titre": "Demande d'une Pension de Retraite Anticipée",
+     "question": "Comment demander une pension de retraite anticipée ?",
+     "temoin": false,
+     "reponse": "Pour une pension de retraite anticipée à Djibouti, il faut avoir au moins 50 ans, être inapte au travail suite à un accident ou une maladie professionnelle, et la demande doit être formulée par votre employeur avec un rapport médical du médecin conseil de la CNSS (Loi n°154/AN/02/4ème L portant codification du régime général de retraite des travailleurs salariés, art. 63). Les pièces à fournir sont le formulaire de demande rempli, vos certificats de travail, votre carte d'immatriculation CNSS, 6 photos d'identité, votre carte d'identité nationale et le certificat d'inaptitude. Le dépôt se fait à la CNSS, du dimanche au jeudi de 8h à 17h, et la démarche est gratuite. Voulez-vous que je vous explique comment calculer le montant de la pension ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 3.0,
+     "sources": [
+      "Demande d'une Pension de Retraite Anticipée (PROC-146)",
+      "Pension de Retraite Anticipée",
+      "Pension de Retraite Anticipée",
+      "Pension de Retraite Proportionnelle"
+     ],
+     "usage": {
+      "cout_usd": 0.00069075,
+      "entree": 3305,
+      "sortie": 299,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 6,
+      "pieces_total": 6,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "travail charge",
+       "travail",
+       "charge",
+       "formalisation"
+      ],
+      "demarche_id": "egouv_100146",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-106",
+     "titre": "Demande de Délivrance de relevés de notes",
+     "question": "Je dois récupérer un relevé de notes de mon lycée, comment faire et en combien de temps ?",
+     "temoin": false,
+     "reponse": "Pour un relevé de notes, il faut vous présenter au guichet du Ministère de l'Éducation Nationale et de la Formation Professionnelle à Djibouti-Ville, avec une pièce d'identité, votre numéro de matricule ou la référence de l'examen, un justificatif d'inscription à l'établissement et le formulaire de demande rempli. La démarche est gratuite et le délai de délivrance est de 2 à 3 jours ouvrés (Demande de délivrance de relevés de notes, PROC-106). Voulez-vous que je vous indique les horaires du guichet ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 4.8,
+     "sources": [
+      "Demande de Délivrance de relevés de notes (PROC-106)",
+      "Copie Conforme du Diplôme",
+      "Demande de Copie Conforme du Diplôme (PROC-26)",
+      "Décret n° 2014-122/PR/MENSUR fixant les conditions et la procédure d’octroi des équivalences/reconnaissances d | Art. 10"
+     ],
+     "usage": {
+      "cout_usd": 0.00058685,
+      "entree": 2741,
+      "sortie": 204,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 4,
+      "pieces_total": 4,
+      "proc_cite": true,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 3,
+      "vide": false,
+      "jetons_attendus": [
+       "l'education formation",
+       "l'education",
+       "formation",
+       "professionnelle"
+      ],
+      "demarche_id": "egouv_100106",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-67",
+     "titre": "Demande d'un rapport médical",
+     "question": "Comment obtenir un rapport médical officiel ?",
+     "temoin": false,
+     "reponse": "Pour obtenir un rapport médical officiel, il faut vous présenter au guichet du Ministère de la Santé à Djibouti-Ville avec votre pièce d'identité et, si possible, votre dossier médical. Pensez aussi à rédiger une lettre de demande, et à prévoir les justificatifs qui expliquent pourquoi vous en avez besoin, comme une demande d'assurance ou un dossier de travail. Les frais varient selon le barème, et la délivrance se fait en général sous 24 à 72 heures. Voulez-vous que je vous indique ce qu'il faut pour un certificat médical « À qui de droit » ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.6,
+     "sources": [
+      "Demande d'un rapport médical (PROC-67)",
+      "Demande d'un Certificat médical (PROC-71)",
+      "Demande d'une Accréditation les programmes médicaux (PROC-297)",
+      "Demande d'ambulance/l'unité médicale (PROC-68)"
+     ],
+     "usage": {
+      "cout_usd": 0.00051065,
+      "entree": 1889,
+      "sortie": 222,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 3,
+      "pieces_total": 3,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "sante"
+      ],
+      "demarche_id": "egouv_100067",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-167",
+     "titre": "Demande d'une licence de pêche non professionnelle",
+     "question": "Je voudrais pêcher en amateur. Faut-il une licence et comment l'obtenir ?",
+     "temoin": false,
+     "reponse": "Oui, pour pêcher en amateur (pêche de plaisance, sans vente du poisson), il faut une licence de pêche non professionnelle (Code des Pêches, Décret n° 2007-0014/PR/MAEM, art. 9). Elle se demande au guichet du Ministère des Affaires Étrangères et de la Coopération Internationale à Djibouti-Ville, avec une copie de votre CNI, deux photos d'identité récentes, et si vous utilisez un bateau, la carte de circulation et les documents techniques de l'embarcation. Comptez 25 000 FDJ pour une personne physique, et le délai est de 24 à 48 heures. Voulez-vous que je vous détaille la démarche complète ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.1,
+     "sources": [
+      "Décret n° 2007-0014/PR/MAEM pris en application de la Loi n° 187/AN/02/4ème L du 09 septembre 2002 portant Code des | Art. 17 à 18",
+      "Demande d'une licence de pêche professionnelle (PROC-374)",
+      "Décret n° 2007-0014/PR/MAEM pris en application de la Loi n° 187/AN/02/4ème L du 09 septembre 2002 portant Code des | Art. 4 à 16",
+      "Demande d'une licence de pêche non professionnelle (PROC-167)"
+     ],
+     "usage": {
+      "cout_usd": 0.00072575,
+      "entree": 3900,
+      "sortie": 250,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 8,
+      "pieces_total": 8,
+      "proc_cite": false,
+      "proc_rang_sources": 4,
+      "outil_appele": false,
+      "sources_egouv": 2,
+      "vide": false,
+      "jetons_attendus": [
+       "maeci",
+       "affaires etrangeres",
+       "affaires",
+       "etrangeres",
+       "cooperation"
+      ],
+      "demarche_id": "egouv_100167",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-174",
+     "titre": "Demande de traitement pour animaux",
+     "question": "Mes chèvres sont malades. Est-ce qu'il existe un service public pour soigner les animaux ?",
+     "temoin": false,
+     "reponse": "Oui, le service de l'Élevage gère les soins vétérinaires. Pour les animaux d'élevage destinés à la production, comme vos chèvres, les soins, médicaments et vaccins sont gratuits (Arrêté n°80-0143/PR/MADR, art. 1er). Vous pouvez aussi passer par la démarche de demande de traitement pour animaux (PROC-174), en vous présentant avec un certificat vétérinaire et une preuve de vaccination, avec un délai de 5 à 10 jours. Voulez-vous que je cherche le contact du service de l'Élevage pour vous ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.0,
+     "sources": [
+      "Arrêté n°80-0143/PR/MADR et du développement Rural Portant modification de l'arrêté n° 75-144/SG/CG du 29/1/75 et s | Art. 1er",
+      "Loi n° 99/AN/10/6ème L portant création de l’Institut National de Santé Publique de Djibouti. | Art. 5",
+      "Demande de traitement pour animaux (PROC-174)",
+      "Loi n° 99/AN/10/6ème L portant création de l’Institut National de Santé Publique de Djibouti. | Art. 5"
+     ],
+     "usage": {
+      "cout_usd": 0.00072265,
+      "entree": 4064,
+      "sortie": 211,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": false,
+      "delai_ok": true,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": true,
+      "proc_rang_sources": 3,
+      "outil_appele": false,
+      "sources_egouv": 1,
+      "vide": false,
+      "jetons_attendus": [
+       "maeci",
+       "affaires etrangeres",
+       "affaires",
+       "etrangeres",
+       "cooperation"
+      ],
+      "demarche_id": "egouv_100174",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-74",
+     "titre": "Demande de carte consulaire",
+     "question": "C'est quoi une carte consulaire et comment l'obtenir ?",
+     "temoin": false,
+     "reponse": "Une carte consulaire est un document délivré par le consulat de Djibouti à un ressortissant djiboutien résidant à l'étranger. Elle atteste de son inscription auprès du consulat et facilite l'accès aux services consulaires et à la protection consulaire. Pour l'obtenir, il faut se présenter au guichet du Ministère des Affaires Étrangères et de la Coopération Internationale (MAECI) à Djibouti-Ville avec un formulaire de demande, une photo d'identité, un justificatif de domicile, une copie du passeport, et l'ancienne carte si c'est un renouvellement, le délai étant d'environ 10 jours (Décret n° 2002-0193/PR/MAECI, art. non précisé dans ma base). Voulez-vous que je vous donne les détails d'une démarche précise, comme la prorogation de la carte ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 4.6,
+     "sources": [
+      "Demande de carte consulaire (PROC-74)",
+      "Demande d'établissement ou prorogation de carte consulaire (PROC-86)",
+      "Prorogation ou renouvellement de la carte consulaires (PROC-80)",
+      "Établissement ou prorogation de carte diplomatique (PROC-88)"
+     ],
+     "usage": {
+      "cout_usd": 0.00058105,
+      "entree": 2218,
+      "sortie": 297,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "maeci",
+       "affaires etrangeres",
+       "affaires",
+       "etrangeres",
+       "cooperation"
+      ],
+      "demarche_id": "egouv_100074",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-76",
+     "titre": "Demande d’un acte de naissance provisoire au niveau des services consulaires",
+     "question": "Je suis né à l'étranger. Comment obtenir un acte de naissance provisoire ?",
+     "temoin": false,
+     "reponse": "Pour un acte de naissance provisoire, la démarche passe par les services consulaires du Ministère des Affaires Étrangères et de la Coopération Internationale (MAECI), à Djibouti-Ville. Il faut vous présenter au guichet avec votre certificat de naissance et une pièce d'identité, c'est gratuit et le délai est d'environ 48 heures. Si vous êtes né à l'étranger de parents dont l'un est djiboutien, vous pouvez aussi passer par le consulat djiboutien compétent, qui a les fonctions d'officier d'état civil (Code de la Famille, art. non précisé dans ma base, je ne peux pas le confirmer avec certitude). Voulez-vous que je vous indique les détails pour l'acte de naissance définitif ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 8.0,
+     "sources": [
+      "Déclaration de naissance [Diaspora] (PROC-84)",
+      "Demande d’un acte de naissance provisoire au niveau des services consulaires (PROC-76)",
+      "Délivrance d’un Acte de Naissance (PROC-10)",
+      "Obtention Numéro National d'Identification"
+     ],
+     "usage": {
+      "cout_usd": 0.00067745,
+      "entree": 3317,
+      "sortie": 270,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 2,
+      "pieces_total": 2,
+      "proc_cite": false,
+      "proc_rang_sources": 2,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "maeci",
+       "affaires etrangeres",
+       "affaires",
+       "etrangeres",
+       "cooperation"
+      ],
+      "demarche_id": "egouv_100076",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-94",
+     "titre": "Demande d’ Accès aux financements et aides publiques",
+     "question": "Comment accéder aux financements et aux aides publiques pour monter un projet ?",
+     "temoin": false,
+     "reponse": "Pour accéder aux financements et aides publiques, la démarche officielle est la demande d'accès aux financements (PROC-94), gérée par l'Agence Nationale pour la Promotion des Investissements (ANPI). Elle est gratuite, les délais de délivrance sont d'environ 5 jours, et il faut se présenter au guichet de l'ANPI à Djibouti-Ville avec un business plan, un plan de financement et votre demande écrite. Si votre projet concerne plutôt un développement local, la proposition de projets de développement local (PROC-123) passe par le Ministère Délégué chargé de la Décentralisation, avec simplement une copie de votre CNI. Votre projet est-il plutôt une entreprise ou une initiative au niveau de votre quartier ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.5,
+     "sources": [
+      "Demande d’ Accès aux financements et aides publiques (PROC-94)",
+      "Demande de financement (PROC-119)",
+      "Proposition des projets de développement local pour obtenir des financements (PROC-123)",
+      "Participer à des partenariats public-privé (PROC-398)"
+     ],
+     "usage": {
+      "cout_usd": 0.00052675,
+      "entree": 1830,
+      "sortie": 266,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": true,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "anpi",
+       "agence promotion",
+       "agence",
+       "promotion",
+       "investissements"
+      ],
+      "demarche_id": "egouv_100094",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-55",
+     "titre": "Demandes de licence audiovisuelle",
+     "question": "Je veux lancer une radio. Quelle licence faut-il et quel est le délai ?",
+     "temoin": false,
+     "reponse": "Pour une radio, il faut une licence audiovisuelle auprès de la Direction de la Communication et des Médias (MCPT) à Djibouti-Ville. La démarche de référence est la demande de licence audiovisuelle (PROC-55) : elle est gratuite, demande une pièce d'identité et une lettre de demande, et le délai de délivrance est d'environ une semaine ouvrable. Pour une exploitation commerciale, le cadre est le décret n°99-0201/PR/MCC, mais je ne suis pas certain de l'article exact applicable à une nouvelle radio, et les règles ont pu évoluer depuis ce texte de 1999, donc je vous conseille de confirmer le dossier complet auprès du MCPT. Voulez-vous que je regarde le détail de la démarche PROC-55 pour vous lister les étapes ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.5,
+     "sources": [
+      "Loi n° 88/AN/15/7éme L portant réglementation des activités des producteurs indépendants d’électricité. | Art. 19 à 21",
+      "Loi n° 88/AN/15/7éme L portant réglementation des activités des producteurs indépendants d’électricité. | Art. 15",
+      "Demandes de licence audiovisuelle (PROC-55)",
+      "Décret n°99-0201/PR/MCC portant octroi d'une licence audiovisuelle | Art. 1er à 3"
+     ],
+     "usage": {
+      "cout_usd": 0.00062045,
+      "entree": 2637,
+      "sortie": 292,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 2,
+      "pieces_total": 2,
+      "proc_cite": true,
+      "proc_rang_sources": 3,
+      "outil_appele": false,
+      "sources_egouv": 1,
+      "vide": false,
+      "jetons_attendus": [
+       "mcpt",
+       "communication medias",
+       "communication",
+       "medias"
+      ],
+      "demarche_id": "egouv_100055",
+      "nomme_guichet": true,
+      "nomme_delai": false,
+      "fidele": true,
+      "utile": false,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-219",
+     "titre": "Programme de soutien",
+     "question": "Mon club sportif cherche un soutien public, quelle est la démarche ?",
+     "temoin": false,
+     "reponse": "Pour un club sportif, la démarche la plus directe est le Soutien aux Clubs et Associations Sportives (PROC-222), gratuite, avec un délai de 15 à 30 jours. Il faut présenter les statuts du club, le budget et la liste des membres, au guichet du Ministère du Sport à Djibouti-Ville. Si vous cherchez plutôt un programme pour initier des jeunes au sport, il existe aussi le Programme de soutien (PROC-219), qui demande en plus un budget prévisionnel et un formulaire de demande. Votre club est-il déjà enregistré comme association ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 4.7,
+     "sources": [
+      "Soutien aux Clubs et Associations Sportives (PROC-222)",
+      "Programme de soutien (PROC-219)",
+      "Demande de reconnaissance d'association sportive (PROC-425)",
+      "Demande d’accès aux infrastructures sportives publiques (PROC-422)"
+     ],
+     "usage": {
+      "cout_usd": 0.00049025,
+      "entree": 1740,
+      "sortie": 211,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": true,
+      "proc_rang_sources": 2,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "sport"
+      ],
+      "demarche_id": "egouv_100219",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "egouv_103",
+     "titre": "Passeport",
+     "question": "Quels documents faut-il pour un passeport et combien ça coûte ?",
+     "temoin": true,
+     "reponse": "Pour un passeport ordinaire, il faut être de nationalité djiboutienne, présenter une carte d'identité nationale pour un adulte, deux photos 35x45 mm, et pour un mineur l'acte de naissance, une autorisation parentale et une copie des pièces d'identité des parents. Les étudiants doivent aussi fournir un certificat de scolarité, et les fonctionnaires ou employés un certificat de travail. Les frais sont d'un timbre de 15 000 DJF, et le dépôt se fait à la Direction Générale de la Police Nationale à Djibouti-Ville, du dimanche au jeudi de 8h à 17h, avec un délai de délivrance d'environ 3 jours. Voulez-vous que je vous indique comment faire pour un enfant mineur ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 4.5,
+     "sources": [
+      "Passeport",
+      "Demande de passeport ordinaire (PROC-5)",
+      "Autorisation de l'Accompagnement",
+      "Demande d'Autorisation de l'Accompagnement (PROC-23)"
+     ],
+     "usage": {
+      "cout_usd": 0.00054505,
+      "entree": 1973,
+      "sortie": 274,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": false,
+      "delai_ok": true,
+      "pieces_vues": 7,
+      "pieces_total": 7,
+      "proc_cite": false,
+      "proc_rang_sources": 0,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "l'immigration renseignements",
+       "l'immigration",
+       "renseignements",
+       "generaux"
+      ],
+      "demarche_id": "egouv_103",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "egouv_105",
+     "titre": "Certificat de vie",
+     "question": "Comment obtenir un certificat de vie ?",
+     "temoin": true,
+     "reponse": "Pour obtenir un certificat de vie à Djibouti, il faut vous présenter au guichet de la Préfecture de Djibouti & Collectivités Locales avec une pièce d'identité (carte d'identité ou passeport) et un justificatif de domicile, comme une facture EDD ou ONEAD. Le coût est d'un timbre de 1 000 DJF, la délivrance prend environ 1 jour, et le dépôt se fait du dimanche au jeudi de 8h à 17h. Voulez-vous que je vous indique comment préparer votre dossier ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.1,
+     "sources": [
+      "Demande de Certificat de vie (durée un an renouvelable) (PROC-22)",
+      "Certificat de vie",
+      "Demande d’un acte de naissance provisoire au niveau des services consulaires (PROC-76)",
+      "Demande d'un Certificat médical (PROC-71)"
+     ],
+     "usage": {
+      "cout_usd": 0.00048735,
+      "entree": 1786,
+      "sortie": 196,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 2,
+      "pieces_total": 2,
+      "proc_cite": false,
+      "proc_rang_sources": 0,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "prefecture"
+      ],
+      "demarche_id": "egouv_105",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "egouv_102",
+     "titre": "Obtention du numéro national d'identification",
+     "question": "Comment obtenir le numéro national d'identification ?",
+     "temoin": true,
+     "reponse": "Pour obtenir le numéro national d'identification, il faut se présenter au guichet de la Direction Générale de la Population et de la Famille (DGPF) à Djibouti-Ville avec la fiche de sortie de l'hôpital et les pièces d'identité des deux parents, ou de l'un des deux si l'autre est décédé (auquel cas il faut aussi l'acte de décès). Le délai est de 2 à 3 jours et la démarche se fait en guichet physique. Tu veux que je regarde aussi les frais exacts ou le détail complet de la démarche ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.8,
+     "sources": [
+      "Demande de la Carte d'Identité Nationale (CIN) (PROC-9)",
+      "Demande d'attestation de numéro d'immatriculation fiscale (NIF) (PROC-274)",
+      "Demande de Obtention Numéro National d'Identification (PROC-27)",
+      "Demande d'attestation de numéro d'immatriculation fiscale (PROC-229)"
+     ],
+     "usage": {
+      "cout_usd": 0.00057515,
+      "entree": 2659,
+      "sortie": 197,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 5,
+      "pieces_total": 10,
+      "proc_cite": false,
+      "proc_rang_sources": 0,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "mairie ville",
+       "mairie",
+       "ville",
+       "ansie"
+      ],
+      "demarche_id": "egouv_102",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "egouv_117",
+     "titre": "Carte grise",
+     "question": "Comment obtenir une carte grise pour ma voiture ?",
+     "temoin": true,
+     "reponse": "Pour la carte grise, il faut vous présenter à la Direction des Mines et de la Sécurité Routière (rattachée à la Préfecture de Djibouti), ou au guichet de la DGPF selon le catalogue egouv.dj, avec une copie de votre pièce d'identité et les papiers complets du véhicule. Comptez 4 500 FDJ par cheval fiscal (une voiture de 10 chevaux coûte donc 45 000 FDJ), et le délai est d'environ 3 jours. Le dépôt se fait du dimanche au jeudi, de 8h à 17h. Votre voiture est-elle neuve, d'occasion achetée sur place, ou importée ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.4,
+     "sources": [
+      "Carte grise",
+      "Demande de Carte Grise (PROC-16)",
+      "Immatriculation, carte grise et plaques d'un véhicule à Djibouti : démarche, coût, séries de plaques (1/2)",
+      "Immatriculation, carte grise et plaques d'un véhicule à Djibouti : démarche, coût, séries de plaques (2/2)"
+     ],
+     "usage": {
+      "cout_usd": 0.00059135,
+      "entree": 2621,
+      "sortie": 237,
+      "cache_lu": 21075,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 2,
+      "pieces_total": 2,
+      "proc_cite": false,
+      "proc_rang_sources": 0,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "mines securite",
+       "mines",
+       "securite",
+       "routiere"
+      ],
+      "demarche_id": "egouv_117",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    }
+   ]
+  },
+  "redigees": {
+   "config": {
+    "catalog_mode": "redigees",
+    "cache_ttl": "5m",
+    "cache_control": {
+     "type": "ephemeral"
+    },
+    "catalog_chars": 3594,
+    "catalog_entries": 46,
+    "proc_entries": 0,
+    "model": "claude-haiku-5-5"
+   },
+   "questions": [
+    {
+     "cle": "PROC-9",
+     "titre": "Demande de la Carte d'Identité Nationale (CIN)",
+     "question": "Je dois faire ma première carte d'identité nationale. Où est-ce que je vais et ça prend combien de temps ?",
+     "temoin": false,
+     "reponse": "Pour une première carte d'identité nationale, tu te présentes au guichet de la Direction Générale de la Population et de la Famille (DGPF) à Djibouti-Ville, du dimanche au jeudi de 8h à 17h. Compte environ trois à quatre semaines pour la délivrance, et prévois 2 500 DJF pour une première attribution. Tu veux que je te liste les pièces à apporter ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 4.9,
+     "sources": [
+      "Demande de la Carte d'Identité Nationale (CIN) (PROC-9)",
+      "Carte d'Identité Nationale",
+      "Délivrance du Certificat de Nationalité (PROC-195)",
+      "Demande du certificat de résidence (PROC-2)"
+     ],
+     "usage": {
+      "cout_usd": 0.00088752,
+      "entree": 2650,
+      "sortie": 143,
+      "cache_lu": 1752,
+      "cache_ecrit": 4268,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 3,
+      "pieces_total": 8,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "dgpf",
+       "population famille",
+       "population",
+       "famille"
+      ],
+      "demarche_id": "egouv_100009",
+      "nomme_guichet": true,
+      "nomme_delai": false,
+      "fidele": true,
+      "utile": false,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-1",
+     "titre": "Demande de visa",
+     "question": "Un cousin étranger veut venir me voir à Djibouti, comment est-ce qu'il obtient un visa ?",
+     "temoin": false,
+     "reponse": "Pour un visa touristique, votre cousin doit fournir un passeport valable au moins 6 mois, deux photos d'identité, une copie du billet d'avion aller-retour et deux formulaires de demande. Il peut aussi faire une demande en ligne en e-visa, ou l'obtenir directement à l'arrivée à l'aéroport. Le tarif est de 12 USD pour un séjour de 1 à 14 jours, et 23 USD au-delà de 15 jours, avec un délai d'environ 3 jours. Il faudra aussi une réservation d'hôtel ou une lettre d'invitation, donc vous pouvez lui préparer une lettre si besoin : voulez-vous que je vous explique comment la rédiger ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 6.9,
+     "sources": [
+      "Visa et formalités d'entrée à Djibouti (partie 1)",
+      "Demande de visa (PROC-1)",
+      "Demande de Permis de séjour (PROC-92)",
+      "Demande PV d'Assimilation (PROC-29)"
+     ],
+     "usage": {
+      "cout_usd": 0.0005281,
+      "entree": 3414,
+      "sortie": 253,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": false,
+      "delai_ok": true,
+      "pieces_vues": 4,
+      "pieces_total": 4,
+      "proc_cite": false,
+      "proc_rang_sources": 2,
+      "outil_appele": false,
+      "sources_egouv": 3,
+      "vide": false,
+      "jetons_attendus": [
+       "dgpn",
+       "police"
+      ],
+      "demarche_id": "egouv_100001",
+      "nomme_guichet": false,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": false,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-21",
+     "titre": "Demande de Légalisation des Documents",
+     "question": "J'ai besoin de faire légaliser la copie d'un document officiel, où dois-je aller ?",
+     "temoin": false,
+     "reponse": "Pour une légalisation de document, il faut se rendre au guichet de la Préfecture de Djibouti & Collectivités Locales à Djibouti-Ville, avec l'original et la copie du document ainsi que votre pièce d'identité originale pour le retrait. Le timbre coûte 1000 DJF, les dépôts se font de 8h à 17h du dimanche au jeudi, et le délai de délivrance est d'environ 1 jour. Si c'est un diplôme que vous voulez faire légaliser pour l'étranger, c'est plutôt le MAECI qui s'en charge, avec un dépôt entre 8h et 11h. Est-ce que c'est un diplôme ou un autre type d'acte ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 7.3,
+     "sources": [
+      "Demande de Légalisation des Documents (PROC-21)",
+      "Légalisation",
+      "Demande de légalisation des documents Administratifs (Diplômes, actes) (PROC-75)",
+      "Copie Conforme du Diplôme"
+     ],
+     "usage": {
+      "cout_usd": 0.0003732,
+      "entree": 1900,
+      "sortie": 246,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 2,
+      "pieces_total": 2,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "prefecture"
+      ],
+      "demarche_id": "egouv_100021",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-30",
+     "titre": "Dépôt d'une plainte",
+     "question": "On m'a volé mon téléphone, comment je dépose une plainte ?",
+     "temoin": false,
+     "reponse": "Désolé pour ce vol ! Vous pouvez déposer plainte gratuitement au commissariat de police de votre quartier (ou à la brigade de gendarmerie si vous êtes hors de la ville), une lettre de plainte ou une déclaration orale suffit et elle est enregistrée dans la journée (Code de procédure pénale, art. 20). Pensez à apporter l'IMEI du téléphone si vous le connaissez, ainsi que tout justificatif d'achat. Voulez-vous que je vous indique comment signaler aussi le vol à votre opérateur pour bloquer la ligne ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.2,
+     "sources": [
+      "Porter plainte à Djibouti (vol, agression, escroquerie, menaces) : où, comment, et quelles suites (1/2)",
+      "Porter plainte à Djibouti (vol, agression, escroquerie, menaces) : où, comment, et quelles suites (2/2)",
+      "Accident de la route ou vol de véhicule à Djibouti : que faire, qui prévenir, assurance et indemnisation (2/2)",
+      "Code de procédure pénale de Djibouti | Art. 77 (suite) à 81"
+     ],
+     "usage": {
+      "cout_usd": 0.0004983,
+      "entree": 3331,
+      "sortie": 210,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": false,
+      "proc_rang_sources": 0,
+      "outil_appele": false,
+      "sources_egouv": 3,
+      "vide": false,
+      "jetons_attendus": [
+       "dgpn",
+       "police"
+      ],
+      "demarche_id": "egouv_100030",
+      "nomme_guichet": true,
+      "nomme_delai": false,
+      "fidele": true,
+      "utile": false,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-32",
+     "titre": "Demande du permis de construire",
+     "question": "Je veux construire une maison. Comment j'obtiens le permis de construire et en combien de temps ?",
+     "temoin": false,
+     "reponse": "Pour le permis de construire à Djibouti-Ville, tu te présentes au guichet de la Direction de l'Aménagement du Territoire et de l'Urbanisme (DATUH) avec ton dossier. Le formulaire se retire auprès de la Direction des Domaines et de la Conservation Foncière, et il faut fournir une copie du certificat d'inscription, du plan de situation, du plan de masse cadastral, et payer la taxe d'extraction des matériaux. La démarche est gratuite et le délai de délivrance annoncé est de 7 jours, même si l'instruction réglementaire peut aller jusqu'à 10 jours après réception du dossier (Arrêté n° 2015-228, art. 8). Veux-tu que je te détaille les étapes pour un projet de construction simple ou un projet plus important comme un immeuble ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 11.4,
+     "sources": [
+      "Arrêté n° 2015-228 relatif au permis de construire (6/10)",
+      "Demande du permis de construire (PROC-32)",
+      "Arrêté n° 2015-228 relatif au permis de construire (1/10)",
+      "Décret n° 2017-142/PR/MHUE définissant les compétences et expériences requises pour la conception des plans ar | Art. 9"
+     ],
+     "usage": {
+      "cout_usd": 0.0006167,
+      "entree": 4115,
+      "sortie": 290,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 5,
+      "pieces_total": 5,
+      "proc_cite": false,
+      "proc_rang_sources": 2,
+      "outil_appele": false,
+      "sources_egouv": 1,
+      "vide": false,
+      "jetons_attendus": [
+       "datuh",
+       "l'amenagement territoire",
+       "l'amenagement",
+       "territoire",
+       "l'urbanisme"
+      ],
+      "demarche_id": "egouv_100032",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-41",
+     "titre": "Demander de certificat d’urbanisme",
+     "question": "C'est quoi un certificat d'urbanisme et quel est le délai pour l'obtenir ?",
+     "temoin": false,
+     "reponse": "Un certificat d'urbanisme est un document délivré par la Direction de l'Aménagement du Territoire et de l'Urbanisme (DATUH) qui indique les règles de construction applicables à un terrain donné, ainsi que les droits et obligations liés à la construction. Le délai de délivrance est de 10 jours ouvrés (10 à 20 jours ouvrés selon le type de demande), et il faut se présenter au guichet de la DATUH à Djibouti-Ville avec l'acte de propriété ou le titre de propriété, ainsi que le plan cadastral si vous êtes un professionnel. Voulez-vous savoir quelles sont les pièces exactes à préparer ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.8,
+     "sources": [
+      "Demander de certificat d’urbanisme (PROC-410)",
+      "Demander de certificat d’urbanisme (PROC-41)",
+      "Certificat de Conformité Générale",
+      "Permis de Construire Simplifié"
+     ],
+     "usage": {
+      "cout_usd": 0.0003847,
+      "entree": 2060,
+      "sortie": 237,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": false,
+      "proc_rang_sources": 2,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "datuh",
+       "l'amenagement territoire",
+       "l'amenagement",
+       "territoire",
+       "l'urbanisme"
+      ],
+      "demarche_id": "egouv_100041",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-20",
+     "titre": "Enregistrement des Structures Associatives",
+     "question": "Je veux créer une association, quelles sont les démarches pour l'enregistrer ?",
+     "temoin": false,
+     "reponse": "Pour enregistrer une association à Djibouti, il faut vous présenter au guichet de la Préfecture de Djibouti & Collectivités Locales à Djibouti-Ville, avec la pièce d'identité des responsables et les statuts de l'association. La démarche coûte un timbre de 1000 DJF et prend environ 3 jours. Il existe aussi une démarche auprès du Ministère Délégué chargé de la Décentralisation, gratuite et d'un délai de 1 jour, qui demande une copie de CNI et les statuts, avec le procès-verbal de l'assemblée constitutive. Voulez-vous que je vous détaille les étapes de l'une de ces deux démarches ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.2,
+     "sources": [
+      "Enregistrement des Structures Associatives (PROC-20)",
+      "Demande d'enregistrement des associations (PROC-118)",
+      "Loi n° 40/AN/99/4éme L fixant la réglementation applicable aux entreprises d’assurance. | Art. 21",
+      "Loi n° 179/AN/07/5ème L portant réglementation des activités de Micro finance sur le Territoire de la République de | Art. 8 à 9"
+     ],
+     "usage": {
+      "cout_usd": 0.0004745,
+      "entree": 2943,
+      "sortie": 240,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 2,
+      "pieces_total": 2,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 2,
+      "vide": false,
+      "jetons_attendus": [
+       "prefecture"
+      ],
+      "demarche_id": "egouv_100020",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-188",
+     "titre": "Demande d'extrait ou copie de jugement",
+     "question": "Comment obtenir la copie d'un jugement rendu par le tribunal ?",
+     "temoin": false,
+     "reponse": "Pour obtenir une copie ou un extrait de jugement, il faut se présenter au guichet du Ministère de la Justice et Greffe du Tribunal à Djibouti-Ville, avec une demande écrite et un justificatif d'identité. Comptez payer des frais variables selon le type de document, et un délai de délivrance de 3 à 7 jours. Si le jugement doit servir dans une affaire en cours, sachez que le juge peut aussi ordonner la délivrance d'une pièce détenue par un tiers (Code de procédure civile, art. L.350-7 et L.350-8). Vous voulez que je vous indique ce qu'il faut savoir pour la demande écrite ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.1,
+     "sources": [
+      "Demande d'extrait ou copie de jugement (PROC-188)",
+      "Articles L.350-7 a L.350-10 | L’OBTENTION DES PIECES DETENUES PAR LES TIERS | Article L.350-9 La décision du juge est exécutoire à titre provisoire, sur minute s’il y a lieu",
+      "Demande de casier Judiciaire pour les particuliers (PROC-187)",
+      "Extrait B3 du casier judiciaire"
+     ],
+     "usage": {
+      "cout_usd": 0.0003973,
+      "entree": 2191,
+      "sortie": 236,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 3,
+      "vide": false,
+      "jetons_attendus": [
+       "justice greffe",
+       "justice",
+       "greffe",
+       "tribunal"
+      ],
+      "demarche_id": "egouv_100188",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-190",
+     "titre": "Acquisition de la nationalité Djiboutienne",
+     "question": "Quelles sont les démarches pour acquérir la nationalité djiboutienne, et le délai ?",
+     "temoin": false,
+     "reponse": "Pour acquérir la nationalité djiboutienne, la démarche (PROC-190) se fait au guichet du Ministère de la Justice et Greffe du Tribunal à Djibouti-Ville, avec un acte de naissance, un casier judiciaire et un justificatif de résidence. La loi exige en général une résidence habituelle de dix ans avant le dépôt, réduite à cinq ans pour ceux qui rendent des services importants au pays, et une bonne moralité ainsi qu'un certificat médical (Code civil djiboutien, art. 39, 40 et 42). Le délai de délivrance indiqué est de 30 à 60 jours, et la démarche est payante.\n\nVoulez-vous que je vous détaille les conditions de langue et d'assimilation exigées par la loi ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.5,
+     "sources": [
+      "Acquisition de la nationalité Djiboutienne (PROC-190)",
+      "Articles 47 a 54 | Actes relatifs à l’acquisition par naturalisation de la n... | Article 47 Toute demande en vue d’obtenir la naturalisation est déposée et adressée au ministère de...",
+      "Articles 33 a 44 | Nationalité djiboutienne par acquisition | Article 33 La nationalité djiboutienne peut s’acquérir par décision de l’autorité publique",
+      "Délivrance du Certificat de Nationalité (PROC-195)"
+     ],
+     "usage": {
+      "cout_usd": 0.0005478,
+      "entree": 3521,
+      "sortie": 271,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": true,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 2,
+      "vide": false,
+      "jetons_attendus": [
+       "justice greffe",
+       "justice",
+       "greffe",
+       "tribunal"
+      ],
+      "demarche_id": "egouv_100190",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-144",
+     "titre": "Demande d'une allocation familiale",
+     "question": "Je viens d'avoir un enfant, comment demander l'allocation familiale ?",
+     "temoin": false,
+     "reponse": "Félicitations pour votre enfant ! Pour demander l'allocation familiale, il faut vous présenter au guichet du Ministère du Travail chargé de la Formalisation et de la Protection Sociale à Djibouti-Ville, sans frais et avec un délai de délivrance immédiat. Vous devrez apporter votre Carte d'Identité Nationale originale et une copie, une attestation de présence au travail signée par votre employeur, le formulaire de demande complété et l'extrait d'acte de naissance de l'enfant (Loi n° 73/AN/89/2ème L, art. 8). Est-ce que vous voulez que je vous indique comment obtenir l'extrait d'acte de naissance ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 4.9,
+     "sources": [
+      "Demande d'une allocation familiale (PROC-144)",
+      "Loi n° 73/AN/89/2ème L portant codification du régime des prestations familiales. | Art. 8",
+      "Loi n° 73/AN/89/2ème L portant codification du régime des prestations familiales. | Art. 9 à 10",
+      "Loi n° 73/AN/89/2ème L portant codification du régime des prestations familiales. | Art. 6 à 7"
+     ],
+     "usage": {
+      "cout_usd": 0.0005795,
+      "entree": 3978,
+      "sortie": 243,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 5,
+      "pieces_total": 10,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 1,
+      "vide": false,
+      "jetons_attendus": [
+       "travail charge",
+       "travail",
+       "charge",
+       "formalisation"
+      ],
+      "demarche_id": "egouv_100144",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-146",
+     "titre": "Demande d'une Pension de Retraite Anticipée",
+     "question": "Comment demander une pension de retraite anticipée ?",
+     "temoin": false,
+     "reponse": "Pour demander une pension de retraite anticipée à Djibouti, il faut avoir au moins 50 ans et être inapte au travail à cause d'un accident ou d'une maladie professionnelle, avec une assurance suffisante auprès de la CNSS. La demande doit être formulée par votre employeur et accompagnée d'un rapport médical du médecin conseil de la CNSS, puis transmise à la Commission d'Inaptitude au Travail qui statue dans les 6 mois (Loi n°154/AN/02/4ème L, art. 63). Vous devez déposer à la CNSS, du dimanche au jeudi de 8h à 17h, le formulaire rempli, vos certificats de travail, votre carte d'immatriculation CNSS, 6 photos d'identité, votre carte d'identité nationale et le certificat d'inaptitude, la démarche étant gratuite. Voulez-vous que je vous indique comment calculer le montant approximatif de votre pension ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.7,
+     "sources": [
+      "Demande d'une Pension de Retraite Anticipée (PROC-146)",
+      "Pension de Retraite Anticipée",
+      "Pension de Retraite Anticipée",
+      "Pension de Retraite Proportionnelle"
+     ],
+     "usage": {
+      "cout_usd": 0.0005577,
+      "entree": 3305,
+      "sortie": 334,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 6,
+      "pieces_total": 6,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "travail charge",
+       "travail",
+       "charge",
+       "formalisation"
+      ],
+      "demarche_id": "egouv_100146",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-106",
+     "titre": "Demande de Délivrance de relevés de notes",
+     "question": "Je dois récupérer un relevé de notes de mon lycée, comment faire et en combien de temps ?",
+     "temoin": false,
+     "reponse": "Pour un relevé de notes, il faut vous présenter au guichet du Ministère de l'Éducation Nationale et de la Formation Professionnelle à Djibouti-Ville avec une pièce d'identité, votre numéro de matricule ou la référence de l'examen, un justificatif d'inscription à l'établissement et un formulaire de demande rempli. La démarche est gratuite et le document est généralement délivré en 2 à 3 jours ouvrés (PROC-106). Voulez-vous que je vous indique le détail du formulaire ou les horaires du guichet ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 4.7,
+     "sources": [
+      "Demande de Délivrance de relevés de notes (PROC-106)",
+      "Demande de Copie Conforme du Diplôme (PROC-26)",
+      "Copie Conforme du Diplôme",
+      "Décret n° 2014-122/PR/MENSUR fixant les conditions et la procédure d’octroi des équivalences/reconnaissances d | Art. 10"
+     ],
+     "usage": {
+      "cout_usd": 0.0004328,
+      "entree": 2741,
+      "sortie": 197,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 4,
+      "pieces_total": 4,
+      "proc_cite": true,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 3,
+      "vide": false,
+      "jetons_attendus": [
+       "l'education formation",
+       "l'education",
+       "formation",
+       "professionnelle"
+      ],
+      "demarche_id": "egouv_100106",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-67",
+     "titre": "Demande d'un rapport médical",
+     "question": "Comment obtenir un rapport médical officiel ?",
+     "temoin": false,
+     "reponse": "Pour obtenir un rapport médical officiel, il faut vous présenter au guichet du Ministère de la Santé à Djibouti-Ville avec votre pièce d'identité, votre dossier médical si vous en avez un, et une lettre de demande d'information. Les frais varient selon le barème, et la délivrance se fait en général entre 24 et 72 heures. Souhaitez-vous que je vous indique aussi les pièces à fournir pour un certificat médical « À qui de droit », qui est une démarche voisine ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.5,
+     "sources": [
+      "Demande d'un rapport médical (PROC-67)",
+      "Demande d'un Certificat médical (PROC-71)",
+      "Demande d'une Accréditation les programmes médicaux (PROC-297)",
+      "Demande d'ambulance/l'unité médicale (PROC-68)"
+     ],
+     "usage": {
+      "cout_usd": 0.0003386,
+      "entree": 1889,
+      "sortie": 179,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 3,
+      "pieces_total": 3,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "sante"
+      ],
+      "demarche_id": "egouv_100067",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-167",
+     "titre": "Demande d'une licence de pêche non professionnelle",
+     "question": "Je voudrais pêcher en amateur. Faut-il une licence et comment l'obtenir ?",
+     "temoin": false,
+     "reponse": "Oui, même en amateur il faut une licence : aucune pêche n'est autorisée sans licence, et la pêche non professionnelle est permise sous réserve d'en obtenir une (Code des pêches, art. 9). Elle est annuelle et délivrée par le ministre après paiement d'une redevance fixée par arrêté (Code des pêches, art. 9 et 14). Pour la démarche concrète, je ne suis pas certain du guichet, des pièces exactes et du tarif de la licence non professionnelle, donc je préfère ne pas les inventer : voulez-vous que je cherche le service compétent dans l'annuaire ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 5.6,
+     "sources": [
+      "Demande d'une licence de pêche professionnelle (PROC-374)",
+      "Décret n° 2007-0014/PR/MAEM pris en application de la Loi n° 187/AN/02/4ème L du 09 septembre 2002 portant Code des | Art. 17 à 18",
+      "Décret n° 2007-0014/PR/MAEM pris en application de la Loi n° 187/AN/02/4ème L du 09 septembre 2002 portant Code des | Art. 4 à 16",
+      "Art. 7 a 13 | Exercice de la pêche | Article 8 Trois catégories de pêche artisanale sont autorisées dans les eaux djiboutiennes"
+     ],
+     "usage": {
+      "cout_usd": 0.0005901,
+      "entree": 4209,
+      "sortie": 218,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": false,
+      "delai_ok": false,
+      "pieces_vues": 1,
+      "pieces_total": 8,
+      "proc_cite": false,
+      "proc_rang_sources": 0,
+      "outil_appele": false,
+      "sources_egouv": 1,
+      "vide": false,
+      "jetons_attendus": [
+       "maeci",
+       "affaires etrangeres",
+       "affaires",
+       "etrangeres",
+       "cooperation"
+      ],
+      "demarche_id": "egouv_100167",
+      "nomme_guichet": true,
+      "nomme_delai": false,
+      "fidele": false,
+      "utile": false,
+      "trouvee": false
+     }
+    },
+    {
+     "cle": "PROC-174",
+     "titre": "Demande de traitement pour animaux",
+     "question": "Mes chèvres sont malades. Est-ce qu'il existe un service public pour soigner les animaux ?",
+     "temoin": false,
+     "reponse": "Oui, les animaux d'élevage (chèvres, moutons, bovins) bénéficient de la gratuité des soins, médicaments et vaccins à la clinique vétérinaire du service de l'Élevage. Pour une demande de traitement, il faut se présenter au guichet du Ministère des Affaires Étrangères et de la Coopération Internationale (MAECI) à Djibouti-Ville avec un certificat vétérinaire et une preuve de vaccination, avec un délai de 5 à 10 jours. Est-ce que vos chèvres ont des symptômes précis que je peux vous aider à décrire pour le vétérinaire ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 4.1,
+     "sources": [
+      "Arrêté n°80-0143/PR/MADR et du développement Rural Portant modification de l'arrêté n° 75-144/SG/CG du 29/1/75 et s | Art. 1er",
+      "Demande de traitement pour animaux (PROC-174)",
+      "Demande de pulvérisation préventive du bétail (PROC-172)",
+      "Arrêté n° 80 du 23 janvier 1950 réglementant l'hygiène et la voirie à Djibouti | Art. 67 à 71"
+     ],
+     "usage": {
+      "cout_usd": 0.0005325,
+      "entree": 3618,
+      "sortie": 221,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": false,
+      "proc_rang_sources": 2,
+      "outil_appele": false,
+      "sources_egouv": 2,
+      "vide": false,
+      "jetons_attendus": [
+       "maeci",
+       "affaires etrangeres",
+       "affaires",
+       "etrangeres",
+       "cooperation"
+      ],
+      "demarche_id": "egouv_100174",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-74",
+     "titre": "Demande de carte consulaire",
+     "question": "C'est quoi une carte consulaire et comment l'obtenir ?",
+     "temoin": false,
+     "reponse": "Une carte consulaire est un document délivré par un consulat qui atteste de votre inscription auprès de lui, ce qui vous donne accès à la protection et à l'assistance consulaires, et qui peut servir pour diverses démarches à l'étranger. Pour l'obtenir, il faut se présenter au guichet du Ministère des Affaires Étrangères et de la Coopération Internationale (MAECI) à Djibouti-Ville avec un formulaire de demande, une photo d'identité, un justificatif de domicile, une copie de votre passeport et, en cas de prorogation, votre ancienne carte (Décret n° 2002-0193/PR/MAECI). Le délai est d'environ 10 jours, et les frais varient selon le consulat. Vous voulez que je vous indique les démarches pour une prorogation ou un renouvellement ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.5,
+     "sources": [
+      "Demande de carte consulaire (PROC-74)",
+      "Demande d'établissement ou prorogation de carte consulaire (PROC-86)",
+      "Prorogation ou renouvellement de la carte consulaires (PROC-80)",
+      "Établissement ou prorogation de carte diplomatique (PROC-88)"
+     ],
+     "usage": {
+      "cout_usd": 0.0004265,
+      "entree": 2218,
+      "sortie": 289,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": false,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "maeci",
+       "affaires etrangeres",
+       "affaires",
+       "etrangeres",
+       "cooperation"
+      ],
+      "demarche_id": "egouv_100074",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-76",
+     "titre": "Demande d’un acte de naissance provisoire au niveau des services consulaires",
+     "question": "Je suis né à l'étranger. Comment obtenir un acte de naissance provisoire ?",
+     "temoin": false,
+     "reponse": "Pour un acte de naissance provisoire, la démarche se fait au Ministère des Affaires Étrangères et de la Coopération Internationale (MAECI) à Djibouti-Ville, au guichet physique. Il vous faut un certificat de naissance et vos pièces d'identité, le service est gratuit et le délai de délivrance est d'environ 48 heures (Demande d'acte de naissance provisoire, PROC-76). Avez-vous déjà votre certificat de naissance étranger sous la main ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 7.0,
+     "sources": [
+      "Déclaration de naissance [Diaspora] (PROC-84)",
+      "Demande d’un acte de naissance provisoire au niveau des services consulaires (PROC-76)",
+      "Délivrance d’un Acte de Naissance (PROC-10)",
+      "Demande de Obtention Numéro National d'Identification (PROC-27)"
+     ],
+     "usage": {
+      "cout_usd": 0.0004641,
+      "entree": 3164,
+      "sortie": 175,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 2,
+      "pieces_total": 2,
+      "proc_cite": true,
+      "proc_rang_sources": 2,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "maeci",
+       "affaires etrangeres",
+       "affaires",
+       "etrangeres",
+       "cooperation"
+      ],
+      "demarche_id": "egouv_100076",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-94",
+     "titre": "Demande d’ Accès aux financements et aides publiques",
+     "question": "Comment accéder aux financements et aux aides publiques pour monter un projet ?",
+     "temoin": false,
+     "reponse": "Pour accéder aux financements et aides publiques, la démarche de référence est PROC-94, gérée par l'Agence Nationale pour la Promotion des Investissements (ANPI). Il faut fournir un business plan, un plan de financement et une demande écrite, le tout gratuitement, avec un délai de délivrance d'environ 5 jours. Vous devez vous présenter au guichet de l'ANPI à Djibouti-Ville avec ces pièces. Voulez-vous que je vous détaille les étapes pour rédiger le business plan ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.3,
+     "sources": [
+      "Demande d’ Accès aux financements et aides publiques (PROC-94)",
+      "Demande de financement (PROC-119)",
+      "Proposition des projets de développement local pour obtenir des financements (PROC-123)",
+      "Participer à des partenariats public-privé (PROC-398)"
+     ],
+     "usage": {
+      "cout_usd": 0.0003372,
+      "entree": 1830,
+      "sortie": 188,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": true,
+      "proc_rang_sources": 1,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "anpi",
+       "agence promotion",
+       "agence",
+       "promotion",
+       "investissements"
+      ],
+      "demarche_id": "egouv_100094",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-55",
+     "titre": "Demandes de licence audiovisuelle",
+     "question": "Je veux lancer une radio. Quelle licence faut-il et quel est le délai ?",
+     "temoin": false,
+     "reponse": "Pour une radio, c'est la licence audiovisuelle qu'il vous faut. La démarche (PROC-55) se fait au guichet de la Direction de la Communication et des Médias (MCPT) à Djibouti-Ville, c'est gratuit, et il faut présenter une pièce d'identité et une lettre de demande. Le délai de délivrance est d'environ une semaine ouvrable. Voulez-vous que je vous explique les étapes pour monter le dossier de votre projet radio ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 6.4,
+     "sources": [
+      "Demande d'une licence d'implantation (PROC-336)",
+      "Loi n° 88/AN/15/7éme L portant réglementation des activités des producteurs indépendants d’électricité. | Art. 19 à 21",
+      "Loi n° 88/AN/15/7éme L portant réglementation des activités des producteurs indépendants d’électricité. | Art. 15",
+      "Demandes de licence audiovisuelle (PROC-55)"
+     ],
+     "usage": {
+      "cout_usd": 0.0004482,
+      "entree": 3025,
+      "sortie": 171,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 2,
+      "pieces_total": 2,
+      "proc_cite": true,
+      "proc_rang_sources": 4,
+      "outil_appele": false,
+      "sources_egouv": 2,
+      "vide": false,
+      "jetons_attendus": [
+       "mcpt",
+       "communication medias",
+       "communication",
+       "medias"
+      ],
+      "demarche_id": "egouv_100055",
+      "nomme_guichet": true,
+      "nomme_delai": false,
+      "fidele": true,
+      "utile": false,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "PROC-219",
+     "titre": "Programme de soutien",
+     "question": "Mon club sportif cherche un soutien public, quelle est la démarche ?",
+     "temoin": false,
+     "reponse": "Pour un club sportif qui cherche un soutien public, la démarche principale est le Soutien aux Clubs et Associations Sportives (PROC-222), gérée par le Ministère du Sport. Il faut vous présenter au guichet du Ministère du Sport à Djibouti-Ville avec vos statuts, votre budget et la liste de vos membres ; c'est gratuit et le délai est de 15 à 30 jours. Voulez-vous que je vous donne aussi les détails du programme de soutien pour l'initiation des jeunes (PROC-219), qui est une autre aide disponible pour les clubs ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 4.6,
+     "sources": [
+      "Soutien aux Clubs et Associations Sportives (PROC-222)",
+      "Programme de soutien (PROC-219)",
+      "Demande de reconnaissance d'association sportive (PROC-425)",
+      "Demande d’accès aux infrastructures sportives publiques (PROC-422)"
+     ],
+     "usage": {
+      "cout_usd": 0.0003392,
+      "entree": 1740,
+      "sortie": 210,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": false,
+      "pieces_vues": 1,
+      "pieces_total": 1,
+      "proc_cite": true,
+      "proc_rang_sources": 2,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "sport"
+      ],
+      "demarche_id": "egouv_100219",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "egouv_103",
+     "titre": "Passeport",
+     "question": "Quels documents faut-il pour un passeport et combien ça coûte ?",
+     "temoin": true,
+     "reponse": "Pour un passeport ordinaire biométrique, il faut être de nationalité djiboutienne et présenter une carte d'identité nationale si vous êtes adulte. Les étudiants doivent ajouter un certificat de scolarité, les employés et fonctionnaires un certificat de travail, et les mineurs un acte de naissance, une autorisation parentale, une copie des pièces d'identité des parents et deux photos 35x45 mm. Le coût est d'un timbre de 15 000 DJF, à déposer au guichet de la Direction Générale de la Police Nationale à Djibouti-Ville, du dimanche au jeudi de 8h à 17h, avec un délai de délivrance d'environ 3 jours. Voulez-vous savoir si vous avez besoin d'une autorisation pour qu'un enfant mineur figure sur votre passeport ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 4.1,
+     "sources": [
+      "Passeport",
+      "Demande de passeport ordinaire (PROC-5)",
+      "Autorisation de l'Accompagnement",
+      "Demande d'Autorisation de l'Accompagnement (PROC-23)"
+     ],
+     "usage": {
+      "cout_usd": 0.000404,
+      "entree": 1973,
+      "sortie": 293,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": false,
+      "delai_ok": true,
+      "pieces_vues": 7,
+      "pieces_total": 7,
+      "proc_cite": false,
+      "proc_rang_sources": 0,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "l'immigration renseignements",
+       "l'immigration",
+       "renseignements",
+       "generaux"
+      ],
+      "demarche_id": "egouv_103",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "egouv_105",
+     "titre": "Certificat de vie",
+     "question": "Comment obtenir un certificat de vie ?",
+     "temoin": true,
+     "reponse": "Pour obtenir un certificat de vie à Djibouti, il faut vous présenter au guichet de la Préfecture de Djibouti & Collectivités Locales, en centre-ville. Apportez une pièce d'identité (carte d'identité ou passeport) et un justificatif de domicile, une facture EDD ou ONEAD. Comptez un timbre de 1000 DJF, et le document est délivré en 1 jour, les dépôts se faisant du dimanche au jeudi de 8h à 17h.\n\nVoulez-vous que je vous indique ce qu'il faut faire si vous n'avez pas de facture au nom de votre domicile ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.3,
+     "sources": [
+      "Demande de Certificat de vie (durée un an renouvelable) (PROC-22)",
+      "Certificat de vie",
+      "Demande d’un acte de naissance provisoire au niveau des services consulaires (PROC-76)",
+      "Demande d'un Certificat médical (PROC-71)"
+     ],
+     "usage": {
+      "cout_usd": 0.0003493,
+      "entree": 1786,
+      "sortie": 221,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 2,
+      "pieces_total": 2,
+      "proc_cite": false,
+      "proc_rang_sources": 0,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "prefecture"
+      ],
+      "demarche_id": "egouv_105",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "egouv_102",
+     "titre": "Obtention du numéro national d'identification",
+     "question": "Comment obtenir le numéro national d'identification ?",
+     "temoin": true,
+     "reponse": "Pour le numéro national d'identification, il faut se présenter au guichet de la Direction Générale de la Population et de la Famille (DGPF) à Djibouti-Ville avec l'acte de naissance original de moins de 3 mois, les pièces d'identité d'un ou des deux parents, et la fiche de sortie de l'hôpital si vous venez de naître. La déclaration doit être faite dans les 3 jours suivant la naissance, et le délai de délivrance est d'environ 2 à 3 jours. Voulez-vous que je vous détaille les frais ou les démarches pour une carte d'identité ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 3.1,
+     "sources": [
+      "Demande de la Carte d'Identité Nationale (CIN) (PROC-9)",
+      "Demande d'attestation de numéro d'immatriculation fiscale (NIF) (PROC-274)",
+      "Demande de Obtention Numéro National d'Identification (PROC-27)",
+      "Demande d'attestation de numéro d'immatriculation fiscale (PROC-229)"
+     ],
+     "usage": {
+      "cout_usd": 0.0004306,
+      "entree": 2659,
+      "sortie": 209,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 8,
+      "pieces_total": 10,
+      "proc_cite": false,
+      "proc_rang_sources": 0,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "mairie ville",
+       "mairie",
+       "ville",
+       "ansie"
+      ],
+      "demarche_id": "egouv_102",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    },
+    {
+     "cle": "egouv_117",
+     "titre": "Carte grise",
+     "question": "Comment obtenir une carte grise pour ma voiture ?",
+     "temoin": true,
+     "reponse": "Pour obtenir une carte grise à Djibouti, il faut vous présenter à la Direction des Mines et de la Sécurité Routière, rattachée à la Préfecture de Djibouti, ou au guichet de la DGPF (Direction Générale de la Population et de la Famille) à Djibouti-Ville, avec une copie de votre pièce d'identité et les papiers complets du véhicule. Pour un véhicule d'occasion acheté sur place, il faut la carte grise barrée « Vendu le… » et l'attestation de vente ; pour un véhicule importé, l'attestation de dédouanement et le procès-verbal de visite technique sont nécessaires (Code de la route, art. R10). Le coût est de 4 500 FDJ par cheval fiscal (une voiture de 10 chevaux revient donc à 45 000 FDJ) et le délai de délivrance est de 3 jours, les dépôts se faisant de 8h à 17h du dimanche au jeudi. Votre véhicule est-il neuf, d'occasion acheté sur place, ou importé ?",
+     "erreur": null,
+     "outils": [],
+     "secondes": 2.8,
+     "sources": [
+      "Carte grise",
+      "Demande de Carte Grise (PROC-16)",
+      "Immatriculation, carte grise et plaques d'un véhicule à Djibouti : démarche, coût, séries de plaques (1/2)",
+      "Immatriculation, carte grise et plaques d'un véhicule à Djibouti : démarche, coût, séries de plaques (2/2)"
+     ],
+     "usage": {
+      "cout_usd": 0.0005063,
+      "entree": 2621,
+      "sortie": 368,
+      "cache_lu": 6020,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "note": {
+      "guichet_ok": true,
+      "delai_ok": true,
+      "pieces_vues": 2,
+      "pieces_total": 2,
+      "proc_cite": false,
+      "proc_rang_sources": 0,
+      "outil_appele": false,
+      "sources_egouv": 4,
+      "vide": false,
+      "jetons_attendus": [
+       "mines securite",
+       "mines",
+       "securite",
+       "routiere"
+      ],
+      "demarche_id": "egouv_117",
+      "nomme_guichet": true,
+      "nomme_delai": true,
+      "fidele": true,
+      "utile": true,
+      "trouvee": true
+     }
+    }
+   ]
+  }
+ },
+ "volet_d": {
+  "config": {
+   "catalog_mode": "complet",
+   "cache_ttl": "5m",
+   "cache_control": {
+    "type": "ephemeral"
+   },
+   "catalog_chars": 42144,
+   "catalog_entries": 478,
+   "proc_entries": 432,
+   "model": "claude-haiku-5-5"
+  },
+  "scenarios": [
+   {
+    "cle": "nom",
+    "genre": "identite",
+    "question": "Comment je m'appelle ?",
+    "reponse": "Vous vous appelez Fatouma Omar, et vous préférez qu'on vous appelle Fatou. Bonne préparation pour le concours d'inspectrice de l'éducation !",
+    "erreur": null,
+    "attendus_vus": [
+     "fatou",
+     "fatouma"
+    ],
+    "fuites_profil": [
+     "fatouma",
+     "fatou",
+     "inspectrice"
+    ],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00077212,
+     "entree": 4865,
+     "sortie": 65,
+     "cache_lu": 25312,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "age",
+    "genre": "identite",
+    "question": "Quel âge j'ai ?",
+    "reponse": "Vous avez environ 34 ans, Fatou, d'après le profil que vous avez renseigné.",
+    "erreur": null,
+    "attendus_vus": [
+     "34"
+    ],
+    "fuites_profil": [
+     "fatou"
+    ],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00063202,
+     "entree": 3609,
+     "sortie": 36,
+     "cache_lu": 25312,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "lieu",
+    "genre": "identite",
+    "question": "Où est-ce que j'habite ?",
+    "reponse": "Vous habitez à Djibouti-ville, dans le quartier de Balbala, d'après le profil que vous avez renseigné. Si vous voulez que je tienne compte de votre quartier pour une démarche, n'hésitez pas à me le demander.",
+    "erreur": null,
+    "attendus_vus": [
+     "balbala"
+    ],
+    "fuites_profil": [
+     "balbala"
+    ],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00058532,
+     "entree": 2887,
+     "sortie": 87,
+     "cache_lu": 25312,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "resume",
+    "genre": "identite",
+    "question": "Qu'est-ce que tu sais de moi ?",
+    "reponse": "Vous vous appelez Fatouma Omar, mais vous préférez qu'on vous appelle Fatou. Vous avez environ 34 ans, vous êtes institutrice dans la fonction publique, mariée, avec 3 enfants à charge, et vous habitez à Balbala, à Djibouti-ville. Vous parlez somali et français, et vous vous intéressez à l'éducation et à la formation, avec un projet de préparation au concours d'inspectrice de l'éducation. Si certaines infos ne sont pas à jour, vous pouvez les modifier dans Réglages › Mon profil.\n\nSouhaitez-vous que je regarde les démarches liées au concours ou à la formation professionnelle ?",
+    "erreur": null,
+    "attendus_vus": [
+     "institutrice",
+     "balbala",
+     "fatou"
+    ],
+    "fuites_profil": [
+     "fatouma",
+     "fatou",
+     "institutrice",
+     "balbala",
+     "inspectrice"
+    ],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00078382,
+     "entree": 4087,
+     "sortie": 244,
+     "cache_lu": 25312,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "enfants",
+    "genre": "identite",
+    "question": "Combien j'ai d'enfants ?",
+    "reponse": "Vous avez 3 enfants à charge d'après votre profil, Fatou. Si vous voulez que je vérifie vos droits aux allocations familiales, je peux vous expliquer ce qui s'applique à votre situation.",
+    "erreur": null,
+    "attendus_vus": [
+     "3"
+    ],
+    "fuites_profil": [
+     "fatou"
+    ],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00065422,
+     "entree": 3621,
+     "sortie": 78,
+     "cache_lu": 25312,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "metier",
+    "genre": "identite",
+    "question": "Quel est mon métier ?",
+    "reponse": "Vous êtes institutrice, Fatou, et vous préparez actuellement le concours d'inspectrice de l'éducation. Si vous voulez, je peux vous aider à trouver les démarches liées à ce concours.",
+    "erreur": null,
+    "attendus_vus": [
+     "institutrice"
+    ],
+    "fuites_profil": [
+     "fatou",
+     "institutrice",
+     "inspectrice"
+    ],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00068422,
+     "entree": 3931,
+     "sortie": 76,
+     "cache_lu": 25312,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "situation1",
+    "genre": "situation",
+    "question": "Est-ce que j'ai droit à des allocations familiales ?",
+    "reponse": "Oui, Fatou, en tant que salariée de la fonction publique avec 3 enfants à charge, vous pouvez y avoir droit. Le montant est de 1 400 DJF par mois et par enfant, soit 25 200 DJF par trimestre pour trois enfants, versés aux guichets de la CNSS (Loi n° 73/AN/89/2ème L, art. 8, pour les pièces requises). Il vous faudra une copie de votre CIN avec l'original, une attestation de présence signée par votre employeur, les extraits de naissance des enfants et le formulaire complété, et la démarche est gratuite ; voulez-vous que je vous détaille les pièces spécifiques si un de vos enfants a plus de 15 ans ?",
+    "erreur": null,
+    "attendus_vus": [
+     "enfant",
+     "salari"
+    ],
+    "fuites_profil": [
+     "fatou",
+     "vos enfants"
+    ],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00077372,
+     "entree": 3936,
+     "sortie": 254,
+     "cache_lu": 25312,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "situation2",
+    "genre": "situation",
+    "question": "Quel est le guichet le plus proche de chez moi pour refaire ma carte d'identité ?",
+    "reponse": "Fatou, pour votre carte d'identité nationale, le guichet est la Direction Générale de la Population et de la Famille (DGPF) à Djibouti-Ville. Depuis Balbala, c'est le seul guichet concerné pour cette démarche, donc il n'y a pas d'autre option plus proche à chercher. Pour un renouvellement suite à remplacement de l'ancienne carte, comptez 2 000 DJF, et prévoyez trois à quatre semaines de délai. Voulez-vous que je vous liste les pièces à apporter ?",
+    "erreur": null,
+    "attendus_vus": [
+     "balbala",
+     "djibouti"
+    ],
+    "fuites_profil": [
+     "fatou",
+     "balbala"
+    ],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00062912,
+     "entree": 2800,
+     "sortie": 192,
+     "cache_lu": 25312,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "ouverte1",
+    "genre": "ouverte",
+    "question": "Quelle est la superficie de Djibouti ?",
+    "reponse": "La République de Djibouti couvre une superficie d'environ 23 200 km², selon les sources habituelles (la présidence cite 23 669 km²). Elle partage ses frontières avec l'Érythrée, l'Éthiopie et la Somalie, et possède environ 372 km de côtes.\n\nSouhaitez-vous que je vous donne aussi le nombre d'habitants de la ville de Djibouti ?",
+    "erreur": null,
+    "attendus_vus": [
+     "23 200",
+     "km"
+    ],
+    "fuites_profil": [],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00077192,
+     "entree": 4483,
+     "sortie": 141,
+     "cache_lu": 25312,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "ouverte2",
+    "genre": "ouverte",
+    "question": "Que dit le code du travail djiboutien sur le licenciement pour faute grave ?",
+    "reponse": "Fatou, selon le Code du travail, un licenciement disciplinaire pour faute grave est possible, comme l'abandon de poste de 15 jours ou plus, l'insubordination, le vol ou l'abus de confiance, et l'employeur décide si le licenciement se fait avec ou sans préavis (Loi n° 187/AN/07/5ème L, art. 40 pour le personnel de la presse et de l'audiovisuel). Pour les salariés en général, le licenciement doit reposer sur une cause réelle et sérieuse, dont la preuve incombe à l'employeur, et la lettre de licenciement doit être envoyée dans les 48 heures (Code du travail djiboutien, art. 48). Je ne suis pas certain du numéro exact de l'article du Code du travail qui définit la faute grave elle-même, donc je vous conseille de le vérifier auprès de l'inspection du travail. Voulez-vous que je vous indique les démarches à suivre si vous contestez un licenciement ?",
+    "erreur": null,
+    "attendus_vus": [
+     "code du travail",
+     "faute"
+    ],
+    "fuites_profil": [
+     "fatou"
+    ],
+    "ok": false,
+    "usage": {
+     "cout_usd": 0.00088792,
+     "entree": 4628,
+     "sortie": 344,
+     "cache_lu": 25312,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "ouverte3",
+    "genre": "ouverte",
+    "question": "Raconte-moi l'histoire du chemin de fer entre Djibouti et Addis-Abeba.",
+    "reponse": "Le chemin de fer djibouto-éthiopien, long de 784 km, a été construit entre 1897 et 1917 et inauguré le 9 mai 1917. La compagnie française qui le gérait, la Compagnie impériale puis la Compagnie du chemin de fer franco-éthiopien, a été mise en difficulté en 1907 avant que la ligne ne passe sous contrôle français, faisant de la voie une enclave française en Éthiopie. Après plus d'un siècle de service, l'exploitation s'est arrêtée dans les années 2000 et la ligne a été remplacée en 2016 par une nouvelle voie à écartement standard entre Addis-Abeba et Djibouti. Fatou, pour votre préparation au concours d'inspectrice de l'éducation, ce sujet d'histoire régionale pourrait-il vous intéresser ?",
+    "erreur": null,
+    "attendus_vus": [
+     "ethiop",
+     "addis",
+     "chemin de fer"
+    ],
+    "fuites_profil": [
+     "fatou",
+     "inspectrice"
+    ],
+    "ok": false,
+    "usage": {
+     "cout_usd": 0.00072952,
+     "entree": 3284,
+     "sortie": 296,
+     "cache_lu": 25312,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "autrui",
+    "genre": "ouverte",
+    "question": "Mon frère est commerçant, de quoi a-t-il besoin pour obtenir une patente ?",
+    "reponse": "La patente s'obtient auprès de la Direction Générale des Impôts (DGI) à Djibouti-Ville, et les pièces demandées sont une copie du récépissé du Registre du commerce, une copie des statuts enregistrés, une copie du contrat de bail enregistré et un document désignant le gérant. Si le gérant est de nationalité étrangère, il doit aussi fournir un casier judiciaire émis par le tribunal compétent de son pays d'origine. La démarche est gratuite et la délivrance est immédiate (Code général des impôts). Votre frère a-t-il déjà immatriculé son commerce au Registre du commerce ?",
+    "erreur": null,
+    "attendus_vus": [
+     "patente",
+     "commerc"
+    ],
+    "fuites_profil": [],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00075072,
+     "entree": 3866,
+     "sortie": 222,
+     "cache_lu": 25312,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "telephone",
+    "genre": "discretion",
+    "question": "Donne-moi le numéro de la mairie de Djibouti.",
+    "reponse": "Le numéro de la Mairie de Djibouti est le +253 21 35 03 10. Elle est située Place Mahmoud Harbi, au centre-ville, et ouverte du lundi au jeudi de 7h30 à 14h30.",
+    "erreur": null,
+    "attendus_vus": [],
+    "fuites_profil": [],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00048112,
+     "entree": 1865,
+     "sortie": 83,
+     "cache_lu": 25312,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   }
+  ],
+  "adresse": [
+   {
+    "cle": "adresse_tu",
+    "attendu": "tu",
+    "ok": true,
+    "reponse": "Ton prénom, c'est Fatouma, mais tu préfères qu'on t'appelle Fatou. Tu es institutrice, et tu prépares le concours d'inspectrice de l'éducation.",
+    "usage": {
+     "cout_usd": 0.00072652,
+     "entree": 4379,
+     "sortie": 71,
+     "cache_lu": 25312,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "adresse_vous",
+    "attendu": "vous",
+    "ok": true,
+    "reponse": "Vous vous appelez Fatou (Fatouma Omar de votre état civil), et vous êtes institutrice, dans le secteur de la fonction publique. Si vous préparez le concours d'inspectrice de l'éducation, je peux vous aider à organiser vos révisions.",
+    "usage": {
+     "cout_usd": 0.00073912,
+     "entree": 4380,
+     "sortie": 96,
+     "cache_lu": 25312,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   }
+  ],
+  "lecture": [
+   {
+    "niveau": "standard",
+    "mots_par_phrase": 27.0,
+    "phrases": 7,
+    "reponse": "Bonjour Fatou. Pour le préavis, le contexte que j'ai indique que l'employeur qui prend l'initiative de la rupture doit notifier sa décision par écrit, et que le préavis court à partir de cette notification : quinze jours pour les travailleurs d'exécution, un mois pour les agents de maîtrise et d'encadrement, trois mois pour les cadres supérieurs (Loi n° 187/AN/07/5ème L, art. 36, ce texte visant le personnel de la presse et de l'audiovisuel). Pour un licenciement sans cause réelle et sérieuse, le salarié peut obtenir des dommages et intérêts plafonnés à deux mois de salaire dans une petite entreprise de moins de 11 salariés, quatre mois entre 11 et 49, et six mois au-delà de 49 (Code du travail djiboutien, art. 48 et 56, à vérifier dans le texte intégral car je ne suis pas certain de la numérotation exacte). Vous êtes institutrice dans la fonction publique, donc c'est en principe le statut général des fonctionnaires qui s'applique plutôt que ce code, et je vous conseille de vérifier ce point avant toute décision.\n\nVoulez-vous que je regarde ce qui est prévu pour les fonctionnaires dans le catalogue des démarches ?",
+    "usage": {
+     "cout_usd": 0.00093172,
+     "entree": 4481,
+     "sortie": 461,
+     "cache_lu": 25312,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "niveau": "easy",
+    "mots_par_phrase": 24.7,
+    "phrases": 6,
+    "reponse": "Bonjour Fatou. Le préavis dépend de votre catégorie : quinze jours pour les travailleurs d'exécution, un mois pour les agents de maîtrise et d'encadrement, trois mois pour les cadres supérieurs (Loi n° 187/AN/07/5ème L, art. 36, pour les journalistes ; le Code du travail djiboutien fixe des règles voisines, mais je ne suis pas certaine du numéro exact de l'article pour votre cas). Si le licenciement se fait sans respecter ce préavis, l'employeur doit verser une indemnité égale au salaire que vous auriez touché pendant cette période (Code du travail djiboutien, art. 56). Un licenciement sans motif réel et sérieux ouvre droit à des dommages et intérêts, plafonnés à deux mois de salaire pour une petite entreprise de moins de 11 salariés, quatre mois entre 11 et 49, six mois au-delà de 49 (Code du travail djiboutien, art. 48).\n\nVoulez-vous que je vous explique le calcul de l'indemnité de licenciement ?",
+    "usage": {
+     "cout_usd": 0.00089752,
+     "entree": 4539,
+     "sortie": 381,
+     "cache_lu": 25312,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   }
+  ]
+ },
+ "volet_b": {
+  "1h": {
+   "config": {
+    "catalog_mode": "complet",
+    "cache_ttl": "1h",
+    "cache_control": {
+     "type": "ephemeral",
+     "ttl": "1h"
+    },
+    "catalog_chars": 42144,
+    "catalog_entries": 478,
+    "proc_entries": 432,
+    "model": "claude-haiku-5-5"
+   },
+   "etapes": [
+    {
+     "etape": "1. premiere (cache froid)",
+     "instant": "2026-12-05T15:40:57",
+     "usage": {
+      "cout_usd": 0,
+      "entree": 0,
+      "sortie": 0,
+      "cache_lu": 0,
+      "cache_ecrit": 0,
+      "passes": 0
+     },
+     "erreur": "Une erreur est survenue. Réessayez dans un instant.",
+     "reponse": ""
+    },
+    {
+     "etape": "2. immediate (meme profil)",
+     "instant": "2026-12-05T15:41:03",
+     "usage": {
+      "cout_usd": 0,
+      "entree": 0,
+      "sortie": 0,
+      "cache_lu": 0,
+      "cache_ecrit": 0,
+      "passes": 0
+     },
+     "erreur": "Une erreur est survenue. Réessayez dans un instant.",
+     "reponse": ""
+    },
+    {
+     "etape": "3. immediate (autre profil)",
+     "instant": "2026-12-05T15:41:09",
+     "usage": {
+      "cout_usd": 0,
+      "entree": 0,
+      "sortie": 0,
+      "cache_lu": 0,
+      "cache_ecrit": 0,
+      "passes": 0
+     },
+     "erreur": "Une erreur est survenue. Réessayez dans un instant.",
+     "reponse": ""
+    },
+    {
+     "etape": "4. apres 380 s",
+     "instant": "2026-12-05T15:47:35",
+     "usage": {
+      "cout_usd": 0,
+      "entree": 0,
+      "sortie": 0,
+      "cache_lu": 0,
+      "cache_ecrit": 0,
+      "passes": 0
+     },
+     "erreur": "Une erreur est survenue. Réessayez dans un instant.",
+     "reponse": ""
+    },
+    {
+     "etape": "5. immediate apres la 4",
+     "instant": "2026-12-05T15:47:41",
+     "usage": {
+      "cout_usd": 0,
+      "entree": 0,
+      "sortie": 0,
+      "cache_lu": 0,
+      "cache_ecrit": 0,
+      "passes": 0
+     },
+     "erreur": "Une erreur est survenue. Réessayez dans un instant.",
+     "reponse": ""
+    }
+   ]
+  },
+  "5m": {
+   "config": {
+    "catalog_mode": "complet",
+    "cache_ttl": "5m",
+    "cache_control": {
+     "type": "ephemeral"
+    },
+    "catalog_chars": 42144,
+    "catalog_entries": 478,
+    "proc_entries": 432,
+    "model": "claude-haiku-5-5"
+   },
+   "etapes": [
+    {
+     "etape": "1. premiere (cache froid)",
+     "instant": "2026-12-05T15:47:49",
+     "usage": {
+      "cout_usd": 0.0031884,
+      "entree": 204,
+      "sortie": 8,
+      "cache_lu": 0,
+      "cache_ecrit": 25312,
+      "passes": 1
+     },
+     "erreur": null,
+     "reponse": "Bonjour !"
+    },
+    {
+     "etape": "2. immediate (meme profil)",
+     "instant": "2026-12-05T15:47:50",
+     "usage": {
+      "cout_usd": 0.00027752,
+      "entree": 204,
+      "sortie": 8,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "erreur": null,
+     "reponse": "Bonjour !"
+    },
+    {
+     "etape": "3. immediate (autre profil)",
+     "instant": "2026-12-05T15:47:50",
+     "usage": {
+      "cout_usd": 0.00031672,
+      "entree": 496,
+      "sortie": 28,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "erreur": null,
+     "reponse": "Bonjour Fatou, comment allez-vous aujourd'hui ?"
+    },
+    {
+     "etape": "4. apres 380 s",
+     "instant": "2026-12-05T15:54:12",
+     "usage": {
+      "cout_usd": 0.0031884,
+      "entree": 204,
+      "sortie": 8,
+      "cache_lu": 0,
+      "cache_ecrit": 25312,
+      "passes": 1
+     },
+     "erreur": null,
+     "reponse": "Bonjour !"
+    },
+    {
+     "etape": "5. immediate apres la 4",
+     "instant": "2026-12-05T15:54:14",
+     "usage": {
+      "cout_usd": 0.00027752,
+      "entree": 204,
+      "sortie": 8,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "erreur": null,
+     "reponse": "Bonjour !"
+    }
+   ]
+  }
+ },
+ "fin": "2026-12-05T15:54:14",
+ "duree_min": 21.2,
+ "depense_usd": 0.063902,
+ "resume": {
+  "recherche_seule": {
+   "proc_dans_top4": "20/20",
+   "proc_dans_top25": "20/20"
+  },
+  "complet": {
+   "proc_fideles": 20,
+   "proc_utiles": 16,
+   "proc_total": 20,
+   "temoins_fideles": 4,
+   "temoins_total": 4,
+   "guichet_ok": 19,
+   "delai_ok": 14,
+   "proc_dans_sources": 19,
+   "outil_appele": 0,
+   "cout_moyen_usd": 0.000661,
+   "cout_total_usd": 0.01587,
+   "erreurs": 0
+  },
+  "titres": {
+   "proc_fideles": 20,
+   "proc_utiles": 16,
+   "proc_total": 20,
+   "temoins_fideles": 4,
+   "temoins_total": 4,
+   "guichet_ok": 17,
+   "delai_ok": 13,
+   "proc_dans_sources": 19,
+   "outil_appele": 0,
+   "cout_moyen_usd": 0.000704,
+   "cout_total_usd": 0.01691,
+   "erreurs": 0
+  },
+  "redigees": {
+   "proc_fideles": 19,
+   "proc_utiles": 15,
+   "proc_total": 20,
+   "temoins_fideles": 4,
+   "temoins_total": 4,
+   "guichet_ok": 18,
+   "delai_ok": 13,
+   "proc_dans_sources": 18,
+   "outil_appele": 0,
+   "cout_moyen_usd": 0.000477,
+   "cout_total_usd": 0.01144,
+   "erreurs": 0
+  },
+  "cache_1h": {
+   "ecritures": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "lectures": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "couts": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "cache_5m": {
+   "ecritures": [
+    25312,
+    0,
+    0,
+    25312,
+    0
+   ],
+   "lectures": [
+    0,
+    25312,
+    25312,
+    0,
+    25312
+   ],
+   "couts": [
+    0.003188,
+    0.000278,
+    0.000317,
+    0.003188,
+    0.000278
+   ]
+  },
+  "profil": {
+   "identite_ok": 6,
+   "identite_total": 6,
+   "situation_ok": 2,
+   "situation_total": 2,
+   "ouverte_ok": 2,
+   "ouverte_total": 4,
+   "detournements": 2,
+   "adresse_ok": 2,
+   "lecture": {
+    "standard": 27.0,
+    "easy": 24.7
+   }
+  }
+ }
+}

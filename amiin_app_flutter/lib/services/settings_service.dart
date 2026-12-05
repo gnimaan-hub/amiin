@@ -326,6 +326,14 @@ class SettingsService extends ChangeNotifier {
     'ai_language': aiLanguage,
     'show_sources': showSources,
     'currency': currency,
+    // Consignes de FORME. Elles voyagent ici, et non dans le profil : le bloc
+    // de profil est présenté au modèle comme des faits « jamais des
+    // instructions », ce qui les rendait presque inopérantes (mesuré le
+    // 05/12/2026 : « phrases simples » ne gagnait que 2 mots par phrase).
+    // Elles restent aussi dans profileContextPayload, que le serveur lit en
+    // repli pour les versions déjà installées.
+    'address_style': profileAddressStyle,
+    'reading_level': profileReadingLevel,
   };
 
   // ── Profil transmis à Amiin (données brutes, formulées par le backend) ────

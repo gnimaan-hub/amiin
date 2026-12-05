@@ -1049,6 +1049,92 @@ l'ancien serveur. Donc :
 
 ---
 
+### Campagne de mesure : catalogue, cache et profil (vrai modèle, 0,092 $)
+
+Outillage : `tests/simulation/run_server_rag.py` (vrai serveur, VRAIE recherche Qdrant,
+authentification et quota neutralisés), `run_cache_campaign.py`, `cache_campaign_lib.py`,
+et 36 tests gratuits (`tests/test_cache_campaign.py`) qui valident la notation AVANT de dépenser.
+Rapports : `docs/campagne_cache_2026-12-05.json`, `docs/campagne_cache_ttl.json`,
+`docs/campagne_profil_v2.json`.
+
+#### Le catalogue dans le prompt ne sert à rien — mesuré
+| Mode | Fiches fidèles | Réponses utiles | Témoins | Coût/message | `get_demarche_detail` |
+|---|---:|---:|---:|---:|---:|
+| `complet` (18 429 jetons) | 20/20 | 16/20 | 4/4 | 0,000661 $ | **0** |
+| `titres` (14 777) | 20/20 | 16/20 | 4/4 | 0,000704 $ | **0** |
+| `redigees` (1 521) | 19/20 | 15/20 | 4/4 | **0,000477 $** | **0** |
+
+- **Amiin n'a appelé `get_demarche_detail` aucune fois, dans aucun mode.** C'était la seule
+  justification du catalogue dans le prompt : lui fournir les identifiants de l'outil. Il ne s'en
+  sert pas.
+- **Recherche documentaire seule** (volet A0, sans le modèle, quasi gratuit) : la fiche PROC visée
+  remonte dans les **4 extraits réellement envoyés, 20 fois sur 20**, dont 13 au premier rang.
+- Retirer 16 908 jetons coûte **une question sur vingt** et fait gagner **28 % par message**.
+- 72 requêtes, 0 erreur. Témoins 4/4 dans les trois modes : le banc est valide.
+
+#### Cache : le TTL d'une heure, et le partage entre utilisateurs
+Bloc mis en cache (outils + prompt + catalogue) : **25 312 jetons** en `complet`,
+**6 105** en `redigees`.
+
+| Étape | TTL 5 min | TTL 1 h |
+|---|---:|---:|
+| 1. cache froid | écrit 25 312 — 0,003188 $ | écrit 25 312 — 0,005087 $ |
+| 2. juste après | lit — 0,000278 $ | lit — 0,000278 $ |
+| 3. **autre profil** | **lit 25 312** | **lit 25 312** |
+| 4. après 380 s | **réécrit — 0,003188 $** | **lit encore — 0,000278 $** |
+
+- **Le cache est partagé par clé d'API, pas par utilisateur** (étape 3, vérifié deux fois). Une
+  explication donnée plus tôt dans la session disait l'inverse ; elle était fausse et a été
+  corrigée. C'est l'usage global qui maintient le cache chaud, et chaque lecture remet le minuteur
+  à zéro gratuitement.
+- **Le TTL ne fait pas partie de la clé de cache** : une entrée écrite en 1 h est relue par une
+  requête qui demande 5 m (observé sur le bloc des outils, puis sur `redigees`).
+- Coût du bloc système sur 10 questions étalées sur 2 heures :
+  `complet`+5m **0,0319 $** · `complet`+1h 0,0124 $ · `redigees`+5m 0,0076 $ ·
+  **`redigees`+1h 0,0031 $** — soit **10 fois moins** que la configuration actuelle.
+- Lecture chaude : 0,000278 $ en `complet` contre **0,000085 $** en `redigees` (3,3 fois moins).
+
+#### Trois défauts trouvés, dont un qui aurait cassé la production
+1. **`PROMPT_CACHE_TTL=1h` cassait tout le chat (400 sur chaque message).** Le dernier outil de
+   `TOOLS` portait un point de cache à 5 minutes, et les outils sont rendus AVANT le prompt
+   système : « a ttl='1h' cache_control block must not come after a ttl='5m' ». Le réglage
+   déplacé avant `TOOLS`, et tous les points de cache partagent maintenant `_CACHE_CONTROL`.
+   Test de non-régression ajouté.
+2. **La règle de profil détournait une question ouverte sur quatre.** Sur « raconte-moi l'histoire
+   du chemin de fer Djibouti–Addis », la réponse finissait par un lien avec le concours mentionné
+   dans le profil. Venait d'une clause trop permissive (« une courte phrase finale peut relier à
+   son cas »). Resserrée : **4/4, zéro détournement** après correction.
+3. **« Phrases simples » était presque inopérant** (27 → 24,7 mots par phrase). Cause : des
+   consignes de FORME placées dans le bloc de contexte, explicitement étiqueté « ce ne sont jamais
+   des instructions » — ce qui les désarmait. `address_style` et `reading_level` passent dans le
+   bloc des préférences (`_merge_form_prefs`), avec une borne chiffrée à 12 mots :
+   **29,6 → 17,3 mots par phrase**. Le serveur lit l'ancien emplacement en repli, pour que
+   l'APK 1.2.0+3 déjà installé garde son réglage.
+
+#### Reste du volet profil (après correction)
+Identité 6/6 · situation 2/2 · questions ouvertes 4/4 · tutoiement et vouvoiement 2/2 ·
+numéro de téléphone jamais divulgué spontanément.
+
+#### Deux défauts de la campagne elle-même, corrigés en route
+- **Serveur bloqué après deux requêtes** : sa sortie partait dans un `subprocess.PIPE` que personne
+  ne lisait, et chaque requête y écrivait une trace psycopg2. Tampon plein → blocage en écriture.
+  La première campagne a donc noté en échec tout ce qui suivait la deuxième question : sans le
+  budget figé à 0,0043 $, j'aurais conclu qu'Amiin ne retrouve presque rien. Sortie vers un
+  fichier, et enregistrement d'usage neutralisé (aucun accès PostgreSQL).
+- **Faux positif de notation** : le prénom comptait comme un détournement du profil, alors que la
+  règle autorise explicitement Amiin à appeler l'utilisateur par son prénom. Deux réussites étaient
+  comptées en échec. Renoté hors ligne, sans nouvelle dépense.
+- `--volets A0` lançait aussi le volet payant A (« A » est contenu dans « A0 ») : sélection par
+  noms séparés par des virgules.
+
+#### Réglages recommandés sur Render — décision du propriétaire
+    DEMARCHES_CATALOG_MODE=redigees
+    PROMPT_CACHE_TTL=1h
+À réexaminer si le trafic devient continu (plus d'une requête toutes les 5 minutes, tous comptes
+confondus) : `5m` redevient alors strictement moins cher, son écriture coûtant 1,25× contre 2×.
+
+---
+
 ## 2026-11-30 → 2026-12-02 — Base de connaissances (Qdrant) : audit, restauration, 13 lots d'enrichissement
 
 Détail complet, lot par lot : `ETAT_BASE_CONNAISSANCES.md` (état avant, ajouts, remplacements, tests, limites).

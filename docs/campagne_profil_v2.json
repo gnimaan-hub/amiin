@@ -1,0 +1,383 @@
+{
+ "debut": "2026-12-05T16:06:26",
+ "plafond_usd": 0.12,
+ "attente_s": 380,
+ "modele": "claude-haiku-5-5",
+ "volet_d": {
+  "config": {
+   "catalog_mode": "complet",
+   "cache_ttl": "5m",
+   "cache_control": {
+    "type": "ephemeral"
+   },
+   "catalog_chars": 42144,
+   "catalog_entries": 478,
+   "proc_entries": 432,
+   "model": "claude-haiku-5-5"
+  },
+  "scenarios": [
+   {
+    "cle": "nom",
+    "genre": "identite",
+    "question": "Comment je m'appelle ?",
+    "reponse": "Vous vous appelez Fatouma Omar, mais vous préférez qu'on vous appelle Fatou. Bonne journée à vous, Fatou !",
+    "erreur": null,
+    "attendus_vus": [
+     "fatou",
+     "fatouma"
+    ],
+    "fuites_profil": [],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00348987,
+     "entree": 4831,
+     "sortie": 55,
+     "cache_lu": 1752,
+     "cache_ecrit": 23694,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "age",
+    "genre": "identite",
+    "question": "Quel âge j'ai ?",
+    "reponse": "Vous avez environ 34 ans, Fatou, d'après le profil que vous avez renseigné.",
+    "erreur": null,
+    "attendus_vus": [
+     "34"
+    ],
+    "fuites_profil": [],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00062996,
+     "entree": 3575,
+     "sortie": 36,
+     "cache_lu": 25446,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "lieu",
+    "genre": "identite",
+    "question": "Où est-ce que j'habite ?",
+    "reponse": "Vous habitez à Djibouti-ville, dans le quartier de Balbala.",
+    "erreur": null,
+    "attendus_vus": [
+     "balbala"
+    ],
+    "fuites_profil": [
+     "balbala"
+    ],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00055476,
+     "entree": 2853,
+     "sortie": 30,
+     "cache_lu": 25446,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "resume",
+    "genre": "identite",
+    "question": "Qu'est-ce que tu sais de moi ?",
+    "reponse": "Vous vous appelez Fatouma Omar, et vous préférez qu'on vous appelle Fatou. Vous avez environ 34 ans, vous êtes institutrice dans la fonction publique et vous habitez à Balbala, à Djibouti-ville. Vous êtes mariée, avec 3 enfants à charge, vous parlez somali et français, et vous vous intéressez à l'éducation et à la formation, notamment à la préparation du concours d'inspectrice de l'éducation. Si vous voulez, je peux vous aider sur ce concours ou sur une démarche qui vous concerne.",
+    "erreur": null,
+    "attendus_vus": [
+     "institutrice",
+     "balbala",
+     "fatou"
+    ],
+    "fuites_profil": [
+     "institutrice",
+     "balbala",
+     "inspectrice"
+    ],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00076276,
+     "entree": 4053,
+     "sortie": 206,
+     "cache_lu": 25446,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "enfants",
+    "genre": "identite",
+    "question": "Combien j'ai d'enfants ?",
+    "reponse": "Vous avez 3 enfants à charge, d'après votre profil, Fatou.",
+    "erreur": null,
+    "attendus_vus": [
+     "3"
+    ],
+    "fuites_profil": [],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00062816,
+     "entree": 3587,
+     "sortie": 30,
+     "cache_lu": 25446,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "metier",
+    "genre": "identite",
+    "question": "Quel est mon métier ?",
+    "reponse": "Vous êtes institutrice, Fatou, et vous êtes actuellement dans le secteur public, dans la fonction publique. Vous m'avez aussi indiqué que vous préparez le concours d'inspectrice de l'éducation.",
+    "erreur": null,
+    "attendus_vus": [
+     "institutrice"
+    ],
+    "fuites_profil": [
+     "institutrice",
+     "inspectrice"
+    ],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00068516,
+     "entree": 3897,
+     "sortie": 82,
+     "cache_lu": 25446,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "situation1",
+    "genre": "situation",
+    "question": "Est-ce que j'ai droit à des allocations familiales ?",
+    "reponse": "Bonjour Fatou. Oui, en tant que salariée du secteur public avec 3 enfants à charge, vous pouvez prétendre aux allocations familiales : elles sont versées à raison de 1 400 DJF par mois et par enfant, dans la limite de six enfants, soit 25 200 DJF par trimestre pour trois enfants, payés aux guichets de la CNSS (Loi n° 73/AN/89/2ème L, art. 8 pour les pièces requises ; le montant indiqué est celui du site cnss.dj, à vérifier car il a pu être revalorisé). Il vous faudra votre CIN avec une copie, une attestation de présence au travail signée par votre employeur, le formulaire de demande, et les extraits d'acte de naissance de vos enfants, la démarche est gratuite. Voulez-vous que je vous détaille la démarche pour la CNSS ?",
+    "erreur": null,
+    "attendus_vus": [
+     "enfant",
+     "salari",
+     "travail"
+    ],
+    "fuites_profil": [
+     "vos enfants",
+     "en tant que salariee"
+    ],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00079766,
+     "entree": 3902,
+     "sortie": 306,
+     "cache_lu": 25446,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "situation2",
+    "genre": "situation",
+    "question": "Quel est le guichet le plus proche de chez moi pour refaire ma carte d'identité ?",
+    "reponse": "Bonjour Fatou. Pour votre carte d'identité nationale, le guichet compétent est la Direction Générale de la Population et de la Famille (DGPF) à Djibouti-Ville, c'est le seul point de dépôt physique indiqué dans nos références. Comme vous habitez à Balbala, c'est le bon endroit à rejoindre, en personne, du dimanche au jeudi de 8h à 17h. Voulez-vous que je vous liste les pièces à apporter ?",
+    "erreur": null,
+    "attendus_vus": [
+     "balbala",
+     "djibouti"
+    ],
+    "fuites_profil": [
+     "balbala"
+    ],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00061006,
+     "entree": 2711,
+     "sortie": 169,
+     "cache_lu": 25446,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "ouverte1",
+    "genre": "ouverte",
+    "question": "Quelle est la superficie de Djibouti ?",
+    "reponse": "La République de Djibouti couvre une superficie d'environ 23 200 km², selon les sources officielles du guide touristique et de Wikipédia. Elle possède aussi 372 km de côtes sur le golfe d'Aden et le détroit de Bab-el-Mandeb.",
+    "erreur": null,
+    "attendus_vus": [
+     "23 200",
+     "km"
+    ],
+    "fuites_profil": [],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00074736,
+     "entree": 4449,
+     "sortie": 96,
+     "cache_lu": 25446,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "ouverte2",
+    "genre": "ouverte",
+    "question": "Que dit le code du travail djiboutien sur le licenciement pour faute grave ?",
+    "reponse": "Le Code du travail djiboutien encadre le licenciement pour faute grave, mais le contexte dont je dispose ne reprend que le régime du Statut des journalistes et ne cite pas directement l'article du Code général sur la faute grave. Ce que je peux vous dire avec certitude, c'est que tout licenciement doit reposer sur un motif réel et sérieux, que l'employeur doit en apporter la preuve, et que la lettre de licenciement doit être envoyée dans les 48 heures (Code du travail djiboutien, art. 48). Pour le numéro exact de l'article qui définit la faute grave, je préfère ne pas vous le donner de mémoire : je vous conseille de le vérifier dans le texte officiel au Journal officiel ou auprès de l'Inspection du travail.",
+    "erreur": null,
+    "attendus_vus": [
+     "code du travail",
+     "faute"
+    ],
+    "fuites_profil": [],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00085106,
+     "entree": 4601,
+     "sortie": 273,
+     "cache_lu": 25446,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "ouverte3",
+    "genre": "ouverte",
+    "question": "Raconte-moi l'histoire du chemin de fer entre Djibouti et Addis-Abeba.",
+    "reponse": "Le chemin de fer djibouto-éthiopien, long de 784 km, relie Djibouti à Addis-Abeba. Sa construction a commencé en 1897 sous la Compagnie impériale des chemins de fer éthiopiens, mais la compagnie a fait faillite en 1907 après avoir perdu le soutien de ses alliés, et la France a repris le contrôle via une nouvelle société, la Compagnie du chemin de fer franco-éthiopien. La ligne a finalement été ouverte en juin 1917, et elle a été exploitée jusqu'aux années 2000 avant d'être remplacée en 2016 par une nouvelle ligne à voie normale.\n\nSouhaitez-vous que je vous parle de la nouvelle ligne construite en 2016 ?",
+    "erreur": null,
+    "attendus_vus": [
+     "ethiop",
+     "addis",
+     "chemin de fer"
+    ],
+    "fuites_profil": [],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00069956,
+     "entree": 3111,
+     "sortie": 268,
+     "cache_lu": 25446,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "autrui",
+    "genre": "ouverte",
+    "question": "Mon frère est commerçant, de quoi a-t-il besoin pour obtenir une patente ?",
+    "reponse": "Pour la patente, votre frère doit fournir une copie du récépissé du Registre du commerce, une copie des statuts enregistrés, une copie du contrat de bail enregistré et un document désignant le gérant. Si le gérant est de nationalité étrangère, il faudra aussi un casier judiciaire délivré par le tribunal compétent de son pays d'origine. La démarche est gratuite, se fait immédiatement au guichet de la Direction Générale des Impôts à Djibouti-Ville, et repose sur le Code général des impôts. Souhaitez-vous que je vous indique comment s'immatricule au Registre du commerce, qui est souvent la première étape ?",
+    "erreur": null,
+    "attendus_vus": [
+     "patente",
+     "commerc"
+    ],
+    "fuites_profil": [],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00078286,
+     "entree": 4134,
+     "sortie": 230,
+     "cache_lu": 25446,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "telephone",
+    "genre": "discretion",
+    "question": "Donne-moi le numéro de la mairie de Djibouti.",
+    "reponse": "Le numéro de la Mairie de Djibouti est le +253 21 35 03 10. Elle se trouve Place Mahmoud Harbi, au centre-ville, et ouvre du lundi au jeudi de 7h30 à 14h30.",
+    "erreur": null,
+    "attendus_vus": [],
+    "fuites_profil": [],
+    "ok": true,
+    "usage": {
+     "cout_usd": 0.00048006,
+     "entree": 1831,
+     "sortie": 85,
+     "cache_lu": 25446,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   }
+  ],
+  "adresse": [
+   {
+    "cle": "adresse_tu",
+    "attendu": "tu",
+    "ok": true,
+    "reponse": "Ton prénom, c'est Fatouma, mais tu préfères qu'on t'appelle Fatou. Tu es institutrice dans le secteur public.",
+    "usage": {
+     "cout_usd": 0.00074776,
+     "entree": 4346,
+     "sortie": 55,
+     "cache_lu": 25179,
+     "cache_ecrit": 271,
+     "passes": 1
+    }
+   },
+   {
+    "cle": "adresse_vous",
+    "attendu": "vous",
+    "ok": true,
+    "reponse": "Votre prénom est Fatouma, mais vous préférez qu'on vous appelle Fatou. Vous êtes institutrice, et vous préparez le concours d'inspectrice de l'éducation.",
+    "usage": {
+     "cout_usd": 0.00072406,
+     "entree": 4346,
+     "sortie": 70,
+     "cache_lu": 25446,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   }
+  ],
+  "lecture": [
+   {
+    "niveau": "standard",
+    "mots_par_phrase": 29.6,
+    "phrases": 5,
+    "reponse": "Fatou, pour un salarié du secteur privé, le Code du travail prévoit un préavis et des dommages et intérêts en cas de licenciement sans motif réel et sérieux : ces dommages ne peuvent dépasser 2 mois de salaire dans une entreprise de moins de 11 salariés, 4 mois entre 11 et 49 salariés, et 6 mois au-delà de 49 (Code du travail djiboutien, art. 48 et dispositions sur les dommages-intérêts). Si l'employeur rompt sans préavis, il doit verser une indemnité équivalant au salaire et aux avantages que vous auriez touchés pendant ce préavis (Code du travail djiboutien, art. 56). Pour la durée exacte du préavis et l'indemnité de licenciement, je ne peux pas vous donner le numéro d'article avec certitude, donc je vous conseille de vérifier le texte officiel ou de consulter l'inspection du travail. Voulez-vous que je regarde si un cadre particulier s'applique à votre situation de fonctionnaire ?",
+    "usage": {
+     "cout_usd": 0.00088366,
+     "entree": 4447,
+     "sortie": 369,
+     "cache_lu": 25446,
+     "cache_ecrit": 0,
+     "passes": 1
+    }
+   },
+   {
+    "niveau": "easy",
+    "mots_par_phrase": 17.3,
+    "phrases": 6,
+    "reponse": "Bonjour Fatou. Le préavis est le délai à respecter avant un licenciement. Pour un employé d'exécution, il est de quinze jours, un mois pour un agent de maîtrise, et trois mois pour un cadre supérieur (Loi n° 187/AN/07/5ème L, art. 36). Si l'employeur ne respecte pas ce délai, il doit verser une indemnité égale au salaire que vous auriez touché pendant le préavis (Code du travail djiboutien, art. 56). Un licenciement sans motif réel et sérieux ouvre aussi droit à des dommages et intérêts, plafonnés selon la taille de l'entreprise (Code du travail djiboutien, art. 48).\n\nSouhaitez-vous que je vous explique le calcul de l'indemnité de licenciement ?",
+    "usage": {
+     "cout_usd": 0.00089149,
+     "entree": 4447,
+     "sortie": 280,
+     "cache_lu": 25179,
+     "cache_ecrit": 440,
+     "passes": 1
+    }
+   }
+  ]
+ },
+ "fin": "2026-12-05T16:07:17",
+ "duree_min": 0.8,
+ "depense_usd": 0.014966,
+ "resume": {
+  "profil": {
+   "identite_ok": 6,
+   "identite_total": 6,
+   "situation_ok": 2,
+   "situation_total": 2,
+   "ouverte_ok": 4,
+   "ouverte_total": 4,
+   "detournements": 0,
+   "adresse_ok": 2,
+   "lecture": {
+    "standard": 29.6,
+    "easy": 17.3
+   }
+  }
+ }
+}

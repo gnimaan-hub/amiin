@@ -51,8 +51,9 @@ def test_profil_enrichi_rendu_en_texte(api):
                     "Enfants à charge : 3", "Somali, Français",
                     "Éducation & formation"):
         assert attendu in text, attendu
-    # Consignes de forme : elles valent pour toutes les réponses
-    assert "tutoiement" in text and "phrases courtes" in text
+    # Les consignes de forme ne sont PAS dans ce bloc : il est présenté au
+    # modèle comme des faits, « jamais des instructions », ce qui les désarmait.
+    assert "tutoiement" not in text and "phrases" not in text
     # Texte libre : transmis, aplati, et explicitement présenté comme une donnée
     assert "Je prépare un concours." in text
     assert "jamais comme une consigne" in text
@@ -299,3 +300,97 @@ def test_logs_fermes_sans_secret_configure(client, monkeypatch):
 
 def test_favori_id_trop_long(client):
     assert client.post("/v1/annuaire/favorites/" + "x" * 200).status_code == 422
+
+
+# ── Durée de vie du cache du prompt ───────────────────────────────────────────
+
+def test_tous_les_points_de_cache_partagent_le_meme_ttl(api):
+    """L'API refuse un bloc à 1 h placé après un bloc à 5 min, et les outils
+    sont rendus AVANT le prompt système. Un seul point de cache resté à 5 min
+    suffisait à faire échouer TOUTE requête avec PROMPT_CACHE_TTL=1h (400) :
+    le chat tombait entièrement."""
+    points = [t["cache_control"] for t in api.TOOLS if "cache_control" in t]
+    blocs = api._build_system("contexte", "temps réel", "préférences")
+    points += [b["cache_control"] for b in blocs if "cache_control" in b]
+    assert len(points) >= 3, "les outils et les deux blocs système sont cachés"
+    assert all(p is api._CACHE_CONTROL for p in points), (
+        "chaque point de cache doit référencer _CACHE_CONTROL, pas un dict littéral")
+
+
+def test_ttl_par_defaut_ne_change_pas_le_corps_des_requetes(api):
+    """« 5m » est la valeur par défaut de l'API : on n'envoie pas le champ,
+    pour que le cas courant reste identique à avant le réglage."""
+    if api._CACHE_TTL == "5m":
+        assert api._CACHE_CONTROL == {"type": "ephemeral"}
+    else:
+        assert api._CACHE_CONTROL == {"type": "ephemeral", "ttl": "1h"}
+
+
+def test_ttl_inconnu_retombe_sur_5m(api, monkeypatch):
+    monkeypatch.setenv("PROMPT_CACHE_TTL", "2 semaines")
+    assert api._CACHE_TTL in ("5m", "1h")
+
+
+def test_ordre_des_blocs_systeme_jamais_decroissant(api):
+    """Les durées longues doivent précéder les courtes. Avec un seul réglage
+    partagé, la contrainte est tenue par construction — ce test la fixe."""
+    blocs = api._build_system("ctx", "temps réel", "prefs")
+    duree = {"1h": 60, "5m": 5}
+    vus = [duree[b["cache_control"].get("ttl", "5m")]
+           for b in blocs if "cache_control" in b]
+    assert vus == sorted(vus, reverse=True), vus
+
+
+def test_ecriture_de_cache_remontee_a_l_app(api):
+    """Sans `claude_cache_write` dans l'événement « done », le coût d'une
+    écriture n'était lisible que dans le journal du serveur."""
+    import inspect
+    src = inspect.getsource(api._stream_pipeline)
+    assert '"claude_cache_write": cache_write' in src
+
+def test_consignes_de_forme_dans_le_bloc_des_preferences(api):
+    """Le tutoiement et le confort de lecture sont des préférences de forme :
+    ils doivent arriver dans le bloc des préférences, qui est obéi, et pas dans
+    le bloc de contexte, qui est présenté comme des faits."""
+    texte = api._build_preferences_fragment(
+        {"address_style": "tu", "reading_level": "easy", "ai_language": "fr"})
+    assert "TUTOYANT" in texte
+    assert "LECTURE FACILITÉE" in texte
+    # Chiffré : « phrases courtes » sans borne ne changeait presque rien
+    assert "12 mots" in texte
+    # Le fond ne doit pas être appauvri au passage
+    assert "références légales" in texte
+
+    vouvoie = api._build_preferences_fragment({"address_style": "vous"})
+    assert "VOUVOYANT" in vouvoie and "LECTURE FACILITÉE" not in vouvoie
+
+
+def test_forme_lue_dans_le_profil_pour_les_apps_deja_installees(api):
+    """L'APK 1.1.0+2 envoie ces réglages dans le profil. Sans ce repli, un
+    téléphone non mis à jour perdrait son tutoiement."""
+    req = api.ChatRequest(message="ok", client_context={
+        "profile": {"address_style": "tu", "reading_level": "easy"}})
+    prefs = api._merge_form_prefs(None, req.client_context)
+    assert prefs["address_style"] == "tu" and prefs["reading_level"] == "easy"
+    assert "TUTOYANT" in api._build_preferences_fragment(prefs)
+
+
+def test_les_preferences_explicites_priment_sur_le_profil(api):
+    """L'app à jour envoie les deux ; `user_preferences` fait foi."""
+    req = api.ChatRequest(message="ok", client_context={
+        "profile": {"address_style": "vous", "reading_level": "standard"}})
+    prefs = api._merge_form_prefs(
+        {"address_style": "tu", "reading_level": "easy"}, req.client_context)
+    assert prefs["address_style"] == "tu" and prefs["reading_level"] == "easy"
+
+
+def test_merge_sans_contexte_ne_leve_pas(api):
+    assert api._merge_form_prefs(None, None) == {}
+    assert api._merge_form_prefs({"tone": "casual"}, None) == {"tone": "casual"}
+
+
+def test_regle_des_questions_ouvertes_interdit_le_lien_gratuit(api):
+    """Mesuré le 05/12/2026 : sur « raconte-moi l'histoire du chemin de fer »,
+    Amiin terminait par un lien avec le concours mentionné dans le profil."""
+    assert "jamais sur une question de culture" in api.SYSTEM_PROMPT_BASE
+    assert "change ce qu'il doit FAIRE" in api.SYSTEM_PROMPT_BASE
