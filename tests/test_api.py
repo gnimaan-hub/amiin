@@ -102,14 +102,35 @@ def test_catalogue_demarches_charge(api):
     assert any(t["name"] == "get_demarche_detail" for t in api.TOOLS)
 
 
-def test_catalogue_contient_les_demarches_officielles(api):
-    """Les 432 fiches du catalogue officiel egouv sont listées avec leur référence PROC."""
-    cat = api._DEMARCHES_CATALOG
+def test_catalogue_contient_les_demarches_officielles(api, monkeypatch):
+    """En mode « complet », les 432 fiches du catalogue officiel egouv sont
+    listées avec leur référence PROC. Ce n'est plus le mode par défaut : la
+    campagne du 05/12/2026 a montré qu'Amiin ne s'en sert pas."""
+    monkeypatch.setattr(api, "_CATALOG_MODE", "complet")
+    cat = api._load_demarches_catalog()
     assert cat.count("(PROC-") >= 400
     assert "### Travail & Emploi" in cat
     assert "### Agriculture & Environnement" in cat
     # Le catalogue ne donne que les titres : la consigne de passer par l'outil est explicite
     assert "n'invente jamais les pièces" in cat
+
+
+def test_defauts_mesures_le_05_12_2026(api):
+    """Les deux réglages par défaut sont ceux que la campagne a retenus, pour
+    qu'aucune variable n'ait à être posée sur Render.
+
+    `redigees` : Amiin n'appelle jamais get_demarche_detail et la recherche
+    documentaire remonte la fiche PROC 20 fois sur 20 — le catalogue du prompt
+    est un doublon de 16 908 jetons.
+    `1h` : sur un usage espacé, « 5m » réécrit tout le cache à chaque question
+    (0,003188 $) là où « 1h » le relit (0,000278 $).
+    """
+    assert api._CATALOG_MODE == "redigees"
+    assert api._CACHE_TTL == "1h"
+    assert api._CACHE_CONTROL == {"type": "ephemeral", "ttl": "1h"}
+    # Le catalogue allégé avertit Amiin que les autres démarches existent
+    assert "PROC-433 qui ne sont pas listées ici" in api._DEMARCHES_CATALOG
+    assert api._DEMARCHES_CATALOG.count("[egouv_") <= 60
 
 
 @pytest.mark.parametrize("mode, mini, maxi, proc_attendu", [
@@ -317,16 +338,16 @@ def test_tous_les_points_de_cache_partagent_le_meme_ttl(api):
         "chaque point de cache doit référencer _CACHE_CONTROL, pas un dict littéral")
 
 
-def test_ttl_par_defaut_ne_change_pas_le_corps_des_requetes(api):
-    """« 5m » est la valeur par défaut de l'API : on n'envoie pas le champ,
-    pour que le cas courant reste identique à avant le réglage."""
+def test_le_champ_ttl_n_est_envoye_que_pour_1h(api):
+    """« 5m » est la valeur par défaut de l'API : on ne l'écrit pas dans la
+    requête, pour ne rien changer au corps quand le réglage revient à 5m."""
     if api._CACHE_TTL == "5m":
         assert api._CACHE_CONTROL == {"type": "ephemeral"}
     else:
         assert api._CACHE_CONTROL == {"type": "ephemeral", "ttl": "1h"}
 
 
-def test_ttl_inconnu_retombe_sur_5m(api, monkeypatch):
+def test_ttl_inconnu_retombe_sur_une_valeur_valide(api, monkeypatch):
     monkeypatch.setenv("PROMPT_CACHE_TTL", "2 semaines")
     assert api._CACHE_TTL in ("5m", "1h")
 

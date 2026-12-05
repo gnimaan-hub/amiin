@@ -247,18 +247,26 @@ Réponds UNIQUEMENT en JSON, sans backticks :
 Question : {query}"""
 
 # Durée de vie du cache du prompt. Une lecture remet le minuteur à zéro
-# gratuitement : avec un trafic continu (une requête au moins toutes les
-# 5 minutes, tous comptes confondus — le cache est partagé par la clé d'API, pas
-# par utilisateur), « 5m » est strictement moins cher. Avec des questions
-# espacées de 5 à 60 minutes, « 1h » est le seul cas où l'écriture à 2× est
-# rentable, parce qu'elle évite une écriture à 1,25× à chaque message.
+# Le cache est partagé par la clé d'API, pas par utilisateur : n'importe quel
+# compte écrit l'entrée, tous les autres la lisent à 0,1 ×, et chaque lecture
+# remet le minuteur à zéro gratuitement.
+#   1h (défaut) — questions espacées de 5 à 60 minutes, ce qu'est l'usage réel
+#                 d'un habitant. Mesuré le 05/12/2026 : après 380 s d'attente,
+#                 « 1h » relit encore le cache (0,000278 $) là où « 5m » le
+#                 réécrit en entier (0,003188 $), onze fois plus cher.
+#   5m          — à remettre si le trafic devient CONTINU (au moins une requête
+#                 toutes les 5 minutes, tous comptes confondus) : chaque requête
+#                 rafraîchit alors l'entrée, et l'écriture coûte 1,25 × au lieu
+#                 de 2 ×, donc « 5m » redevient strictement moins cher.
 # Réglable sans recompiler ; mesuré par tests/simulation/run_cache_campaign.py.
-_CACHE_TTL = os.environ.get("PROMPT_CACHE_TTL", "5m").strip().lower()
+_CACHE_TTL = os.environ.get("PROMPT_CACHE_TTL", "1h").strip().lower()
 if _CACHE_TTL not in ("5m", "1h"):
-    logging.warning(f"PROMPT_CACHE_TTL inconnu ({_CACHE_TTL}) : « 5m » utilisé.")
-    _CACHE_TTL = "5m"
-# « 5m » est la valeur par défaut de l'API : on n'envoie le champ que pour 1h,
-# afin de ne rien changer au corps des requêtes dans le cas courant.
+    logging.warning(f"PROMPT_CACHE_TTL inconnu ({_CACHE_TTL}) : « 1h » utilisé.")
+    _CACHE_TTL = "1h"
+# « 5m » étant la valeur par défaut de l'API, on n'envoie le champ que pour 1h.
+# ATTENTION : ce réglage doit s'appliquer à TOUS les points de cache, outils
+# compris. Les outils sont rendus avant le prompt système, et un bloc 1h placé
+# après un bloc 5m fait refuser toute la requête (400). Voir TOOLS plus bas.
 _CACHE_CONTROL = ({"type": "ephemeral", "ttl": "1h"} if _CACHE_TTL == "1h"
                   else {"type": "ephemeral"})
 
@@ -956,17 +964,23 @@ _CATALOG_CATEGORY_ORDER = [
     "Agriculture & Environnement", "Sport & Jeunesse",
 ]
 
-# Taille du catalogue envoyé dans le prompt système. Le fichier compte 478 démarches depuis
-# l'ajout du catalogue officiel egouv (05/12/2026) ; les lister toutes coûte 18 400 jetons sur
-# le bloc mis en cache, contre 1 500 avec les seules fiches rédigées. Réglable sans recompiler :
-#   complet   (défaut) — les 478 démarches, titre + référence PROC + délai
-#   titres              — les 478, titre + PROC, sans délai (≈ 14 800 jetons)
-#   redigees            — seulement les 46 fiches rédigées (≈ 1 500 jetons) ; Amiin retrouve les
-#                         autres par la recherche documentaire, où elles sont déjà indexées
-_CATALOG_MODE = os.environ.get("DEMARCHES_CATALOG_MODE", "complet").strip().lower()
+# Taille du catalogue envoyé dans le prompt système. Le fichier en compte 478 depuis l'ajout du
+# catalogue officiel egouv (05/12/2026). Campagne de mesure du 05/12/2026 (JOURNAL.md) :
+#   - Amiin n'appelle JAMAIS get_demarche_detail, dans aucun mode, sur 72 requêtes. C'était la
+#     seule raison d'être du catalogue dans le prompt : lui donner les identifiants de l'outil.
+#   - La recherche documentaire remonte la fiche PROC visée dans les 4 extraits envoyés, 20 fois
+#     sur 20 (13 au premier rang) : le catalogue en est un doublon payé à chaque requête.
+#   - Écart de qualité entre « complet » et « redigees » : une question sur vingt.
+# D'où le défaut « redigees ». La page Démarches de l'app affiche toujours les 478 fiches, et
+# get_demarche_detail les sert toutes : seul le prompt est allégé.
+#   redigees (défaut) — les 46 fiches rédigées (≈ 1 500 jetons). Amiin est averti que 432 autres
+#                       existent et qu'il doit les chercher dans la base documentaire.
+#   titres            — les 478, titre + référence PROC, sans délai (≈ 14 800 jetons)
+#   complet           — les 478, titre + PROC + délai (≈ 18 400 jetons)
+_CATALOG_MODE = os.environ.get("DEMARCHES_CATALOG_MODE", "redigees").strip().lower()
 if _CATALOG_MODE not in ("complet", "titres", "redigees"):
-    logging.warning(f"DEMARCHES_CATALOG_MODE inconnu ({_CATALOG_MODE}) : « complet » utilisé.")
-    _CATALOG_MODE = "complet"
+    logging.warning(f"DEMARCHES_CATALOG_MODE inconnu ({_CATALOG_MODE}) : « redigees » utilisé.")
+    _CATALOG_MODE = "redigees"
 
 # Au-delà de cet identifiant, la fiche vient du catalogue officiel PROC (voir
 # tools/generer_demarches_app.py) ; en dessous, c'est une fiche rédigée de l'ancien portail.

@@ -1127,11 +1127,19 @@ numéro de téléphone jamais divulgué spontanément.
 - `--volets A0` lançait aussi le volet payant A (« A » est contenu dans « A0 ») : sélection par
   noms séparés par des virgules.
 
-#### Réglages recommandés sur Render — décision du propriétaire
-    DEMARCHES_CATALOG_MODE=redigees
-    PROMPT_CACHE_TTL=1h
+#### Réglages appliqués (décision du propriétaire, 05/12/2026)
+`redigees` et `1h` sont devenus les **valeurs par défaut du code**, pas des variables à poser :
+**rien à régler sur Render**. Les deux variables restent lues, pour pouvoir revenir en arrière
+sans recompiler.
+
+Vérifié avec le vrai modèle, sans aucune variable d'environnement : `catalog_mode=redigees`,
+`cache_ttl=1h`, 3 questions PROC sur 3 fidèles, écriture de cache ramenée de 25 312 à
+**4 353 jetons** (0,001329 $ au lieu de 0,005087 $), lectures chaudes à 0,0006 $.
+
 À réexaminer si le trafic devient continu (plus d'une requête toutes les 5 minutes, tous comptes
-confondus) : `5m` redevient alors strictement moins cher, son écriture coûtant 1,25× contre 2×.
+confondus) : poser alors `PROMPT_CACHE_TTL=5m`, dont l'écriture coûte 1,25× contre 2×.
+La page Démarches de l'app affiche toujours les 478 fiches, et `get_demarche_detail` les sert
+toutes : seul le prompt est allégé.
 
 ---
 
