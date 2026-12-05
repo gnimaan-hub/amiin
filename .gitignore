@@ -63,3 +63,6 @@ Amiin_Migration_Cloud_Documentation.pdf
 
 # Données de dev
 1.txt
+
+# Sauvegardes Qdrant (vecteurs + payloads, lourdes)
+_backups_qdrant/

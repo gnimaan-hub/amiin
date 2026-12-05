@@ -1002,3 +1002,42 @@ avoir appelé `get_demarche_detail` » a été ajoutée.
 - **Pas encore essayé sur le téléphone** : la police, le profil dans une vraie conversation, la
   page Démarches à 478 fiches et l'ouverture de Maps restent à voir sur l'appareil (nouvel APK).
 - Aucun appel payant au modèle pendant la session ; seul `count_tokens`, qui est gratuit.
+
+## 2026-11-30 → 2026-12-02 — Base de connaissances (Qdrant) : audit, restauration, 13 lots d'enrichissement
+
+Détail complet, lot par lot : `ETAT_BASE_CONNAISSANCES.md` (état avant, ajouts, remplacements, tests, limites).
+
+### Ce qui s'est passé
+- **Audit du 30/11** : la base comptait 3 548 points au lieu de 5 212. Le 25/11, Qdrant avait été reconstruit depuis ChromaDB (figée en avril), ce qui a perdu les enrichissements du 29/08. `migrate_to_qdrant.py` refuse désormais de s'exécuter sans l'option `--confirmer-reconstruction-depuis-chromadb`.
+- **Schéma unique** : `kb_schema.py` (`normalize_payload`). Toute la base a été mise au schéma (`tools/normaliser_base.py`).
+- **Sauvegardes** : `tools/qdrant_backup.py backup|restore`, lancé avant chaque écriture. Les fichiers vont dans `_backups_qdrant/`, ignoré par git.
+- **Annuaire v2.0** (899 entrées) restauré (`indexer_annuaire_qdrant.py`).
+
+### Lots ajoutés, 30/11 → 02/12
+
+| Lot | Script | Fiches |
+|---|---|---:|
+| Organes du gouvernement 2026 | `scraper_gouvernement.py` | 635 |
+| CNSS (remplace 242 pages cnss.dj) | `scraper_cnss.py` | 351 |
+| Réglementation des métiers | `indexer_reglementation_metiers.py` | 1 264 |
+| Guichet unique | `scraper_guichet_unique.py` | 624 |
+| Électricité de Djibouti | `scraper_edd.py` | 462 |
+| ONEAD | `scraper_onead.py` | 162 |
+| OVD + Code de l'environnement | `scraper_ovd.py` | 118 |
+| Catalogue egouv.dj (433 démarches) | `scraper_egouv.py` | 432 |
+| Sécurité, police, plainte, recours | `scraper_securite.py` | 622 |
+| Affaires sociales, ADDS | `scraper_social.py` | 329 |
+| Éducation | `scraper_education.py` | 196 |
+| Transport routier | `scraper_transport.py` | 174 |
+
+Les cinq derniers lots s'appuient sur le module commun `lot_commun.py`. L'ancien `scraper_transport_routier.py`, qui n'avait jamais été exécuté, est archivé dans `data_transport/`.
+
+**Base : 3 548 → 9 051 points**, 100 % au schéma.
+
+### Règles suivies
+- Sources officielles : Journal officiel, sites publics, ou copies web.archive.org quand le site est hors service.
+- Aucune donnée personnelle indexée.
+- Actualités mises à part dans `data_*/actualites.jsonl`, pour une future collection séparée.
+
+### Non versionné
+Les dossiers `data_*/` (PDF et pages téléchargés, `chunks.jsonl`, rapports), `cnss/` et `guichet-unique/` restent hors de git : ils sont volumineux et contiennent des documents tiers.
