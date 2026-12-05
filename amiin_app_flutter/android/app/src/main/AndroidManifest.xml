@@ -102,5 +102,26 @@
             <data
                 android:mimeType="text/plain"/>
         </intent>
+        <!-- url_launcher : sans ces déclarations, Android 11+ (SDK 30) cache
+             les applications capables d'ouvrir un lien, et canLaunchUrl
+             répond false même quand Maps, le navigateur, le téléphone ou
+             l'application de courrier sont installés.
+             Voir https://developer.android.com/training/package-visibility -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="geo"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL"/>
+            <data android:scheme="tel"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="mailto"/>
+        </intent>
     </queries>
 </manifest>

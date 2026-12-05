@@ -31,18 +31,13 @@ class _DemarchesScreenState extends State<DemarchesScreen> {
   int _tabIndex = 0;
   Timer? _debounce;
 
-  static const List<({DemarcheCategory? category, String label, String icon})> _categories = [
-    (category: null,                                   label: 'Toutes',         icon: '📋'),
-    (category: DemarcheCategory.identiteFamille,       label: 'Identité',       icon: '🪪'),
-    (category: DemarcheCategory.santeSocial,           label: 'Santé',          icon: '🏥'),
-    (category: DemarcheCategory.education,             label: 'Éducation',      icon: '🎓'),
-    (category: DemarcheCategory.habitatLogement,       label: 'Habitat',        icon: '🏠'),
-    (category: DemarcheCategory.transport,             label: 'Transport',      icon: '🚗'),
-    (category: DemarcheCategory.justice,               label: 'Justice',        icon: '⚖️'),
-    (category: DemarcheCategory.economieFinance,       label: 'Économie',       icon: '💼'),
-    (category: DemarcheCategory.etrangers,             label: 'Étrangers',      icon: '✈️'),
-    (category: DemarcheCategory.energieEau,            label: 'Énergie & Eau',  icon: '💡'),
-    (category: DemarcheCategory.securite,              label: 'Sécurité',       icon: '🔐'),
+  // Dérivée de l'enum : une catégorie ajoutée à DemarcheCategory apparaît
+  // automatiquement dans le filtre (et aucune n'est oubliée, comme l'était
+  // « Loisirs & Cultures »).
+  static final List<({DemarcheCategory? category, String label, String icon})> _categories = [
+    (category: null, label: 'Toutes', icon: '📋'),
+    for (final c in DemarcheCategory.values)
+      (category: c, label: c.shortLabel, icon: c.icon),
   ];
 
   @override

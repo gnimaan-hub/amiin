@@ -5,6 +5,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
+import '../theme/fonts.dart';
 import 'hive_utils.dart';
 
 class SettingsService extends ChangeNotifier {
@@ -22,6 +23,11 @@ class SettingsService extends ChangeNotifier {
     'profile_firstname', 'profile_lastname', 'profile_birth_year',
     'profile_profession', 'profile_phone', 'profile_employment',
     'profile_native_language',
+    // Profil enrichi (05/12/2026)
+    'profile_nickname', 'profile_city', 'profile_district',
+    'profile_family', 'profile_children', 'profile_sector',
+    'profile_languages', 'profile_reading_level', 'profile_address_style',
+    'profile_about',
   };
 
   // Nullable : l'app démarre (et affiche le splash) AVANT l'ouverture des
@@ -155,8 +161,10 @@ class SettingsService extends ChangeNotifier {
   double get textScale => ((_boxFor('text_scale')?.get('text_scale', defaultValue: 1.0) ?? 1.0) as num).toDouble();
   set textScale(double v) => _set('text_scale', v);
 
-  /// 'dmsans' | 'opensans' | 'noto'
-  String get font => _get('font', 'dmsans');
+  /// Identifiant d'une police du catalogue (voir theme/fonts.dart) :
+  /// 'dmsans' (défaut) | 'atkinson' | 'lexend' | 'andika' | 'opensans' | 'noto'.
+  /// Un identifiant inconnu retombe sur la police par défaut.
+  String get font => _get('font', AmiinFonts.defaultId);
   set font(String v) => _set('font', v);
 
   /// 'full' | 'reduced' | 'off'
@@ -225,6 +233,68 @@ class SettingsService extends ChangeNotifier {
   String get profileNativeLanguage => _get('profile_native_language', '');
   set profileNativeLanguage(String v) => _set('profile_native_language', v);
 
+  /// Comment Amiin doit appeler l'utilisateur (surnom, « Dr Ahmed »…).
+  /// Vide : Amiin utilise le prénom.
+  String get profileNickname => _get('profile_nickname', '');
+  set profileNickname(String v) => _set('profile_nickname', v);
+
+  /// Ville ou région de résidence (« Djibouti-ville », « Ali Sabieh »…).
+  String get profileCity => _get('profile_city', '');
+  set profileCity(String v) => _set('profile_city', v);
+
+  /// Quartier — sert à proposer le guichet ou le service le plus proche.
+  String get profileDistrict => _get('profile_district', '');
+  set profileDistrict(String v) => _set('profile_district', v);
+
+  /// 'single' | 'couple' | 'married' | 'divorced' | 'widowed'
+  String get profileFamily => _get('profile_family', '');
+  set profileFamily(String v) => _set('profile_family', v);
+
+  /// Nombre d'enfants à charge ; null = non précisé.
+  int? get profileChildren {
+    final v = _boxFor('profile_children')?.get('profile_children');
+    return v == null ? null : (v as num).toInt();
+  }
+  set profileChildren(int? v) {
+    _boxFor('profile_children')?.put('profile_children', v);
+    notifyListeners();
+  }
+
+  /// Secteur d'activité : 'public' | 'prive' | 'informel' | 'ong' |
+  /// 'international' | 'etudiant' | 'retraite'
+  String get profileSector => _get('profile_sector', '');
+  set profileSector(String v) => _set('profile_sector', v);
+
+  /// Langues que l'utilisateur parle (liste libre). Ne change pas la langue
+  /// des réponses (réglage `aiLanguage`) : indique à Amiin dans quelle langue
+  /// il peut citer un terme ou un nom d'organisme.
+  List<String> get profileLanguages {
+    final raw = _boxFor('profile_languages')?.get('profile_languages');
+    if (raw is List) return raw.map((e) => e.toString()).toList();
+    return [];
+  }
+  set profileLanguages(List<String> v) {
+    _boxFor('profile_languages')?.put('profile_languages', v);
+    notifyListeners();
+  }
+
+  /// Confort de lecture du français : 'standard' | 'easy'.
+  /// 'easy' demande à Amiin des phrases courtes et des mots simples, sans
+  /// pour autant réduire le niveau d'expertise du contenu.
+  String get profileReadingLevel => _get('profile_reading_level', 'standard');
+  set profileReadingLevel(String v) => _set('profile_reading_level', v);
+
+  /// 'vous' (défaut) | 'tu'
+  String get profileAddressStyle => _get('profile_address_style', 'vous');
+  set profileAddressStyle(String v) => _set('profile_address_style', v);
+
+  /// « Ce qu'Amiin doit savoir de moi » — texte libre de l'utilisateur.
+  /// Borné à 400 caractères ici et côté serveur ; il est inséré dans le bloc
+  /// de contexte explicitement marqué comme des données, jamais comme des
+  /// instructions (voir _format_client_context dans amiin_api.py).
+  String get profileAbout => _get('profile_about', '');
+  set profileAbout(String v) => _set('profile_about', v);
+
   // ── Confidentialité ───────────────────────────────────────────────────────
 
   /// Afficher les sources dans les réponses d'Amiin
@@ -266,13 +336,25 @@ class SettingsService extends ChangeNotifier {
 
   Map<String, dynamic> get profileContextPayload {
     final year = profileBirthYear;
+    final children = profileChildren;
     return {
       'display_name': _cap(displayName, 60),
+      'nickname': _cap(profileNickname, 40),
       if (year != null && year >= 1900 && year <= 2100) 'birth_year': year,
       'profession': _cap(profileProfession, 80),
       'employment': _cap(profileEmployment, 20),
+      'sector': _cap(profileSector, 20),
       'native_language': _cap(profileNativeLanguage, 40),
+      'languages': [for (final l in profileLanguages.take(6)) _cap(l, 30)],
       'phone': _cap(profilePhone, 30),
+      'city': _cap(profileCity, 60),
+      'district': _cap(profileDistrict, 60),
+      'family_status': _cap(profileFamily, 20),
+      if (children != null && children >= 0 && children <= 30)
+        'children_count': children,
+      'reading_level': _cap(profileReadingLevel, 20),
+      'address_style': _cap(profileAddressStyle, 10),
+      'about': _cap(profileAbout, 400),
       'favorite_topics': [for (final t in favoriteTopics.take(10)) _cap(t, 40)],
     };
   }

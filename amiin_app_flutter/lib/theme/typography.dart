@@ -1,27 +1,39 @@
 // ─── Amiin Design Tokens ── Typography ──────────────────────────────────────
-// Inter (géométrique) pour UI/titres — DM Sans (humaniste) pour le corps
+// Par défaut : Inter (géométrique) pour UI/titres — DM Sans (humaniste) pour
+// le corps. Le réglage « Police principale » (Réglages › Texte &
+// accessibilité) remplace les deux : voir fonts.dart.
 // Space Mono pour les citations de sources et références légales
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'fonts.dart';
 import 'themes.dart';
+import '../services/settings_service.dart';
 
 class FontFamily {
+  // Famille résolue depuis le réglage « Police principale » : les getters sont
+  // relus à chaque build, et `MyApp` reconstruit tout l'arbre dès que
+  // SettingsService notifie — le changement de police s'applique donc
+  // immédiatement, sur tous les écrans.
+  static AmiinFont get _f => AmiinFonts.byId(settingsService.font);
+
   // Géométrique sobre — titres, labels, navigation
-  static final String geo        = GoogleFonts.inter().fontFamily!;
-  static final String geoMedium  = GoogleFonts.inter(fontWeight: FontWeight.w500).fontFamily!;
-  static final String geoBold    = GoogleFonts.inter(fontWeight: FontWeight.w700).fontFamily!;
-  static final String geoLight   = GoogleFonts.inter(fontWeight: FontWeight.w300).fontFamily!;
+  static String get geo        => _f.ui(FontWeight.w400);
+  static String get geoMedium  => _f.ui(FontWeight.w500);
+  static String get geoBold    => _f.ui(FontWeight.w700);
+  static String get geoLight   => _f.ui(FontWeight.w300);
 
   // Humaniste — corps de texte, réponses longues
-  static final String sans       = GoogleFonts.dmSans().fontFamily!;
-  static final String sansMedium = GoogleFonts.dmSans(fontWeight: FontWeight.w500).fontFamily!;
-  static final String sansBold   = GoogleFonts.dmSans(fontWeight: FontWeight.w600).fontFamily!;
-  static final String sansLight  = GoogleFonts.dmSans(fontWeight: FontWeight.w300).fontFamily!;
+  static String get sans       => _f.body(FontWeight.w400);
+  static String get sansMedium => _f.body(FontWeight.w500);
+  static String get sansBold   => _f.body(FontWeight.w600);
+  static String get sansLight  => _f.body(FontWeight.w300);
 
-  // Mono — sources vérifiables, citations légales, références
-  static final String mono       = GoogleFonts.spaceMono().fontFamily!;
-  static final String monoBold   = GoogleFonts.spaceMono(fontWeight: FontWeight.w700).fontFamily!;
+  // Mono — sources vérifiables, citations légales, références.
+  // Volontairement indépendante du réglage : une largeur fixe est ce qui rend
+  // un numéro d'article lisible.
+  static String get mono       => GoogleFonts.spaceMono().fontFamily!;
+  static String get monoBold   => GoogleFonts.spaceMono(fontWeight: FontWeight.w700).fontFamily!;
 
   // Alias rétrocompat (seront supprimés progressivement)
   @Deprecated('Use geo') static String get serif        => geo;

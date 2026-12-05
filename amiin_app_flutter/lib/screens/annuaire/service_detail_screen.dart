@@ -12,8 +12,9 @@ import '../../theme/spacing.dart';
 import '../../theme/typography.dart';
 import '../../widgets/header.dart';
 import '../../widgets/card.dart';
-import '../../widgets/button.dart';
 import '../../services/annuaire_service.dart';
+import '../../services/maps_launcher.dart';
+import '../../widgets/maps_sheet.dart';
 
 class ServiceDetailScreen extends StatefulWidget {
   final String serviceId;
@@ -143,27 +144,40 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
                     ),
                     const SizedBox(height: Spacing.md),
                     AmiinCard(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Adresse', style: TextStyles.cardTitle(context).copyWith(fontSize: 10, color: context.ac.muted, letterSpacing: 1.2, fontFamily: FontFamily.geoBold)),
-                          const SizedBox(height: 8),
-                          Text('${s.address.street}\n${s.address.district}, ${s.address.city}', style: TextStyles.body(context).copyWith(color: context.ac.midTone)),
-                          if (s.address.coordinates != null)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 8),
-                              child: AmiinButton(
-                                label: 'Ouvrir dans Maps',
-                                variant: ButtonVariant.ghost,
-                                size: ButtonSize.sm,
-                                onPressed: () {
-                                  final lat = s.address.coordinates!['lat']!;
-                                  final lng = s.address.coordinates!['lng']!;
-                                  _launchUrl('https://maps.google.com/?q=$lat,$lng');
-                                },
+                      padding: EdgeInsets.zero,
+                      child: InkWell(
+                        onTap: () => AmiinMapsSheet.show(context, _place(s)),
+                        borderRadius: BorderRadius.circular(RadiusAmiin.lg),
+                        child: Padding(
+                          padding: const EdgeInsets.all(Spacing.lg),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Adresse', style: TextStyles.cardTitle(context).copyWith(fontSize: 10, color: context.ac.muted, letterSpacing: 1.2, fontFamily: FontFamily.geoBold)),
+                              const SizedBox(height: 8),
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      _place(s).addressLine.isEmpty
+                                          ? 'Adresse non renseignée'
+                                          : _place(s).addressLine,
+                                      style: TextStyles.body(context).copyWith(color: context.ac.midTone),
+                                    ),
+                                  ),
+                                  const SizedBox(width: Spacing.sm),
+                                  Icon(Icons.directions_outlined, size: 20, color: context.ac.infoAccent),
+                                ],
                               ),
-                            ),
-                        ],
+                              const SizedBox(height: 6),
+                              Text(
+                                "Appuyez pour l’itinéraire ou la fiche Google Maps",
+                                style: TextStyles.caption(context).copyWith(color: context.ac.infoAccent),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                     if (s.hours != null && s.hours!.isNotEmpty) ...[
@@ -201,6 +215,18 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
       ),
     );
   }
+
+  /// Lieu passé à Google Maps. Le nom du service est ce qui ouvre la fiche
+  /// Google (avis, horaires) ; les coordonnées, quand l'annuaire les a,
+  /// garantissent le bon point d'arrivée pour l'itinéraire.
+  MapsPlace _place(AmiinService s) => MapsPlace(
+        name: s.name,
+        street: s.address.street,
+        district: s.address.district,
+        city: s.address.city,
+        lat: s.address.coordinates?['lat'],
+        lng: s.address.coordinates?['lng'],
+      );
 
   Widget _contactRow(String icon, String text, VoidCallback onTap) {
     return GestureDetector(

@@ -30,6 +30,12 @@ enum DemarcheCategory {
   loisirsCultures,
   energieEau,
   securite,
+  // Ajoutées le 05/12/2026 avec le catalogue officiel egouv (PROC-1 à 433) :
+  // 108 démarches tombaient sinon dans des catégories qui ne les décrivent pas.
+  travailEmploi,
+  numeriqueCommunication,
+  agricultureEnvironnement,
+  sportJeunesse,
 }
 
 extension DemarcheCategoryLabel on DemarcheCategory {
@@ -46,6 +52,31 @@ extension DemarcheCategoryLabel on DemarcheCategory {
       case DemarcheCategory.loisirsCultures:    return 'Loisirs & Cultures';
       case DemarcheCategory.energieEau:         return 'Énergie & Eau';
       case DemarcheCategory.securite:           return 'Sécurité';
+      case DemarcheCategory.travailEmploi:      return 'Travail & Emploi';
+      case DemarcheCategory.numeriqueCommunication: return 'Numérique & Communication';
+      case DemarcheCategory.agricultureEnvironnement: return 'Agriculture & Environnement';
+      case DemarcheCategory.sportJeunesse:      return 'Sport & Jeunesse';
+    }
+  }
+
+  /// Libellé court, pour les puces de filtre de la page Démarches.
+  String get shortLabel {
+    switch (this) {
+      case DemarcheCategory.identiteFamille:          return 'Identité';
+      case DemarcheCategory.santeSocial:              return 'Santé';
+      case DemarcheCategory.education:                return 'Éducation';
+      case DemarcheCategory.habitatLogement:          return 'Habitat';
+      case DemarcheCategory.transport:                return 'Transport';
+      case DemarcheCategory.justice:                  return 'Justice';
+      case DemarcheCategory.economieFinance:          return 'Économie';
+      case DemarcheCategory.etrangers:                return 'Étrangers';
+      case DemarcheCategory.loisirsCultures:          return 'Culture';
+      case DemarcheCategory.energieEau:               return 'Énergie & Eau';
+      case DemarcheCategory.securite:                 return 'Sécurité';
+      case DemarcheCategory.travailEmploi:            return 'Travail';
+      case DemarcheCategory.numeriqueCommunication:   return 'Numérique';
+      case DemarcheCategory.agricultureEnvironnement: return 'Agriculture';
+      case DemarcheCategory.sportJeunesse:            return 'Sport';
     }
   }
 
@@ -62,6 +93,10 @@ extension DemarcheCategoryLabel on DemarcheCategory {
       case DemarcheCategory.loisirsCultures:    return '🎭';
       case DemarcheCategory.energieEau:         return '💡';
       case DemarcheCategory.securite:           return '🔐';
+      case DemarcheCategory.travailEmploi:      return '🧰';
+      case DemarcheCategory.numeriqueCommunication: return '📡';
+      case DemarcheCategory.agricultureEnvironnement: return '🌱';
+      case DemarcheCategory.sportJeunesse:      return '⚽';
     }
   }
 }
@@ -417,7 +452,11 @@ class UserDemarcheAdapter extends TypeAdapter<UserDemarche> {
 class DemarchesService {
   static const String _catalogBoxName   = 'demarches_catalog';
   static const String _settingsBoxName  = 'demarches_settings';
-  static const String _catalogVersion   = '2025-v3';
+  // Incrémenter à chaque changement de l'asset : le catalogue en cache est
+  // alors effacé et rechargé au prochain démarrage.
+  // 2026-v4 : + 432 démarches du catalogue officiel egouv (PROC-1 à 433).
+  // 2026-v5 : correction du rangement de « Transport » (capté par « sport »).
+  static const String _catalogVersion   = '2026-v5';
 
   late Box<Demarche>     _catalogBox;
   late Box<UserDemarche> _userBox;
@@ -495,18 +534,30 @@ class DemarchesService {
       }
     }
 
-    // Étapes
+    // Étapes — une chaîne (fiches rédigées de l'ancien portail) ou un objet
+    // {titre, description, lieu, conseil} (catalogue officiel PROC).
     final steps = <DemarcheStep>[];
     final rawSteps = raw['etapes'];
     if (rawSteps is List) {
-      for (int i = 0; i < rawSteps.length; i++) {
-        final desc = rawSteps[i] as String? ?? '';
-        if (desc.isEmpty) continue;
-        steps.add(DemarcheStep(
-          order: i + 1,
-          title: _extractStepTitle(desc),
-          description: desc,
-        ));
+      for (final rawStep in rawSteps) {
+        if (rawStep is Map) {
+          final desc = (rawStep['description'] as String?)?.trim() ?? '';
+          final titre = (rawStep['titre'] as String?)?.trim() ?? '';
+          if (desc.isEmpty && titre.isEmpty) continue;
+          steps.add(DemarcheStep(
+            order: steps.length + 1,
+            title: titre.isEmpty ? _extractStepTitle(desc) : titre,
+            description: desc.isEmpty ? titre : desc,
+            lieu: _nullIfEmpty(rawStep['lieu'] as String?),
+            conseil: _nullIfEmpty(rawStep['conseil'] as String?),
+          ));
+        } else if (rawStep is String && rawStep.trim().isNotEmpty) {
+          steps.add(DemarcheStep(
+            order: steps.length + 1,
+            title: _extractStepTitle(rawStep),
+            description: rawStep,
+          ));
+        }
       }
     }
 
@@ -957,13 +1008,30 @@ final demarchesService = DemarchesService();
 
 // ── Helpers internes ──────────────────────────────────────────────────────────
 
+/// Vrai si [mot] apparaît dans [texte] comme un mot entier.
+bool _mot(String texte, String mot) =>
+    RegExp('(?<![a-z])$mot(?![a-z])').hasMatch(texte);
+
 DemarcheCategory _mapCategoryFromLabel(String label) {
   final l = label.toLowerCase().trim();
+  // Les catégories ajoutées avec le catalogue PROC sont testées d'abord : leurs
+  // libellés contiennent des mots que les tests plus bas captureraient
+  // (« Travail & Emploi » ne doit pas finir dans Économie).
+  if (l.contains('travail') || l.contains('emploi'))  return DemarcheCategory.travailEmploi;
+  if (l.contains('numérique') || l.contains('numerique') || l.contains('communication')) {
+    return DemarcheCategory.numeriqueCommunication;
+  }
+  if (l.contains('agricult') || l.contains('environnement')) {
+    return DemarcheCategory.agricultureEnvironnement;
+  }
+  // « sport » en sous-chaîne capture aussi « tranSPORT » : limites de mot
+  // obligatoires, et Transport testé avant pour lever toute ambiguïté.
+  if (l.contains('transport'))                        return DemarcheCategory.transport;
+  if (_mot(l, 'sport') || l.contains('jeunesse'))     return DemarcheCategory.sportJeunesse;
   if (l.contains('identit') || l.contains('famille')) return DemarcheCategory.identiteFamille;
   if (l.contains('sant') || l.contains('social'))    return DemarcheCategory.santeSocial;
   if (l.contains('duca'))                             return DemarcheCategory.education;
   if (l.contains('habitat') || l.contains('logement')) return DemarcheCategory.habitatLogement;
-  if (l.contains('transport'))                        return DemarcheCategory.transport;
   if (l.contains('justice'))                          return DemarcheCategory.justice;
   if (l.contains('conomie') || l.contains('finance')) return DemarcheCategory.economieFinance;
   if (l.contains('tranger'))                          return DemarcheCategory.etrangers;
