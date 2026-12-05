@@ -1,8 +1,8 @@
 // ─── SettingsTextScreen ── Taille, police et animations ──────────────────────
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import '../../theme/fonts.dart';
 import '../../theme/spacing.dart';
 import '../../theme/typography.dart';
 import '../../theme/themes.dart';
@@ -80,29 +80,22 @@ class SettingsTextScreen extends StatelessWidget {
 
                     // ── Police principale ─────────────────────────────────
                     const SettingsSection('Police principale'),
-                    SettingCard(children: [
-                      _FontOption(
-                        label: 'DM Sans',
-                        subtitle: 'Police par défaut d\'Amiin — moderne et lisible',
-                        value: 'dmsans',
-                        current: settings.font,
-                        fontFamily: GoogleFonts.dmSans().fontFamily ?? 'DM Sans',
+                    AmiinCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "S’applique à toute l’application. Les polices "
+                            "marquées « Lecture facilitée » sont dessinées "
+                            "pour la basse vision ou les troubles de la lecture.",
+                            style: TextStyles.bodyMuted(context).copyWith(fontSize: 13, height: 1.4),
+                          ),
+                          const SizedBox(height: Spacing.xs),
+                          for (final f in AmiinFonts.all)
+                            _FontOption(font: f, current: settings.font),
+                        ],
                       ),
-                      _FontOption(
-                        label: 'Open Sans',
-                        subtitle: 'Espacement généreux — idéale pour l\'accessibilité',
-                        value: 'opensans',
-                        current: settings.font,
-                        fontFamily: GoogleFonts.openSans().fontFamily ?? 'Open Sans',
-                      ),
-                      _FontOption(
-                        label: 'Noto Sans',
-                        subtitle: 'Multilingue — supporte l\'arabe et l\'afar',
-                        value: 'noto',
-                        current: settings.font,
-                        fontFamily: GoogleFonts.notoSans().fontFamily ?? 'Noto Sans',
-                      ),
-                    ]),
+                    ),
 
                     // ── Animations ────────────────────────────────────────
                     const SettingsSection('Animations'),
@@ -145,29 +138,20 @@ class SettingsTextScreen extends StatelessWidget {
 // ── Option police ─────────────────────────────────────────────────────────────
 
 class _FontOption extends StatelessWidget {
-  final String label;
-  final String subtitle;
-  final String value;
+  final AmiinFont font;
   final String current;
-  final String fontFamily;
-  const _FontOption({
-    required this.label,
-    required this.subtitle,
-    required this.value,
-    required this.current,
-    required this.fontFamily,
-  });
+  const _FontOption({required this.font, required this.current});
 
   @override
   Widget build(BuildContext context) {
-    final selected = value == current;
+    final selected = font.id == current;
     final primary = Theme.of(context).colorScheme.primary;
     final ac = context.ac;
 
     return InkWell(
-      onTap: () => settingsService.font = value,
+      onTap: () => settingsService.font = font.id,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Spacing.lg, vertical: 14),
+        padding: const EdgeInsets.symmetric(vertical: 12),
         child: Row(
           children: [
             Expanded(
@@ -175,19 +159,38 @@ class _FontOption extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(label, style: TextStyle(
-                    fontFamily: fontFamily,
-                    fontSize: 16,
-                    color: ac.ink,
-                    fontWeight: FontWeight.w600,
-                  )),
+                  Row(
+                    children: [
+                      // Aperçu : le nom de la police est écrit dans la police.
+                      Text(font.label, style: TextStyle(
+                        fontFamily: font.ui(FontWeight.w600),
+                        fontSize: 16,
+                        color: ac.ink,
+                        fontWeight: FontWeight.w600,
+                      )),
+                      if (font.inclusive) ...[
+                        const SizedBox(width: Spacing.sm),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: primary.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Text('Lecture facilitée', style: TextStyles.caption(context)
+                              .copyWith(fontSize: 10, color: primary, fontWeight: FontWeight.w600)),
+                        ),
+                      ],
+                    ],
+                  ),
                   const SizedBox(height: 2),
-                  Text(subtitle, style: TextStyles.caption(context)),
+                  Text(font.subtitle, style: TextStyles.caption(context)),
                   const SizedBox(height: 4),
-                  Text('Aa Bb Cc — 0 1 2 3', style: TextStyle(
-                    fontFamily: fontFamily,
-                    fontSize: 13,
-                    color: ac.muted,
+                  // Caractères que les polices inclusives distinguent justement :
+                  // I majuscule, l minuscule, 1, 0, O, a, g.
+                  Text('Il1 O0 — agq « Djibouti »', style: TextStyle(
+                    fontFamily: font.body(),
+                    fontSize: 14,
+                    color: ac.midTone,
                   )),
                 ],
               ),

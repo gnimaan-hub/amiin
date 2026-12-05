@@ -214,4 +214,9 @@ def run_migration():
         logging.warning(f"⚠️  {total - count} chunks manquants — relancer le script.")
 
 if __name__ == "__main__":
+    # ⚠ ChromaDB (amiin_db) est figée en avril 2026 : la relancer reconstruit une base
+    # sans tous les enrichissements faits directement dans Qdrant (incident du 25/11/2026).
+    # Pour restaurer Qdrant, utiliser plutôt : python tools/qdrant_backup.py restore <fichier>
+    if "--confirmer-reconstruction-depuis-chromadb" not in sys.argv:
+        sys.exit("Refusé : ChromaDB est obsolète. Voir ETAT_BASE_CONNAISSANCES.md (incident du 25/11/2026).")
     run_migration()

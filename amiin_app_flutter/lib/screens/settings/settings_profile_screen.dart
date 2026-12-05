@@ -1,4 +1,8 @@
 // ─── SettingsProfileScreen ── Profil utilisateur (injecté dans Amiin) ─────────
+// Ce que l'utilisateur renseigne ici part dans `client_context.profile` à
+// chaque message (voir SettingsService.profileContextPayload) et le serveur le
+// formule en texte dans le prompt (_format_client_context dans amiin_api.py).
+// Rien de ce qui est saisi ici n'est traité comme une instruction par Amiin.
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -9,6 +13,7 @@ import '../../services/settings_service.dart';
 import '../../services/auth_service.dart';
 import '../../widgets/header.dart';
 import '../../widgets/card.dart';
+import 'settings_profile_widgets.dart';
 
 class SettingsProfileScreen extends StatefulWidget {
   const SettingsProfileScreen({super.key});
@@ -19,9 +24,35 @@ class SettingsProfileScreen extends StatefulWidget {
 class _SettingsProfileScreenState extends State<SettingsProfileScreen> {
   late final TextEditingController _firstnameCtrl;
   late final TextEditingController _lastnameCtrl;
+  late final TextEditingController _nicknameCtrl;
   late final TextEditingController _professionCtrl;
   late final TextEditingController _phoneCtrl;
   late final TextEditingController _nativeLangCtrl;
+  late final TextEditingController _districtCtrl;
+  late final TextEditingController _aboutCtrl;
+
+  static const _villes = [
+    'Djibouti-ville', 'Balbala', 'Ali Sabieh', 'Dikhil',
+    'Tadjourah', 'Obock', 'Arta',
+  ];
+
+  static const _langues = [
+    'Somali', 'Afar', 'Arabe', 'Français', 'Anglais', 'Amharique', 'Oromo',
+  ];
+
+  static const _topics = [
+    'Administration & démarches',
+    'Santé',
+    'Éducation & formation',
+    'Finance & banque',
+    'Droit & juridique',
+    'Commerce & business',
+    'Transport',
+    'Immobilier',
+    'Famille & social',
+    'Technologie',
+    'Tourisme & culture',
+  ];
 
   @override
   void initState() {
@@ -42,18 +73,24 @@ class _SettingsProfileScreenState extends State<SettingsProfileScreen> {
 
     _firstnameCtrl  = TextEditingController(text: firstname);
     _lastnameCtrl   = TextEditingController(text: lastname);
+    _nicknameCtrl   = TextEditingController(text: s.profileNickname);
     _professionCtrl = TextEditingController(text: s.profileProfession);
     _phoneCtrl      = TextEditingController(text: s.profilePhone);
     _nativeLangCtrl = TextEditingController(text: s.profileNativeLanguage);
+    _districtCtrl   = TextEditingController(text: s.profileDistrict);
+    _aboutCtrl      = TextEditingController(text: s.profileAbout);
   }
 
   @override
   void dispose() {
     _firstnameCtrl.dispose();
     _lastnameCtrl.dispose();
+    _nicknameCtrl.dispose();
     _professionCtrl.dispose();
     _phoneCtrl.dispose();
     _nativeLangCtrl.dispose();
+    _districtCtrl.dispose();
+    _aboutCtrl.dispose();
     super.dispose();
   }
 
@@ -61,9 +98,12 @@ class _SettingsProfileScreenState extends State<SettingsProfileScreen> {
     settingsService
       ..profileFirstname = _firstnameCtrl.text.trim()
       ..profileLastname = _lastnameCtrl.text.trim()
+      ..profileNickname = _nicknameCtrl.text.trim()
       ..profileProfession = _professionCtrl.text.trim()
       ..profilePhone = _phoneCtrl.text.trim()
-      ..profileNativeLanguage = _nativeLangCtrl.text.trim();
+      ..profileNativeLanguage = _nativeLangCtrl.text.trim()
+      ..profileDistrict = _districtCtrl.text.trim()
+      ..profileAbout = _aboutCtrl.text.trim();
 
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Profil enregistré'), duration: Duration(seconds: 2)),
@@ -88,7 +128,6 @@ class _SettingsProfileScreenState extends State<SettingsProfileScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Info banner
                     AmiinCard(
                       variant: CardVariant.surface2,
                       child: Row(
@@ -98,8 +137,11 @@ class _SettingsProfileScreenState extends State<SettingsProfileScreen> {
                           const SizedBox(width: Spacing.sm),
                           Expanded(
                             child: Text(
-                              'Ces informations permettent à Amiin de personnaliser ses réponses à votre situation.',
-                              style: TextStyles.body(context).copyWith(fontSize: 13),
+                              'Amiin connaît ces informations à chaque conversation. '
+                              'Il s\'en sert quand votre question en dépend — jamais pour '
+                              'ramener une question générale à votre situation. '
+                              'Tout est facultatif.',
+                              style: TextStyles.body(context).copyWith(fontSize: 13, height: 1.45),
                             ),
                           ),
                         ],
@@ -107,40 +149,172 @@ class _SettingsProfileScreenState extends State<SettingsProfileScreen> {
                     ),
                     const SizedBox(height: Spacing.xl),
 
-                    _label('Identité'),
-                    _field('Prénom', _firstnameCtrl, hint: 'Mohamed'),
+                    // ── Identité ──────────────────────────────────────────
+                    const ProfileLabel('Identité'),
+                    ProfileField(controller: _firstnameCtrl, hint: 'Prénom'),
                     const SizedBox(height: Spacing.sm),
-                    _field('Nom', _lastnameCtrl, hint: 'Ahmed'),
+                    ProfileField(controller: _lastnameCtrl, hint: 'Nom'),
 
                     const SizedBox(height: Spacing.lg),
-                    _label('Année de naissance'),
+                    const ProfileLabel('Comment vous appeler',
+                        hint: 'Laissez vide pour que Amiin utilise votre prénom.'),
+                    ProfileField(controller: _nicknameCtrl, hint: 'Dr Ahmed, Papa Omar…', maxLength: 40),
+
+                    const SizedBox(height: Spacing.lg),
+                    const ProfileLabel('Année de naissance'),
                     _BirthYearPicker(
                       value: settings.profileBirthYear,
                       onChanged: (y) => settingsService.profileBirthYear = y,
                     ),
 
                     const SizedBox(height: Spacing.lg),
-                    _label('Profession'),
-                    _field('Profession ou secteur d\'activité', _professionCtrl,
-                        hint: 'Enseignant, commerçant…'),
+                    const ProfileLabel('Façon de s\'adresser à vous'),
+                    ProfileChips(
+                      options: const [('vous', 'Vouvoiement'), ('tu', 'Tutoiement')],
+                      value: settings.profileAddressStyle,
+                      onChanged: (v) =>
+                          settingsService.profileAddressStyle = v.isEmpty ? 'vous' : v,
+                    ),
+
+                    // ── Lieu ──────────────────────────────────────────────
+                    const SizedBox(height: Spacing.xxl),
+                    const ProfileLabel('Ville ou région',
+                        hint: 'Amiin propose alors le guichet et les services les plus proches.'),
+                    ProfileChips(
+                      options: [for (final v in _villes) (v, v)],
+                      value: settings.profileCity,
+                      onChanged: (v) => settingsService.profileCity = v,
+                    ),
 
                     const SizedBox(height: Spacing.lg),
-                    _label('Situation professionnelle'),
-                    _EmploymentPicker(
+                    const ProfileLabel('Quartier'),
+                    ProfileField(controller: _districtCtrl,
+                        hint: 'Héron, Gabode, Ambouli…', maxLength: 60),
+
+                    // ── Situation ─────────────────────────────────────────
+                    const SizedBox(height: Spacing.xxl),
+                    const ProfileLabel('Profession'),
+                    ProfileField(controller: _professionCtrl,
+                        hint: 'Enseignant, commerçant…', maxLength: 80),
+
+                    const SizedBox(height: Spacing.lg),
+                    const ProfileLabel('Situation professionnelle'),
+                    ProfileChips(
+                      options: const [
+                        ('employee', 'Salarié(e)'),
+                        ('freelance', 'Indépendant(e)'),
+                        ('unemployed', 'Sans emploi'),
+                        ('student', 'Étudiant(e)'),
+                      ],
                       value: settings.profileEmployment,
                       onChanged: (v) => settingsService.profileEmployment = v,
                     ),
 
                     const SizedBox(height: Spacing.lg),
-                    _label('Téléphone'),
-                    _field('Numéro de téléphone', _phoneCtrl,
-                        hint: '+253 77 XX XX XX',
-                        keyboardType: TextInputType.phone),
+                    const ProfileLabel('Secteur d\'activité'),
+                    ProfileChips(
+                      options: const [
+                        ('public', 'Public'),
+                        ('prive', 'Privé'),
+                        ('informel', 'Informel'),
+                        ('ong', 'ONG / association'),
+                        ('international', 'Organisation internationale'),
+                        ('etudiant', 'En études'),
+                        ('retraite', 'Retraité(e)'),
+                      ],
+                      value: settings.profileSector,
+                      onChanged: (v) => settingsService.profileSector = v,
+                    ),
 
                     const SizedBox(height: Spacing.lg),
-                    _label('Langue maternelle'),
-                    _field('Langue maternelle', _nativeLangCtrl,
-                        hint: 'Somali, Afar, Arabe…'),
+                    const ProfileLabel('Situation familiale'),
+                    ProfileChips(
+                      options: const [
+                        ('single', 'Célibataire'),
+                        ('couple', 'En couple'),
+                        ('married', 'Marié(e)'),
+                        ('divorced', 'Divorcé(e)'),
+                        ('widowed', 'Veuf / veuve'),
+                      ],
+                      value: settings.profileFamily,
+                      onChanged: (v) => settingsService.profileFamily = v,
+                    ),
+
+                    const SizedBox(height: Spacing.lg),
+                    const ProfileLabel('Enfants à charge',
+                        hint: 'Utile pour les allocations, la scolarité et les aides sociales.'),
+                    ProfileCounter(
+                      value: settings.profileChildren,
+                      onChanged: (v) => settingsService.profileChildren = v,
+                    ),
+
+                    // ── Langues & lecture ─────────────────────────────────
+                    const SizedBox(height: Spacing.xxl),
+                    const ProfileLabel('Langue maternelle'),
+                    ProfileField(controller: _nativeLangCtrl,
+                        hint: 'Somali, Afar, Arabe…', maxLength: 40),
+
+                    const SizedBox(height: Spacing.lg),
+                    const ProfileLabel('Langues que vous parlez',
+                        hint: 'Amiin peut alors citer un terme officiel dans une langue que vous lisez. '
+                            'La langue de ses réponses reste celle de Réglages › Langue.'),
+                    ProfileMultiChips(
+                      options: _langues,
+                      selected: settings.profileLanguages,
+                      onChanged: (v) => settingsService.profileLanguages = v,
+                      max: 6,
+                    ),
+
+                    const SizedBox(height: Spacing.lg),
+                    const ProfileLabel('Confort de lecture'),
+                    ProfileChips(
+                      options: const [
+                        ('standard', 'Standard'),
+                        ('easy', 'Phrases simples'),
+                      ],
+                      value: settings.profileReadingLevel,
+                      onChanged: (v) =>
+                          settingsService.profileReadingLevel = v.isEmpty ? 'standard' : v,
+                    ),
+                    if (settings.profileReadingLevel == 'easy')
+                      Padding(
+                        padding: const EdgeInsets.only(top: Spacing.sm),
+                        child: Text(
+                          'Amiin écrira des phrases courtes et des mots courants, '
+                          'sans réduire le contenu ni omettre les références légales.',
+                          style: TextStyles.caption(context).copyWith(height: 1.35),
+                        ),
+                      ),
+
+                    // ── Centres d'intérêt ─────────────────────────────────
+                    const SizedBox(height: Spacing.xxl),
+                    const ProfileLabel('Centres d\'intérêt',
+                        hint: 'Amiin priorise ces thématiques quand une question peut se lire de plusieurs façons.'),
+                    ProfileMultiChips(
+                      options: _topics,
+                      selected: settings.favoriteTopics,
+                      onChanged: (v) => settingsService.favoriteTopics = v,
+                    ),
+
+                    // ── Contact ───────────────────────────────────────────
+                    const SizedBox(height: Spacing.xxl),
+                    const ProfileLabel('Téléphone',
+                        hint: 'Amiin ne le cite que si vous le demandez ou qu\'une démarche l\'exige.'),
+                    ProfileField(controller: _phoneCtrl,
+                        hint: '+253 77 XX XX XX',
+                        keyboardType: TextInputType.phone,
+                        maxLength: 30),
+
+                    // ── Texte libre ───────────────────────────────────────
+                    const SizedBox(height: Spacing.xxl),
+                    const ProfileLabel('Ce qu\'Amiin doit savoir de moi',
+                        hint: 'Tout ce qui ne rentre pas dans les champs ci-dessus : une contrainte, '
+                            'un projet en cours, une situation à retenir.'),
+                    ProfileField(controller: _aboutCtrl,
+                        hint: 'Ex. : je prépare l\'ouverture d\'une épicerie à Balbala et '
+                            'je me déplace en transport en commun.',
+                        maxLines: 4,
+                        maxLength: 400),
 
                     const SizedBox(height: Spacing.xl),
                   ],
@@ -162,39 +336,6 @@ class _SettingsProfileScreenState extends State<SettingsProfileScreen> {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _label(String text) => Padding(
-    padding: const EdgeInsets.only(bottom: Spacing.xs),
-    child: Text(text, style: TextStyles.cardTitle(context).copyWith(fontSize: 10, color: context.ac.muted, letterSpacing: 1.2, fontFamily: FontFamily.geoBold)),
-  );
-
-  Widget _field(String label, TextEditingController ctrl,
-      {String? hint, TextInputType? keyboardType}) {
-    return TextField(
-      controller: ctrl,
-      keyboardType: keyboardType,
-      decoration: InputDecoration(
-        hintText: hint,
-        filled: true,
-        fillColor: context.ac.surface,
-        hintStyle: TextStyles.bodyMuted(context),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(RadiusAmiin.lg),
-          borderSide: BorderSide(color: context.ac.border),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(RadiusAmiin.lg),
-          borderSide: BorderSide(color: context.ac.border),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(RadiusAmiin.lg),
-          borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
-        ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.lg, vertical: 13),
-      ),
-      style: TextStyles.body(context).copyWith(fontSize: 15),
     );
   }
 }
@@ -274,46 +415,3 @@ class _BirthYearPicker extends StatelessWidget {
     );
   }
 }
-
-// ── Sélecteur situation professionnelle ───────────────────────────────────────
-
-class _EmploymentPicker extends StatelessWidget {
-  final String value;
-  final ValueChanged<String> onChanged;
-  const _EmploymentPicker({required this.value, required this.onChanged});
-
-  static const _options = [
-    ('employee', 'Salarié(e)'),
-    ('freelance', 'Indépendant(e)'),
-    ('unemployed', 'Sans emploi'),
-    ('student', 'Étudiant(e)'),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final primary = Theme.of(context).colorScheme.primary;
-    return Wrap(
-      spacing: Spacing.sm,
-      runSpacing: Spacing.sm,
-      children: _options.map((opt) {
-        final selected = opt.$1 == value;
-        return GestureDetector(
-          onTap: () => onChanged(opt.$1),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: Spacing.lg, vertical: 9),
-            decoration: BoxDecoration(
-              color: selected ? primary.withValues(alpha: 0.1) : context.ac.surface,
-              borderRadius: BorderRadius.circular(RadiusAmiin.full),
-              border: Border.all(
-                color: selected ? primary : context.ac.border,
-                width: selected ? 1.5 : 1,
-              ),
-            ),
-            child: Text(opt.$2, style: TextStyles.cardTitle(context).copyWith(fontSize: 13, color: selected ? primary : context.ac.midTone)),
-          ),
-        );
-      }).toList(),
-    );
-  }
-}
-

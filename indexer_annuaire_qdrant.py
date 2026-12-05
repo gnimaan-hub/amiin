@@ -3,16 +3,20 @@
 indexer_annuaire_qdrant.py — Amiin Project
 
 Indexe l'annuaire Djibouti dans Qdrant Cloud (1 vecteur par entrée).
-Supporte deux formats en entrée :
-  - JSON enrichi : annuaire_djibouti_complet_v2.json (format actuel)
-  - CSV plat    : annuaire_amiin_v2.csv (nouveau format, 899 entrées)
+Source de vérité : annuaire_enrichi.json v2.0 (899 entrées, identique à
+amiin_app_flutter/assets/data/annuaire_enrichi.json). Formats acceptés :
+  - JSON v2.0   : annuaire_enrichi.json (clé "entries")      ← défaut
+  - JSON ancien : annuaire_djibouti_complet_v2.json (clé "entrees", 450 entrées, OBSOLÈTE)
+  - CSV plat    : annuaire_amiin_v2.csv (899 entrées)
 
-Produit également :
-  - annuaire_enrichi.json  → bundlé dans les assets Flutter (navigation offline)
+Les fiches suivent le schéma kb_schema.py (type=annuaire).
+
+⚠ Le fichier annuaire_enrichi.json n'est réécrit QUE avec --export-flutter.
+  (Le 25/11/2026, un lancement par défaut l'avait écrasé avec l'ancien annuaire à 450 entrées.)
 
 Usage :
-  python indexer_annuaire_qdrant.py                          # JSON par défaut
-  python indexer_annuaire_qdrant.py --csv annuaire_amiin_v2.csv
+  python indexer_annuaire_qdrant.py                          # annuaire_enrichi.json v2.0
+  python indexer_annuaire_qdrant.py --csv annuaire_amiin_v2.csv --export-flutter
   python indexer_annuaire_qdrant.py --dry-run                # aperçu sans indexer
 """
 
@@ -26,6 +30,8 @@ import re
 import requests
 from uuid import uuid5, UUID
 from dotenv import load_dotenv
+
+import kb_schema
 
 load_dotenv()
 
@@ -48,7 +54,7 @@ def _qdrant(method: str, path: str, **kwargs):
     resp.raise_for_status()
     return resp.json()
 
-JSON_PATH = "annuaire_djibouti_complet_v2.json"
+JSON_PATH = "annuaire_enrichi.json"
 OUT_JSON  = "annuaire_enrichi.json"
 
 # Espace UUID stable pour générer des IDs déterministes
@@ -97,9 +103,13 @@ def _build_doc(entry: dict) -> str:
     scat = entry.get("sous_categorie", "")
     parts.append(f"{nom} — {scat} ({cat})")
 
-    quartier = entry.get("quartier", "") or entry.get("ville_region", "")
+    quartier = entry.get("quartier", "")
+    ville    = entry.get("ville_region", "") or "Djibouti"
     adresse  = entry.get("adresse", "")
-    loc_parts = [p for p in [adresse, quartier] if p and str(p) not in ("nan", "NaN")]
+    loc_parts = []
+    for p in [adresse, quartier, ville]:
+        if p and str(p) not in ("nan", "NaN") and p not in loc_parts:
+            loc_parts.append(p)
     if loc_parts:
         parts.append("Adresse : " + ", ".join(loc_parts))
 
@@ -142,10 +152,11 @@ def _clean(val) -> str:
 # ── Lecture des sources de données ───────────────────────────────────────────
 
 def load_from_json(path: str) -> list:
-    """Charge les entrées depuis le JSON enrichi."""
+    """Charge les entrées depuis le JSON v2.0 (clé "entries") ou l'ancien JSON (clé "entrees")."""
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
-    entries = data.get("entrees", [])
+    is_v2 = "entries" in data
+    entries = data["entries"] if is_v2 else data.get("entrees", [])
     result = []
     for e in entries:
         lat = e.get("latitude")
@@ -153,13 +164,15 @@ def load_from_json(path: str) -> list:
         quartier = _clean(e.get("quartier"))
         if lat and lon:
             quartier = quartier or _detect_quartier(float(lat), float(lon))
+        raw_id = e.get("id", len(result) + 1)
+        entry_id = raw_id if isinstance(raw_id, str) and raw_id.startswith("ann_") else f"ann_{int(raw_id):04d}"
         result.append({
-            "id":             f"ann_{e.get('id', len(result)+1):04d}",
+            "id":             entry_id,
             "nom":            _clean(e.get("nom")),
             "categorie":      _clean(e.get("categorie")),
             "sous_categorie": _clean(e.get("sous_categorie")),
             "quartier":       quartier,
-            "ville_region":   quartier,
+            "ville_region":   _clean(e.get("ville_region")) or quartier,
             "adresse":        _clean(e.get("adresse")),
             "telephone":      _clean(e.get("telephone")),
             "email":          _clean(e.get("email")),
@@ -169,8 +182,8 @@ def load_from_json(path: str) -> list:
             "latitude":       float(lat) if lat else None,
             "longitude":      float(lon) if lon else None,
             "enrichissement": e.get("enrichissement") or {},
-            "source":         "Annuaire Amiin",
-            "statut":         "vérifié",
+            "source":         _clean(e.get("source")) or "Annuaire Amiin",
+            "statut":         _clean(e.get("statut")) or ("non vérifié" if is_v2 else "vérifié"),
         })
     return result
 
@@ -292,28 +305,17 @@ def index_entries(entries: list, dry_run: bool = False) -> dict:
         points = []
         for entry, doc, emb in zip(batch, docs, embeddings):
             point_id = str(uuid5(_NS, entry["id"]))
-            payload = {
-                "type":           "annuaire",
-                "document":       doc,
-                "title":          entry["nom"],
-                "nom":            entry["nom"],
-                "categorie":      entry["categorie"],
-                "sous_categorie": entry["sous_categorie"],
-                "quartier":       entry["quartier"],
-                "ville_region":   entry["ville_region"],
-                "adresse":        entry["adresse"],
-                "telephone":      entry["telephone"],
-                "email":          entry["email"],
-                "site_web":       entry["site_web"],
-                "horaires":       entry["horaires"],
-                "source":         entry["source"],
-                "statut":         entry["statut"],
-                "original_id":    entry["id"],
-                "category":       "vie_pratique",
-            }
-            if entry["latitude"] is not None:
-                payload["latitude"]  = entry["latitude"]
-                payload["longitude"] = entry["longitude"]
+            # Le champ `source` des fiches annuaire = l'annuaire lui-même ; l'origine de la donnée
+            # (google_places, registre…) est conservée dans `theme`.
+            payload = kb_schema.normalize_payload({
+                **{k: entry.get(k) for k in kb_schema.ANNUAIRE_FIELDS},
+                "document":    doc,
+                "title":       entry["nom"],
+                "source":      "Annuaire Amiin",
+                "theme":       entry["source"],
+                "original_id": entry["id"],
+                "category":    "vie_pratique",
+            }, type_="annuaire")
             points.append({"id": point_id, "vector": emb, "payload": payload})
 
         _qdrant("PUT", f"/collections/{QDRANT_COLLECTION}/points",
@@ -376,6 +378,8 @@ def main():
     parser.add_argument("--json",     default=JSON_PATH, help="Chemin vers le JSON")
     parser.add_argument("--dry-run",  action="store_true")
     parser.add_argument("--no-delete", action="store_true", help="Ne pas supprimer les anciens vecteurs")
+    parser.add_argument("--export-flutter", action="store_true",
+                        help=f"Réécrire {OUT_JSON} (à recopier ensuite dans amiin_app_flutter/assets/data/)")
     args = parser.parse_args()
 
     print("=" * 65)
@@ -401,13 +405,17 @@ def main():
         for c, n in sorted(cats.items(), key=lambda x: -x[1]):
             print(f"  {c:<35} {n:>4}")
         print(f"\nTotal: {len(entries)} entrées")
-        export_flutter_json(entries, OUT_JSON)
-        print("\n[DRY RUN] Aucun vecteur indexé.")
+        for e in entries[:3]:
+            print("\n" + _build_doc(e))
+        print("\n[DRY RUN] Aucun vecteur indexé, aucun fichier écrit.")
         return
 
-    # 2. Export Flutter
-    print(f"\n[2/4] Export Flutter JSON...")
-    export_flutter_json(entries, OUT_JSON)
+    # 2. Export Flutter (uniquement sur demande explicite)
+    if args.export_flutter:
+        print(f"\n[2/4] Export Flutter JSON...")
+        export_flutter_json(entries, OUT_JSON)
+    else:
+        print(f"\n[2/4] Export Flutter ignoré ({OUT_JSON} inchangé)")
 
     # 3. Vérification connexion Qdrant
     print(f"\n[3/4] Connexion Qdrant ({QDRANT_URL})...")

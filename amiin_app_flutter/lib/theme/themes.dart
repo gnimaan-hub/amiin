@@ -5,7 +5,7 @@
 // context.ac donne accès à tous les tokens depuis n'importe quel widget.
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'fonts.dart';
 
 // ── Extension custom : tokens exposés aux widgets ─────────────────────────────
 
@@ -325,12 +325,12 @@ class AmiinThemes {
       bodyLarge:   TextStyle(fontSize: 15, color: c.ink,   fontFamily: ff, height: 1.6),
       bodyMedium:  TextStyle(fontSize: 14, color: c.ink,   fontFamily: ff, height: 1.6),
       bodySmall:   TextStyle(fontSize: 12, color: c.muted, fontFamily: ff),
-      titleLarge:  TextStyle(fontSize: 20, color: c.ink,   fontFamily: _geoFamily(), fontWeight: FontWeight.w600, letterSpacing: -0.3),
-      titleMedium: TextStyle(fontSize: 16, color: c.ink,   fontFamily: _geoFamily(), fontWeight: FontWeight.w600, letterSpacing: -0.2),
-      titleSmall:  TextStyle(fontSize: 14, color: c.ink,   fontFamily: _geoFamily(), fontWeight: FontWeight.w500),
-      labelLarge:  TextStyle(fontSize: 14, color: c.ink,   fontFamily: _geoFamily(), fontWeight: FontWeight.w500),
-      labelMedium: TextStyle(fontSize: 12, color: c.muted, fontFamily: _geoFamily()),
-      labelSmall:  TextStyle(fontSize: 10, color: c.muted, fontFamily: _geoFamily(), letterSpacing: 0.8),
+      titleLarge:  TextStyle(fontSize: 20, color: c.ink,   fontFamily: _geoFamily(font), fontWeight: FontWeight.w600, letterSpacing: -0.3),
+      titleMedium: TextStyle(fontSize: 16, color: c.ink,   fontFamily: _geoFamily(font), fontWeight: FontWeight.w600, letterSpacing: -0.2),
+      titleSmall:  TextStyle(fontSize: 14, color: c.ink,   fontFamily: _geoFamily(font), fontWeight: FontWeight.w500),
+      labelLarge:  TextStyle(fontSize: 14, color: c.ink,   fontFamily: _geoFamily(font), fontWeight: FontWeight.w500),
+      labelMedium: TextStyle(fontSize: 12, color: c.muted, fontFamily: _geoFamily(font)),
+      labelSmall:  TextStyle(fontSize: 10, color: c.muted, fontFamily: _geoFamily(font), letterSpacing: 0.8),
     );
 
     return ThemeData(
@@ -350,7 +350,7 @@ class AmiinThemes {
         titleTextStyle: TextStyle(
           fontSize: 17,
           color: c.ink,
-          fontFamily: _geoFamily(),
+          fontFamily: _geoFamily(font),
           fontWeight: FontWeight.w600,
           letterSpacing: -0.2,
         ),
@@ -362,8 +362,8 @@ class AmiinThemes {
         unselectedItemColor: c.muted,
         elevation: 0,
         type: BottomNavigationBarType.fixed,
-        selectedLabelStyle: TextStyle(fontSize: 10, fontFamily: _geoFamily(), fontWeight: FontWeight.w500),
-        unselectedLabelStyle: TextStyle(fontSize: 10, fontFamily: _geoFamily()),
+        selectedLabelStyle: TextStyle(fontSize: 10, fontFamily: _geoFamily(font), fontWeight: FontWeight.w500),
+        unselectedLabelStyle: TextStyle(fontSize: 10, fontFamily: _geoFamily(font)),
       ),
 
       cardTheme: CardThemeData(
@@ -409,7 +409,7 @@ class AmiinThemes {
         style: FilledButton.styleFrom(
           backgroundColor: c.primary,
           foregroundColor: Colors.white,
-          textStyle: TextStyle(fontFamily: _geoFamily(), fontSize: 15, fontWeight: FontWeight.w600),
+          textStyle: TextStyle(fontFamily: _geoFamily(font), fontSize: 15, fontWeight: FontWeight.w600),
           shape: const StadiumBorder(),
           minimumSize: const Size(double.infinity, 50),
         ),
@@ -419,7 +419,7 @@ class AmiinThemes {
           backgroundColor: c.primary,
           foregroundColor: Colors.white,
           elevation: 0,
-          textStyle: TextStyle(fontFamily: _geoFamily(), fontSize: 15, fontWeight: FontWeight.w600),
+          textStyle: TextStyle(fontFamily: _geoFamily(font), fontSize: 15, fontWeight: FontWeight.w600),
           shape: const StadiumBorder(),
         ),
       ),
@@ -458,7 +458,7 @@ class AmiinThemes {
 
       dialogTheme: DialogThemeData(
         backgroundColor: c.surface,
-        titleTextStyle: TextStyle(fontSize: 18, color: c.ink, fontFamily: _geoFamily(), fontWeight: FontWeight.w600),
+        titleTextStyle: TextStyle(fontSize: 18, color: c.ink, fontFamily: _geoFamily(font), fontWeight: FontWeight.w600),
         contentTextStyle: TextStyle(fontSize: 14, color: c.ink, fontFamily: ff, height: 1.6),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       ),
@@ -501,16 +501,11 @@ class AmiinThemes {
     );
   }
 
-  static String _fontFamily(String font) {
-    switch (font) {
-      case 'opensans': return GoogleFonts.openSans().fontFamily ?? 'Open Sans';
-      case 'noto':     return GoogleFonts.notoSans().fontFamily ?? 'Noto Sans';
-      default:         return GoogleFonts.dmSans().fontFamily   ?? 'DM Sans';
-    }
-  }
+  // Familles résolues depuis le catalogue (fonts.dart) : le réglage
+  // « Police principale » pilote le textTheme ET les TextStyles d'Amiin.
+  static String _fontFamily(String font) => AmiinFonts.byId(font).body();
 
-  static String _geoFamily() =>
-      GoogleFonts.inter().fontFamily ?? 'Inter';
+  static String _geoFamily(String font) => AmiinFonts.byId(font).ui();
 }
 
 // ── Raccourci BuildContext ─────────────────────────────────────────────────────

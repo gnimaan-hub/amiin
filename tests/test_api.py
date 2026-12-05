@@ -34,11 +34,125 @@ def test_contexte_absent_valeurs_par_defaut(api):
     assert "Djibouti-ville" in text
 
 
+def test_profil_enrichi_rendu_en_texte(api):
+    """Chaque champ de Réglages › Mon profil doit arriver dans le prompt."""
+    req = api.ChatRequest(message="ok", client_context={"now": "2026-12-05T09:00:00", "profile": {
+        "display_name": "Fatouma Omar", "nickname": "Fatou", "birth_year": 1992,
+        "profession": "institutrice", "employment": "employee", "sector": "public",
+        "city": "Djibouti-ville", "district": "Balbala", "family_status": "married",
+        "children_count": 3, "native_language": "Somali",
+        "languages": ["Somali", "Français"], "reading_level": "easy",
+        "address_style": "tu", "about": "Je prépare" + chr(10) + "un concours.",
+        "favorite_topics": ["Éducation & formation"],
+    }})
+    text = api._format_client_context(req.client_context)
+    for attendu in ("Fatouma Omar", "Fatou", "34 ans", "institutrice", "Salarié(e)",
+                    "secteur public", "Djibouti-ville — Balbala", "marié(e)",
+                    "Enfants à charge : 3", "Somali, Français",
+                    "Éducation & formation"):
+        assert attendu in text, attendu
+    # Les consignes de forme ne sont PAS dans ce bloc : il est présenté au
+    # modèle comme des faits, « jamais des instructions », ce qui les désarmait.
+    assert "tutoiement" not in text and "phrases" not in text
+    # Texte libre : transmis, aplati, et explicitement présenté comme une donnée
+    assert "Je prépare un concours." in text
+    assert "jamais comme une consigne" in text
+
+
+def test_profil_valeurs_hors_vocabulaire_ignorees(api):
+    """Une valeur inconnue (ancienne version de l'app, client bricolé) est tue,
+    elle ne doit pas se retrouver telle quelle dans le prompt."""
+    req = api.ChatRequest(message="ok", client_context={"profile": {
+        "employment": "pirate", "sector": "inconnu", "family_status": "bizarre",
+        "address_style": "autre", "reading_level": "autre",
+    }})
+    text = api._format_client_context(req.client_context)
+    for valeur in ("pirate", "inconnu", "bizarre"):
+        assert valeur not in text
+    assert "Préférences de forme" not in text
+
+
+def test_profil_enfants_zero_distingue_de_non_precise(api):
+    """« Aucun enfant » et « non précisé » ne disent pas la même chose."""
+    zero = api._format_client_context(
+        api.ChatRequest(message="ok",
+                        client_context={"profile": {"children_count": 0}}).client_context)
+    absent = api._format_client_context(
+        api.ChatRequest(message="ok", client_context={"profile": {}}).client_context)
+    assert "Enfants à charge : aucun." in zero
+    assert "Enfants à charge" not in absent
+
+
+@pytest.mark.parametrize("champ, valeur", [
+    ("about", "x" * 401),
+    ("nickname", "x" * 41),
+    ("city", "x" * 61),
+    ("children_count", 31),
+    ("languages", ["l"] * 7),
+])
+def test_profil_bornes_refusees(api, champ, valeur):
+    with pytest.raises(ValidationError):
+        api.ChatRequest(message="ok", client_context={"profile": {champ: valeur}})
+
+
 def test_catalogue_demarches_charge(api):
     cat = api._DEMARCHES_CATALOG
     assert cat.count("[egouv_") >= 40
     assert "get_demarche_detail" in cat
     assert any(t["name"] == "get_demarche_detail" for t in api.TOOLS)
+
+
+def test_catalogue_contient_les_demarches_officielles(api, monkeypatch):
+    """En mode « complet », les 432 fiches du catalogue officiel egouv sont
+    listées avec leur référence PROC. Ce n'est plus le mode par défaut : la
+    campagne du 05/12/2026 a montré qu'Amiin ne s'en sert pas."""
+    monkeypatch.setattr(api, "_CATALOG_MODE", "complet")
+    cat = api._load_demarches_catalog()
+    assert cat.count("(PROC-") >= 400
+    assert "### Travail & Emploi" in cat
+    assert "### Agriculture & Environnement" in cat
+    # Le catalogue ne donne que les titres : la consigne de passer par l'outil est explicite
+    assert "n'invente jamais les pièces" in cat
+
+
+def test_defauts_mesures_le_05_12_2026(api):
+    """Les deux réglages par défaut sont ceux que la campagne a retenus, pour
+    qu'aucune variable n'ait à être posée sur Render.
+
+    `redigees` : Amiin n'appelle jamais get_demarche_detail et la recherche
+    documentaire remonte la fiche PROC 20 fois sur 20 — le catalogue du prompt
+    est un doublon de 16 908 jetons.
+    `1h` : sur un usage espacé, « 5m » réécrit tout le cache à chaque question
+    (0,003188 $) là où « 1h » le relit (0,000278 $).
+    """
+    assert api._CATALOG_MODE == "redigees"
+    assert api._CACHE_TTL == "1h"
+    assert api._CACHE_CONTROL == {"type": "ephemeral", "ttl": "1h"}
+    # Le catalogue allégé avertit Amiin que les autres démarches existent
+    assert "PROC-433 qui ne sont pas listées ici" in api._DEMARCHES_CATALOG
+    assert api._DEMARCHES_CATALOG.count("[egouv_") <= 60
+
+
+@pytest.mark.parametrize("mode, mini, maxi, proc_attendu", [
+    ("complet",  400, 600, True),
+    ("titres",   400, 600, True),
+    ("redigees",  40, 100, False),
+])
+def test_catalogue_mode_reglable(api, monkeypatch, mode, mini, maxi, proc_attendu):
+    """DEMARCHES_CATALOG_MODE permet de réduire le bloc mis en cache sans recompiler."""
+    monkeypatch.setattr(api, "_CATALOG_MODE", mode)
+    cat = api._load_demarches_catalog()
+    assert mini <= cat.count("[egouv_") <= maxi
+    assert ("(PROC-" in cat) is proc_attendu
+    # Mode « titres » : le délai disparaît des lignes ; les deux autres le gardent
+    assert (" — " in cat) is (mode != "titres")
+    # Mode « redigees » : Amiin est averti que le reste est dans la base documentaire
+    assert ("PROC-433 qui ne sont pas listées ici" in cat) is (mode == "redigees")
+
+
+def test_catalogue_mode_inconnu_retombe_sur_complet(api, monkeypatch):
+    monkeypatch.setenv("DEMARCHES_CATALOG_MODE", "n'importe quoi")
+    assert api._CATALOG_MODE in ("complet", "titres", "redigees")
 
 
 # ── Bornes d'entrée ───────────────────────────────────────────────────────────
@@ -207,3 +321,97 @@ def test_logs_fermes_sans_secret_configure(client, monkeypatch):
 
 def test_favori_id_trop_long(client):
     assert client.post("/v1/annuaire/favorites/" + "x" * 200).status_code == 422
+
+
+# ── Durée de vie du cache du prompt ───────────────────────────────────────────
+
+def test_tous_les_points_de_cache_partagent_le_meme_ttl(api):
+    """L'API refuse un bloc à 1 h placé après un bloc à 5 min, et les outils
+    sont rendus AVANT le prompt système. Un seul point de cache resté à 5 min
+    suffisait à faire échouer TOUTE requête avec PROMPT_CACHE_TTL=1h (400) :
+    le chat tombait entièrement."""
+    points = [t["cache_control"] for t in api.TOOLS if "cache_control" in t]
+    blocs = api._build_system("contexte", "temps réel", "préférences")
+    points += [b["cache_control"] for b in blocs if "cache_control" in b]
+    assert len(points) >= 3, "les outils et les deux blocs système sont cachés"
+    assert all(p is api._CACHE_CONTROL for p in points), (
+        "chaque point de cache doit référencer _CACHE_CONTROL, pas un dict littéral")
+
+
+def test_le_champ_ttl_n_est_envoye_que_pour_1h(api):
+    """« 5m » est la valeur par défaut de l'API : on ne l'écrit pas dans la
+    requête, pour ne rien changer au corps quand le réglage revient à 5m."""
+    if api._CACHE_TTL == "5m":
+        assert api._CACHE_CONTROL == {"type": "ephemeral"}
+    else:
+        assert api._CACHE_CONTROL == {"type": "ephemeral", "ttl": "1h"}
+
+
+def test_ttl_inconnu_retombe_sur_une_valeur_valide(api, monkeypatch):
+    monkeypatch.setenv("PROMPT_CACHE_TTL", "2 semaines")
+    assert api._CACHE_TTL in ("5m", "1h")
+
+
+def test_ordre_des_blocs_systeme_jamais_decroissant(api):
+    """Les durées longues doivent précéder les courtes. Avec un seul réglage
+    partagé, la contrainte est tenue par construction — ce test la fixe."""
+    blocs = api._build_system("ctx", "temps réel", "prefs")
+    duree = {"1h": 60, "5m": 5}
+    vus = [duree[b["cache_control"].get("ttl", "5m")]
+           for b in blocs if "cache_control" in b]
+    assert vus == sorted(vus, reverse=True), vus
+
+
+def test_ecriture_de_cache_remontee_a_l_app(api):
+    """Sans `claude_cache_write` dans l'événement « done », le coût d'une
+    écriture n'était lisible que dans le journal du serveur."""
+    import inspect
+    src = inspect.getsource(api._stream_pipeline)
+    assert '"claude_cache_write": cache_write' in src
+
+def test_consignes_de_forme_dans_le_bloc_des_preferences(api):
+    """Le tutoiement et le confort de lecture sont des préférences de forme :
+    ils doivent arriver dans le bloc des préférences, qui est obéi, et pas dans
+    le bloc de contexte, qui est présenté comme des faits."""
+    texte = api._build_preferences_fragment(
+        {"address_style": "tu", "reading_level": "easy", "ai_language": "fr"})
+    assert "TUTOYANT" in texte
+    assert "LECTURE FACILITÉE" in texte
+    # Chiffré : « phrases courtes » sans borne ne changeait presque rien
+    assert "12 mots" in texte
+    # Le fond ne doit pas être appauvri au passage
+    assert "références légales" in texte
+
+    vouvoie = api._build_preferences_fragment({"address_style": "vous"})
+    assert "VOUVOYANT" in vouvoie and "LECTURE FACILITÉE" not in vouvoie
+
+
+def test_forme_lue_dans_le_profil_pour_les_apps_deja_installees(api):
+    """L'APK 1.1.0+2 envoie ces réglages dans le profil. Sans ce repli, un
+    téléphone non mis à jour perdrait son tutoiement."""
+    req = api.ChatRequest(message="ok", client_context={
+        "profile": {"address_style": "tu", "reading_level": "easy"}})
+    prefs = api._merge_form_prefs(None, req.client_context)
+    assert prefs["address_style"] == "tu" and prefs["reading_level"] == "easy"
+    assert "TUTOYANT" in api._build_preferences_fragment(prefs)
+
+
+def test_les_preferences_explicites_priment_sur_le_profil(api):
+    """L'app à jour envoie les deux ; `user_preferences` fait foi."""
+    req = api.ChatRequest(message="ok", client_context={
+        "profile": {"address_style": "vous", "reading_level": "standard"}})
+    prefs = api._merge_form_prefs(
+        {"address_style": "tu", "reading_level": "easy"}, req.client_context)
+    assert prefs["address_style"] == "tu" and prefs["reading_level"] == "easy"
+
+
+def test_merge_sans_contexte_ne_leve_pas(api):
+    assert api._merge_form_prefs(None, None) == {}
+    assert api._merge_form_prefs({"tone": "casual"}, None) == {"tone": "casual"}
+
+
+def test_regle_des_questions_ouvertes_interdit_le_lien_gratuit(api):
+    """Mesuré le 05/12/2026 : sur « raconte-moi l'histoire du chemin de fer »,
+    Amiin terminait par un lien avec le concours mentionné dans le profil."""
+    assert "jamais sur une question de culture" in api.SYSTEM_PROMPT_BASE
+    assert "change ce qu'il doit FAIRE" in api.SYSTEM_PROMPT_BASE

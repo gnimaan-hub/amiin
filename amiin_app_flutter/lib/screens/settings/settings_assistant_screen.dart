@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import '../../widgets/toast.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../theme/themes.dart';
 import '../../theme/spacing.dart';
@@ -113,24 +114,18 @@ class SettingsAssistantScreen extends StatelessWidget {
                       ),
                     ),
 
-                    // ── Domaines favoris ──────────────────────────────────
-                    const SettingsSection('Domaines favoris'),
-                    AmiinCard(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Amiin priorisera ces thématiques dans ses réponses.',
-                            style: TextStyles.bodyMuted(context).copyWith(fontSize: 13, height: 1.4),
-                          ),
-                          const SizedBox(height: Spacing.md),
-                          _TopicsPicker(
-                            selected: settings.favoriteTopics,
-                            onChanged: (v) => settingsService.favoriteTopics = v,
-                          ),
-                        ],
+                    // ── Centres d'intérêt (déplacés dans Mon profil) ──
+                    const SettingsSection("Centres d’intérêt"),
+                    SettingCard(children: [
+                      SettingRow(
+                        icon: Icons.interests_outlined,
+                        label: "Centres d’intérêt",
+                        subtitle: settings.favoriteTopics.isEmpty
+                            ? 'Aucun — à renseigner dans Mon profil'
+                            : settings.favoriteTopics.join(' · '),
+                        onTap: () => context.push('/settings/profile'),
                       ),
-                    ),
+                    ]),
 
                     // ── Mémoire ───────────────────────────────────────────
                     const SettingsSection('Mémoire'),
@@ -325,74 +320,6 @@ class SettingsAssistantScreen extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-// ── Sélecteur de domaines favoris (chips multi-sélection) ────────────────────
-
-class _TopicsPicker extends StatelessWidget {
-  final List<String> selected;
-  final ValueChanged<List<String>> onChanged;
-
-  const _TopicsPicker({required this.selected, required this.onChanged});
-
-  static const _topics = [
-    'Administration & démarches',
-    'Santé',
-    'Éducation & formation',
-    'Finance & banque',
-    'Droit & juridique',
-    'Commerce & business',
-    'Transport',
-    'Immobilier',
-    'Famille & social',
-    'Technologie',
-    'Tourisme & culture',
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final primary = Theme.of(context).colorScheme.primary;
-    return Wrap(
-      spacing: Spacing.xs,
-      runSpacing: Spacing.xs,
-      children: _topics.map((topic) {
-        final isSelected = selected.contains(topic);
-        return GestureDetector(
-          onTap: () {
-            final updated = List<String>.from(selected);
-            if (isSelected) {
-              updated.remove(topic);
-            } else {
-              updated.add(topic);
-            }
-            onChanged(updated);
-          },
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
-            padding: const EdgeInsets.symmetric(horizontal: Spacing.md, vertical: 7),
-            decoration: BoxDecoration(
-              color: isSelected ? primary.withValues(alpha: 0.12) : context.ac.background,
-              borderRadius: BorderRadius.circular(RadiusAmiin.full),
-              border: Border.all(
-                color: isSelected ? primary : context.ac.border,
-                width: isSelected ? 1.5 : 1,
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (isSelected) ...[
-                  Icon(Icons.check, size: 13, color: primary),
-                  const SizedBox(width: 4),
-                ],
-                Text(topic, style: TextStyles.cardTitle(context).copyWith(fontSize: 12, color: isSelected ? primary : context.ac.midTone)),
-              ],
-            ),
-          ),
-        );
-      }).toList(),
     );
   }
 }

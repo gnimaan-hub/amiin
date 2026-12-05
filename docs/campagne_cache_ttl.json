@@ -1,0 +1,230 @@
+{
+ "debut": "2026-12-05T15:56:26",
+ "plafond_usd": 0.15,
+ "attente_s": 380,
+ "modele": "claude-haiku-5-5",
+ "volet_b": {
+  "1h": {
+   "config": {
+    "catalog_mode": "complet",
+    "cache_ttl": "1h",
+    "cache_control": {
+     "type": "ephemeral",
+     "ttl": "1h"
+    },
+    "catalog_chars": 42144,
+    "catalog_entries": 478,
+    "proc_entries": 432,
+    "model": "claude-haiku-5-5"
+   },
+   "etapes": [
+    {
+     "etape": "1. premiere (cache froid)",
+     "instant": "2026-12-05T15:59:36",
+     "usage": {
+      "cout_usd": 0.0050868,
+      "entree": 204,
+      "sortie": 8,
+      "cache_lu": 0,
+      "cache_ecrit": 25312,
+      "passes": 1
+     },
+     "erreur": null,
+     "reponse": "Bonjour !"
+    },
+    {
+     "etape": "2. immediate (meme profil)",
+     "instant": "2026-12-05T15:59:37",
+     "usage": {
+      "cout_usd": 0.00027752,
+      "entree": 204,
+      "sortie": 8,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "erreur": null,
+     "reponse": "Bonjour !"
+    },
+    {
+     "etape": "3. immediate (autre profil)",
+     "instant": "2026-12-05T15:59:37",
+     "usage": {
+      "cout_usd": 0.00031672,
+      "entree": 496,
+      "sortie": 28,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "erreur": null,
+     "reponse": "Bonjour Fatou, comment allez-vous aujourd'hui ?"
+    },
+    {
+     "etape": "4. apres 380 s",
+     "instant": "2026-12-05T16:05:59",
+     "usage": {
+      "cout_usd": 0.00027752,
+      "entree": 204,
+      "sortie": 8,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "erreur": null,
+     "reponse": "Bonjour !"
+    },
+    {
+     "etape": "5. immediate apres la 4",
+     "instant": "2026-12-05T16:06:00",
+     "usage": {
+      "cout_usd": 0.00027752,
+      "entree": 204,
+      "sortie": 8,
+      "cache_lu": 25312,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "erreur": null,
+     "reponse": "Bonjour !"
+    }
+   ]
+  },
+  "5m": {
+   "config": {
+    "catalog_mode": "complet",
+    "cache_ttl": "5m",
+    "cache_control": {
+     "type": "ephemeral"
+    },
+    "catalog_chars": 42144,
+    "catalog_entries": 478,
+    "proc_entries": 432,
+    "model": "claude-haiku-5-5"
+   },
+   "etapes": [
+    {
+     "etape": "1. premiere (cache froid)",
+     "instant": "2026-12-05T16:06:32",
+     "usage": {
+      "cout_usd": 0.00299754,
+      "entree": 204,
+      "sortie": 8,
+      "cache_lu": 1752,
+      "cache_ecrit": 23645,
+      "passes": 1
+     },
+     "erreur": null,
+     "reponse": "Bonjour !"
+    },
+    {
+     "etape": "2. immediate (meme profil)",
+     "instant": "2026-12-05T16:06:33",
+     "usage": {
+      "cout_usd": 0.00027837,
+      "entree": 204,
+      "sortie": 8,
+      "cache_lu": 25397,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "erreur": null,
+     "reponse": "Bonjour !"
+    },
+    {
+     "etape": "3. immediate (autre profil)",
+     "instant": "2026-12-05T16:06:34",
+     "usage": {
+      "cout_usd": 0.00030666,
+      "entree": 462,
+      "sortie": 12,
+      "cache_lu": 25446,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "erreur": null,
+     "reponse": "Bonjour Fatou !"
+    },
+    {
+     "etape": "4. apres 380 s",
+     "instant": "2026-12-05T16:12:55",
+     "usage": {
+      "cout_usd": 0.00299754,
+      "entree": 204,
+      "sortie": 8,
+      "cache_lu": 1752,
+      "cache_ecrit": 23645,
+      "passes": 1
+     },
+     "erreur": null,
+     "reponse": "Bonjour !"
+    },
+    {
+     "etape": "5. immediate apres la 4",
+     "instant": "2026-12-05T16:12:56",
+     "usage": {
+      "cout_usd": 0.00027837,
+      "entree": 204,
+      "sortie": 8,
+      "cache_lu": 25397,
+      "cache_ecrit": 0,
+      "passes": 1
+     },
+     "erreur": null,
+     "reponse": "Bonjour !"
+    }
+   ]
+  }
+ },
+ "fin": "2026-12-05T16:12:56",
+ "duree_min": 16.5,
+ "depense_usd": 0.013095,
+ "resume": {
+  "cache_1h": {
+   "ecritures": [
+    25312,
+    0,
+    0,
+    0,
+    0
+   ],
+   "lectures": [
+    0,
+    25312,
+    25312,
+    25312,
+    25312
+   ],
+   "couts": [
+    0.005087,
+    0.000278,
+    0.000317,
+    0.000278,
+    0.000278
+   ]
+  },
+  "cache_5m": {
+   "ecritures": [
+    23645,
+    0,
+    0,
+    23645,
+    0
+   ],
+   "lectures": [
+    1752,
+    25397,
+    25446,
+    1752,
+    25397
+   ],
+   "couts": [
+    0.002998,
+    0.000278,
+    0.000307,
+    0.002998,
+    0.000278
+   ]
+  }
+ }
+}
