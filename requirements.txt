@@ -31,6 +31,12 @@ bcrypt==4.3.0                  # hash des mots de passe (utilisé directement, s
 PyJWT==2.10.1                  # JWT tokens (remplace python-jose, CVE-2024-33663/33664)
 
 # ── SYNTHÈSE VOCALE CLOUD (Edge TTS) ──────────────────────────────
-edge-tts==7.2.8               # TTS neuronal Microsoft Edge — gratuit, sans clé API
+# Microsoft durcit périodiquement l'authentification de son point d'entrée gratuit
+# « read aloud » ; la bibliothèque doit alors suivre, sinon TOUTES les voix
+# répondent 403 (WSServerHandshakeError sur speech.platform.bing.com).
+# Arrivé le 06/12/2026 avec la 7.2.8 : la 7.4.2 rend l'audio normalement.
+# Si les voix cloud retombent en panne, essayer d'abord de monter cette version
+# avant de chercher ailleurs — ce n'est presque jamais le code d'Amiin.
+edge-tts==7.4.2               # TTS neuronal Microsoft Edge — gratuit, sans clé API
 # ── PLAY INTEGRITY (vérification de l'app officielle, integrity.py) ──
 google-auth==2.40.3            # jeton OAuth du compte de service Google Cloud

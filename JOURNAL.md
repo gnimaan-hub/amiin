@@ -900,6 +900,49 @@ Accord du propriétaire. 8 comptes, quota 0,005 $.
 
 ---
 
+## 2026-12-06 — Panne des voix Microsoft : Edge TTS bloqué (403)
+
+### Symptôme
+Signalé par le propriétaire : « les voix Microsoft ne fonctionnent plus » dans l'app.
+
+### Cause — extérieure au projet
+**Microsoft a durci l'authentification de son point d'entrée gratuit « read aloud ».** La version
+épinglée `edge-tts==7.2.8` ne sait plus s'y connecter : `WSServerHandshakeError: 403` sur
+`wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1`, sur toutes les voix.
+
+Trois hypothèses écartées avant de conclure :
+- **Régression du déploiement du 05/12 ?** Non : `git diff e1e95e7..HEAD -- amiin_api.py` ne touche
+  aucune ligne TTS.
+- **Horloge décalée ?** Non : 1 seconde d'écart avec le serveur Microsoft (le jeton `Sec-MS-GEC`
+  d'edge-tts est dérivé de l'heure, c'est une cause classique de 403).
+- **Panne côté Amiin ?** Non : l'échec se reproduit en appelant `edge_tts` directement, hors du
+  serveur.
+
+### Correctif
+`edge-tts` 7.2.8 → **7.4.2** dans `requirements.txt`. Vérifié sur **les 12 voix du catalogue**
+(`_TTS_VOICES`), avec `_fix_tts_pronunciation` appliqué : 12/12 rendent de l'audio
+(15 à 19 Ko par essai). Testé d'abord dans un environnement jetable, puis dans `amiin_env`.
+
+Render réinstalle les dépendances à chaque déploiement : la fusion suffit à rétablir les voix.
+
+La piste de diagnostic est écrite en commentaire dans `requirements.txt` : **cette panne est
+récurrente** — Microsoft ferme périodiquement ce point d'entrée aux clients non officiels, et seule
+une montée de version la débloque. Réflexe à avoir avant de chercher dans le code d'Amiin.
+
+### Ce que l'utilisateur a réellement entendu
+Le repli de `chat_screen.dart` fonctionne : à l'échec du cloud, l'app repasse sur `flutter_tts`
+(voix système). **Sauf en somali et en arabe**, où une voix locale française rendrait le texte
+inintelligible — choix délibéré du code. Donc voix système dégradée en français et en anglais,
+**silence complet en somali et en arabe**.
+
+### Pourquoi aucun test ajouté
+La panne est entièrement extérieure : un test qui joindrait Microsoft serait instable et
+dépendant du réseau, et ne protégerait de rien. L'épinglage exact est conservé (convention du
+fichier) ; le passer en `>=7.4.2,<8` prendrait un futur correctif automatiquement, au risque
+qu'une version cassée entre sans décision — proposé au propriétaire, non retenu pour l'instant.
+
+---
+
 ## 2026-12-05 — Session locale : profil dans le chat, police, démarches egouv, annuaire → Maps
 
 ### 1. Le chat ignorait le profil de l'utilisateur
