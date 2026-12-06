@@ -1229,8 +1229,8 @@ Les dossiers `data_*/` (PDF et pages téléchargés, `chunks.jsonl`, rapports), 
 
 ## 2026-12-06 — Didacticiel de première connexion
 
-**Quoi.** Un parcours guidé de 34 bulles, en sept chapitres, qui s'affiche par-dessus l'app :
-Bienvenue (Amiin expert de Djibouti + secrétaire IA) → Chat (question/réponse, exemples de
+**Quoi.** Un parcours guidé de 33 bulles, en sept chapitres, qui s'affiche par-dessus l'app :
+Bienvenue (choix de la langue des réponses d'Amiin — français, anglais, arabe, somali —, puis « Non seulement » un expert de Djibouti, « mais pas que » un secrétaire IA) → Chat (question/réponse, exemples de
 questions, micro, réglages vocaux dans Comportement d'Amiin, création à la voix) → Agenda & notes
 (créer, modifier, supprimer un rendez-vous ; notes) → Démarches (recherche, structure d'une fiche,
 démarrer, barre de complétion et rappels) → Annuaire (recherche, tri, itinéraire Google Maps) →
@@ -1242,8 +1242,9 @@ doigt « touchez ici »), propose Passer / Suivant et une barre d'avancement. Le
 (conversation, dictée, modification d'un rendez-vous, itinéraire…) sont des animations : le
 didacticiel ne crée ni ne modifie aucune donnée.
 
-**Quand.** Une seule fois, à la première arrivée sur l'accueil après la création du compte
-(préférence de compte `tutorial_pending`, posée par `AuthService.register`). Rejouable dans
+**Quand.** Une seule fois par compte, à l'arrivée sur l'accueil, pour tout compte qui ne l'a
+jamais vu : compte neuf comme compte créé avant le didacticiel (préférence de compte
+`tutorial_done`, posée quand on termine ou qu'on passe). Rejouable dans
 Paramètres › Support › « Revoir le didacticiel ».
 
 **Fichiers.** `lib/tutorial/` (contenu des étapes, contrôleur, superposition, mini-démonstrations),
@@ -1251,4 +1252,6 @@ ancres `TutorialAnchor` dans les écrans concernés, `test/tutorial_test.dart`. 
 `lib/dev/app_preview.dart` avec `?tutorial=1`.
 
 **À vérifier sur téléphone.** Créer un compte → vérifier l'e-mail → le didacticiel démarre sur
-l'accueil ; « Passer » ne le relance plus ; Paramètres › Support le rejoue.
+l'accueil ; choisir « Soomaali » → le chat répond en somali ; « Passer » ne le relance plus ;
+Paramètres › Support le rejoue. Avec un ancien compte : le didacticiel s'ouvre une fois après
+la mise à jour.

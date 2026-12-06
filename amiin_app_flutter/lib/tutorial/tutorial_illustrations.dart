@@ -1,14 +1,16 @@
 // ─── Didacticiel ── Mini-démonstrations ──────────────────────────────────────
 // Petites scènes animées, dans la charte d'Amiin, qui montrent ce que fait
 // une fonctionnalité sans rien modifier dans les données de l'utilisateur :
-// conversation type, dictée, modification d'un rendez-vous, barre de
-// complétion d'une démarche, itinéraire… Elles bouclent doucement et se
+// exemples de questions, modification d'un rendez-vous, barre de complétion
+// d'une démarche, itinéraire… (seul le choix de la langue agit réellement). Elles bouclent doucement et se
 // figent sur leur état final quand les animations sont réduites.
 
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../services/settings_service.dart';
 import '../theme/themes.dart';
 import '../theme/typography.dart';
 import '../widgets/amiin_logo.dart';
@@ -28,91 +30,14 @@ class TutorialIllustrationView extends StatelessWidget {
   Widget build(BuildContext context) {
     final ac = context.ac;
     return switch (kind) {
-      TutorialIllustration.welcome => const _Welcome(),
-      TutorialIllustration.pillars => const _Pillars(),
-      TutorialIllustration.chatAnswer => _ChatDemo(
-        messages: [
-          const _Msg.user('Quels papiers pour renouveler mon passeport ?'),
-          _Msg.amiin(
-            'Il vous faut l\'ancien passeport, votre carte d\'identité et '
-            'deux photos d\'identité. Le dossier se dépose à la DGPN.',
-            source: 'Source : e-gouv.dj',
-          ),
-        ],
-      ),
+      TutorialIllustration.language => const _LanguagePicker(),
+      TutorialIllustration.roleExpert => const _Role(expert: true),
+      TutorialIllustration.roleSecretary => const _Role(expert: false),
       TutorialIllustration.questionTypes => const _QuestionTypes(),
-      TutorialIllustration.voice => const _Voice(),
-      TutorialIllustration.voiceCreate => _ChatDemo(
-        messages: [
-          const _Msg.user(
-            'Ajoute un rendez-vous chez le dentiste jeudi à 10 h',
-            voice: true,
-          ),
-          _Msg.amiin(
-            'C\'est noté, je vous le rappellerai la veille.',
-            card: _Card.event('Dentiste', 'Jeudi · 10:00'),
-          ),
-        ],
-      ),
       TutorialIllustration.eventEdit => const _EventEdit(),
       TutorialIllustration.demarcheSteps => const _DemarcheSteps(),
       TutorialIllustration.progressReminder => const _ProgressReminder(),
       TutorialIllustration.maps => const _Maps(),
-      TutorialIllustration.chatEvents => _ChatDemo(
-        messages: [
-          const _Msg.user('Rendez-vous à la CNSS lundi à 9 h'),
-          _Msg.amiin(
-            'C\'est inscrit dans votre agenda.',
-            card: _Card.event('CNSS', 'Lundi · 09:00'),
-          ),
-          const _Msg.user('Décale-le à 11 h'),
-          _Msg.amiin(
-            'Déplacé à 11 h.',
-            card: _Card.event('CNSS', 'Lundi · 11:00', changed: true),
-          ),
-          const _Msg.user('Finalement, annule-le'),
-          const _Msg.amiin('Rendez-vous supprimé.'),
-        ],
-      ),
-      TutorialIllustration.chatNotes => _ChatDemo(
-        messages: [
-          const _Msg.user(
-            'Note : acheter du lait, appeler Hassan',
-            voice: true,
-          ),
-          _Msg.amiin(
-            'Note créée.',
-            card: _Card.note('À faire', '• Acheter du lait\n• Appeler Hassan'),
-          ),
-          const _Msg.user('Ajoute « du pain » à cette note'),
-          _Msg.amiin(
-            'Note mise à jour.',
-            card: _Card.note(
-              'À faire',
-              '• Acheter du lait\n• Appeler Hassan\n• Du pain',
-              changed: true,
-            ),
-          ),
-        ],
-      ),
-      TutorialIllustration.chatDemarches => _ChatDemo(
-        messages: [
-          const _Msg.user('Je dois refaire ma carte d\'identité'),
-          const _Msg.amiin(
-            'Voici les pièces et les étapes. Je lance le suivi ?',
-          ),
-          const _Msg.user('Oui'),
-          _Msg.amiin(
-            'Suivi créé.',
-            card: _Card.demarche('Carte nationale d\'identité', 0.0),
-          ),
-          const _Msg.user('Où j\'en suis ?'),
-          _Msg.amiin(
-            'Étape 2 sur 4 : déposer le dossier.',
-            card: _Card.demarche('Carte nationale d\'identité', 0.5),
-          ),
-        ],
-      ),
       TutorialIllustration.tone => const _Tone(),
       TutorialIllustration.celebration => const _Celebration(),
     }.withFrame(context, ac, accent, kind);
@@ -128,7 +53,7 @@ extension on Widget {
     TutorialIllustration kind,
   ) {
     final bare =
-        kind == TutorialIllustration.welcome ||
+        kind == TutorialIllustration.language ||
         kind == TutorialIllustration.celebration;
     if (bare) return this;
     return Container(
@@ -182,404 +107,268 @@ mixin _Loop<T extends StatefulWidget>
 
 // ── Bienvenue : logo et ondes ────────────────────────────────────────────────
 
-class _Welcome extends StatefulWidget {
-  const _Welcome();
-  @override
-  State<_Welcome> createState() => _WelcomeState();
-}
+// ── Langue des réponses d'Amiin ──────────────────────────────────────────────
+// Seul élément interactif d'une bulle : le choix est appliqué tout de suite
+// au réglage « langue des réponses » (Réglages › Langue & région), donc au
+// chat et à la voix d'Amiin.
 
-class _WelcomeState extends State<_Welcome>
-    with SingleTickerProviderStateMixin, _Loop {
-  @override
-  Duration get period => const Duration(milliseconds: 2800);
+class _LanguagePicker extends StatelessWidget {
+  const _LanguagePicker();
+
+  static const _langs = [
+    ('fr', 'Français', 'Français'),
+    ('en', 'English', 'Anglais'),
+    ('ar', 'العربية', 'Arabe'),
+    ('so', 'Soomaali', 'Somali'),
+  ];
 
   @override
   Widget build(BuildContext context) {
     final ac = context.ac;
-    return SizedBox(
-      height: 120,
-      child: AnimatedBuilder(
-        animation: loop,
-        builder: (context, _) => Stack(
-          alignment: Alignment.center,
-          children: [
-            for (final (i, color) in [
-              ac.secretariatAccent,
-              ac.infoAccent,
-            ].indexed)
-              Builder(
-                builder: (context) {
-                  final t = (loop.value + i * 0.5) % 1.0;
-                  return Container(
-                    width: 64 + 60 * t,
-                    height: 64 + 60 * t,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: color.withValues(alpha: 0.5 * (1 - t)),
-                        width: 2,
-                      ),
-                    ),
-                  );
+    return ListenableBuilder(
+      listenable: settingsService,
+      builder: (context, _) {
+        final current = settingsService.aiLanguage;
+        Widget tile(String code, String native, String fr) {
+          final selected = current == code;
+          return Expanded(
+            child: Semantics(
+              button: true,
+              selected: selected,
+              label: 'Réponses en $fr',
+              child: GestureDetector(
+                onTap: () {
+                  if (selected) return;
+                  HapticFeedback.selectionClick();
+                  settingsService.aiLanguage = code;
                 },
-              ),
-            Container(
-              width: 76,
-              height: 76,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: ac.surface,
-                boxShadow: [
-                  BoxShadow(
-                    color: ac.secretariatAccent.withValues(alpha: 0.25),
-                    blurRadius: 24,
-                    spreadRadius: -4,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOutCubic,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
                   ),
-                ],
-              ),
-              alignment: Alignment.center,
-              child: const AmiinLogo(
-                size: 46,
-                variant: AmiinLogoVariant.turquoise,
+                  decoration: BoxDecoration(
+                    color: selected ? ac.secretariatAccent : ac.page,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: selected
+                          ? ac.secretariatAccent
+                          : ac.border.withValues(alpha: 0.9),
+                    ),
+                    boxShadow: selected
+                        ? [
+                            BoxShadow(
+                              color: ac.secretariatAccent.withValues(
+                                alpha: 0.3,
+                              ),
+                              blurRadius: 12,
+                              offset: const Offset(0, 4),
+                              spreadRadius: -4,
+                            ),
+                          ]
+                        : const [],
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              native,
+                              style: TextStyle(
+                                fontFamily: FontFamily.geoBold,
+                                fontSize: 14.5,
+                                color: selected ? ac.onAccent : ac.ink,
+                              ),
+                            ),
+                            Text(
+                              fr,
+                              style: TextStyle(
+                                fontFamily: FontFamily.sans,
+                                fontSize: 11,
+                                color: selected
+                                    ? ac.onAccent.withValues(alpha: 0.8)
+                                    : ac.muted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      AnimatedScale(
+                        scale: selected ? 1 : 0,
+                        duration: const Duration(milliseconds: 220),
+                        curve: Curves.easeOutBack,
+                        child: Icon(
+                          Icons.check_circle_rounded,
+                          size: 18,
+                          color: ac.onAccent,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
+          );
+        }
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                tile(_langs[0].$1, _langs[0].$2, _langs[0].$3),
+                const SizedBox(width: 8),
+                tile(_langs[1].$1, _langs[1].$2, _langs[1].$3),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                tile(_langs[2].$1, _langs[2].$2, _langs[2].$3),
+                const SizedBox(width: 8),
+                tile(_langs[3].$1, _langs[3].$2, _langs[3].$3),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Modifiable à tout moment dans Paramètres › Langue & région.',
+              style: TextStyles.caption(context).copyWith(fontSize: 11),
+            ),
           ],
-        ),
-      ),
+        );
+      },
     );
   }
 }
 
-// ── Les deux rôles ───────────────────────────────────────────────────────────
+// ── Un des deux rôles d'Amiin ────────────────────────────────────────────────
 
-class _Pillars extends StatefulWidget {
-  const _Pillars();
+class _Role extends StatefulWidget {
+  final bool expert;
+  const _Role({required this.expert});
   @override
-  State<_Pillars> createState() => _PillarsState();
+  State<_Role> createState() => _RoleState();
 }
 
-class _PillarsState extends State<_Pillars>
+class _RoleState extends State<_Role>
     with SingleTickerProviderStateMixin, _Loop {
   @override
-  Duration get period => const Duration(milliseconds: 900);
+  Duration get period => const Duration(milliseconds: 1100);
   @override
   bool get repeat => false;
 
   @override
   Widget build(BuildContext context) {
     final ac = context.ac;
-    Widget pillar(
-      int i,
-      Color color,
-      Color bg,
-      Color text,
-      IconData icon,
-      String n,
-      String title,
-      String items,
-    ) {
-      return Expanded(
-        child: AnimatedBuilder(
-          animation: loop,
-          builder: (context, child) {
-            final t = phase(i * 0.3, 0.6 + i * 0.4);
-            return Opacity(
-              opacity: t,
-              child: Transform.translate(
-                offset: Offset(0, 12 * (1 - t)),
-                child: child,
-              ),
-            );
-          },
-          child: Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: bg,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+    final expert = widget.expert;
+    final color = expert ? ac.infoAccent : ac.secretariatAccent;
+    final bg = expert ? ac.infoAccentLight : ac.secretariatAccentLight;
+    final text = expert ? ac.infoAccentDark : ac.secretariatAccentDark;
+    final items = expert
+        ? const [
+            (Icons.assignment_outlined, 'Démarches administratives'),
+            (Icons.gavel_rounded, 'Droit djiboutien'),
+            (Icons.place_outlined, 'Services publics et privés'),
+          ]
+        : const [
+            (Icons.event_outlined, 'Rendez-vous et rappels'),
+            (Icons.sticky_note_2_outlined, 'Notes'),
+            (Icons.checklist_rounded, 'Suivi de vos démarches'),
+          ];
+    return AnimatedBuilder(
+      animation: loop,
+      builder: (context, _) {
+        final head = phase(0, 0.4);
+        return Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: bg,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Opacity(
+                opacity: head,
+                child: Row(
                   children: [
-                    Container(
-                      width: 30,
-                      height: 30,
-                      decoration: BoxDecoration(
-                        color: color,
-                        borderRadius: BorderRadius.circular(9),
+                    Transform.scale(
+                      scale: 0.7 + 0.3 * head,
+                      child: Container(
+                        width: 32,
+                        height: 32,
+                        decoration: BoxDecoration(
+                          color: color,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Icon(
+                          expert
+                              ? Icons.menu_book_rounded
+                              : Icons.event_note_rounded,
+                          size: 18,
+                          color: ac.onAccent,
+                        ),
                       ),
-                      child: Icon(icon, size: 17, color: ac.onAccent),
                     ),
-                    const Spacer(),
+                    const SizedBox(width: 10),
                     Text(
-                      n,
+                      expert ? 'Expert de Djibouti' : 'Secrétaire IA',
                       style: TextStyle(
                         fontFamily: FontFamily.geoBold,
-                        fontSize: 18,
-                        color: color.withValues(alpha: 0.5),
+                        fontSize: 14,
+                        color: text,
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 10),
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontFamily: FontFamily.geoBold,
-                    fontSize: 13.5,
-                    color: text,
-                    height: 1.2,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  items,
-                  style: TextStyle(
-                    fontFamily: FontFamily.sans,
-                    fontSize: 11.5,
-                    color: text.withValues(alpha: 0.8),
-                    height: 1.35,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        pillar(
-          0,
-          ac.infoAccent,
-          ac.infoAccentLight,
-          ac.infoAccentDark,
-          Icons.menu_book_rounded,
-          '1',
-          'Expert de Djibouti',
-          'Démarches, droit, services : les informations utiles et sourcées.',
-        ),
-        const SizedBox(width: 10),
-        pillar(
-          1,
-          ac.secretariatAccent,
-          ac.secretariatAccentLight,
-          ac.secretariatAccentDark,
-          Icons.event_note_rounded,
-          '2',
-          'Secrétaire IA',
-          'Rendez-vous, notes, rappels et suivi de vos démarches.',
-        ),
-      ],
-    );
-  }
-}
-
-// ── Conversation type ────────────────────────────────────────────────────────
-
-enum _CardKind { event, note, demarche }
-
-class _Card {
-  final _CardKind kind;
-  final String title;
-  final String subtitle;
-  final double progress;
-  final bool changed;
-
-  _Card.event(this.title, this.subtitle, {this.changed = false})
-    : kind = _CardKind.event,
-      progress = 0;
-  _Card.note(this.title, this.subtitle, {this.changed = false})
-    : kind = _CardKind.note,
-      progress = 0;
-  _Card.demarche(this.title, this.progress)
-    : kind = _CardKind.demarche,
-      subtitle = '',
-      changed = false;
-}
-
-class _Msg {
-  final bool user;
-  final String text;
-  final bool voice;
-  final String? source;
-  final _Card? card;
-
-  const _Msg.user(this.text, {this.voice = false})
-    : user = true,
-      source = null,
-      card = null;
-  const _Msg.amiin(this.text, {this.source, this.card})
-    : user = false,
-      voice = false;
-}
-
-class _ChatDemo extends StatefulWidget {
-  final List<_Msg> messages;
-  const _ChatDemo({required this.messages});
-
-  @override
-  State<_ChatDemo> createState() => _ChatDemoState();
-}
-
-class _ChatDemoState extends State<_ChatDemo>
-    with SingleTickerProviderStateMixin, _Loop {
-  static const _slot = 1.5; // secondes par message
-  static const _hold = 2.6; // pause sur la conversation complète
-
-  @override
-  Duration get period => Duration(
-    milliseconds: ((widget.messages.length * _slot + _hold) * 1000).round(),
-  );
-
-  double get _total => widget.messages.length * _slot + _hold;
-
-  @override
-  Widget build(BuildContext context) {
-    final ac = context.ac;
-    // Fenêtre de discussion de hauteur fixe : les messages arrivent en bas et
-    // poussent les plus anciens vers le haut, comme dans le vrai chat. La
-    // bulle du didacticiel garde ainsi une taille stable.
-    final height = widget.messages.length > 2 ? 200.0 : 165.0;
-    return AnimatedBuilder(
-      animation: loop,
-      builder: (context, _) {
-        final secs = loop.value * _total;
-        // Fondu de sortie avant de recommencer.
-        final fadeOut = loop.value >= 1
-            ? 1.0
-            : 1 - ((secs - (_total - 0.4)) / 0.4).clamp(0.0, 1.0);
-        return Opacity(
-          opacity: fadeOut,
-          child: SizedBox(
-            height: height,
-            child: ShaderMask(
-              blendMode: BlendMode.dstIn,
-              shaderCallback: (r) => LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  ac.page.withValues(alpha: 0),
-                  Colors.black,
-                  Colors.black,
-                ],
-                stops: const [0, 0.14, 1],
-              ).createShader(r),
-              child: ClipRect(
-                child: OverflowBox(
-                  alignment: Alignment.bottomCenter,
-                  minHeight: 0,
-                  maxHeight: double.infinity,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      for (var i = 0; i < widget.messages.length; i++)
-                        ..._buildMessage(widget.messages[i], secs - i * _slot),
-                    ],
-                  ),
-                ),
               ),
-            ),
+              const SizedBox(height: 8),
+              for (final (i, (icon, label)) in items.indexed)
+                Builder(
+                  builder: (context) {
+                    final t = phase(0.25 + i * 0.18, 0.6 + i * 0.18);
+                    return Opacity(
+                      opacity: t,
+                      child: Transform.translate(
+                        offset: Offset(10 * (1 - t), 0),
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Row(
+                            children: [
+                              Icon(icon, size: 15, color: color),
+                              const SizedBox(width: 8),
+                              Text(
+                                label,
+                                style: TextStyle(
+                                  fontFamily: FontFamily.sans,
+                                  fontSize: 12.5,
+                                  color: text,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+            ],
           ),
         );
       },
     );
   }
-
-  List<Widget> _buildMessage(_Msg m, double localSecs) {
-    final done = loop.value >= 1;
-    if (!done && localSecs <= 0) return const [];
-    // Amiin « réfléchit » 0,55 s (trois points) avant d'afficher sa réponse.
-    const think = 0.55;
-    if (!m.user && !done && localSecs < think) {
-      return [
-        Padding(
-          padding: const EdgeInsets.only(bottom: 6),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: _Dots(t: localSecs / think),
-          ),
-        ),
-      ];
-    }
-    final grow = done
-        ? 1.0
-        : Curves.easeOutCubic.transform(
-            ((localSecs - (m.user ? 0 : think)) / 0.35).clamp(0.0, 1.0),
-          );
-    return [
-      ClipRect(
-        child: Align(
-          alignment: Alignment.topCenter,
-          heightFactor: grow,
-          child: Opacity(
-            opacity: grow,
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: m.user ? _UserBubble(m) : _AmiinBubble(m),
-            ),
-          ),
-        ),
-      ),
-    ];
-  }
 }
 
-class _UserBubble extends StatelessWidget {
-  final _Msg m;
-  const _UserBubble(this.m);
+// ── Bulle de réponse d'Amiin (démonstration du ton) ──────────────────────────
 
-  @override
-  Widget build(BuildContext context) {
-    final ac = context.ac;
-    return Align(
-      alignment: Alignment.centerRight,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 250),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-          decoration: BoxDecoration(
-            color: ac.secretariatAccent,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(14),
-              topRight: Radius.circular(14),
-              bottomLeft: Radius.circular(14),
-              bottomRight: Radius.circular(4),
-            ),
-          ),
-          child: Text.rich(
-            TextSpan(
-              children: [
-                if (m.voice)
-                  WidgetSpan(
-                    alignment: PlaceholderAlignment.middle,
-                    child: Padding(
-                      padding: const EdgeInsets.only(right: 4),
-                      child: Icon(
-                        Icons.mic,
-                        size: 13,
-                        color: ac.onAccent.withValues(alpha: 0.85),
-                      ),
-                    ),
-                  ),
-                TextSpan(text: m.text),
-              ],
-            ),
-            style: TextStyle(
-              fontFamily: FontFamily.sans,
-              fontSize: 12.5,
-              color: ac.onAccent,
-              height: 1.35,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+class _Msg {
+  final String text;
+  const _Msg.amiin(this.text);
 }
 
 class _AmiinBubble extends StatelessWidget {
@@ -634,115 +423,13 @@ class _AmiinBubble extends StatelessWidget {
                         height: 1.4,
                       ),
                     ),
-                    if (m.source != null) ...[
-                      const SizedBox(height: 5),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: ac.infoAccentLight,
-                          borderRadius: BorderRadius.circular(5),
-                        ),
-                        child: Text(
-                          m.source!,
-                          style: TextStyles.sourceRef(
-                            context,
-                          ).copyWith(color: ac.infoAccentDark, fontSize: 9.5),
-                        ),
-                      ),
-                    ],
                   ],
                 ),
               ),
-              if (m.card != null) ...[
-                const SizedBox(height: 5),
-                _CardView(m.card!),
-              ],
             ],
           ),
         ),
       ],
-    );
-  }
-}
-
-class _CardView extends StatelessWidget {
-  final _Card card;
-  const _CardView(this.card);
-
-  @override
-  Widget build(BuildContext context) {
-    final ac = context.ac;
-    final isDemarche = card.kind == _CardKind.demarche;
-    final color = isDemarche ? ac.infoAccent : ac.secretariatAccent;
-    final icon = switch (card.kind) {
-      _CardKind.event => Icons.event_rounded,
-      _CardKind.note => Icons.sticky_note_2_outlined,
-      _CardKind.demarche => Icons.assignment_rounded,
-    };
-    return Container(
-      padding: const EdgeInsets.fromLTRB(9, 8, 10, 8),
-      decoration: BoxDecoration(
-        color: ac.surface,
-        borderRadius: BorderRadius.circular(11),
-        border: Border(left: BorderSide(color: color, width: 3)),
-        boxShadow: [
-          BoxShadow(
-            color: ac.ink.withValues(alpha: 0.06),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 16, color: color),
-          const SizedBox(width: 7),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        card.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: FontFamily.geoBold,
-                          fontSize: 12,
-                          color: ac.ink,
-                        ),
-                      ),
-                    ),
-                    if (card.changed) ...[
-                      const SizedBox(width: 6),
-                      _Pill('Modifié', color),
-                    ],
-                  ],
-                ),
-                const SizedBox(height: 3),
-                if (isDemarche)
-                  _MiniProgress(value: card.progress, color: color)
-                else
-                  Text(
-                    card.subtitle,
-                    style: TextStyle(
-                      fontFamily: FontFamily.sans,
-                      fontSize: 11,
-                      color: ac.midTone,
-                      height: 1.35,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -808,54 +495,6 @@ class _MiniProgress extends StatelessWidget {
     );
   }
 }
-
-class _Dots extends StatelessWidget {
-  final double t;
-  const _Dots({required this.t});
-
-  @override
-  Widget build(BuildContext context) {
-    final ac = context.ac;
-    return Row(
-      children: [
-        const SizedBox(width: 28),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          decoration: BoxDecoration(
-            color: ac.surface,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: ac.border.withValues(alpha: 0.8)),
-          ),
-          child: Row(
-            children: [
-              for (var i = 0; i < 3; i++)
-                Container(
-                  width: 5,
-                  height: 5,
-                  margin: const EdgeInsets.symmetric(horizontal: 1.5),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: ac.muted.withValues(
-                      alpha:
-                          0.35 +
-                          0.65 *
-                              (0.5 +
-                                  0.5 *
-                                      math.sin(
-                                        (t * 2 - i * 0.33) * math.pi * 2,
-                                      )),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-// ── Exemples de questions ────────────────────────────────────────────────────
 
 class _QuestionTypes extends StatefulWidget {
   const _QuestionTypes();
@@ -1024,135 +663,6 @@ class _QuestionTypesState extends State<_QuestionTypes>
 }
 
 // ── Dictée vocale ────────────────────────────────────────────────────────────
-
-class _Voice extends StatefulWidget {
-  const _Voice();
-  @override
-  State<_Voice> createState() => _VoiceState();
-}
-
-class _VoiceState extends State<_Voice>
-    with SingleTickerProviderStateMixin, _Loop {
-  static const _text = 'Quels documents pour une carte d\'identité ?';
-
-  @override
-  Duration get period => const Duration(milliseconds: 4200);
-
-  @override
-  Widget build(BuildContext context) {
-    final ac = context.ac;
-    return AnimatedBuilder(
-      animation: loop,
-      builder: (context, _) {
-        final listening = phase(0.05, 0.1) > 0 && loop.value < 0.7;
-        final typed = (_text.length * phase(0.12, 0.65, Curves.linear)).round();
-        final ring = (loop.value * 3) % 1.0;
-        return Row(
-          children: [
-            SizedBox(
-              width: 58,
-              height: 58,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  if (listening)
-                    Container(
-                      width: 36 + 22 * ring,
-                      height: 36 + 22 * ring,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: ac.secretariatAccent.withValues(
-                          alpha: 0.25 * (1 - ring),
-                        ),
-                      ),
-                    ),
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: listening
-                          ? ac.secretariatAccent
-                          : ac.secretariatAccent.withValues(alpha: 0.14),
-                    ),
-                    child: Icon(
-                      listening ? Icons.mic : Icons.mic_none,
-                      size: 20,
-                      color: listening ? ac.onAccent : ac.secretariatAccent,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Onde sonore
-                  SizedBox(
-                    height: 22,
-                    child: Row(
-                      children: [
-                        for (var i = 0; i < 22; i++)
-                          Expanded(
-                            child: Center(
-                              child: Container(
-                                width: 3,
-                                height: listening
-                                    ? 4 +
-                                          16 *
-                                              (0.5 +
-                                                      0.5 *
-                                                          math.sin(
-                                                            loop.value * 40 +
-                                                                i * 0.9,
-                                                          ))
-                                                  .abs() *
-                                              (0.4 +
-                                                  0.6 *
-                                                      math.sin(
-                                                        i / 22 * math.pi,
-                                                      ))
-                                    : 3,
-                                decoration: BoxDecoration(
-                                  color: ac.secretariatAccent.withValues(
-                                    alpha: listening ? 0.85 : 0.3,
-                                  ),
-                                  borderRadius: BorderRadius.circular(2),
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  SizedBox(
-                    height: 34,
-                    child: Text(
-                      typed == 0 ? 'En écoute…' : _text.substring(0, typed),
-                      maxLines: 2,
-                      style: TextStyle(
-                        fontFamily: FontFamily.sans,
-                        fontSize: 12.5,
-                        height: 1.3,
-                        color: typed == 0 ? ac.muted : ac.ink,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-// ── Modifier / supprimer un rendez-vous ──────────────────────────────────────
 
 class _EventEdit extends StatefulWidget {
   const _EventEdit();
@@ -2025,12 +1535,11 @@ class _CelebrationState extends State<_Celebration>
     final ac = context.ac;
     final colors = [ac.secretariatAccent, ac.infoAccent, ac.alertColor];
     return SizedBox(
-      height: 140,
+      height: 96,
       child: AnimatedBuilder(
         animation: loop,
         builder: (context, _) {
           final still = !loop.isAnimating;
-          final logo = still ? 1.0 : phase(0, 0.22, Curves.elasticOut);
           return Stack(
             alignment: Alignment.center,
             clipBehavior: Clip.none,
@@ -2067,53 +1576,6 @@ class _CelebrationState extends State<_Celebration>
                     );
                   },
                 ),
-              for (final (i, color) in [
-                ac.secretariatAccent,
-                ac.infoAccent,
-              ].indexed)
-                Builder(
-                  builder: (context) {
-                    final t = (loop.value * 2 + i * 0.5) % 1.0;
-                    return Container(
-                      width: 80 + 50 * t,
-                      height: 80 + 50 * t,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: color.withValues(alpha: 0.4 * (1 - t)),
-                          width: 2,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              Transform.scale(
-                scale: logo,
-                child: Container(
-                  width: 84,
-                  height: 84,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [ac.secretariatAccent, ac.secretariatAccentDark],
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: ac.secretariatAccent.withValues(alpha: 0.4),
-                        blurRadius: 24,
-                        spreadRadius: -4,
-                      ),
-                    ],
-                  ),
-                  alignment: Alignment.center,
-                  child: const AmiinLogo(
-                    size: 48,
-                    variant: AmiinLogoVariant.mono,
-                  ),
-                ),
-              ),
             ],
           );
         },

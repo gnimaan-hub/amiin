@@ -45,19 +45,15 @@ enum TutorialMode { brand, secretariat, info }
 
 /// Mini-démonstrations animées affichées dans la bulle.
 enum TutorialIllustration {
-  welcome,
-  pillars,
-  chatAnswer,
+  /// Choix de la langue des réponses d'Amiin (interactif).
+  language,
+  roleExpert,
+  roleSecretary,
   questionTypes,
-  voice,
-  voiceCreate,
   eventEdit,
   demarcheSteps,
   progressReminder,
   maps,
-  chatEvents,
-  chatNotes,
-  chatDemarches,
   tone,
   celebration,
 }
@@ -144,20 +140,27 @@ final List<TutorialStep> tutorialSteps = [
     route: '/home',
     title: 'Bienvenue sur Amiin',
     body:
-        'Amiin est né pour soulager le quotidien de chaque Djiboutien. '
-        'En quelques minutes, découvrons ensemble comment il peut vous faire '
-        'gagner du temps, chaque jour.',
-    illustration: TutorialIllustration.welcome,
+        'Amiin est un assistant pour soulager le quotidien de chaque '
+        'Djiboutien. Pour commencer, choisissez la langue dans laquelle '
+        'Amiin vous répondra.',
+    illustration: TutorialIllustration.language,
   ),
   const TutorialStep(
     chapter: TutorialChapter.welcome,
-    title: 'Deux rôles, une seule application',
+    title: 'Non seulement un expert de Djibouti…',
     body:
-        'D\'abord un expert de Djibouti, qui dispose de toutes les '
-        'informations utiles : démarches, droit, services. Ensuite un '
-        'secrétaire IA, qui prend en charge vos tâches d\'organisation : '
-        'rendez-vous, notes et suivi de vos démarches.',
-    illustration: TutorialIllustration.pillars,
+        'Amiin dispose de toutes les informations utiles : démarches '
+        'administratives, droit djiboutien, services publics et privés. '
+        'Ses réponses s\'appuient sur les textes et sites officiels.',
+    illustration: TutorialIllustration.roleExpert,
+  ),
+  const TutorialStep(
+    chapter: TutorialChapter.welcome,
+    title: '… mais pas que : un secrétaire IA',
+    body:
+        'Amiin prend aussi en charge vos tâches d\'organisation : '
+        'rendez-vous, notes, rappels et suivi de vos démarches.',
+    illustration: TutorialIllustration.roleSecretary,
   ),
 
   // ── 1. Le chat ─────────────────────────────────────────────────────────────
@@ -180,7 +183,6 @@ final List<TutorialStep> tutorialSteps = [
         'Écrivez comme vous parleriez à un ami bien informé, puis touchez '
         'la flèche. Amiin répond à partir des textes et sites officiels '
         'de Djibouti.',
-    illustration: TutorialIllustration.chatAnswer,
   ),
   const TutorialStep(
     chapter: TutorialChapter.chat,
@@ -200,7 +202,6 @@ final List<TutorialStep> tutorialSteps = [
         'Touchez le micro et posez votre question à voix haute, puis '
         'touchez-le de nouveau pour terminer. Sous chaque réponse, '
         'l\'icône haut-parleur vous la lit.',
-    illustration: TutorialIllustration.voice,
   ),
   const TutorialStep(
     chapter: TutorialChapter.chat,
@@ -231,7 +232,6 @@ final List<TutorialStep> tutorialSteps = [
         'Dictez simplement : « Ajoute un rendez-vous chez le dentiste '
         'jeudi à 10 h ». Amiin comprend et l\'inscrit dans votre agenda, '
         'sans rien taper.',
-    illustration: TutorialIllustration.voiceCreate,
   ),
 
   // ── 2. Agenda & notes ──────────────────────────────────────────────────────
@@ -256,19 +256,12 @@ final List<TutorialStep> tutorialSteps = [
   const TutorialStep(
     chapter: TutorialChapter.agenda,
     route: '/agenda/create',
-    anchor: 'event.details',
-    title: 'Décrivez-le',
-    body:
-        'Un titre suffit — « Rendez-vous DGPN », par exemple. Ajoutez '
-        'si besoin une description et le lieu.',
-  ),
-  const TutorialStep(
-    chapter: TutorialChapter.agenda,
     anchor: 'event.when',
-    title: 'Date, catégorie et rappel',
+    title: 'Titre, date, catégorie et rappel',
     body:
-        'Réglez le début et la fin, choisissez une catégorie et le moment '
-        'où Amiin doit vous prévenir. Touchez « Enregistrer » : c\'est fait.',
+        'Donnez un titre — « Rendez-vous DGPN », par exemple —, réglez le '
+        'début et la fin, choisissez une catégorie et le moment où Amiin '
+        'doit vous prévenir. Touchez « Enregistrer » : c\'est fait.',
   ),
   const TutorialStep(
     chapter: TutorialChapter.agenda,
@@ -382,8 +375,8 @@ final List<TutorialStep> tutorialSteps = [
     title: 'Vos rendez-vous, en une phrase',
     body:
         'Créez, déplacez ou annulez un rendez-vous directement dans le '
-        'chat, à l\'écrit comme à la voix.',
-    illustration: TutorialIllustration.chatEvents,
+        'chat, à l\'écrit comme à la voix : « Rendez-vous à la CNSS lundi '
+        'à 9 h », « Décale-le à 11 h », « Annule-le ».',
   ),
   const TutorialStep(
     chapter: TutorialChapter.secretary,
@@ -391,17 +384,17 @@ final List<TutorialStep> tutorialSteps = [
     title: 'Vos notes, sans effort',
     body:
         'Demandez à Amiin de noter, de compléter ou de retrouver une note : '
-        'il s\'en occupe.',
-    illustration: TutorialIllustration.chatNotes,
+        '« Note : acheter du lait », « Ajoute du pain à cette note », '
+        '« Montre mes notes ».',
   ),
   const TutorialStep(
     chapter: TutorialChapter.secretary,
     anchor: 'chat.input',
     title: 'Vos démarches, accompagnées',
     body:
-        'Amiin lance le suivi d\'une démarche pour vous et vous dit où '
-        'vous en êtes, à tout moment.',
-    illustration: TutorialIllustration.chatDemarches,
+        'Amiin lance le suivi d\'une démarche pour vous et vous dit où vous '
+        'en êtes : « Je dois refaire ma carte d\'identité », « Où j\'en '
+        'suis ? ».',
   ),
 
   // ── 6. Compte & personnalisation ───────────────────────────────────────────
@@ -455,14 +448,6 @@ final List<TutorialStep> tutorialSteps = [
   const TutorialStep(
     chapter: TutorialChapter.account,
     route: '/settings',
-    anchor: 'settings.appearance',
-    title: 'Apparence et confort',
-    body:
-        'Thème Sel d\'Assal, Encre de Nuit ou Lacté, taille du texte, '
-        'police, animations : Amiin s\'adapte à vos yeux.',
-  ),
-  const TutorialStep(
-    chapter: TutorialChapter.account,
     anchor: 'settings.tutorial',
     title: 'Revoir ce didacticiel',
     body:

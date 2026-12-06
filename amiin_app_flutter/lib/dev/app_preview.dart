@@ -74,7 +74,7 @@ Future<void> main() async {
   await Hive.initFlutter();
   await initHiveCipher();
   await Future.wait([
-    settingsService.init(),
+    settingsService.init().then((_) => settingsService.openAccount('apercu')),
     agendaService.init(),
     notesService.init(),
     MemoryService().init(),

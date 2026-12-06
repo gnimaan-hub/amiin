@@ -53,11 +53,11 @@ class _HomeScreenState extends State<HomeScreen> {
     homeBriefService.refresh();
     agendaService.listenable.addListener(_loadData);
     notesService.listenable.addListener(_loadData);
-    // Première connexion d'un nouveau compte : le didacticiel démarre une
-    // fois l'accueil affiché et posé.
+    // Compte qui n'a jamais vu le didacticiel (nouveau ou antérieur à son
+    // arrivée) : il démarre une fois l'accueil affiché et posé.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Future<void>.delayed(const Duration(milliseconds: 700), () {
-        if (mounted) tutorial.maybeStartForNewAccount();
+        if (mounted) tutorial.maybeStartForAccount();
       });
     });
   }

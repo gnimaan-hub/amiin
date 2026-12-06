@@ -29,29 +29,39 @@ void main() {
     await settingsService.openAccount('test');
   });
 
-  setUp(() => settingsService.tutorialPending = false);
+  setUp(() => settingsService.tutorialDone = false);
 
   test('le didacticiel est une préférence du compte, pas de l\'appareil', () {
-    expect(SettingsService.accountKeys, contains('tutorial_pending'));
+    expect(SettingsService.accountKeys, contains('tutorial_done'));
   });
 
-  test('ne démarre seul que pour un compte tout juste créé', () async {
-    final c = TutorialController(steps: _steps);
-    c.maybeStartForNewAccount();
-    expect(c.active, isFalse);
+  test(
+    'proposé à tout compte qui ne l\'a jamais vu, nouveau ou ancien',
+    () async {
+      // Compte créé avant le didacticiel : la clé n'existe pas encore.
+      await settingsService.openAccount('ancien_compte');
+      expect(settingsService.tutorialDone, isFalse);
+      final c = TutorialController(steps: _steps);
+      c.maybeStartForAccount();
+      expect(c.active, isTrue);
+      expect(c.index, 0);
+      await _settle();
+      expect(c.settling, isFalse);
+      c.skip();
+      await settingsService.openAccount('test');
+    },
+  );
 
-    settingsService.tutorialPending = true;
-    c.maybeStartForNewAccount();
-    expect(c.active, isTrue);
-    expect(c.index, 0);
-    await _settle();
-    expect(c.settling, isFalse);
+  test('ne se relance pas pour un compte qui l\'a déjà vu', () {
+    settingsService.tutorialDone = true;
+    final c = TutorialController(steps: _steps);
+    c.maybeStartForAccount();
+    expect(c.active, isFalse);
   });
 
   test(
     'Suivant avance, la barre progresse, la dernière étape termine',
     () async {
-      settingsService.tutorialPending = true;
       final c = TutorialController(steps: _steps)..start();
       await _settle();
       expect(c.progress, closeTo(1 / 3, 1e-9));
@@ -67,7 +77,7 @@ void main() {
 
       c.next(); // « Commencer »
       expect(c.active, isFalse);
-      expect(settingsService.tutorialPending, isFalse);
+      expect(settingsService.tutorialDone, isTrue);
     },
   );
 
@@ -82,13 +92,12 @@ void main() {
   });
 
   test('Passer quitte le didacticiel et ne le relance plus', () async {
-    settingsService.tutorialPending = true;
     final c = TutorialController(steps: _steps)..start();
     await _settle();
     c.skip();
     expect(c.active, isFalse);
-    expect(settingsService.tutorialPending, isFalse);
-    c.maybeStartForNewAccount();
+    expect(settingsService.tutorialDone, isTrue);
+    c.maybeStartForAccount();
     expect(c.active, isFalse);
   });
 
@@ -111,6 +120,10 @@ void main() {
       'commence par la présentation et finit par le message de bonne utilisation',
       () {
         expect(tutorialSteps.first.chapter, TutorialChapter.welcome);
+        // La première bulle fait choisir la langue des réponses d'Amiin.
+        expect(tutorialSteps.first.illustration, TutorialIllustration.language);
+        expect(tutorialSteps[1].title, startsWith('Non seulement'));
+        expect(tutorialSteps[2].title, contains('mais pas que'));
         expect(tutorialSteps.last.chapter, TutorialChapter.finish);
         expect(tutorialSteps.last.title, contains('Bonne utilisation'));
       },

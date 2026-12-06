@@ -40,10 +40,15 @@ class TutorialController extends ChangeNotifier {
   /// Avancement de 0 à 1 (l'étape courante comprise).
   double get progress => (_index + 1) / steps.length;
 
-  /// Lance le didacticiel si le compte vient d'être créé (une seule fois).
-  /// Appelé par l'accueil une fois affiché.
-  void maybeStartForNewAccount() {
-    if (_active || !settingsService.tutorialPending) return;
+  /// Propose le didacticiel au compte connecté s'il ne l'a encore jamais vu :
+  /// compte neuf, ou compte créé avant l'arrivée du didacticiel. Une seule
+  /// fois par compte. Appelé par l'accueil une fois affiché.
+  void maybeStartForAccount() {
+    if (_active ||
+        !settingsService.hasAccount ||
+        settingsService.tutorialDone) {
+      return;
+    }
     start();
   }
 
@@ -74,7 +79,7 @@ class TutorialController extends ChangeNotifier {
     _token++;
     _active = false;
     _settling = false;
-    settingsService.tutorialPending = false;
+    settingsService.tutorialDone = true;
     notifyListeners();
     final loc = _currentLocation();
     if (loc.isNotEmpty && loc != '/home') _router.go('/home');
