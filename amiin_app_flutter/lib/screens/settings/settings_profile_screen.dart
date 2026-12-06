@@ -14,6 +14,7 @@ import '../../services/auth_service.dart';
 import '../../widgets/header.dart';
 import '../../widgets/card.dart';
 import 'settings_profile_widgets.dart';
+import '../../tutorial/tutorial_anchor.dart';
 
 class SettingsProfileScreen extends StatefulWidget {
   const SettingsProfileScreen({super.key});
@@ -150,6 +151,11 @@ class _SettingsProfileScreenState extends State<SettingsProfileScreen> {
                     const SizedBox(height: Spacing.xl),
 
                     // ── Identité ──────────────────────────────────────────
+                    TutorialAnchor(
+                      id: 'profile.identity',
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                     const ProfileLabel('Identité'),
                     ProfileField(controller: _firstnameCtrl, hint: 'Prénom'),
                     const SizedBox(height: Spacing.sm),
@@ -174,6 +180,9 @@ class _SettingsProfileScreenState extends State<SettingsProfileScreen> {
                       value: settings.profileAddressStyle,
                       onChanged: (v) =>
                           settingsService.profileAddressStyle = v.isEmpty ? 'vous' : v,
+                    ),
+                        ],
+                      ),
                     ),
 
                     // ── Lieu ──────────────────────────────────────────────

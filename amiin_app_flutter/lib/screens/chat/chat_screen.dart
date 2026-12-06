@@ -22,6 +22,7 @@ import 'package:go_router/go_router.dart';
 import '../../services/cloud_tts_service.dart';
 import '../../services/cloud_stt_service.dart';
 import '../../services/settings_service.dart';
+import '../../tutorial/tutorial_anchor.dart';
 
 import '../../theme/elevation.dart';
 import '../../theme/spacing.dart';
@@ -1121,6 +1122,8 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
         top: Spacing.xs,
         bottom: insets.bottom + 8,
       ),
+      child: TutorialAnchor(
+      id: 'chat.input',
       child: Container(
       padding: const EdgeInsets.fromLTRB(Spacing.xs, 5, 5, 5),
       decoration: BoxDecoration(
@@ -1188,7 +1191,9 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
 
           // Micro
           if (!chat.isBusy)
-            Semantics(
+            TutorialAnchor(
+            id: 'chat.mic',
+            child: Semantics(
               button: true,
               label: _isListening
                   ? 'Arrêter la dictée vocale'
@@ -1230,6 +1235,7 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
                   ),
                 ),
               ),
+            ),
             ),
 
           const SizedBox(width: Spacing.sm),
@@ -1274,6 +1280,7 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
               ),
             ),
         ],
+      ),
       ),
       ),
     );

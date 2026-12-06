@@ -16,6 +16,7 @@ import '../../widgets/floating_card.dart';
 import '../../widgets/skeleton.dart';
 import '../../widgets/toast.dart';
 import '../../services/agenda_service.dart';
+import '../../tutorial/tutorial_anchor.dart';
 
 class AgendaScreen extends StatefulWidget {
   const AgendaScreen({super.key});
@@ -227,12 +228,15 @@ class _AgendaScreenState extends State<AgendaScreen> {
             AmiinHeader(
               mode: AmiinMode.secretariat,
               title: 'Agenda',
-              rightAction: IconButton(
-                icon: SvgPicture.string(AmiinSvgIcons.plus, width: 22, height: 22),
-                onPressed: () async {
-                  await context.push('/agenda/create');
-                  _refreshEvents();
-                },
+              rightAction: TutorialAnchor(
+                id: 'agenda.create',
+                child: IconButton(
+                  icon: SvgPicture.string(AmiinSvgIcons.plus, width: 22, height: 22),
+                  onPressed: () async {
+                    await context.push('/agenda/create');
+                    _refreshEvents();
+                  },
+                ),
               ),
             ),
             // Navigation période + bascule Mois/Semaine
@@ -416,7 +420,10 @@ class _AgendaScreenState extends State<AgendaScreen> {
             const SizedBox(height: Spacing.sm),
             // Selected day events with pull-to-refresh
             Expanded(
-              child: _buildSelectedDayEvents(),
+              child: TutorialAnchor(
+                id: 'agenda.day',
+                child: _buildSelectedDayEvents(),
+              ),
             ),
           ],
         ),

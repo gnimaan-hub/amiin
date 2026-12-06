@@ -20,6 +20,7 @@ import '../../widgets/empty_state.dart';
 import '../../widgets/skeleton.dart';
 import '../../widgets/toast.dart';
 import '../../services/notes_service.dart';
+import '../../tutorial/tutorial_anchor.dart';
 
 class NotesScreen extends StatefulWidget {
   const NotesScreen({super.key});
@@ -334,12 +335,15 @@ class _NotesScreenState extends State<NotesScreen> {
               ),
             ),
             const SizedBox(height: 10),
-            FloatingActionButton(
-              heroTag: 'notesCreate',
-              onPressed: () =>
-                  context.push('/notes/create').then((_) => _loadData()),
-              backgroundColor: context.ac.secretariatAccent,
-              child: Icon(Icons.add, color: context.ac.onAccent),
+            TutorialAnchor(
+              id: 'notes.create',
+              child: FloatingActionButton(
+                heroTag: 'notesCreate',
+                onPressed: () =>
+                    context.push('/notes/create').then((_) => _loadData()),
+                backgroundColor: context.ac.secretariatAccent,
+                child: Icon(Icons.add, color: context.ac.onAccent),
+              ),
             ),
           ],
         ),

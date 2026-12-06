@@ -6,6 +6,7 @@ import 'services/auth_service.dart';
 import 'services/chat_controller.dart';
 import 'services/settings_service.dart';
 import 'theme/themes.dart';
+import 'tutorial/tutorial_overlay.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -43,7 +44,8 @@ class MyApp extends StatelessWidget {
                   disableAnimations:
                       mq.disableAnimations || settings.animations != 'full',
                 ),
-                child: child!,
+                // Le didacticiel flotte au-dessus de tous les écrans.
+                child: TutorialOverlay(child: child!),
               );
             },
           );

@@ -28,6 +28,8 @@ class SettingsService extends ChangeNotifier {
     'profile_family', 'profile_children', 'profile_sector',
     'profile_languages', 'profile_reading_level', 'profile_address_style',
     'profile_about',
+    // Didacticiel de première connexion (lancé une seule fois par compte)
+    'tutorial_pending',
   };
 
   // Nullable : l'app démarre (et affiche le splash) AVANT l'ouverture des
@@ -150,6 +152,13 @@ class SettingsService extends ChangeNotifier {
   /// 'none' | 'tts' | 'voice'
   String get defaultVoiceMode => _get('default_voice_mode', 'none');
   set defaultVoiceMode(String v) => _set('default_voice_mode', v);
+
+  // ── Didacticiel ───────────────────────────────────────────────────────────
+
+  /// Vrai juste après la création du compte : le didacticiel se lance à la
+  /// première arrivée sur l'accueil, puis repasse à false (terminé ou passé).
+  bool get tutorialPending => _get('tutorial_pending', false);
+  set tutorialPending(bool v) => _set('tutorial_pending', v);
 
   // ── Apparence ─────────────────────────────────────────────────────────────
 

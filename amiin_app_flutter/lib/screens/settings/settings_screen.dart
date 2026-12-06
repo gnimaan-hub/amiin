@@ -10,6 +10,8 @@ import '../../services/settings_service.dart';
 import '../../services/auth_service.dart';
 import '../../widgets/header.dart';
 import 'settings_widgets.dart';
+import '../../tutorial/tutorial_anchor.dart';
+import '../../tutorial/tutorial_controller.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -37,10 +39,13 @@ class SettingsScreen extends StatelessWidget {
                     const SizedBox(height: Spacing.lg),
 
                     // ── Carte utilisateur ─────────────────────────────────
-                    _UserCard(
-                      name: displayName.isNotEmpty ? displayName : 'Mon profil',
-                      initials: initials,
-                      onTap: () => context.push('/settings/profile'),
+                    TutorialAnchor(
+                      id: 'settings.profile',
+                      child: _UserCard(
+                        name: displayName.isNotEmpty ? displayName : 'Mon profil',
+                        initials: initials,
+                        onTap: () => context.push('/settings/profile'),
+                      ),
                     ),
 
                     // ── Compte & Sécurité ─────────────────────────────────
@@ -79,7 +84,9 @@ class SettingsScreen extends StatelessWidget {
 
                     // ── Apparence ─────────────────────────────────────────
                     const SettingsSection('Apparence'),
-                    SettingCard(children: [
+                    TutorialAnchor(
+                      id: 'settings.appearance',
+                      child: SettingCard(children: [
                       SettingRow(
                         icon: Icons.palette_outlined,
                         label: 'Thème & couleurs',
@@ -93,6 +100,7 @@ class SettingsScreen extends StatelessWidget {
                         onTap: () => context.push('/settings/text'),
                       ),
                     ]),
+                    ),
 
                     // ── Préférences ───────────────────────────────────────
                     const SettingsSection('Préférences'),
@@ -121,6 +129,15 @@ class SettingsScreen extends StatelessWidget {
                         label: 'À propos & support',
                         subtitle: 'Version, aide, contact',
                         onTap: () => context.push('/settings/about'),
+                      ),
+                      TutorialAnchor(
+                        id: 'settings.tutorial',
+                        child: SettingRow(
+                          icon: Icons.school_outlined,
+                          label: 'Revoir le didacticiel',
+                          subtitle: 'Découvrir à nouveau les fonctionnalités d\'Amiin',
+                          onTap: tutorial.start,
+                        ),
                       ),
                     ]),
 

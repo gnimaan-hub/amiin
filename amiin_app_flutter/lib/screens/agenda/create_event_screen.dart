@@ -11,6 +11,7 @@ import '../../theme/typography.dart';
 import '../../widgets/header.dart';
 import '../../widgets/button.dart';
 import '../../services/agenda_service.dart';
+import '../../tutorial/tutorial_anchor.dart';
 
 class CreateEventScreen extends StatefulWidget {
   final AmiinEvent? initialEvent; // si fourni, mode édition
@@ -178,6 +179,10 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                 padding: const EdgeInsets.all(Spacing.xl),
                 child: Column(
                   children: [
+                    TutorialAnchor(
+                      id: 'event.details',
+                      child: Column(
+                        children: [
                     _buildField('Titre *', TextField(
                       controller: _titleController,
                       decoration: _inputDecoration('Ex. Rendez-vous DGPN'),
@@ -193,7 +198,14 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                       controller: _locationController,
                       decoration: _inputDecoration("Ex. Ministère de l'Intérieur"),
                     )),
+                        ],
+                      ),
+                    ),
                     const SizedBox(height: Spacing.lg),
+                    TutorialAnchor(
+                      id: 'event.when',
+                      child: Column(
+                        children: [
                     Row(
                       children: [
                         Expanded(child: _buildField('Début', GestureDetector(
@@ -242,6 +254,9 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                         labelStyle: TextStyles.cardTitle(context).copyWith(color: _reminder == rem.value ? Colors.white : context.ac.midTone),
                       )).toList(),
                     )),
+                        ],
+                      ),
+                    ),
                     const SizedBox(height: Spacing.xl),
                     AmiinButton(
                       label: isEditing ? 'Mettre à jour' : 'Enregistrer',

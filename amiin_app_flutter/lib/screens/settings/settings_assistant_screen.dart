@@ -12,6 +12,7 @@ import '../../services/cloud_tts_service.dart';
 import '../../widgets/header.dart';
 import '../../widgets/card.dart';
 import 'settings_widgets.dart';
+import '../../tutorial/tutorial_anchor.dart';
 
 // Miroir de la liste backend — permet l'affichage hors-ligne et l'aperçu.
 const _kCloudVoices = [
@@ -52,6 +53,11 @@ class SettingsAssistantScreen extends StatelessWidget {
                     const SizedBox(height: Spacing.sm),
 
                     // ── Ton de réponse ────────────────────────────────────
+                    TutorialAnchor(
+                      id: 'assistant.tone',
+                      child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                     const SettingsSection('Ton de réponse'),
                     AmiinCard(
                       child: Column(
@@ -71,8 +77,16 @@ class SettingsAssistantScreen extends StatelessWidget {
                         ],
                       ),
                     ),
+                      ],
+                    ),
+                    ),
 
                     // ── Longueur des réponses ─────────────────────────────
+                    TutorialAnchor(
+                      id: 'assistant.style',
+                      child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                     const SettingsSection('Longueur des réponses'),
                     AmiinCard(
                       child: Column(
@@ -112,6 +126,9 @@ class SettingsAssistantScreen extends StatelessWidget {
                           ),
                         ],
                       ),
+                    ),
+                      ],
+                    ),
                     ),
 
                     // ── Centres d'intérêt (déplacés dans Mon profil) ──
@@ -160,6 +177,11 @@ class SettingsAssistantScreen extends StatelessWidget {
                     ]),
 
                     // ── Mode vocal par défaut ─────────────────────────────
+                    TutorialAnchor(
+                      id: 'assistant.voiceMode',
+                      child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                     const SettingsSection('Mode vocal par défaut'),
                     AmiinCard(
                       child: Column(
@@ -181,8 +203,16 @@ class SettingsAssistantScreen extends StatelessWidget {
                         ],
                       ),
                     ),
+                      ],
+                    ),
+                    ),
 
                     // ── Voix ──────────────────────────────────────────────
+                    TutorialAnchor(
+                      id: 'assistant.voices',
+                      child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                     const SettingsSection('Synthèse vocale (TTS)'),
                     AmiinCard(
                       child: Column(
@@ -217,6 +247,9 @@ class SettingsAssistantScreen extends StatelessWidget {
                           ),
                         ],
                       ),
+                    ),
+                      ],
+                    ),
                     ),
 
                     // ── Voix cloud (Edge TTS) ─────────────────────────────

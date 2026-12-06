@@ -7,6 +7,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:dio/dio.dart';
 
 import 'integrity_service.dart';
+import 'settings_service.dart';
 import 'user_scope.dart';
 
 // Base URL partagée sans importer api_client (évite la dépendance circulaire)
@@ -222,6 +223,9 @@ class AuthService extends ChangeNotifier {
       'display_name': displayName,
     }, options: Options(headers: await IntegrityService.headers('register', email)));
     await _handleTokens(resp.data as Map<String, dynamic>);
+    // Nouveau compte : le didacticiel l'accueillera à sa première arrivée
+    // sur l'accueil (préférence du compte, voir SettingsService).
+    settingsService.tutorialPending = true;
   }
 
   Future<void> login({required String email, required String password}) async {

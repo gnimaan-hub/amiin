@@ -57,6 +57,8 @@ import '../services/home_brief_service.dart';
 import '../services/notes_service.dart';
 import '../services/settings_service.dart';
 import '../theme/themes.dart';
+import '../tutorial/tutorial_controller.dart';
+import '../tutorial/tutorial_overlay.dart';
 
 // Identifiants d'exemple, résolus au démarrage (routes /x/…).
 String _eventId = '', _noteId = '', _serviceId = '', _demarcheId = '';
@@ -165,8 +167,16 @@ Future<void> main() async {
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: AmiinThemes.forVariant(variant, 'default'),
       routerConfig: router,
+      builder: (context, child) => TutorialOverlay(child: child!),
     ),
   ));
+
+  // /#/home?tutorial=1 : lance le didacticiel de première connexion.
+  tutorial.router = router;
+  if (Uri.base.queryParameters['tutorial'] == '1' ||
+      Uri.base.fragment.contains('tutorial=1')) {
+    Future<void>.delayed(const Duration(milliseconds: 900), tutorial.start);
+  }
 
   await Future<void>.delayed(const Duration(milliseconds: 300));
   homeBriefService.brief.value = HomeBrief(
