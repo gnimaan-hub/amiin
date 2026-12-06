@@ -673,7 +673,9 @@ class ChatController extends ChangeNotifier {
               category:
                   _categoryFromString(action.input['category'] as String?),
               location: action.input['location'] as String?,
-              reminder: action.input['reminder_minutes'] as int?,
+              // Rappel 30 min avant par défaut, si Amiin n'en a pas précisé.
+              reminder:
+                  (action.input['reminder_minutes'] as num?)?.toInt() ?? 30,
               createdByAgent: true,
               agentContext: contextText,
             );
@@ -718,7 +720,8 @@ class ChatController extends ChangeNotifier {
               updatePayload['location'] = action.input['location'];
             }
             if (action.input.containsKey('reminder_minutes')) {
-              updatePayload['reminder'] = action.input['reminder_minutes'];
+              updatePayload['reminder'] =
+                  (action.input['reminder_minutes'] as num?)?.toInt();
             }
             final updatedEvent =
                 await agendaService.updateEvent(eventId, updatePayload);

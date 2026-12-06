@@ -20,10 +20,13 @@ import '../../theme/themes.dart';
 import '../../theme/typography.dart';
 import '../../services/agenda_service.dart';
 import '../../services/chat_controller.dart';
+import '../../services/daily_notifications.dart';
 import '../../services/home_brief_service.dart';
 import '../../services/notes_service.dart';
+import '../../services/notification_service.dart';
 import '../../widgets/amiin_logo.dart';
 import '../../widgets/floating_card.dart';
+import '../../widgets/notification_prompt.dart';
 import '../../tutorial/tutorial_anchor.dart';
 import '../../tutorial/tutorial_controller.dart';
 
@@ -56,14 +59,41 @@ class _HomeScreenState extends State<HomeScreen> {
     // Compte qui n'a jamais vu le didacticiel (nouveau ou antérieur à son
     // arrivée) : il démarre une fois l'accueil affiché et posé.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Future<void>.delayed(const Duration(milliseconds: 700), () {
-        if (mounted) tutorial.maybeStartForAccount();
-      });
+      Future<void>.delayed(const Duration(milliseconds: 700), _afterFirstFrame);
+    });
+    dailyNotifications.start();
+  }
+
+  void _afterFirstFrame() {
+    if (!mounted) return;
+    // App ouverte en touchant une notification : on va droit à l'écran
+    // concerné (le didacticiel attendra le prochain lancement).
+    final route = notificationService.takePendingRoute();
+    if (route != null && route.startsWith('/')) {
+      GoRouter.of(context).go(route);
+      return;
+    }
+    tutorial.maybeStartForAccount();
+    // L'explication des notifications vient après le didacticiel, jamais
+    // par-dessus.
+    if (tutorial.active) {
+      tutorial.addListener(_onTutorialChange);
+    } else {
+      maybeAskNotificationPermission(context);
+    }
+  }
+
+  void _onTutorialChange() {
+    if (tutorial.active) return;
+    tutorial.removeListener(_onTutorialChange);
+    Future<void>.delayed(const Duration(milliseconds: 600), () {
+      if (mounted) maybeAskNotificationPermission(context);
     });
   }
 
   @override
   void dispose() {
+    tutorial.removeListener(_onTutorialChange);
     agendaService.listenable.removeListener(_loadData);
     notesService.listenable.removeListener(_loadData);
     super.dispose();

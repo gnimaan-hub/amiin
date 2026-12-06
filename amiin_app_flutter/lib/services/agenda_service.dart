@@ -6,6 +6,7 @@ import 'package:uuid/uuid.dart';
 import 'user_scope.dart';
 import 'memory_service.dart';
 import 'notification_service.dart';
+import 'notification_texts.dart';
 import 'settings_service.dart';
 import '../models/user_action.dart';
 
@@ -222,10 +223,10 @@ class AgendaService {
     notificationService.scheduleReminder(
       id: event.id,
       title: event.title,
-      body: event.reminder == 0
-          ? 'Votre événement commence maintenant.'
-          : 'Rappel dans ${event.reminder} min.',
+      // « Demain à 10:00 · Cabinet du Dr Ali »
+      body: eventReminderBody(start: start, at: notifAt, location: event.location),
       scheduledAt: notifAt,
+      route: '/agenda/event/${event.id}',
     );
   }
 

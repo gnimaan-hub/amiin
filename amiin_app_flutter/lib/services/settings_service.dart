@@ -212,6 +212,19 @@ class SettingsService extends ChangeNotifier {
   bool get notifDemarches => _get('notif_demarches', true);
   set notifDemarches(bool v) => _set('notif_demarches', v);
 
+  /// Résumé du matin (7 h) : rendez-vous du jour et démarches en cours.
+  bool get notifMorningBrief => _get('notif_morning_brief', true);
+  set notifMorningBrief(bool v) => _set('notif_morning_brief', v);
+
+  /// Conseil du jour (17 h).
+  bool get notifDailyTip => _get('notif_daily_tip', true);
+  set notifDailyTip(bool v) => _set('notif_daily_tip', v);
+
+  /// L'explication des notifications a-t-elle déjà été montrée sur cet
+  /// appareil ? (une seule fois ; ensuite, Paramètres › Notifications.)
+  bool get notifPermissionAsked => _get('notif_permission_asked', false);
+  set notifPermissionAsked(bool v) => _set('notif_permission_asked', v);
+
 
 
 
