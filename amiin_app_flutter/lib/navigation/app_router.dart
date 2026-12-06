@@ -41,6 +41,7 @@ import '../services/auth_service.dart';
 import '../services/bootstrap.dart';
 import '../theme/typography.dart';
 import '../theme/themes.dart';
+import '../tutorial/tutorial_anchor.dart';
 
 final GlobalKey<NavigatorState> _homeNavKey      = GlobalKey<NavigatorState>();
 final GlobalKey<NavigatorState> _chatNavKey      = GlobalKey<NavigatorState>();
@@ -422,7 +423,9 @@ class AmiinNavBar extends StatelessWidget {
                             children: [
                               for (var i = 0; i < _items.length; i++)
                                 Expanded(
-                                  child: _NavButton(
+                                  child: TutorialAnchor(
+                                    id: 'nav.$i',
+                                    child: _NavButton(
                                     item: _items[i],
                                     selected: i == currentIndex,
                                     color: i == currentIndex ? modeColor : ac.muted,
@@ -431,6 +434,7 @@ class AmiinNavBar extends StatelessWidget {
                                       if (i != currentIndex) HapticFeedback.selectionClick();
                                       onTap(i);
                                     },
+                                  ),
                                   ),
                                 ),
                             ],

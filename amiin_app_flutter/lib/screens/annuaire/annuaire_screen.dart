@@ -20,6 +20,7 @@ import '../../widgets/card.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/skeleton.dart';
 import '../../services/annuaire_service.dart';
+import '../../tutorial/tutorial_anchor.dart';
 
 // ── Mapping catégorie → couleur + emoji ──────────────────────────────────────
 
@@ -276,7 +277,9 @@ class _AnnuaireScreenState extends State<AnnuaireScreen> {
         Padding(
           padding: const EdgeInsets.fromLTRB(
               Spacing.lg, Spacing.sm, Spacing.lg, Spacing.sm),
-          child: Row(
+          child: TutorialAnchor(
+            id: 'annuaire.search',
+            child: Row(
             children: [
               Expanded(
                 child: amiin.AmiinSearchBar(
@@ -290,6 +293,7 @@ class _AnnuaireScreenState extends State<AnnuaireScreen> {
               const SizedBox(width: Spacing.sm),
               _NearbyButton(active: _nearbyMode, onTap: _toggleNearby),
             ],
+          ),
           ),
         ),
       ],

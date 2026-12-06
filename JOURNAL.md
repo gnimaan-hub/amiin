@@ -1224,3 +1224,34 @@ Les cinq derniers lots s'appuient sur le module commun `lot_commun.py`. L'ancien
 
 ### Non versionné
 Les dossiers `data_*/` (PDF et pages téléchargés, `chunks.jsonl`, rapports), `cnss/` et `guichet-unique/` restent hors de git : ils sont volumineux et contiennent des documents tiers.
+
+---
+
+## 2026-12-06 — Didacticiel de première connexion
+
+**Quoi.** Un parcours guidé de 33 bulles, en sept chapitres, qui s'affiche par-dessus l'app :
+Bienvenue (choix de la langue des réponses d'Amiin — français, anglais, arabe, somali —, puis « Non seulement » un expert de Djibouti, « mais pas que » un secrétaire IA) → Chat (question/réponse, exemples de
+questions, micro, réglages vocaux dans Comportement d'Amiin, création à la voix) → Agenda & notes
+(créer, modifier, supprimer un rendez-vous ; notes) → Démarches (recherche, structure d'une fiche,
+démarrer, barre de complétion et rappels) → Annuaire (recherche, tri, itinéraire Google Maps) →
+Amiin secrétaire (rendez-vous, notes et démarches gérés depuis le chat) → Compte & personnalisation
+(profil, ton, type de réponse, apparence) → message « Bonne utilisation d'Amiin ! ».
+
+Chaque bulle ouvre le vrai écran, met l'élément concerné en lumière (voile percé, halo pulsé,
+doigt « touchez ici »), propose Passer / Suivant et une barre d'avancement. Les démonstrations
+(conversation, dictée, modification d'un rendez-vous, itinéraire…) sont des animations : le
+didacticiel ne crée ni ne modifie aucune donnée.
+
+**Quand.** Une seule fois par compte, à l'arrivée sur l'accueil, pour tout compte qui ne l'a
+jamais vu : compte neuf comme compte créé avant le didacticiel (préférence de compte
+`tutorial_done`, posée quand on termine ou qu'on passe). Rejouable dans
+Paramètres › Support › « Revoir le didacticiel ».
+
+**Fichiers.** `lib/tutorial/` (contenu des étapes, contrôleur, superposition, mini-démonstrations),
+ancres `TutorialAnchor` dans les écrans concernés, `test/tutorial_test.dart`. Aperçu :
+`lib/dev/app_preview.dart` avec `?tutorial=1`.
+
+**À vérifier sur téléphone.** Créer un compte → vérifier l'e-mail → le didacticiel démarre sur
+l'accueil ; choisir « Soomaali » → le chat répond en somali ; « Passer » ne le relance plus ;
+Paramètres › Support le rejoue. Avec un ancien compte : le didacticiel s'ouvre une fois après
+la mise à jour.

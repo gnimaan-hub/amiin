@@ -12,6 +12,7 @@ import '../../widgets/card.dart';
 import '../../widgets/button.dart';
 import '../../services/demarches_service.dart';
 import '../../services/annuaire_service.dart';
+import '../../tutorial/tutorial_anchor.dart';
 
 class DemarcheDetailScreen extends StatefulWidget {
   final String demarcheId;
@@ -187,14 +188,17 @@ class _DemarcheDetailScreenState extends State<DemarcheDetailScreen> {
 
                     // Étapes
                     if (d.steps.isNotEmpty)
-                      _section(
-                        icon: Icons.list_alt_outlined,
-                        title: 'Étapes de la procédure',
-                        child: Column(
-                          children: [
-                            for (int i = 0; i < d.steps.length; i++)
-                              _stepRow(d.steps[i], isLast: i == d.steps.length - 1),
-                          ],
+                      TutorialAnchor(
+                        id: 'demarche.steps',
+                        child: _section(
+                          icon: Icons.list_alt_outlined,
+                          title: 'Étapes de la procédure',
+                          child: Column(
+                            children: [
+                              for (int i = 0; i < d.steps.length; i++)
+                                _stepRow(d.steps[i], isLast: i == d.steps.length - 1),
+                            ],
+                          ),
                         ),
                       ),
 
@@ -218,12 +222,15 @@ class _DemarcheDetailScreenState extends State<DemarcheDetailScreen> {
 
                     // Bouton démarrer (uniquement pour les démarches, pas les infos)
                     if (!isInfo)
-                      AmiinButton(
-                        label: 'Démarrer cette procédure',
-                        onPressed: _startDemarche,
-                        loading: _starting,
-                        fullWidth: true,
-                        size: ButtonSize.lg,
+                      TutorialAnchor(
+                        id: 'demarche.start',
+                        child: AmiinButton(
+                          label: 'Démarrer cette procédure',
+                          onPressed: _startDemarche,
+                          loading: _starting,
+                          fullWidth: true,
+                          size: ButtonSize.lg,
+                        ),
                       ),
                   ],
                 ),

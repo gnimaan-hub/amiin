@@ -24,6 +24,8 @@ import '../../services/home_brief_service.dart';
 import '../../services/notes_service.dart';
 import '../../widgets/amiin_logo.dart';
 import '../../widgets/floating_card.dart';
+import '../../tutorial/tutorial_anchor.dart';
+import '../../tutorial/tutorial_controller.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -51,6 +53,13 @@ class _HomeScreenState extends State<HomeScreen> {
     homeBriefService.refresh();
     agendaService.listenable.addListener(_loadData);
     notesService.listenable.addListener(_loadData);
+    // Compte qui n'a jamais vu le didacticiel (nouveau ou antérieur à son
+    // arrivée) : il démarre une fois l'accueil affiché et posé.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Future<void>.delayed(const Duration(milliseconds: 700), () {
+        if (mounted) tutorial.maybeStartForAccount();
+      });
+    });
   }
 
   @override
@@ -345,10 +354,13 @@ class _Hero extends StatelessWidget {
                           style: TextStyles.screenTitle(context).copyWith(color: ac.onHeader, letterSpacing: 0.5),
                         ),
                       ),
-                      _GlassIconButton(
-                        icon: Icons.settings_outlined,
-                        color: ac.onHeader,
-                        onTap: onSettings,
+                      TutorialAnchor(
+                        id: 'home.settings',
+                        child: _GlassIconButton(
+                          icon: Icons.settings_outlined,
+                          color: ac.onHeader,
+                          onTap: onSettings,
+                        ),
                       ),
                     ],
                   ),

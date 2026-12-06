@@ -15,6 +15,7 @@ import '../../widgets/card.dart';
 import '../../services/annuaire_service.dart';
 import '../../services/maps_launcher.dart';
 import '../../widgets/maps_sheet.dart';
+import '../../tutorial/tutorial_anchor.dart';
 
 class ServiceDetailScreen extends StatefulWidget {
   final String serviceId;
@@ -143,7 +144,9 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
                       ),
                     ),
                     const SizedBox(height: Spacing.md),
-                    AmiinCard(
+                    TutorialAnchor(
+                      id: 'service.address',
+                      child: AmiinCard(
                       padding: EdgeInsets.zero,
                       child: InkWell(
                         onTap: () => AmiinMapsSheet.show(context, _place(s)),
@@ -179,6 +182,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
                           ),
                         ),
                       ),
+                    ),
                     ),
                     if (s.hours != null && s.hours!.isNotEmpty) ...[
                       const SizedBox(height: Spacing.md),

@@ -14,6 +14,7 @@ import '../../widgets/card.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/skeleton.dart';
 import '../../services/demarches_service.dart';
+import '../../tutorial/tutorial_anchor.dart';
 
 class DemarchesScreen extends StatefulWidget {
   const DemarchesScreen({super.key});
@@ -139,11 +140,17 @@ class _DemarchesScreenState extends State<DemarchesScreen> {
               child: Row(
                 children: [
                   _buildTab('Catalogue', 0),
-                  _buildTab('Mes démarches${_userDemarches.isNotEmpty ? ' (${_userDemarches.length})' : ''}', 1),
+                  _buildTab('Mes démarches${_userDemarches.isNotEmpty ? ' (${_userDemarches.length})' : ''}', 1, anchor: 'demarches.mine'),
                 ],
               ),
             ),
             if (_tabIndex == 0) ...[
+              // Recherche + filtres par catégorie (mis en lumière ensemble
+              // par le didacticiel).
+              TutorialAnchor(
+                id: 'demarches.search',
+                child: Column(
+                  children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(Spacing.lg, Spacing.lg, Spacing.lg, Spacing.sm),
                 child: AmiinSearchBar(
@@ -185,6 +192,9 @@ class _DemarchesScreenState extends State<DemarchesScreen> {
                   },
                 ),
               ),
+                  ],
+                ),
+              ),
               const SizedBox(height: Spacing.sm),
             ],
             Expanded(
@@ -204,10 +214,9 @@ class _DemarchesScreenState extends State<DemarchesScreen> {
     );
   }
 
-  Widget _buildTab(String label, int index) {
+  Widget _buildTab(String label, int index, {String? anchor}) {
     final isActive = _tabIndex == index;
-    return Expanded(
-      child: GestureDetector(
+    final tab = GestureDetector(
         onTap: () => setState(() => _tabIndex = index),
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: Spacing.md),
@@ -223,7 +232,9 @@ class _DemarchesScreenState extends State<DemarchesScreen> {
             style: TextStyles.cardTitle(context).copyWith(fontSize: 13, color: isActive ? context.ac.infoAccent : context.ac.muted),
           ),
         ),
-      ),
+    );
+    return Expanded(
+      child: anchor == null ? tab : TutorialAnchor(id: anchor, child: tab),
     );
   }
 

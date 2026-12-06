@@ -28,6 +28,8 @@ class SettingsService extends ChangeNotifier {
     'profile_family', 'profile_children', 'profile_sector',
     'profile_languages', 'profile_reading_level', 'profile_address_style',
     'profile_about',
+    // Didacticiel (proposé une fois par compte, nouveau ou ancien)
+    'tutorial_done',
   };
 
   // Nullable : l'app démarre (et affiche le splash) AVANT l'ouverture des
@@ -150,6 +152,18 @@ class SettingsService extends ChangeNotifier {
   /// 'none' | 'tts' | 'voice'
   String get defaultVoiceMode => _get('default_voice_mode', 'none');
   set defaultVoiceMode(String v) => _set('default_voice_mode', v);
+
+  // ── Didacticiel ───────────────────────────────────────────────────────────
+
+  /// Vrai une fois le didacticiel terminé ou passé sur ce compte. Absent
+  /// (false) pour un compte neuf comme pour un compte créé avant l'arrivée du
+  /// didacticiel : il leur est proposé à la prochaine arrivée sur l'accueil.
+  bool get tutorialDone => _get('tutorial_done', false);
+  set tutorialDone(bool v) => _set('tutorial_done', v);
+
+  /// Vrai quand les préférences d'un compte sont ouvertes (utilisateur
+  /// connecté) : sans elles, « didacticiel vu » ne pourrait pas être retenu.
+  bool get hasAccount => _accountBox?.isOpen ?? false;
 
   // ── Apparence ─────────────────────────────────────────────────────────────
 
