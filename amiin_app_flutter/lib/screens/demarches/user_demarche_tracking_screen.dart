@@ -20,7 +20,7 @@ import '../../widgets/header.dart';
 import '../../widgets/card.dart';
 import '../../widgets/button.dart';
 import '../../services/demarches_service.dart';
-import '../../services/notification_service.dart';
+import '../../services/settings_service.dart';
 import '../../services/annuaire_service.dart';
 
 class UserDemarcheTrackingScreen extends StatefulWidget {
@@ -99,20 +99,47 @@ class _UserDemarcheTrackingScreenState extends State<UserDemarcheTrackingScreen>
     }
   }
 
+  /// Rappel d'une étape : enregistré avec la démarche (voir
+  /// demarchesService.setStepReminder), il suit les réglages de
+  /// notifications et disparaît avec la démarche ou l'étape validée.
   Future<void> _setStepReminder(int stepOrder) async {
     if (_ud == null) return;
-    final step = _ud!.demarche.steps.firstWhere((s) => s.order == stepOrder);
+    final current = DateTime.tryParse(_ud!.statusForStep(stepOrder).reminderAt ?? '');
+    if (current != null && current.isAfter(DateTime.now())) {
+      final choice = await showDialog<String>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Rappel de l\'étape'),
+          content: Text('Prévu le ${DateFormat('EEEE d MMMM à HH:mm', 'fr').format(current)}.'),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, 'remove'), child: Text('Retirer', style: TextStyle(color: context.ac.alertColor))),
+            TextButton(onPressed: () => Navigator.pop(ctx, 'change'), child: const Text('Modifier')),
+          ],
+        ),
+      );
+      if (choice == null || !mounted) return;
+      if (choice == 'remove') {
+        final updated = await demarchesService.setStepReminder(widget.userDemarcheId, stepOrder, null);
+        if (mounted) {
+          setState(() => _ud = updated);
+          AmiinToast.show(context, 'Rappel retiré.');
+        }
+        return;
+      }
+    }
     final picked = await showDateTimePicker(context);
     if (picked == null || !mounted) return;
-    await NotificationService().scheduleReminder(
-      id: 'demarche_${widget.userDemarcheId}_$stepOrder',
-      title: 'Démarche : ${_ud!.demarche.title}',
-      body: 'Étape ${step.order} — ${step.title}',
-      scheduledAt: picked,
+    final updated = await demarchesService.setStepReminder(widget.userDemarcheId, stepOrder, picked);
+    if (!mounted) return;
+    setState(() => _ud = updated);
+    final when = DateFormat('dd/MM/yyyy à HH:mm', 'fr').format(picked);
+    final off = !settingsService.notifMaster || !settingsService.notifDemarches;
+    AmiinToast.show(
+      context,
+      off
+          ? 'Rappel enregistré pour le $when — activez les notifications de démarches pour le recevoir.'
+          : 'Rappel fixé le $when',
     );
-    if (mounted) {
-      AmiinToast.show(context, 'Rappel fixé le ${DateFormat('dd/MM/yyyy à HH:mm', 'fr').format(picked)}');
-    }
   }
 
   Future<void> _deleteDemarche() async {
@@ -338,6 +365,11 @@ class _UserDemarcheTrackingScreenState extends State<UserDemarcheTrackingScreen>
     );
   }
 
+  bool _hasReminder(UserDemarcheStepStatus st) {
+    final at = DateTime.tryParse(st.reminderAt ?? '');
+    return !st.isDone && at != null && at.isAfter(DateTime.now());
+  }
+
   Widget _stepCard(DemarcheStep step, UserDemarche ud, {required bool isLast}) {
     final st = ud.statusForStep(step.order);
     final isExpanded = _expandedStep == step.order;
@@ -488,8 +520,10 @@ class _UserDemarcheTrackingScreenState extends State<UserDemarcheTrackingScreen>
                         const Spacer(),
                         // Rappel
                         TextButton.icon(
-                          icon: const Icon(Icons.notifications_outlined, size: 15),
-                          label: const Text('Rappel'),
+                          icon: Icon(_hasReminder(st) ? Icons.notifications_active : Icons.notifications_outlined, size: 15),
+                          label: Text(_hasReminder(st)
+                              ? DateFormat('d MMM HH:mm', 'fr').format(DateTime.parse(st.reminderAt!))
+                              : 'Rappel'),
                           style: TextButton.styleFrom(foregroundColor: context.ac.infoAccent, textStyle: TextStyles.cardTitle(context).copyWith(fontSize: 12)),
                           onPressed: () => _setStepReminder(step.order),
                         ),

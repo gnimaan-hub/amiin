@@ -287,8 +287,13 @@ TOOLS = [
                     "type": "string",
                     "enum": ["admin", "personal", "health", "education", "other"]
                 },
-                "location": {"type": "string"},
-                "reminder_minutes": {"type": "integer"}
+                "location": {"type": "string", "description": "Lieu (adresse, service, cabinet) : affiché dans le rappel"},
+                "reminder_minutes": {
+                    "type": "integer",
+                    "description": ("Rappel, en minutes avant le début. Si l'utilisateur précise un "
+                                    "rappel (« préviens-moi la veille » = 1440, « une heure avant » = 60), "
+                                    "utilise sa valeur ; sinon mets 30. 0 = au début de l'événement.")
+                }
             },
             "required": ["title", "start_date", "end_date", "category"]
         }
@@ -306,7 +311,11 @@ TOOLS = [
                 "end_date": {"type": "string"},
                 "category": {"type": "string", "enum": ["admin", "personal", "health", "education", "other"]},
                 "location": {"type": "string"},
-                "reminder_minutes": {"type": "integer"}
+                "reminder_minutes": {
+                    "type": "integer",
+                    "description": ("Nouveau rappel, en minutes avant le début. À n'envoyer que si "
+                                    "l'utilisateur demande de changer le rappel.")
+                }
             },
             "required": ["event_id"]
         }

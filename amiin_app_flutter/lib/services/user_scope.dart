@@ -23,6 +23,7 @@ import '../models/chat_message.dart';
 import '../models/user_action.dart';
 import 'agenda_service.dart';
 import 'bootstrap.dart';
+import 'daily_notifications.dart';
 import 'demarches_service.dart';
 import 'hive_utils.dart';
 import 'memory_service.dart';
@@ -172,6 +173,7 @@ class UserScope extends ChangeNotifier {
         await agendaService.rescheduleAllReminders();
         await demarchesService.rescheduleAllFollowUps();
       }
+      await dailyNotifications.reschedule();
       await demarchesService.syncWidget();
       await WidgetBridge.pushEvents();
     } catch (e) {

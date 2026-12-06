@@ -3,16 +3,36 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'navigation/app_router.dart';
 import 'services/auth_service.dart';
+import 'services/bootstrap.dart';
+import 'services/notification_service.dart';
 import 'services/chat_controller.dart';
 import 'services/settings_service.dart';
 import 'theme/themes.dart';
 import 'tutorial/tutorial_overlay.dart';
+
+/// Notification touchée, app ouverte : on va à l'écran concerné si l'app est
+/// prête (compte connecté, accueil passé). Sinon la route attend, et
+/// l'accueil l'ouvre dès qu'il s'affiche (voir HomeScreen).
+bool _openFromNotification(String route) {
+  if (!route.startsWith('/')) return true; // charge utile inconnue : ignorée
+  if (!isBootstrapped || !authService.isLoggedIn) return false;
+  String loc;
+  try {
+    loc = appRouter.routerDelegate.currentConfiguration.uri.path;
+  } catch (_) {
+    return false;
+  }
+  if (loc.isEmpty || loc == '/splash' || loc == '/verify-email') return false;
+  appRouter.go(route);
+  return true;
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
+    notificationService.onOpenRoute = _openFromNotification;
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ChatController()),

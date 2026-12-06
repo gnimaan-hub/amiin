@@ -47,6 +47,17 @@ Feuille de route en cours (priorités avant l'intégration des paiements) :
       Réglages › Compte ; vérifier qu'une fois la limite atteinte la barre de saisie est
       remplacée par le message « Limite d'utilisation du jour atteinte » et que le micro est
       refusé. Avec le compte admin : « Utilisation illimitée » (étape 3)
+- [ ] Notifications (06/12) : sur un compte neuf, l'explication « Ne manquez rien » apparaît
+      après le didacticiel (pas au démarrage) ; « Plus tard » → Paramètres › Notifications affiche
+      le bandeau « Notifications bloquées » → « Autoriser » (demande système ou réglages du téléphone)
+- [ ] Demander à Amiin « RDV chez le dentiste demain à 10 h au cabinet du Dr Ali » : rappel
+      30 min avant, texte « Dans 30 min, à 10:00 · Cabinet du Dr Ali » ; le toucher ouvre le
+      rendez-vous (app fermée ET app ouverte)
+- [ ] Démarche : « Rappel » sur une étape → l'heure s'affiche sur le bouton ; la notification
+      ouvre le suivi ; couper « Rappels de démarches » → plus de rappel ; supprimer la démarche →
+      plus de rappel
+- [ ] Résumé du matin à 7 h (un jour avec un RDV) et conseil du jour vers 17 h ; les couper dans
+      Paramètres › Notifications › Chaque jour
 
 **Play Integrity (étape 5)**
 - [ ] Play Console › Intégrité de l'application : associer un projet Google Cloud et y activer
@@ -1255,3 +1266,88 @@ ancres `TutorialAnchor` dans les écrans concernés, `test/tutorial_test.dart`. 
 l'accueil ; choisir « Soomaali » → le chat répond en somali ; « Passer » ne le relance plus ;
 Paramètres › Support le rejoue. Avec un ancien compte : le didacticiel s'ouvre une fois après
 la mise à jour.
+
+---
+
+## 2026-12-06 — Notifications : rappels fiables, ouverture au toucher, résumé du matin, conseil du jour
+
+Suite au point sur les notifications. Tout reste local au téléphone, sans serveur de notifications.
+
+### 1. Rendez-vous créés par Amiin : rappel par défaut
+- Sans précision de l'utilisateur, un rendez-vous créé dans le chat a un rappel **30 min avant**
+  (avant : aucun rappel).
+- Serveur (`amiin_api.py`, outils `create_event` / `update_event`) : `reminder_minutes` est
+  maintenant décrit (minutes avant le début, valeur de l'utilisateur si donnée, sinon 30 ;
+  « la veille » = 1440). `location` est décrit aussi, car il apparaît dans le rappel.
+
+### 2. Rappel d'étape de démarche maîtrisé
+- Le bouton « Rappel » d'une étape enregistre la date **avec la démarche** (`reminderAt` dans
+  `UserDemarcheStepStatus`) au lieu de programmer une notification « orpheline ».
+- Conséquences : il respecte « Rappels de démarches » et le réglage général, il est annulé
+  quand la démarche est supprimée, terminée ou l'étape validée, et il revient après un
+  changement de compte.
+- Le bouton affiche la date du rappel ; le toucher à nouveau propose « Modifier » ou « Retirer ».
+
+### 3. Autorisation demandée au bon moment
+- Plus de demande au démarrage. Une feuille « Ne manquez rien » explique ce qu'Amiin enverra.
+  Elle apparaît une seule fois par téléphone, après le didacticiel, ou à l'accueil s'il a déjà
+  été vu. Elle est suivie de la demande du système.
+- Paramètres › Notifications : un bandeau « Notifications bloquées sur ce téléphone » apparaît
+  quand l'autorisation est refusée. Son bouton « Autoriser » relance la demande, ou ouvre les
+  réglages du téléphone si Android ne la propose plus. L'état est relu au retour dans l'app.
+- Les alarmes exactes restent à part (reportées) : sans elles, Android peut décaler un rappel de
+  quelques minutes.
+
+### 4. Toucher une notification ouvre le bon écran
+- Rendez-vous : le détail du rendez-vous. Démarche (rappel d'étape ou relance) : le suivi.
+  Résumé du matin : l'agenda, ou les démarches. Conseil : l'écran dont il parle.
+- Cela fonctionne app ouverte, en arrière-plan ou fermée ; dans ce dernier cas, l'accueil ouvre
+  l'écran dès qu'il s'affiche.
+- Les textes sont plus clairs : « Demain à 10:00 · Cabinet du Dr Ali », « Dans 30 min, à 10:00 »,
+  « Jeudi 12 mars à 09:30 », au lieu de « Rappel dans 1440 min. ».
+
+### 5. Sous-titres corrigés
+- « Mises à jour démarches — Expiration de documents, étapes » devient « Rappels de démarches —
+  Vos rappels d'étapes et une relance après 3 jours sans progrès ».
+- La ligne Notifications des Paramètres devient « Rappels, résumé du matin, conseil du jour ».
+  Il n'y a pas de « ne pas déranger » dans l'app.
+
+### Nouveau : résumé du matin (7 h) et conseil du jour (17 h)
+- **Résumé du matin** :
+  - « Bonjour Hodan — 2 rendez-vous aujourd'hui », puis les rendez-vous (heure · titre, trois au
+    plus, puis « + N autres ») et les démarches en cours.
+  - Aucune notification les jours sans rien.
+- **Conseil du jour** : 28 conseils en rotation (dictée, RDV en une phrase, annuaire « Proche »,
+  itinéraire, ton, sources, codes du travail, de la famille et de la route…). Chacun ouvre
+  l'écran concerné.
+- Programmation : 7 jours de résumés et 14 jours de conseils sont programmés d'avance. Ils sont
+  reprogrammés à chaque ouverture et à chaque changement d'agenda, de démarche, de réglage ou de
+  compte. Sans ouverture pendant 2 semaines, ils s'arrêtent d'eux-mêmes.
+- Les deux s'activent ou se coupent dans Paramètres › Notifications › Chaque jour. Ils sont
+  actifs par défaut et passent par un canal Android à part, « Résumé du matin et conseil du
+  jour », qui a une importance normale.
+
+### Technique
+- `notification_service.dart` :
+  - deux canaux ;
+  - une route attachée à chaque notification ;
+  - `areEnabled`, `requestPermission` et `openSystemSettings`, via un canal natif dans
+    `MainActivity.kt`.
+- Nouveaux fichiers :
+  - `notification_texts.dart` : textes et catalogue, fonctions pures testées ;
+  - `daily_notifications.dart` ;
+  - `widgets/notification_prompt.dart`.
+- Les identifiants des rappels d'étapes sont les mêmes qu'avant, donc les rappels déjà
+  programmés restent annulables.
+
+### Tests
+- `test/notifications_test.dart` (13 tests) couvre :
+  - les textes des rappels ;
+  - le résumé du matin (tri, limite, jours vides) ;
+  - la rotation des conseils, et le fait que leurs écrans existent ;
+  - la persistance du rappel d'étape ;
+  - les réglages par défaut ;
+  - le rappel de 30 min par défaut.
+- `flutter analyze` ne signale rien de nouveau, et la suite complète passe.
+- Tests Python non relancés ici : `anthropic` et `fastapi` ne sont pas installés dans cet
+  environnement. La syntaxe de `amiin_api.py` a été vérifiée.

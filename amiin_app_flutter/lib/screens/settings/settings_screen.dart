@@ -77,7 +77,7 @@ class SettingsScreen extends StatelessWidget {
                       SettingRow(
                         icon: Icons.notifications_outlined,
                         label: 'Notifications',
-                        subtitle: 'Rappels, conseils, ne pas déranger',
+                        subtitle: 'Rappels, résumé du matin, conseil du jour',
                         onTap: () => context.push('/settings/notifications'),
                       ),
                     ]),

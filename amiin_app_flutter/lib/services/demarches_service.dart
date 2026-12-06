@@ -321,12 +321,16 @@ class UserDemarcheStepStatus {
   final String? agendaEventId;
   final String? completedAt;
 
+  /// Rappel fixé par l'utilisateur pour cette étape (ISO 8601), ou null.
+  final String? reminderAt;
+
   UserDemarcheStepStatus({
     required this.stepOrder,
     this.isDone = false,
     this.note,
     this.agendaEventId,
     this.completedAt,
+    this.reminderAt,
   });
 
   UserDemarcheStepStatus copyWith({
@@ -334,12 +338,15 @@ class UserDemarcheStepStatus {
     String? note,
     String? agendaEventId,
     String? completedAt,
+    String? reminderAt,
+    bool clearReminder = false,
   }) => UserDemarcheStepStatus(
     stepOrder: stepOrder,
     isDone: isDone ?? this.isDone,
     note: note ?? this.note,
     agendaEventId: agendaEventId ?? this.agendaEventId,
     completedAt: completedAt ?? this.completedAt,
+    reminderAt: clearReminder ? null : (reminderAt ?? this.reminderAt),
   );
 
   Map<String, dynamic> toJson() => {
@@ -348,6 +355,7 @@ class UserDemarcheStepStatus {
     'note': note,
     'agendaEventId': agendaEventId,
     'completedAt': completedAt,
+    'reminderAt': reminderAt,
   };
 
   factory UserDemarcheStepStatus.fromJson(Map json) => UserDemarcheStepStatus(
@@ -356,6 +364,7 @@ class UserDemarcheStepStatus {
     note: json['note'] as String?,
     agendaEventId: json['agendaEventId'] as String?,
     completedAt: json['completedAt'] as String?,
+    reminderAt: json['reminderAt'] as String?,
   );
 }
 
@@ -819,6 +828,38 @@ class DemarchesService {
     return updated;
   }
 
+  /// Fixe (ou retire, si [at] est null) le rappel d'une étape. Le rappel est
+  /// enregistré avec la démarche : il suit les réglages de notifications,
+  /// survit au changement de compte et disparaît avec la démarche ou quand
+  /// l'étape est validée.
+  Future<UserDemarche> setStepReminder(
+      String userDemarcheId, int stepOrder, DateTime? at) async {
+    await _init();
+    final ud = _userBox.get(userDemarcheId);
+    if (ud == null) throw Exception('Démarche introuvable');
+
+    final statuses = List<UserDemarcheStepStatus>.from(ud.stepStatuses);
+    final idx = statuses.indexWhere((s) => s.stepOrder == stepOrder);
+    final iso = at?.toIso8601String();
+    if (idx >= 0) {
+      statuses[idx] = statuses[idx]
+          .copyWith(reminderAt: iso, clearReminder: iso == null);
+    } else if (iso != null) {
+      statuses.add(UserDemarcheStepStatus(stepOrder: stepOrder, reminderAt: iso));
+    }
+
+    final updated = UserDemarche(
+      id: ud.id, demarcheId: ud.demarcheId, demarche: ud.demarche,
+      status: ud.status, currentStep: ud.currentStep,
+      stepStatuses: statuses, notes: ud.notes,
+      checkedDocuments: ud.checkedDocuments,
+      startedAt: ud.startedAt, updatedAt: DateTime.now().toIso8601String(),
+    );
+    await _userBox.put(ud.id, updated);
+    await _rescheduleFollowUp(updated);
+    return updated;
+  }
+
   Future<UserDemarche> updateGlobalNotes(String userDemarcheId, String notes) async {
     await _init();
     final ud = _userBox.get(userDemarcheId);
@@ -882,12 +923,39 @@ class DemarchesService {
     await WidgetBridge.pushDemarches(enCours);
   }
 
+  /// Identifiant de la notification du rappel d'une étape (inchangé depuis
+  /// la première version : les rappels déjà programmés restent annulables).
+  String _stepReminderId(String userDemarcheId, int stepOrder) =>
+      'demarche_${userDemarcheId}_$stepOrder';
+
+  Future<void> _cancelReminders(UserDemarche ud) async {
+    await notificationService.cancelReminder(_followUpId(ud.id));
+    for (final step in ud.demarche.steps) {
+      await notificationService.cancelReminder(_stepReminderId(ud.id, step.order));
+    }
+  }
+
   Future<void> _rescheduleFollowUp(UserDemarche ud) async {
     await _syncWidget();
-    final id = _followUpId(ud.id);
-    await notificationService.cancelReminder(id);
+    await _cancelReminders(ud);
     if (ud.status != DemarcheStatus.enCours) return;
     if (!settingsService.notifMaster || !settingsService.notifDemarches) return;
+    final route = '/demarches/user/${ud.id}';
+
+    // Rappels d'étapes fixés par l'utilisateur (étapes non validées).
+    for (final st in ud.stepStatuses) {
+      final at = DateTime.tryParse(st.reminderAt ?? '');
+      if (st.isDone || at == null) continue;
+      final step = ud.demarche.steps.where((s) => s.order == st.stepOrder).firstOrNull;
+      if (step == null) continue;
+      await notificationService.scheduleReminder(
+        id: _stepReminderId(ud.id, step.order),
+        title: ud.demarche.title,
+        body: 'Étape ${step.order}/${ud.totalSteps} — ${step.title}',
+        scheduledAt: at,
+        route: route,
+      );
+    }
 
     final step = ud.demarche.steps
         .where((s) => s.order == ud.currentStep)
@@ -901,24 +969,25 @@ class DemarchesService {
         .add(_followUpDelay);
 
     await notificationService.scheduleReminder(
-      id: id,
+      id: _followUpId(ud.id),
       title: ud.demarche.title,
       body: 'Votre démarche vous attend — $stepLabel.',
       scheduledAt: at,
+      route: route,
     );
   }
 
-  /// Annule tous les rappels de suivi (appelé quand l'utilisateur désactive
-  /// les notifications de démarches dans les réglages).
+  /// Annule tous les rappels de démarches — relances et rappels d'étapes
+  /// (notifications de démarches désactivées dans les réglages).
   Future<void> cancelAllFollowUps() async {
     await _init();
     for (final ud in _userBox.values) {
-      await notificationService.cancelReminder(_followUpId(ud.id));
+      await _cancelReminders(ud);
     }
   }
 
   /// Reprogramme les rappels des démarches en cours (réactivation des
-  /// notifications dans les réglages).
+  /// notifications, changement de compte).
   Future<void> rescheduleAllFollowUps() async {
     await _init();
     for (final ud in _userBox.values) {
@@ -928,7 +997,8 @@ class DemarchesService {
 
   Future<void> deleteDemarche(String userDemarcheId) async {
     await _init();
-    await notificationService.cancelReminder(_followUpId(userDemarcheId));
+    final ud = _userBox.get(userDemarcheId);
+    if (ud != null) await _cancelReminders(ud);
     await _userBox.delete(userDemarcheId);
     await _syncWidget();
   }
@@ -958,6 +1028,9 @@ class DemarchesService {
   /// Efface le suivi des démarches du compte actif (pas le catalogue).
   Future<void> clearUserData() async {
     await _init();
+    for (final ud in _userBox.values) {
+      await _cancelReminders(ud);
+    }
     await _userBox.clear();
     await _syncWidget();
   }
