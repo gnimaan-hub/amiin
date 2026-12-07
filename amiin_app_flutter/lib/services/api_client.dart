@@ -1,8 +1,8 @@
 // ─── API client ─────────────────────────────────────────────────────────────
 // Configuration BASE_URL et interceptors.
 //
-// DEV local :
-//   flutter run --dart-define=AMIIN_API_URL=http://172.25.25.54:8000/v1
+// DEV local (remplacer par l'IP de la machine qui fait tourner l'API) :
+//   flutter run --dart-define=AMIIN_API_URL=http://<ip-locale>:8000/v1
 //
 // PRODUCTION (Render) :
 //   flutter build apk --dart-define=AMIIN_API_URL=https://amiin.onrender.com/v1
