@@ -165,6 +165,34 @@ def _account_hit(key: str, max_calls: int, window_s: int) -> None:
 def _login_failures_exceeded(cur, email: str) -> bool:
     return _db_recent_count(cur, f"login_fail:{email}", LOGIN_FAIL_WINDOW) >= LOGIN_FAIL_MAX
 
+
+# ── Envois de codes de vérification : protection de l'enveloppe d'expédition ───
+# Chaque inscription consomme un e-mail chez le fournisseur (Brevo : 300/jour en
+# offre gratuite). Sans plafond PERSISTANT, la création répétée de comptes épuise
+# l'enveloppe du jour et les nouveaux utilisateurs légitimes ne reçoivent plus
+# leur code : l'inscription reste ouverte en apparence, mais plus personne ne
+# peut la mener à terme. Le plafond par IP en mémoire (_hit) ne suffit pas, il
+# disparaît à chaque redémarrage de Render et ne vaut que pour une instance.
+#
+# Les deux plafonds ci-dessous ne s'appliquent qu'à l'INSCRIPTION. Les renvois
+# de code à un compte existant gardent leurs seules limites par compte
+# (1/minute, 5/heure) : quand l'enveloppe sature, on préfère bloquer les
+# nouvelles inscriptions plutôt que les utilisateurs déjà installés.
+
+VERIFY_SEND_IP_MAX  = int(os.environ.get("VERIFY_SEND_IP_MAX", "5"))
+VERIFY_SEND_DAY_MAX = int(os.environ.get("VERIFY_SEND_DAY_MAX", "250"))
+VERIFY_SEND_WINDOW  = 24 * 60 * 60
+
+
+def _verify_send_allowed(cur, ip: str) -> None:
+    """429 si l'IP ou le service a épuisé son plafond d'envois du jour.
+    Appelé dans la transaction de l'inscription : un refus annule aussi la
+    création du compte, donc aucun compte orphelin sans code."""
+    _db_hit(cur, f"verify_send_ip:{ip}", VERIFY_SEND_IP_MAX, VERIFY_SEND_WINDOW,
+            detail="Trop de comptes créés depuis cette connexion — réessayez demain.")
+    _db_hit(cur, "verify_send_day", VERIFY_SEND_DAY_MAX, VERIFY_SEND_WINDOW,
+            detail="Création de comptes momentanément saturée — réessayez dans quelques heures.")
+
 # ── Schemas ────────────────────────────────────────────────────────────────────
 
 class RegisterRequest(BaseModel):
@@ -511,6 +539,7 @@ def register(body: RegisterRequest, request: Request, background: BackgroundTask
                 )
                 row = cur.fetchone()
                 if not admin and email_verification_required() and mail_configured():
+                    _verify_send_allowed(cur, _client_ip(request))
                     code = _issue_verification_code(cur, row["id"])
                     _db_record(cur, f"verify_send_min:{row['id']}")
                     _db_record(cur, f"verify_send:{row['id']}")
