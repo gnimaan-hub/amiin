@@ -1,0 +1,14 @@
+:root{
+  --encre:#14213D; --encre2:#1C2E52; --sel:#F2EFE9; --cream:#F9F8F5;
+  --turq:#1E8A8A; --turqDk:#135E5E; --turqLt:#CCEBEB; --turqMid:#2AADAD;
+  --ocre:#C8902F; --ocreDk:#8F6520; --ocreLt:#F5E8CC; --ocreMid:#DEA844;
+  --corail:#C75145; --ink:#14213D; --mid:#4A5A7A; --muted:#7A8BA8; --border:#D0D5E2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:Inter,"DejaVu Sans",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mono{font-family:"DejaVu Sans Mono",monospace}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--cream)}
+.label{font-size:8.5pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.label::before{content:"";width:3px;height:11px;border-radius:2px;background:currentColor}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 1.5px rgba(20,33,61,.05),0 8px 22px -6px rgba(20,33,61,.12);border:1px solid rgba(255,255,255,.9)}
+.t{color:var(--turq)} .o{color:var(--ocre)} .c{color:var(--corail)}
