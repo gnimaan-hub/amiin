@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Amiin — Growth and goals</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+@page{size:A4;margin:0}
+.wrap{padding:11mm 14mm 0}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:8.5pt;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:12pt;letter-spacing:.28em;color:var(--encre)}
+.brand img{width:26px;height:26px}
+h1{font-size:24pt;line-height:1.1;letter-spacing:-.015em;margin-top:6mm;font-weight:800}
+h1 em{font-style:normal;color:var(--ocre)}
+.lead{font-size:10pt;line-height:1.5;color:var(--mid);margin-top:2.5mm;max-width:172mm}
+.done{margin-top:7mm;padding:5.5mm 6mm}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);margin-top:4mm;position:relative}
+.tl::before{content:"";position:absolute;left:3mm;right:3mm;top:2mm;height:2px;background:linear-gradient(90deg,var(--turq),var(--turq) 78%,var(--ocre) 82%,var(--ocre))}
+.ms{padding-right:3mm;position:relative}
+.ms i{display:block;width:4.2mm;height:4.2mm;border-radius:50%;background:var(--turq);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--turq);position:relative}
+.ms.next i{background:#fff;box-shadow:0 0 0 1.5px var(--ocre)}
+.ms .d{font-size:8pt;font-weight:700;color:var(--turqDk);margin-top:2.5mm}
+.ms.next .d{color:var(--ocreDk)}
+.ms b{display:block;font-size:9pt;margin-top:1mm;line-height:1.3}
+.ms span{display:block;font-size:7.8pt;color:var(--mid);line-height:1.4;margin-top:.8mm}
+.row{display:grid;grid-template-columns:1.1fr 1fr;gap:5mm;margin-top:6mm}
+.chart{padding:5mm 5.5mm}
+.chart h3,.kp h3{font-size:10.5pt;margin-top:1.5mm}
+.chart .note{font-size:7.4pt;color:var(--muted);font-style:italic;margin-top:.6mm}
+.plot{display:flex;align-items:flex-end;gap:5mm;height:56mm;margin-top:4mm;border-bottom:1px solid var(--border);padding:0 2mm}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.col b{font-size:10pt;font-weight:800;color:var(--ink);margin-bottom:1.5mm;letter-spacing:-.01em}
+.col .bar{width:100%;max-width:17mm;background:var(--turq);border-radius:4px 4px 0 0}
+.xl{display:flex;gap:5mm;padding:0 2mm;margin-top:1.8mm}
+.xl span{flex:1;text-align:center;font-size:7.6pt;color:var(--mid)}
+.kp{padding:5mm 5.5mm}
+table{width:100%;border-collapse:collapse;margin-top:3mm;font-size:8.3pt}
+th{font-size:7.2pt;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;text-align:right;padding:0 0 1.5mm 3mm}
+th:first-child{text-align:left}
+td{white-space:nowrap;padding:3.4mm 0 3.4mm 3mm;border-top:1px solid #EAEDF3;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+td:first-child{text-align:left;font-weight:400;color:var(--mid);padding-left:0}
+td.hl{color:var(--turqDk)}
+.road{margin-top:6mm;display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.ph{padding:5mm 5mm;border-top:3px solid}
+.ph .y{font-size:9pt;font-weight:700}
+.ph h4{font-size:11pt;margin:1mm 0 2mm}
+.ph ul{list-style:none;display:flex;flex-direction:column;gap:1.4mm}
+.ph li{font-size:8.5pt;line-height:1.4;color:var(--mid);padding-left:3.6mm;position:relative}
+.ph li::before{content:"";position:absolute;left:0;top:1.5mm;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--dot)}
+.model{position:absolute;left:14mm;right:14mm;bottom:7mm;background:var(--encre);color:var(--sel);border-radius:12px;padding:3.8mm 6mm;display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:6mm;align-items:center}
+.model small{font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,239,233,.55);font-weight:600}
+.model b{display:block;font-size:10pt;color:#fff;margin-top:.8mm}
+.model span{display:block;font-size:8pt;color:rgba(242,239,233,.72);line-height:1.4;margin-top:.6mm}
+.model .hot{border-left:1px solid rgba(255,255,255,.15);padding-left:6mm}
+.model .hot b{color:#DEA844}
+</style></head>
+<body><div class="page">
+<div class="wrap">
+  <div class="top"><div class="brand">{{LOGO}}AMIIN</div><div>Partnership proposal for banks</div></div>
+  <h1>Amiin's progress <em>and our goals</em></h1>
+  <p class="lead">The project started in June 2026. In six months, Amiin has become a complete app, now backed by more than 9,000 verified entries. Our aim is for it to become the first place every resident of Djibouti turns to for reliable information.</p>
+
+  <div class="card done">
+    <div class="label t" style="font-size:11pt">What we achieved in 2026</div>
+    <div class="tl">
+      <div class="ms"><i></i><div class="d">June 2026</div><b>Project launch</b><span>The assistant and the knowledge base take shape.</span></div>
+      <div class="ms"><i></i><div class="d">July</div><b>Version 1 complete</b><span>Text and voice chat, calendar, notes, directory, procedures.</span></div>
+      <div class="ms"><i></i><div class="d">November</div><b>Ready for the public</b><span>Secure accounts, answers in 4 languages, new visual identity.</span></div>
+      <div class="ms"><i></i><div class="d">December</div><b>9,051 entries</b><span>The knowledge base more than doubled in one week.</span></div>
+      <div class="ms next"><i></i><div class="d">Early 2027</div><b>Store release</b><span>Google Play, then the App Store, for all residents.</span></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card chart">
+      <div class="label o" style="font-size:11pt">Our user goals</div>
+      <h3 style="font-size:9.5pt;font-weight:500;color:var(--mid)">Registered users</h3>
+      <div class="note">These are targets, not results.</div>
+      <div class="plot">
+        <div class="col"><b>15,000</b><div class="bar" style="height:6%"></div></div>
+        <div class="col"><b>50,000</b><div class="bar" style="height:20%"></div></div>
+        <div class="col"><b>150,000</b><div class="bar" style="height:60%"></div></div>
+        <div class="col"><b>250,000</b><div class="bar" style="height:100%"></div></div>
+      </div>
+      <div class="xl"><span>Mid-2027</span><span>End 2027</span><span>End 2028</span><span>End 2029</span></div>
+    </div>
+    <div class="card kp">
+      <div class="label o" style="font-size:11pt">Our three-year goals</div>
+      
+      <table>
+        <tr><th></th><th>2027</th><th>2028</th><th>2029</th></tr>
+        <tr><td>Registered users</td><td>50&nbsp;k</td><td>150&nbsp;k</td><td class="hl">250&nbsp;k</td></tr>
+        <tr><td>Questions answered / month</td><td>150&nbsp;k</td><td>600&nbsp;k</td><td class="hl">1.2&nbsp;M</td></tr>
+        <tr><td>Partner banks</td><td>3</td><td>6</td><td class="hl">10</td></tr>
+        <tr><td>Institutional partners</td><td>5</td><td>15</td><td class="hl">30</td></tr>
+        <tr><td>Knowledge entries</td><td>15&nbsp;k</td><td>25&nbsp;k</td><td class="hl">40&nbsp;k</td></tr>
+        <tr><td>Answer languages</td><td>4</td><td>4 + Afar</td><td class="hl">5</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="road">
+    <div class="card ph" style="border-color:var(--turq);--dot:var(--turq)"><span class="y t">2027</span><h4>Public launch</h4><ul>
+      <li>Google Play and App Store release</li><li>First bank pilots</li><li>Still free, optional Amiin Pro</li><li>App interface in English</li></ul></div>
+    <div class="card ph" style="border-color:var(--turqMid);--dot:var(--turqMid)"><span class="y" style="color:var(--turqMid)">2028</span><h4>Expansion</h4><ul>
+      <li>Coverage of the five inland regions</li><li>Insurers, telecoms, public bodies</li><li>Online dashboard for partners</li><li>Answers in Afar</li></ul></div>
+    <div class="card ph" style="border-color:var(--ocre);--dot:var(--ocre)"><span class="y o">2029</span><h4>Consolidation</h4><ul>
+      <li>One in three internet users on Amiin</li><li>Major banks connected</li><li>Opening to the Djiboutian diaspora</li><li>Procedures tracked end to end</li></ul></div>
+  </div>
+</div>
+
+</div></body></html>

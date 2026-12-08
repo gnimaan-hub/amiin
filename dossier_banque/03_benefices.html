@@ -4,7 +4,7 @@
 <style>
 @page{size:A4;margin:0}
 .wrap{padding:11mm 14mm 0}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:8pt;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:8.5pt;color:var(--muted)}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:12pt;letter-spacing:.28em;color:var(--encre)}
 .brand img{width:26px;height:26px}
 h1{font-size:24pt;line-height:1.1;letter-spacing:-.015em;margin-top:6mm;font-weight:800}
@@ -28,7 +28,7 @@ h1 em{font-style:normal;color:var(--turq)}
 .bar b{font-size:8pt;text-align:right;color:var(--mid);font-weight:600}
 .side{display:flex;flex-direction:column;gap:3mm}
 .mini{background:var(--sel);border-radius:10px;padding:3mm 3.5mm}
-.mini small{font-size:7.2pt;color:var(--mid);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.mini small{font-size:8pt;color:var(--mid);font-weight:600}
 .mini b{display:block;font-size:9.4pt;margin-top:1mm;line-height:1.35}
 .mini span{font-size:8pt;color:var(--mid);line-height:1.4;display:block;margin-top:.6mm}
 .offers{margin-top:5mm}
@@ -56,33 +56,29 @@ h1 em{font-style:normal;color:var(--turq)}
 </defs></svg>
 
 <div class="wrap">
-  <div class="top"><div class="brand">{{LOGO}}AMIIN</div><div>Partenariat bancaire · Bénéfices</div></div>
-  <h1>Ce que votre banque <em>y gagne</em></h1>
-  <p class="lead">Un client qui comprend vos offres achète plus facilement, se trompe moins, et appelle moins pour des questions simples. Amiin prend en charge cette pédagogie, chaque jour et à grande échelle.</p>
+  <div class="top"><div class="brand">{{LOGO}}AMIIN</div><div>Proposition de partenariat aux banques</div></div>
+  <h1>Ce que le partenariat apporte <em>à votre banque</em></h1>
+  <p class="lead">Nous savons qu'un client mal informé demande du temps à tout le monde&nbsp;: à lui, qui revient plusieurs fois, et à vos équipes, qui répètent les mêmes explications. Amiin prend en charge une grande partie de ce travail d'information, pour que vos conseillers puissent se consacrer pleinement à leurs clients.</p>
 
   <div class="ben">
     <div class="card b"><span class="ic t-bg"><svg><use href="#i-bulb"/></svg></span><div>
-      <h3>Des clients informés de vos offres</h3>
-      <p>Chaque question devient l'occasion de présenter le bon produit&nbsp;: le compte adapté, la carte, le financement, l'offre islamique. Vos nouveautés sont relayées dès leur lancement.</p>
-      <span class="res t-bg">Vos produits mieux connus</span></div></div>
+      <h3>Des clients qui connaissent vos offres</h3>
+      <p>Lorsqu'une personne se renseigne sur un compte, une carte ou un financement, Amiin lui présente vos produits avec vos propres informations. Vos nouveautés sont mises en avant dès leur lancement.</p></div></div>
     <div class="card b"><span class="ic o-bg"><svg><use href="#i-check"/></svg></span><div>
-      <h3>Des clients qui connaissent les démarches</h3>
-      <p>Pièces à fournir, délais, conditions, frais&nbsp;: le client arrive en agence avec un dossier complet et sait à quoi il s'engage avant de signer.</p>
-      <span class="res o-bg">Moins d'allers-retours et de réclamations</span></div></div>
+      <h3>Des clients qui arrivent préparés</h3>
+      <p>Ils savent quelles pièces apporter, quels délais prévoir et quelles conditions s'appliquent. Les dossiers sont plus souvent complets dès le premier passage, et les malentendus plus rares.</p></div></div>
     <div class="card b"><span class="ic t-bg"><svg><use href="#i-head"/></svg></span><div>
-      <h3>Un service client désengorgé</h3>
-      <p>Les questions répétitives sont traitées par Amiin, jour et nuit, week-end compris, dans 4 langues. Vos conseillers se consacrent à la vente et aux cas complexes.</p>
-      <span class="res t-bg">Des conseillers libérés</span></div></div>
+      <h3>Des équipes moins sollicitées</h3>
+      <p>Les questions simples trouvent une réponse dans Amiin, à toute heure et en quatre langues. Vos conseillers gardent leur temps pour l'accompagnement et les situations délicates.</p></div></div>
     <div class="card b"><span class="ic o-bg"><svg><use href="#i-chart"/></svg></span><div>
-      <h3>Le suivi des préoccupations de vos clients</h3>
-      <p>Un rapport régulier et anonymisé&nbsp;: questions les plus posées, sujets d'inquiétude, offres mal comprises, langues utilisées. Pour ajuster vos offres et votre communication.</p>
-      <span class="res o-bg">La voix du client, mesurée</span></div></div>
+      <h3>Une meilleure connaissance de vos clients</h3>
+      <p>Vous recevez régulièrement une synthèse anonyme des questions posées&nbsp;: les sujets qui reviennent, les offres mal comprises, les langues utilisées. Vous pouvez ainsi ajuster vos documents et votre accueil.</p></div></div>
   </div>
 
   <div class="card report">
     <div>
-      <div class="label" style="color:var(--encre)">Exemple de rapport mensuel</div><div class="tagf" style="margin:1mm 0 0">Données fictives, à titre d'illustration</div>
-      <h4>Les 6 sujets les plus demandés à propos de votre banque</h4>
+      <div class="label" style="color:var(--encre);font-size:11pt">À quoi ressemble le rapport mensuel</div><div class="tagf" style="margin:1mm 0 0">Exemple avec des chiffres fictifs</div>
+      <h4>Sujets les plus fréquents concernant votre banque</h4>
       <div class="bars">
         <div class="bar"><span>Ouverture de compte&nbsp;: pièces à fournir</span><div class="track"><div class="fill" style="width:100%"></div></div><b>24&nbsp;%</b></div>
         <div class="bar"><span>Frais et tarifs (tenue de compte, virements)</span><div class="track"><div class="fill" style="width:75%"></div></div><b>18&nbsp;%</b></div>
@@ -91,16 +87,16 @@ h1 em{font-style:normal;color:var(--turq)}
         <div class="bar"><span>Transferts d'argent et diaspora</span><div class="track"><div class="fill" style="width:42%"></div></div><b>10&nbsp;%</b></div>
         <div class="bar"><span>Horaires et agences</span><div class="track"><div class="fill" style="width:33%"></div></div><b>8&nbsp;%</b></div>
       </div>
-      <div style="margin-top:6mm;background:var(--turqLt);border-radius:10px;padding:3mm 4mm;font-size:8.4pt;line-height:1.45;color:var(--turqDk)"><b>Action suggérée&nbsp;:</b> un quart des questions porte sur l'ouverture de compte. Une fiche claire «&nbsp;Ouvrir un compte en 3 étapes&nbsp;» en agence et dans Amiin réduirait les dossiers incomplets.</div>
+      <div style="margin-top:6mm;background:var(--turqLt);border-radius:10px;padding:3mm 4mm;font-size:8.4pt;line-height:1.45;color:var(--turqDk)">Dans cet exemple, un quart des questions porte sur l'ouverture de compte. Une fiche simple, en agence et dans Amiin, éviterait beaucoup de dossiers incomplets.</div>
     </div>
     <div class="side">
-      <div class="mini"><small>Offre mal comprise</small><b>Compte épargne&nbsp;: conditions de retrait</b><span>Même question reformulée dans 1 conversation sur 3&nbsp;: la brochure mérite d'être clarifiée.</span></div>
-      <div class="mini"><small>Langues des questions</small><b>Français · Somali · Arabe · Anglais</b><span>Part de chaque langue, pour adapter vos supports et votre accueil.</span></div>
-      <div class="mini"><small>Moments de la journée</small><b>Une partie des questions arrive le soir</b><span>Après la fermeture des agences&nbsp;: autant de clients servis sans attendre.</span></div>
+      <div class="mini"><small>Offre mal comprise</small><b>Compte épargne&nbsp;: conditions de retrait</b><span>La même question revient souvent sous d'autres formes&nbsp;: la brochure pourrait être clarifiée.</span></div>
+      <div class="mini"><small>Langues des questions</small><b>Français · Somali · Arabe · Anglais</b><span>La part de chaque langue, pour adapter vos supports et votre accueil.</span></div>
+      <div class="mini"><small>Moments de la journée</small><b>Une partie des questions arrive le soir</b><span>Ces clients obtiennent une réponse sans attendre la réouverture des agences.</span></div>
     </div>
   </div>
 
 </div>
 
-<div class="trust"><svg><use href="#i-shield"/></svg><div><b>Sécurité et maîtrise&nbsp;:</b> Amiin n'accède à aucun compte ni à aucune donnée bancaire de vos clients. Il informe et oriente, il n'exécute aucune opération. Vous validez les contenus publiés, et les rapports sont anonymisés.</div></div>
+<div class="trust"><svg><use href="#i-shield"/></svg><div><b>Vous gardez la maîtrise.</b> Amiin n'a accès à aucun compte ni à aucune donnée bancaire de vos clients, et il n'effectue aucune opération. Vous validez chaque contenu avant sa publication, et les rapports ne permettent d'identifier personne.</div></div>
 </div></body></html>

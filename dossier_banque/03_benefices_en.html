@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Amiin — What your bank gains</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+@page{size:A4;margin:0}
+.wrap{padding:11mm 14mm 0}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:8.5pt;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:12pt;letter-spacing:.28em;color:var(--encre)}
+.brand img{width:26px;height:26px}
+h1{font-size:24pt;line-height:1.1;letter-spacing:-.015em;margin-top:6mm;font-weight:800}
+h1 em{font-style:normal;color:var(--turq)}
+.lead{font-size:10pt;line-height:1.5;color:var(--mid);margin-top:2.5mm;max-width:170mm}
+.ben{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:7mm}
+.b{padding:5.5mm 5.5mm;display:flex;gap:4mm}
+.b .ic{flex:none;width:11mm;height:11mm;border-radius:10px;display:grid;place-items:center}
+.b .ic svg{width:6mm;height:6mm}
+.b h3{font-size:11pt;line-height:1.25}
+.b p{font-size:8.5pt;line-height:1.45;color:var(--mid);margin-top:1.4mm}
+.b .res{margin-top:2.5mm;font-size:8pt;font-weight:600;padding:1.2mm 3mm;border-radius:20px;display:inline-block;white-space:nowrap}
+.t-bg{background:var(--turqLt);color:var(--turqDk)} .o-bg{background:var(--ocreLt);color:var(--ocreDk)}
+.report{margin-top:6mm;padding:6mm 6mm;display:grid;grid-template-columns:1.5fr 1fr;gap:7mm}
+.report h4{font-size:10pt;margin-top:1.5mm}
+.tagf{font-size:7.4pt;color:var(--muted);font-style:italic}
+.bars{margin-top:5mm;display:flex;flex-direction:column;gap:4mm}
+.bar{display:grid;grid-template-columns:64mm 1fr 10mm;align-items:center;gap:2.5mm;font-size:8pt;color:var(--ink)}
+.bar .track{height:3.4mm;background:#EEF0F4;border-radius:0 4px 4px 0}
+.bar .fill{height:100%;background:var(--turq);border-radius:0 4px 4px 0}
+.bar b{font-size:8pt;text-align:right;color:var(--mid);font-weight:600}
+.side{display:flex;flex-direction:column;gap:3mm}
+.mini{background:var(--sel);border-radius:10px;padding:3mm 3.5mm}
+.mini small{font-size:8pt;color:var(--mid);font-weight:600}
+.mini b{display:block;font-size:9.4pt;margin-top:1mm;line-height:1.35}
+.mini span{font-size:8pt;color:var(--mid);line-height:1.4;display:block;margin-top:.6mm}
+.offers{margin-top:5mm}
+.tiers{display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:3.5mm;margin-top:2.5mm;align-items:stretch}
+.tier{padding:4mm 4.5mm;position:relative}
+.tier h5{font-size:11pt}
+.tier .for{font-size:7.8pt;color:var(--muted);margin-top:.6mm}
+.tier ul{list-style:none;margin-top:2.5mm;display:flex;flex-direction:column;gap:1.4mm}
+.tier li{font-size:8pt;line-height:1.38;color:var(--mid);padding-left:4mm;position:relative}
+.tier li::before{content:"✓";position:absolute;left:0;color:var(--turq);font-weight:700}
+.tier.star{background:var(--encre);color:var(--sel);box-shadow:0 14px 30px -10px rgba(20,33,61,.45)}
+.tier.star li{color:rgba(242,239,233,.82)} .tier.star .for{color:rgba(242,239,233,.55)} .tier.star li::before{color:#DEA844}
+.badge{position:absolute;top:-2.6mm;right:4mm;background:var(--ocre);color:#fff;font-size:6.8pt;font-weight:700;letter-spacing:.08em;padding:1mm 2.4mm;border-radius:20px;text-transform:uppercase}
+.trust{position:absolute;left:14mm;right:14mm;bottom:8mm;display:flex;gap:4mm;align-items:center;font-size:8.2pt;color:var(--mid);line-height:1.45;border-top:1px solid var(--border);padding-top:3.5mm}
+.trust svg{flex:none;width:7mm;height:7mm;color:var(--turq)}
+.trust b{color:var(--ink)}
+</style></head>
+<body><div class="page">
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 2.6 2.6L16 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-head" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><path d="M19 19c0 1.5-2 2.5-5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="5" y="12" width="3.2" height="6" rx="1" fill="currentColor"/><rect x="10.4" y="7" width="3.2" height="11" rx="1" fill="currentColor"/><rect x="15.8" y="3.5" width="3.2" height="14.5" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v6c0 5-3.5 8.3-8 9.5C7.5 20.3 4 17 4 12V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+  <div class="top"><div class="brand">{{LOGO}}AMIIN</div><div>Partnership proposal for banks</div></div>
+  <h1>What the partnership brings <em>to your bank</em></h1>
+  <p class="lead">We know that a poorly informed customer costs everyone time: the customer, who has to come back several times, and your teams, who repeat the same explanations. Amiin takes on a large part of this information work, so your advisers can focus fully on their customers.</p>
+
+  <div class="ben">
+    <div class="card b"><span class="ic t-bg"><svg><use href="#i-bulb"/></svg></span><div>
+      <h3>Customers who know your offers</h3>
+      <p>When someone looks into an account, a card or financing, Amiin presents your products using your own information. New offers are highlighted from the day they launch.</p></div></div>
+    <div class="card b"><span class="ic o-bg"><svg><use href="#i-check"/></svg></span><div>
+      <h3>Customers who arrive prepared</h3>
+      <p>They know which documents to bring, how long things take and which conditions apply. Files are more often complete on the first visit, and misunderstandings are rarer.</p></div></div>
+    <div class="card b"><span class="ic t-bg"><svg><use href="#i-head"/></svg></span><div>
+      <h3>Less pressure on your teams</h3>
+      <p>Simple questions are answered by Amiin, at any hour and in four languages. Your advisers keep their time for real guidance and sensitive situations.</p></div></div>
+    <div class="card b"><span class="ic o-bg"><svg><use href="#i-chart"/></svg></span><div>
+      <h3>A clearer view of your customers</h3>
+      <p>You regularly receive an anonymous summary of the questions asked: recurring topics, misunderstood offers, languages used. You can then adjust your documents and your service.</p></div></div>
+  </div>
+
+  <div class="card report">
+    <div>
+      <div class="label" style="color:var(--encre);font-size:11pt">What the monthly report looks like</div><div class="tagf" style="margin:1mm 0 0">Example with fictitious figures</div>
+      <h4>Most frequent topics about your bank</h4>
+      <div class="bars">
+        <div class="bar"><span>Opening an account: documents needed</span><div class="track"><div class="fill" style="width:100%"></div></div><b>24%</b></div>
+        <div class="bar"><span>Fees (account keeping, transfers)</span><div class="track"><div class="fill" style="width:75%"></div></div><b>18%</b></div>
+        <div class="bar"><span>Blocked, lost or retained card</span><div class="track"><div class="fill" style="width:58%"></div></div><b>14%</b></div>
+        <div class="bar"><span>Loan or financing conditions</span><div class="track"><div class="fill" style="width:50%"></div></div><b>12%</b></div>
+        <div class="bar"><span>Money transfers and diaspora</span><div class="track"><div class="fill" style="width:42%"></div></div><b>10%</b></div>
+        <div class="bar"><span>Opening hours and branches</span><div class="track"><div class="fill" style="width:33%"></div></div><b>8%</b></div>
+      </div>
+      <div style="margin-top:6mm;background:var(--turqLt);border-radius:10px;padding:3mm 4mm;font-size:8.4pt;line-height:1.45;color:var(--turqDk)">In this example, a quarter of the questions are about opening an account. A simple guide, in branches and in Amiin, would prevent many incomplete files.</div>
+    </div>
+    <div class="side">
+      <div class="mini"><small>Misunderstood offer</small><b>Savings account: withdrawal conditions</b><span>The same question keeps coming back in other words: the brochure could be clarified.</span></div>
+      <div class="mini"><small>Languages used</small><b>French · Somali · Arabic · English</b><span>The share of each language, to adapt your materials and your service.</span></div>
+      <div class="mini"><small>Time of day</small><b>Some questions come in the evening</b><span>These customers get an answer without waiting for branches to reopen.</span></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="trust"><svg><use href="#i-shield"/></svg><div><b>You stay in control.</b> Amiin has no access to your customers' accounts or banking data, and it carries out no transactions. You approve every piece of content before it goes live, and reports cannot identify anyone.</div></div>
+</div></body></html>
