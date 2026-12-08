@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Amiin — Présentation partenaires bancaires</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+@page{size:A4;margin:0}
+.wrap{padding:10mm 14mm 0}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:8pt;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:12pt;letter-spacing:.28em;color:var(--encre)}
+.brand img{width:28px;height:28px;object-fit:contain}
+h1{font-size:19.5pt;line-height:1.12;letter-spacing:-.015em;margin-top:5mm;font-weight:800;color:var(--encre)}
+h1 em{font-style:normal;color:var(--turq)}
+.lead{font-size:9.8pt;line-height:1.5;color:var(--mid);margin-top:2.5mm;max-width:176mm}
+.lead b{color:var(--ink)}
+
+/* Amiin */
+.amiin{margin-top:4mm;padding:5mm 6mm;display:grid;grid-template-columns:1.2fr 1fr;gap:6mm}
+.amiin h2{font-size:12pt;line-height:1.3;margin-top:2mm}
+.amiin p{font-size:8.8pt;line-height:1.5;color:var(--mid);margin-top:1.8mm}
+.before{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;margin-top:3mm}
+.before div{border-radius:9px;padding:2.6mm 3mm;font-size:8pt;line-height:1.42}
+.before .x{background:#FBEDEB;color:#8A3A31} .before .v{background:var(--turqLt);color:var(--turqDk)}
+.before b{display:block;font-size:7.2pt;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8mm}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;align-content:start}
+.kpi{background:var(--sel);border-radius:9px;padding:2.6mm 3mm}
+.kpi b{font-size:14pt;font-weight:800;color:var(--turqDk);letter-spacing:-.02em;display:block;line-height:1.1}
+.kpi span{font-size:7.3pt;color:var(--mid);line-height:1.3;display:block;margin-top:.6mm}
+.kpi.free{grid-column:1/-1;background:var(--ocreLt)}
+.kpi.free b{color:var(--ocreDk);font-size:11pt}
+.topics{display:flex;flex-wrap:wrap;gap:1.6mm;margin-top:3mm}
+.topics span{font-size:7.4pt;padding:.9mm 2.4mm;border-radius:20px;background:#fff;border:1px solid var(--border);color:var(--mid)}
+
+/* banque */
+.bank{margin-top:4mm;padding:5mm 6mm}
+.bank h2{font-size:12.5pt;line-height:1.3;margin-top:1.8mm}
+.bank .intro{font-size:8.8pt;line-height:1.5;color:var(--mid);margin-top:1.6mm}
+.does{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm;margin-top:3.5mm}
+.does div{border-left:2px solid var(--turq);padding-left:3mm;font-size:8.3pt;line-height:1.45;color:var(--mid)}
+.does b{display:block;color:var(--ink);font-size:9.2pt;margin-bottom:.6mm}
+.stat{display:flex;align-items:baseline;gap:3mm;margin-top:3.5mm;padding-top:3mm;border-top:1px solid #E4E8F0;font-size:8.4pt;color:var(--mid)}
+.stat b{font-size:15pt;color:var(--corail);font-weight:800;letter-spacing:-.02em}
+.stat .src{margin-left:auto;font-size:6.8pt;color:var(--muted);white-space:nowrap}
+
+/* opportunités */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4.5mm;margin-top:4mm}
+.opp{padding:4.5mm 5.5mm;border-top:3px solid}
+.opp .num{font-size:7.6pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.opp h3{font-size:11.5pt;line-height:1.25;margin:1.4mm 0 2.4mm;color:var(--ink)}
+.opp ul{list-style:none;display:flex;flex-direction:column;gap:1.8mm}
+.opp li{font-size:8.4pt;line-height:1.45;color:var(--mid);padding-left:4.5mm;position:relative}
+.opp li::before{content:"";position:absolute;left:0;top:1.6mm;width:1.8mm;height:1.8mm;border-radius:50%;background:var(--dot)}
+.opp li b{color:var(--ink)}
+
+.cta{position:absolute;left:14mm;right:14mm;bottom:9mm;background:var(--turqLt);border-radius:12px;padding:3.2mm 6mm;display:flex;align-items:center;justify-content:space-between;gap:6mm}
+.cta b{font-size:11pt;color:var(--encre)}
+.cta span{font-size:8.4pt;color:var(--turqDk);display:block;margin-top:.6mm}
+.cta .btn{background:var(--turq);color:#fff;font-weight:700;font-size:9pt;padding:2.6mm 5mm;border-radius:30px;white-space:nowrap}
+.srcnote{position:absolute;left:14mm;right:14mm;bottom:3.5mm;font-size:6.6pt;color:var(--muted)}
+</style></head>
+<body><div class="page"><div class="wrap">
+  <div class="top"><div class="brand">{{LOGO}}AMIIN</div><div>Proposition de partenariat · Banques</div></div>
+  <h1>S'informer à Djibouti est un parcours du combattant.<br><em>Avec Amiin, il suffit de demander.</em></h1>
+  <p class="lead">Quels papiers pour un passeport&nbsp;? Que dit le Code du travail&nbsp;? L'information existe, mais elle est dispersée entre sites officiels, textes de loi et guichets. <b>Amiin la rassemble, en une question.</b></p>
+
+  <div class="card amiin">
+    <div>
+      <div class="label t">Qui est Amiin</div>
+      <h2>Un assistant IA construit pour répondre aux questions du quotidien à Djibouti.</h2>
+      <p>Démarches, droit, santé, éducation, emploi, adresses utiles&nbsp;: on lui écrit ou on lui parle, comme à quelqu'un qui connaît le pays par cœur. Il répond avec des sources officielles et vérifiées, et dit quand il ne sait pas plutôt que d'inventer. Outil très attendu, il a reçu d'excellents retours de ses premiers utilisateurs. <b style="color:var(--ink)">Il est mis gratuitement à la disposition des résidents de Djibouti.</b></p>
+      <div class="kpi free" style="margin-top:3.5mm"><b>Gratuit pour les résidents</b><span>Un service pour faciliter l'accès de tous à l'information</span></div>
+      
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>9&nbsp;051</b><span>fiches vérifiées dans la base de connaissances</span></div>
+      <div class="kpi"><b>478</b><span>démarches détaillées étape par étape</span></div>
+      <div class="kpi"><b>899</b><span>services et adresses géolocalisés</span></div>
+      <div class="kpi"><b>4 langues</b><span>français, anglais, arabe, somali, à l'écrit et à l'oral</span></div>
+      <div class="before" style="grid-column:1/-1;margin-top:0">
+        <div class="x"><b>Avant</b>Chercher, se déplacer, revenir parce qu'il manquait un papier.</div>
+        <div class="v"><b>Avec Amiin</b>La bonne réponse, sourcée, en quelques secondes, à toute heure.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card bank">
+    <div class="label o">Ce qu'Amiin peut faire pour votre banque</div>
+    <h2>Vos clients posent déjà leurs questions d'argent à Amiin. Donnez-lui vos réponses.</h2>
+    <p class="intro">En souscrivant à Amiin, votre banque y intègre ses informations officielles&nbsp;: Amiin les explique à vos clients, actuels et futurs, puis les oriente vers vos agences.</p>
+    <div class="does">
+      <div><b>Présenter vos offres</b>Comptes, cartes, épargne, crédits, finance islamique&nbsp;: le bon produit au moment où la question se pose.</div>
+      <div><b>Expliquer vos règles</b>Tarifs, règlement, conditions et modalités, en mots simples et dans la langue du client.</div>
+      <div><b>Résoudre les problèmes</b>Carte bloquée, réclamation, litige&nbsp;: les bonnes étapes, puis le bon interlocuteur chez vous.</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card opp" style="border-color:var(--turq);--dot:var(--turq)">
+      <span class="num t">Opportunité 1</span>
+      <h3>Vous ouvrir à une plus large clientèle</h3>
+      <ul>
+        <li><b>Être présent là où naissent les projets</b>&nbsp;: ouvrir un compte, créer son entreprise, financer un achat.</li>
+        <li><b>Toucher les non-bancarisés</b>&nbsp;: 32,7&nbsp;% de bancarisation (55&nbsp;% en Afrique subsaharienne)<sup>*</sup>. Amiin lève un frein majeur&nbsp;: comprendre.</li>
+        <li><b>Parler aux jeunes</b>&nbsp;: âge médian de 25 ans, 65&nbsp;% de la population en ligne.</li>
+      </ul>
+    </div>
+    <div class="card opp" style="border-color:var(--ocre);--dot:var(--ocre)">
+      <span class="num o">Opportunité 2</span>
+      <h3>Un service client multilingue, 24h/24</h3>
+      <ul>
+        <li><b>Informe</b>&nbsp;: produits, tarifs, agences, distributeurs, même le soir et le week-end.</li>
+        <li><b>Explique</b>&nbsp;: conditions et règlement, à l'écrit ou à voix haute, en français, anglais, arabe ou somali.</li>
+        <li><b>Accompagne</b>&nbsp;: pièces à fournir, étapes à suivre, puis orientation vers le bon conseiller.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="srcnote">* Fin 2023. Source&nbsp;: DG Trésor, d'après la Banque Centrale de Djibouti. Âge médian et usage d'Internet&nbsp;: DataReportal 2025.</div>
+<div class="cta">
+  <div><b>Devenez la banque partenaire d'Amiin.</b><span>Abonnement annuel · mise en place rapide · rapport régulier des questions de vos clients</span></div>
+  <div class="btn">Lancer un pilote</div>
+</div>
+</div></body></html>
