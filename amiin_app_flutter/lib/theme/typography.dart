@@ -128,6 +128,20 @@ class TextStyles {
         color: context.ac.muted,
       );
 
+  /// Libellé d'un bouton plein (fond accentué).
+  ///
+  /// À utiliser pour TOUT texte posé sur un fond accentué — bouton plein,
+  /// pastille pleine, avatar coloré. Les autres styles de cette classe fixent
+  /// la couleur à `ink`, qui vaut la couleur d'accent dans le thème Lacté
+  /// (encre et accent y sont le même noir) : un `TextStyles.screenTitle` dans
+  /// un FilledButton y donnait du noir sur noir.
+  static TextStyle onAccent(BuildContext context) => TextStyle(
+        fontFamily: FontFamily.geoBold,
+        fontSize: FontSize.md,
+        color: context.ac.onAccent,
+        letterSpacing: LetterSpacing.tight,
+      );
+
   /// Sources et références vérifiables (mono).
   static TextStyle sourceRef(BuildContext context) => TextStyle(
         fontFamily: FontFamily.mono,

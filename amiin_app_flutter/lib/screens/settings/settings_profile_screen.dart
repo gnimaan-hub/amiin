@@ -338,7 +338,10 @@ class _SettingsProfileScreenState extends State<SettingsProfileScreen> {
                 height: 52,
                 child: FilledButton(
                   onPressed: _save,
-                  child: Text('Enregistrer', style: TextStyles.screenTitle(context).copyWith(fontSize: 16)),
+                  // TextStyles.onAccent et pas screenTitle : ce dernier fixe la
+                  // couleur à `ink`, qui est le noir de l'accent dans le thème
+                  // Lacté — le libellé disparaissait sur le bouton noir.
+                  child: Text('Enregistrer', style: TextStyles.onAccent(context)),
                 ),
               ),
             ),

@@ -9,8 +9,10 @@ une enveloppe quotidienne en dollars, commune au chat et à la voix, remise à
 zéro à minuit heure de Djibouti.
 
 Une grande question, un long historique, une tâche en plusieurs passes ou une
-réponse en somali (Sonnet) coûtent plus cher et consomment donc plus : rien à
-pondérer à la main, c'est le vrai tarif qui décide.
+réponse en arabe (Haiku 4.5, dix fois le tarif de Haiku 5.5) coûtent plus cher
+et consomment donc plus : rien à pondérer à la main, c'est le vrai tarif qui
+décide. Le somali est repassé sur Haiku 5.5 le 07/12/2026 : il ne coûte plus
+que 7 % de plus que le français (0,000560 $ contre 0,000518 $ par message).
 
 Variables d'environnement :
   QUOTA_DAILY_USD           enveloppe gratuite par jour (défaut 0.10)

@@ -8,6 +8,10 @@
 		<string>Amiin utilise la reconnaissance vocale pour transcrire vos questions.</string>
 		<key>NSLocationWhenInUseUsageDescription</key>
 		<string>Amiin utilise votre position pour trouver les services publics proches et adapter la météo.</string>
+		<!-- Amiin n'embarque aucun chiffrement propre : evite la question
+		     de conformite export a chaque envoi vers TestFlight. -->
+		<key>ITSAppUsesNonExemptEncryption</key>
+		<false/>
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
 		<key>CFBundleDisplayName</key>

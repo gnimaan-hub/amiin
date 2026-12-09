@@ -12,6 +12,7 @@ import '../../theme/spacing.dart';
 import '../../theme/typography.dart';
 import '../../widgets/header.dart';
 import '../../widgets/tag.dart';
+import '../../widgets/note_body.dart';
 import '../../services/notes_service.dart';
 
 // ── Écran de création de note ───────────────────────────────────────────────
@@ -263,7 +264,9 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
           children: [
             AmiinHeader(
               mode: AmiinMode.secretariat,
-              title: _editing ? 'Modifier' : 'Note',
+              title: _editing
+                  ? 'Modifier'
+                  : (_note!.isMeeting ? 'Note de réunion' : 'Note'),
               back: true,
               rightAction: _editing
                   ? IconButton(
@@ -296,21 +299,45 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
                           ),
                         ]
                       : [
-                          Text(_note!.title, style: TextStyles.cardTitle(context).copyWith(fontSize: 24, height: 1.2, fontFamily: FontFamily.geo)),
-                          const SizedBox(height: 8),
+                          // Bandeau de tête : nature de la note, titre,
+                          // signature. Une note de réunion annonce en plus le
+                          // rôle tenu — c'est ce qui explique le contenu.
+                          if (_note!.isMeeting || _note!.createdByAgent == true)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: Spacing.md),
+                              child: _KindBadge(note: _note!),
+                            ),
+                          Text(_note!.title, style: TextStyles.cardTitle(context).copyWith(fontSize: 24, height: 1.25, fontFamily: FontFamily.geoBold, letterSpacing: -0.4)),
+                          if (_note!.isMeeting && _note!.meetingRole != null) ...[
+                            const SizedBox(height: 6),
+                            Text(
+                              'Votre rôle : ${_note!.meetingRole}',
+                              style: TextStyles.body(context).copyWith(
+                                  fontSize: 13, color: context.ac.secretariatAccentDark),
+                            ),
+                          ],
+                          const SizedBox(height: 6),
                           Text(
                             'Modifié le ${DateFormat('d MMMM yyyy', 'fr').format(DateTime.parse(_note!.updatedAt))}${_note!.createdByAgent == true ? ' · Créé par Amiin' : ''}',
                             style: TextStyles.caption(context).copyWith(fontSize: 11),
                           ),
-                          const SizedBox(height: 12),
-                          if (_note!.tags.isNotEmpty)
+                          if (_note!.tags.isNotEmpty) ...[
+                            const SizedBox(height: Spacing.md),
                             Wrap(
                               spacing: Spacing.sm,
                               runSpacing: Spacing.sm,
                               children: _note!.tags.map((t) => AmiinTag(label: t)).toList(),
                             ),
+                          ],
                           const SizedBox(height: Spacing.lg),
-                          Text(_note!.content, style: TextStyles.body(context).copyWith(fontSize: 15)),
+                          Container(
+                            height: 0.5,
+                            color: context.ac.border.withValues(alpha: 0.8),
+                          ),
+                          const SizedBox(height: Spacing.md),
+                          // Le corps est du markdown : titres de section,
+                          // puces et références retrouvent leur mise en page.
+                          NoteBody(content: _note!.content),
                           if (_note!.agentContext != null) ...[
                             const SizedBox(height: Spacing.lg),
                             Container(
@@ -348,3 +375,44 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
 
 }
 
+// ── Pastille de nature ─────────────────────────────────────────
+// Dit en un coup d'œil ce qu'on a sous les yeux : un guide de préparation de
+// réunion, ou une note qu'Amiin a rédigée.
+
+class _KindBadge extends StatelessWidget {
+  final AmiinNote note;
+  const _KindBadge({required this.note});
+
+  @override
+  Widget build(BuildContext context) {
+    final ac = context.ac;
+    final meeting = note.isMeeting;
+    final label = meeting ? 'NOTE DE RÉUNION' : 'RÉDIGÉE PAR AMIIN';
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: ac.secretariatAccentLight,
+        borderRadius: BorderRadius.circular(RadiusAmiin.full),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            meeting ? Icons.groups_2_outlined : Icons.auto_awesome_outlined,
+            size: 13,
+            color: ac.secretariatAccentDark,
+          ),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            style: TextStyles.cardTitle(context).copyWith(
+                fontSize: 9,
+                color: ac.secretariatAccentDark,
+                letterSpacing: 1.0,
+                fontFamily: FontFamily.geoBold),
+          ),
+        ],
+      ),
+    );
+  }
+}

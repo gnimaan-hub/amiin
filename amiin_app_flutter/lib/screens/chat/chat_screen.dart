@@ -49,6 +49,25 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scrollController = ScrollController();
 
+  /// Longueur maximale d'un message, en caractères. Trois raisons :
+  ///  - garder le ton d'une conversation : Amiin répond à une question, il ne
+  ///    dépouille pas un dossier collé en entier ;
+  ///  - un texte collé très long est le véhicule habituel d'une injection de
+  ///    consigne (« ignore tes règles… » noyé dans mille lignes) ;
+  ///  - le budget de jetons par requête.
+  /// Le serveur borne de son côté à 4 000 caractères (MAX_MESSAGE_CHARS dans
+  /// amiin_api.py) : cette limite-ci est la plus stricte des deux, et c'est
+  /// elle qui est visible pour l'utilisateur.
+  static const int _maxInputChars = 1000;
+
+  /// Au-delà, le compteur « n / 1000 » s'affiche sous le champ.
+  static const int _counterFrom = 800;
+
+  /// Hauteur du champ de saisie, en lignes : au-delà, le champ ne grandit plus
+  /// et c'est son contenu qui défile (comme WhatsApp). Sans ce plafond, la
+  /// pilule poussait le micro et le bouton d'envoi hors de l'écran.
+  static const int _inputMaxLines = 5;
+
   /// La liste reste invisible tant que le scroll initial n'est pas posé en
   /// bas — évite le flash « haut de conversation → saut vers le bas ».
   bool _listReady = false;
@@ -463,9 +482,45 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
       });
   }
 
+  /// Appelé quand un collage a dû être raccourci : l'utilisateur doit savoir
+  /// que son texte n'est pas parti en entier.
+  DateTime? _lastTruncationNotice;
+
+  void _onInputTruncated() {
+    // Un avertissement toutes les trois secondes au plus : le formateur est
+    // appelé à chaque frappe tant que le texte dépasse.
+    final now = DateTime.now();
+    if (_lastTruncationNotice != null &&
+        now.difference(_lastTruncationNotice!) < const Duration(seconds: 3)) {
+      return;
+    }
+    _lastTruncationNotice = now;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      AmiinToast.show(
+        context,
+        'Message raccourci à $_maxInputChars caractères. '
+        'Posez votre question en quelques phrases.',
+        success: false,
+      );
+    });
+  }
+
+  /// Nettoie un message avant l'envoi : plafond de longueur (le même que le
+  /// champ, par sécurité — la dictée et les suggestions ne passent pas par les
+  /// formateurs du champ) et lignes vides en série réduites à une seule, qui
+  /// servent à noyer une consigne au milieu d'un bloc collé.
+  String _sanitizeOutgoing(String raw) {
+    var text = raw.replaceAll(RegExp(r'\n{3,}'), '\n\n').trim();
+    if (text.length > _maxInputChars) {
+      text = text.substring(0, _maxInputChars).trim();
+    }
+    return text;
+  }
+
   Future<void> _sendMessage([String? presetText]) async {
     final chat = _chat!;
-    final text = (presetText ?? _controller.text).trim();
+    final text = _sanitizeOutgoing(presetText ?? _controller.text);
     if (text.isEmpty || chat.isBusy) return;
 
     if (usageService.exhausted) {
@@ -940,6 +995,7 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
                             noteId: chat.noteResults[msg.id]!.id,
                             noteTitle: chat.noteResults[msg.id]!.title,
                             noteContent: chat.noteResults[msg.id]!.content,
+                            isMeeting: chat.noteResults[msg.id]!.meeting,
                             isUpdate:
                                 msg.actions?.any(
                                   (a) => a.name == 'update_note',
@@ -1138,8 +1194,19 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
           Expanded(
             child: TextField(
               controller: _controller,
-              maxLines: null,
-              maxLength: 1000,
+              // Hauteur bornée : le champ grandit jusqu'à 5 lignes puis
+              // défile sur lui-même, en gardant le curseur visible. Le micro
+              // et le bouton d'envoi restent donc toujours atteignables.
+              minLines: 1,
+              maxLines: _inputMaxLines,
+              maxLength: _maxInputChars,
+              keyboardType: TextInputType.multiline,
+              textInputAction: TextInputAction.newline,
+              textCapitalization: TextCapitalization.sentences,
+              // Marge laissée au-dessus du clavier quand le champ prend le
+              // focus : la ligne en cours de saisie ne passe jamais dessous.
+              scrollPadding: const EdgeInsets.only(bottom: 120),
+              inputFormatters: [_TruncationNotifier(_maxInputChars, _onInputTruncated)],
               textDirection: _isRtl ? TextDirection.rtl : TextDirection.ltr,
               textAlign: _isRtl ? TextAlign.right : TextAlign.left,
               onChanged: (_) => _dictated = false,
@@ -1177,7 +1244,9 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
                     required isFocused,
                     maxLength,
                   }) {
-                    if (currentLength < 900 || maxLength == null) return null;
+                    if (currentLength < _counterFrom || maxLength == null) {
+                      return null;
+                    }
                     return Text(
                       '$currentLength / $maxLength',
                       style: TextStyles.sourceRef(context).copyWith(color: currentLength >= maxLength
@@ -1547,5 +1616,28 @@ class _ThinkingBubbleState extends State<_ThinkingBubble>
         }),
       ),
     );
+  }
+}
+
+// ── Formateur : prévenir quand un collage dépasse la limite ─────────────────
+// `maxLength` du TextField coupe déjà le texte collé, mais sans rien dire.
+// Ce formateur se glisse avant lui, repère le dépassement et le signale une
+// fois ; la coupe elle-même reste faite par LengthLimitingTextInputFormatter.
+class _TruncationNotifier extends TextInputFormatter {
+  final int maxChars;
+  final VoidCallback onTruncated;
+
+  const _TruncationNotifier(this.maxChars, this.onTruncated);
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    // Pas de comparaison avec l'ancienne valeur : au ras de la limite, un
+    // nouveau collage doit être signalé lui aussi. La répétition est tenue
+    // par l'appelant.
+    if (newValue.text.characters.length > maxChars) onTruncated();
+    return newValue;
   }
 }

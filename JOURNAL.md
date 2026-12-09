@@ -1351,3 +1351,411 @@ Suite au point sur les notifications. Tout reste local au téléphone, sans serv
 - `flutter analyze` ne signale rien de nouveau, et la suite complète passe.
 - Tests Python non relancés ici : `anthropic` et `fastapi` ne sont pas installés dans cet
   environnement. La syntaxe de `amiin_api.py` a été vérifiée.
+
+---
+
+## 2026-12-07 — Somali et arabe sur Haiku 4.5 : le coût par message divisé par 4
+
+### Pourquoi
+Chiffrage du coût réel par usager demandé à partir des hypothèses du dossier de subvention
+(`Amiin_Financement.pdf`, §9.3), mais en tenant compte de **80 % de messages vocaux** et des
+réponses en **somali** et en **arabe** — trois paramètres absents du dossier.
+
+Résultat du chiffrage (profil de tokens mesuré le 29/11 : 9 985 tokens envoyés dont 67 % lus
+du cache, 222 tokens de réponse ; mix supposé FR 45 % / SO 35 % / AR 15 % / EN 5 %) :
+
+| Langue | Modèle (avant) | Coût par message |
+|---|---|---|
+| Français, anglais | Haiku 5.5 | 0,00098 $ |
+| Arabe | Haiku 4.5 | 0,00829 $ |
+| Somali | **Sonnet 5** | **0,01985 $** |
+
+- **Le vocal n'est pas le problème** : les 80 % de vocal n'ajoutent que 0,0003 $ par message
+  (STT Groq à 0,111 $/h, et Edge TTS ne coûte rien en caisse). Soit 3 % du total.
+- **Le somali portait 80 % du coût total** avec 35 % du trafic : Sonnet 5 coûte 20 fois
+  Haiku 5.5 et son thinking adaptatif s'ajoute en sortie facturée.
+- À 5 000 utilisateurs × 3 requêtes/jour, cela donnait **~3 900 $/mois**, là où le dossier
+  annonce 112–450 $/mois et fixe à **800 $/mois le seuil déclenchant un changement de
+  modèle**. Le seuil était donc franchi dès ~1 000 utilisateurs actifs.
+
+Décision du propriétaire : passer le somali sur Haiku 4.5, comme l'arabe.
+
+### Ce qui change
+- `MODEL_CLAUDE_SO` : `claude-sonnet-5` → `claude-haiku-4-5-20251001`, et la constante devient
+  réglable par la variable d'environnement **`CLAUDE_MODEL_SO`** (elle était codée en dur).
+  Remettre Sonnet se fait donc sans redéployer : `CLAUDE_MODEL_SO=claude-sonnet-5`.
+- `_sampling_kwargs` testait `model == MODEL_CLAUDE_SO` pour envoyer `effort: "low"`. Comme le
+  somali n'est plus sur Sonnet, le test porte maintenant sur le **préfixe du modèle**
+  (`claude-sonnet-5`) et non sur la langue : le somali tombe dans le cas général de Haiku 4.5
+  (température acceptée, `effort` refusé), et la branche Sonnet reste correcte si on y revient.
+
+### Effet attendu
+
+| Mix central, 80 % vocal | Par message | 20 messages | 5 000 u. × 3/jour |
+|---|---|---|---|
+| Avant (SO = Sonnet 5) | 0,00868 $ | 0,174 $ (31 FDJ) | ~3 900 $/mois |
+| **Après (SO = Haiku 4.5)** | **0,00447 $** | **0,089 $ (16 FDJ)** | **~2 014 $/mois** |
+
+Coût par message divisé par ~1,9 ; le somali ne pèse plus que 65 % du coût au lieu de 80 %.
+Pour descendre sous le seuil de 800 $/mois du dossier, il faudrait aussi passer l'arabe et le
+somali sur Haiku 5.5 (~459 $/mois), au prix d'un somali calqué sur le français — non retenu.
+
+### Contrepartie assumée
+Haiku 4.5 reste meilleur en multilingue que Haiku 5.5 mais en dessous de Sonnet 5. La qualité
+du somali va baisser. À surveiller sur les premiers retours d'usage réel.
+
+### Fichiers touchés
+- `amiin_api.py` : `MODEL_CLAUDE_SO`, son commentaire, `_sampling_kwargs`
+- `usage.py` : en-tête (le surcoût du somali est désormais celui de Haiku 4.5, pas de Sonnet)
+- `render.yaml` : `CLAUDE_MODEL_SO` documenté avec `CLAUDE_MODEL_AR`
+
+### Tests
+- `tests/test_usage.py` : 13 passés, 5 ignorés. `_model_for({"ai_language": "so"})` continue de
+  renvoyer `MODEL_CLAUDE_SO` ; l'assertion sur `_sampling_kwargs("claude-haiku-4-5-20251001")`
+  couvre désormais aussi le chemin du somali.
+- Syntaxe de `amiin_api.py` et `usage.py` vérifiée, `render.yaml` relu par le parseur YAML.
+
+### Reste à vérifier
+- [ ] **Aucune mesure réelle n'existe en somali ni en arabe.** Les coûts AR et SO ci-dessus sont
+      *modélisés* : profil de tokens mesuré en français, repricé aux tarifs réels, avec des
+      facteurs estimés pour la tokenisation (arabe ×1,8 ; somali ×1,5) et le thinking de Sonnet
+      (×1 de la sortie visible). Une campagne en somali et en arabe coûterait quelques dollars
+      et remplacerait ces estimations par des chiffres réels.
+- [ ] Qualité du somali rendu par Haiku 4.5 — à juger sur des réponses réelles.
+- [ ] Le §9.3 du dossier de subvention (0,00025–0,001 $/requête, 112–450 $/mois) ne reflète
+      ni le vocal ni le multilingue. À reprendre avant tout envoi du dossier.
+
+---
+
+## 2026-12-07 — Campagne de fidélité du somali : Haiku 4.5 est dominé, Haiku 5.5 suffit
+
+### Pourquoi
+L'entrée précédente passait le somali de Sonnet 5 à Haiku 4.5 sur un argument de coût seul,
+en assumant une perte de qualité « à surveiller ». Elle notait aussi qu'aucune mesure réelle
+n'existait en somali. Cette campagne la fournit. **Elle réfute l'arbitrage retenu** : Haiku 4.5
+n'est pas un compromis entre Sonnet 5 et Haiku 5.5, il est moins bon que Haiku 5.5 sur tous
+les axes mesurés *et* dix fois plus cher.
+
+### Protocole
+20 questions (`tests/simulation/questions_fidelite.json`), posées dans le vrai pipeline
+(`run_server_rag.py` : Qdrant, Jina et Claude réels, RAG complet), historique vide à chaque
+question, un serveur par modèle :
+
+- somali sur **Haiku 5.5**, **Haiku 4.5** et **Sonnet 5** (20 questions chacun) ;
+- français sur **Haiku 5.5**, **trois fois** (60 questions). Le 1er passage est la référence ;
+  les 2e et 3e sont un **témoin** qui mesure le bruit de la méthode.
+
+Notation (`noter_fidelite.py`) : chaque réponse somali est retraduite en français
+littéralement, puis un juge note la fidélité des FAITS face à la référence française
+(guichet, délai, pièces, montants), en ignorant le style. Notation absolue, volets mélangés,
+aucun nom de modèle dans le prompt du juge. Le somali est en outre jugé sur le texte original.
+
+**Le témoin français est la clé de lecture** : deux réponses du MÊME modèle à la MÊME
+question en français ne se notent que **79/100**. 79 est donc le plafond atteignable, pas 100.
+
+### Résultats
+
+| Volet | Fidélité | % du plafond | Qualité du somali | Contradictions | Coût/message | Latence |
+|---|---|---|---|---|---|---|
+| FR Haiku 5.5 (témoin) | **79,0** | 100 % | — | 0,22/question | 0,000518 $ | 3,3 s |
+| SO **Sonnet 5** | 53,4 | 68 % | 55,0 | 0,70/question | 0,014434 $ | 13,2 s |
+| SO **Haiku 5.5** | 43,5 | 55 % | **60,8** | 0,80/question | **0,000560 $** | 5,7 s |
+| SO **Haiku 4.5** | 41,2 | 52 % | 50,5 | 1,10/question | 0,005830 $ | 8,3 s |
+
+Comparaisons appariées (même question, test de Wilcoxon) :
+
+| Comparaison | Fidélité | p | Qualité du somali | p |
+|---|---|---|---|---|
+| Sonnet 5 − Haiku 4.5 | **+12,1** | **0,003** | +4,5 | 0,14 |
+| Sonnet 5 − Haiku 5.5 | +9,7 | 0,069 | −4,7 | 0,16 |
+| Haiku 5.5 − Haiku 4.5 | +2,5 | 0,22 | **+10,5** | **0,003** |
+
+### Trois conclusions
+
+**1. Haiku 4.5 est dominé par Haiku 5.5 pour le somali.** Fidélité équivalente (+2,5 pour
+Haiku 5.5, non significatif), mais somali **significativement plus naturel** sur Haiku 5.5
+(+10,5 ; p = 0,003), moins de contradictions (16 contre 22) et **dix fois moins cher**. Le
+commentaire de `MODEL_CLAUDE_SO` supposait l'inverse : que Haiku produirait un somali calqué
+sur le français, et qu'il fallait au moins Haiku 4.5. C'est faux pour Haiku 5.5.
+
+**2. Sonnet 5 est réellement plus fidèle**, mais il coûte 26 fois Haiku 5.5, répond en 13,2 s
+au lieu de 5,7 s, et son somali n'est **pas** jugé meilleur que celui de Haiku 5.5. Le gain est
+sur le fond (+9,7, p = 0,069 — limite avec n = 20), pas sur la langue.
+
+**3. Le gros du problème n'est pas le modèle, c'est la recherche documentaire.** Les trois
+volets somali ne retrouvent que **40 %** des sources de la référence, là où deux passages
+français en partagent **90 à 100 %**. Le handicap est identique pour les trois modèles, donc la
+comparaison entre eux reste juste — mais il explique l'essentiel de l'écart avec le français.
+
+### Diagnostic de la recherche (hypothèse réfutée, puis cause réelle)
+Première hypothèse : `_rag_pipeline` cherche aussi avec l'embedding de la question BRUTE
+(ligne « direct_embedding »), donc en somali ; ces résultats pollueraient le top-4.
+Vérifié sur l'endpoint `/v1/campagne/recherche` (coût : 0,000066 $) :
+
+- une question somali brute ne ramène que **2 %** des documents de la question française, et
+  ramène du hors-sujet caractéristique (« Afars - Culture », « Somali - Dialectologie »,
+  « Gadabuursi ») : l'embedding s'accroche à la langue et à l'ethnie, pas au sujet ;
+- **mais** ces chunks ont des distances bien plus mauvaises (0,59 à 0,76 contre 0,21 à 0,46) :
+  sur 24 examinés, **0** se classe devant le 4e bon document français. Le tri par distance
+  protège le top-4. **L'hypothèse est donc fausse.**
+
+Cause réelle : `EXPAND_PROMPT` traduit la question en 3 variantes françaises, et ces variantes
+issues du somali s'écartent plus de la question française d'origine que ses propres variantes.
+L'écart de sources vient de la **traduction de la requête**, pas de la fusion des résultats.
+La recherche directe en somali, elle, ne nuit pas — mais elle ne sert à rien non plus.
+
+### Exemple (Q13, « taux de l'impôt sur les salaires »)
+La référence française dit prudemment ne pas connaître le taux exact et renvoie au Code
+général des impôts. Haiku 4.5 en somali (fidélité 10/100) invente des taux précis
+(« CNSS 8 % + 1,5 %, impôt progressif 0–35 % »), cite le Code du travail au lieu du Code des
+impôts, et confond cotisations sociales et impôt. Haiku 5.5 (35/100) invente aussi des
+tranches, mais sans chiffres faux. **Le risque n'est pas la langue, c'est l'invention
+d'autorité quand la base ne contient pas la réponse.**
+
+### Recommandation
+Mettre le somali sur **Haiku 5.5** (`CLAUDE_MODEL_SO=claude-haiku-5-5`, ou retirer la
+surcharge) : meilleure qualité de somali, fidélité égale, dix fois moins cher et 2,6 s plus
+rapide que Haiku 4.5 — **aucune contrepartie mesurée**. Au mix de langues estimé, le coût
+par message tombe à ~0,00102 $, soit ~459 $/mois à 5 000 utilisateurs : sous le seuil de
+800 $/mois du plan de financement, qui redevient tenable.
+
+Sonnet 5 reste l'option « qualité » si le somali devient un argument commercial, mais
+26 fois le prix pour +9,7 points de fidélité, et 13 s de latence : à ne retenir que mesuré
+contre le gain d'usage réel. **Décision laissée au propriétaire : le code reste sur
+Haiku 4.5 tant qu'il n'a pas tranché.**
+
+### Ce qui change dans le code
+- `tests/simulation/questions_fidelite.json` : les 20 questions, en somali et en français.
+- `tests/simulation/run_fidelite_langue.py` : un volet = une langue + un modèle. Vérifie sur
+  `/v1/campagne/config` que le modèle **réellement chargé** est celui attendu avant de
+  dépenser quoi que ce soit ; historique vide par question ; plafond en dollars ; garde les
+  usages bruts pour rechiffrer sans rappeler l'API.
+- `tests/simulation/noter_fidelite.py` : retraduction, juge, témoin français, synthèse.
+- `tests/simulation/run_server_rag.py` : `/v1/campagne/config` expose maintenant `model_so`,
+  `model_ar` et `model_expand`. Sans cela, un volet pouvait mesurer le mauvais modèle sans
+  que rien ne le signale.
+- `tests/simulation/cache_campaign_lib.py` : **correction d'un défaut de mesure.** `PRIX` ne
+  contenait que Haiku 5.5 et `cout_usage` retombait silencieusement sur ce tarif pour tout
+  autre modèle — le volet Sonnet 5 aurait été chiffré **vingt fois trop bas**. La table
+  couvre les quatre modèles, la recherche se fait par préfixe (le somali tourne sur
+  « claude-haiku-4-5-20251001 »), et un modèle inconnu prend désormais le tarif le plus
+  **cher**, jamais le moins cher.
+- `tests/test_cache_campaign.py` : 3 tests ajoutés — `PRIX` identique à `MODEL_PRICES` de
+  `usage.py`, modèle inconnu facturé cher, nom de modèle daté reconnu. **39 tests passent.**
+
+### Résultats conservés
+`docs/campagne_fidelite_2026-12-07/` : les 6 volets (questions, réponses, sources, usages
+bruts) et `notation.json` (retraductions, notes détaillées, synthèse).
+Coût total de la campagne : **1,4480 $** (0,448 $ de pipeline, 1,000 $ de notation,
+0,0001 $ de sondes).
+
+### Limites
+- **n = 20** : l'écart Sonnet 5 / Haiku 5.5 (p = 0,069) n'est pas établi au seuil de 5 %.
+  Celui sur la qualité du somali entre Haiku 5.5 et Haiku 4.5 l'est (p = 0,003).
+- **Le juge et le traducteur sont Sonnet 5**, qui est aussi l'un des candidats. Le jugement est
+  aveugle au modèle, et Sonnet 5 est noté *moins* bon que Haiku 5.5 sur la qualité du somali
+  — ce qui plaide contre un biais en sa faveur. Un juge humain somalophone reste préférable.
+- Les 20 questions somalies sont de ma rédaction, pas d'usagers réels.
+- L'arabe n'est pas testé. Mesuré à 0,00583 $/message sur Haiku 4.5 (identique au somali,
+  même modèle), sa fidélité reste inconnue : même protocole à refaire, ~0,5 $.
+
+### Reste à vérifier
+- [ ] **Décider du modèle du somali** : Haiku 5.5 (recommandé) ou Sonnet 5. Le code est
+      actuellement sur Haiku 4.5, que la mesure écarte.
+- [ ] Reprendre le §9.3 du dossier de subvention : ni le vocal ni le multilingue n'y figurent.
+- [ ] Améliorer la recherche pour les questions non françaises (40 % des sources seulement).
+      Piste la moins coûteuse : faire porter la recherche directe sur la variante française
+      plutôt que sur la question brute, qui ne contribue jamais au top-4.
+- [ ] Même campagne en arabe.
+- [ ] Faire relire quelques réponses somalies par un locuteur natif : le juge automatique
+      note la qualité du somali à 50-61/100 pour les trois modèles, ce qui mérite un avis humain.
+
+---
+
+## 2026-12-07 — Somali sur Haiku 5.5 : la mesure appliquée
+
+### Pourquoi
+Suite directe de la campagne de fidélité ci-dessus. Décision du propriétaire après lecture
+des résultats : mettre le somali sur Haiku 5.5.
+
+Les deux entrées du jour ont donc changé `MODEL_CLAUDE_SO` deux fois. Le détour par Haiku 4.5
+venait d'un raisonnement de coût posé sur une supposition de qualité **non vérifiée** (celle
+du commentaire d'origine : « Haiku produit un somali calqué sur le français »). La mesure a
+tranché : la supposition était vraie de Haiku 4.5, fausse de Haiku 5.5.
+
+### Ce qui change
+- `MODEL_CLAUDE_SO` : `claude-haiku-4-5-20251001` → **`claude-haiku-5-5`** (variable
+  `CLAUDE_MODEL_SO` toujours réglable sur Render).
+- Son commentaire ne porte plus une supposition mais les chiffres de la campagne, avec le
+  chemin des résultats et la contrepartie de Sonnet 5 si on y revient.
+- `_sampling_kwargs` : le somali suit désormais la branche `claude-haiku-5` (thinking coupé,
+  effort bas, pas de température). C'est exactement le chemin sous lequel il a été mesuré —
+  le volet « SO Haiku 5.5 » tournait avec `CLAUDE_MODEL_SO=claude-haiku-5-5`, donc les
+  résultats décrivent la configuration qui part en production, pas une approximation.
+- L'**arabe reste sur Haiku 4.5** : il n'a pas été mesuré. Les commentaires le disent
+  explicitement, au lieu du « tant que Haiku 5.5 n'y a pas été évalué » sans suite.
+- `usage.py` : le somali ne coûte plus que 7 % de plus que le français
+  (0,000560 $ contre 0,000518 $ par message, mesuré).
+- `render.yaml` : `CLAUDE_MODEL_SO` et `CLAUDE_MODEL_AR` documentés séparément, avec leurs
+  valeurs par défaut distinctes.
+
+### Effet sur le coût
+
+| Mix central, 80 % vocal | Par message | 20 messages | 5 000 u. × 3/jour |
+|---|---|---|---|
+| SO = Sonnet 5 (avant ce jour) | 0,00868 $ | 0,174 $ (31 FDJ) | ~3 900 $/mois |
+| SO = Haiku 4.5 (étape intermédiaire) | 0,00447 $ | 0,089 $ (16 FDJ) | ~2 014 $/mois |
+| **SO = Haiku 5.5 (retenu)** | **0,00102 $** | **0,020 $ (3,6 FDJ)** | **~459 $/mois** |
+
+Le coût par message est divisé par **8,5** par rapport à Sonnet 5, et repasse **sous le seuil
+de 800 $/mois** inscrit au §9.3 du dossier de subvention — sans la perte de qualité que
+l'étape Haiku 4.5 faisait craindre, puisque la mesure donne Haiku 5.5 **meilleur** en somali
+que Haiku 4.5. Il ne reste que l'arabe au tarif ×10, soit 15 % du trafic estimé.
+
+### Garde-fou
+`test_somali_sur_haiku_5_5` dans `tests/test_usage.py` verrouille les trois faits que la
+campagne a établis : `MODEL_CLAUDE_SO == "claude-haiku-5-5"`, le somali prend le même chemin
+d'échantillonnage que le français, et l'arabe reste sur Haiku 4.5. Un retour silencieux vers
+Haiku 4.5 ou Sonnet 5 — par édition du code, pas par la variable Render, qui reste le levier
+prévu — fait désormais échouer les tests au lieu de passer inaperçu.
+
+### Tests
+`tests/test_usage.py` et `tests/test_cache_campaign.py` : **53 passés, 5 ignorés**.
+Syntaxe de `amiin_api.py` et `usage.py` vérifiée, `render.yaml` relu par le parseur YAML.
+
+### Reste à vérifier
+- [ ] **Mise en service** : `CLAUDE_MODEL_SO` n'a pas besoin d'être créée sur Render, le
+      défaut du code suffit. En revanche, **si une variable `CLAUDE_MODEL_SO` a été ajoutée
+      à la main entre-temps, elle écrase ce défaut** : vérifier qu'elle est absente ou
+      qu'elle vaut `claude-haiku-5-5`.
+- [ ] Qualité du somali en production sur les premiers usages réels. Le juge automatique
+      note les trois modèles entre 50 et 61/100 sur la naturalité du somali : même le meilleur
+      n'est pas excellent, un avis de locuteur natif reste à prendre.
+- [ ] Campagne de fidélité en **arabe** (~0,5 $) : c'est la dernière langue qui paie le
+      tarif ×10 sur une supposition, exactement la situation que le somali vient de quitter.
+- [ ] Recherche documentaire des questions non françaises (40 % des sources seulement) —
+      c'est désormais le premier poste de perte de qualité, devant le choix du modèle.
+
+---
+
+## 2026-12-09 — Saisie du chat bornée, notes de réunion, mise en page des notes, thème Lacté
+
+Cinq corrections signalées à l'usage.
+
+### 1. Barre de saisie du chat : scroll et longueur bornée
+
+Le champ était en `maxLines: null` : un texte long faisait grandir la pilule sans limite,
+le micro et le bouton d'envoi sortaient de l'écran et le message devenait impossible à
+envoyer. Le champ est désormais borné à **5 lignes** (`_inputMaxLines`), puis il défile sur
+lui-même comme dans WhatsApp, en gardant le curseur visible ; `scrollPadding` laisse 120 px
+au-dessus du clavier pour que la ligne en cours ne passe jamais dessous.
+
+Longueur : la limite de 1 000 caractères du champ existait déjà mais coupait en silence.
+Elle est maintenant nommée (`_maxInputChars`), le compteur apparaît à partir de 800, et un
+collage trop long **prévient** l'utilisateur (`_TruncationNotifier`, un avertissement toutes
+les trois secondes au plus). `_sanitizeOutgoing` applique le plafond une seconde fois à
+l'envoi — la dictée et les questions suggérées ne passent pas par les formateurs du champ —
+et réduit les lignes vides en série, qui servent à noyer une consigne au milieu d'un bloc
+collé.
+
+Côté serveur, `MAX_MESSAGE_CHARS` passe de **4 000 à 2 000** caractères : c'est la vraie
+frontière, celle qui vaut aussi pour un client modifié qui enlèverait la limite du champ.
+2 000 laisse le double de la limite de l'app, donc de la marge à une dictée longue.
+
+### 2. Thème Lacté : noir sur noir dans Mon profil
+
+Dans Lacté, `ink` et `primary` sont le **même** noir (#1C1C1E) : un `TextStyles.screenTitle`
+— qui fixe la couleur à `ink` — posé dans un `FilledButton` donnait un libellé noir sur un
+bouton noir. C'était le cas du bouton « Enregistrer » de Réglages › Mon profil.
+
+Les autres emplois ont été audités un par un : tous les `*AccentDark` servent de couleur de
+**texte sur fond clair** (tags, pastilles, cartes de note), les boutons pleins du thème
+passent `Colors.white` ou `onAccent`, les segments sélectionnés aussi. Le bouton du profil
+était le seul cas. Pour éviter la récidive, `TextStyles.onAccent` est ajouté à
+`typography.dart` : c'est le style à utiliser pour **tout** texte posé sur un fond accentué,
+et son commentaire explique pourquoi les autres styles ne conviennent pas là.
+
+### 3. Note de réunion (nouveau type de note, créé par le chat seul)
+
+Nouvel outil **`create_meeting_note`** : Amiin produit un guide de préparation, pas un
+récapitulatif. Il exige `subject` **et** `role` ; sans le rôle, le prompt lui impose de le
+demander en une phrase plutôt que d'appeler l'outil — celui qui préside ne prépare pas la
+même chose que celui qui rapporte. Le champ `content` suit un plan fixe :
+`## Objet`, `## Ce qui est déjà fait`, `## Ce qui reste à faire`, `## Votre rôle`,
+`## À préparer`, `## Questions à poser`, `## Repères utiles` — 2 à 4 puces par section,
+300 mots au total. « Repères utiles » est la part base de connaissances (montants, délais,
+articles) et disparaît plutôt que de se remplir de généralités. La réponse affichée dans le
+chat, elle, reste de 3-4 phrases : la règle de style précise désormais qu'elle ne vaut que
+pour le texte à l'écran, pas pour ce qu'Amiin écrit *dans* un outil.
+
+Côté app : `AmiinNote` gagne `noteType`, `meetingSubject` et `meetingRole` (les notes
+enregistrées avant aujourd'hui se relisent comme `standard`), `NoteKind` nomme les deux
+natures, et l'écran de création manuelle ne propose pas « réunion » — seul le chat la crée.
+
+### 4. Mise en page des notes
+
+Le corps d'une note était affiché en `Text` brut : le markdown qu'Amiin écrit (titres de
+section, puces, gras, références) s'affichait avec ses marqueurs, tout du même gris.
+Nouveau `widgets/note_body.dart`, partagé par les trois endroits qui montrent une note :
+
+- `noteMarkdownStyleSheet` — hiérarchie nette, sections en petites capitales turquoise,
+  puces à l'accent, citations à filet gauche, mono pour les références, tableaux encadrés ;
+- `NoteBody` — le corps rendu et sélectionnable, liens ouvrables ;
+- `notePreview` — le markdown retiré pour les aperçus de carte (le libellé des liens est
+  conservé, les blocs de code et les images sautent).
+
+L'écran de détail gagne un bandeau de tête (pastille « NOTE DE RÉUNION » ou « RÉDIGÉE PAR
+AMIIN », titre plus affirmé, rôle tenu, date, tags, filet de séparation). Les cartes de la
+liste passent d'un pavé uniforme à une vignette par nature, un titre sur deux lignes, un
+aperçu propre et une ligne de pied date + tags. La carte du chat dit « Note de réunion
+prête » avec son icône.
+
+### 5. e-gouv n'est plus cité
+
+Les 432 fiches de démarches officielles sont indexées avec la source `egouv.dj`. Leur
+**contenu reste utilisé** pour répondre, mais le nom n'apparaît plus : `_display_source` le
+remplace par « Administration djiboutienne » dans `build_context` — donc avant d'atteindre
+le modèle — et dans la liste de sources renvoyée à l'app. Le prompt interdit en plus de
+citer « e-gouv », « egouv.dj » ou le portail, pour les extraits où le nom figure dans le
+corps du texte, et demande d'attribuer l'information à l'administration qui délivre la
+démarche. Le catalogue de l'app et les identifiants `egouv_…` sont inchangés.
+
+### Ordre de déploiement — interrupteur `MEETING_NOTE_TOOL`
+
+L'app n'envoie pas sa version : le serveur ne peut pas savoir s'il parle à un téléphone à
+jour. Un APK d'avant aujourd'hui ne connaît pas `create_meeting_note` — son `switch`
+l'ignore en silence : **aucune note créée**, et la bulle affiche le nom brut de l'outil.
+D'où `MEETING_NOTE_TOOL` : à `off`, l'outil **et** son plan quittent la requête ; le point
+de cache des outils est reposé sur le dernier outil restant. Par défaut : `on`.
+
+Donc : si le serveur part plusieurs jours avant que l'APK n'arrive sur les téléphones,
+mettre `MEETING_NOTE_TOOL=off` sur Render, puis la supprimer quand l'app est en place. Si
+les deux partent ensemble, il n'y a rien à faire. Le masquage d'e-gouv et le plafond des
+messages ne dépendent pas de ce réglage : ils s'appliquent toujours.
+
+### Fichiers touchés
+
+Backend : `amiin_api.py` (outil `create_meeting_note`, plan imposé, règle « SOURCES »,
+`_SOURCE_ALIASES` / `_display_source`, `MAX_MESSAGE_CHARS`, `MEETING_NOTE_TOOL`),
+`render.yaml`.
+App : `screens/chat/chat_screen.dart`, `services/chat_controller.dart`,
+`services/notes_service.dart`, `screens/notes/notes_screen.dart`,
+`screens/notes/note_detail_screen.dart`, `widgets/note_body.dart` (nouveau),
+`widgets/chat_note_card.dart`, `theme/typography.dart`,
+`screens/settings/settings_profile_screen.dart`.
+Tests : `tests/test_api.py` (4 ajouts), `amiin_app_flutter/test/notes_test.dart` (nouveau).
+
+### Tests
+Backend : **143 passés, 21 ignorés**. App : `flutter analyze` sans erreur (10 remarques
+préexistantes), `flutter test` **96 passés**.
+
+### Reste à vérifier
+- [ ] Sur le téléphone : taper un long message dans le chat — le champ s'arrête à 5 lignes,
+      le texte défile, le curseur reste visible, le bouton d'envoi reste atteignable ; coller
+      un texte de plusieurs pages affiche l'avertissement.
+- [ ] Thème Lacté : le bouton « Enregistrer » de Mon profil est lisible. Parcourir les autres
+      écrans en Lacté au cas où un bouton aurait échappé à l'audit.
+- [ ] Demander à Amiin de préparer une réunion : il doit demander le rôle s'il ne l'a pas,
+      puis produire une note qui suit le plan, avec les sections rendues en petites capitales.
+- [ ] Vérifier sur quelques réponses de démarches qu'« e-gouv » n'apparaît plus, ni dans le
+      texte, ni dans les sources.

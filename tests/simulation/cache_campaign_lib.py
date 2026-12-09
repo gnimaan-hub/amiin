@@ -294,14 +294,29 @@ class ClientApp:
 
 # ── Coût, aligné sur usage.py ────────────────────────────────────────────────
 
-PRIX = {"claude-haiku-5-5": {"input": 0.10, "output": 0.50}}
+# Tarifs : copie de MODEL_PRICES dans usage.py, qui fait foi. On ne l'importe
+# pas (usage.py tire auth.py, qui exige JWT_SECRET_KEY : un simple calcul de
+# coût n'a pas à dépendre d'un secret). `test_prix_identiques_a_usage_py` dans
+# tests/test_cache_campaign.py échoue si les deux tables divergent.
+# Indispensable depuis la campagne qui COMPARE DES MODÈLES (fidélité du somali,
+# 07/12/2026) : avec la table réduite à Haiku 5.5, Sonnet 5 était chiffré vingt
+# fois trop bas sans qu'aucune erreur ne le signale.
+PRIX = {
+    "claude-haiku-4-5":  {"input": 1.00, "output": 5.00},
+    "claude-sonnet-5":   {"input": 2.00, "output": 10.00},
+    "claude-haiku-5-5":  {"input": 0.10, "output": 0.50},
+    "claude-sonnet-5-5": {"input": 2.00, "output": 10.00},
+}
+
 RATIO_LECTURE, RATIO_ECRITURE_5M, RATIO_ECRITURE_1H = 0.10, 1.25, 2.00
 
 
 def cout_usage(u: dict, modele: str, ttl: str) -> float:
     """Coût d'une passe. Le ratio d'écriture dépend du TTL : 1,25× à 5 minutes,
     2× à une heure (usage.py ne connaît que 1,25×, il sous-estimerait le 1h)."""
-    p = PRIX.get(modele, {"input": 0.10, "output": 0.50})
+    p = next((v for k, v in sorted(PRIX.items(), key=lambda kv: -len(kv[0]))
+              if modele == k or modele.startswith(k)),
+             {"input": 2.00, "output": 10.00})   # inconnu : tarif prudent
     ecriture = RATIO_ECRITURE_1H if ttl == "1h" else RATIO_ECRITURE_5M
     entree = (u.get("claude_input", 0)
               + u.get("claude_cache_read", 0) * RATIO_LECTURE

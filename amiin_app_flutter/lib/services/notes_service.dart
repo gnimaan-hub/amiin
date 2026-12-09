@@ -9,6 +9,25 @@ import '../models/user_action.dart';
 
 typedef NoteTag = String;
 
+/// Nature d'une note.
+///
+/// `standard` est le cas de toutes les notes écrites à la main et de celles
+/// qu'Amiin rédige avec `create_note`. `reunion` est réservée à Amiin
+/// (outil `create_meeting_note`) : l'écran de création manuelle ne la propose
+/// pas, parce qu'une note de réunion est un guide de préparation rédigé à
+/// partir de la base de connaissances et du rôle de l'utilisateur.
+enum NoteKind { standard, reunion }
+
+extension NoteKindExt on NoteKind {
+  String get id => this == NoteKind.reunion ? 'reunion' : 'standard';
+
+  String get label =>
+      this == NoteKind.reunion ? 'Note de réunion' : 'Note';
+
+  static NoteKind fromId(String? id) =>
+      id == 'reunion' ? NoteKind.reunion : NoteKind.standard;
+}
+
 class AmiinNote {
   final String id;
   final String title;
@@ -20,6 +39,16 @@ class AmiinNote {
   final String? agentContext;
   final bool? isPinned;
 
+  /// `standard` ou `reunion` — voir [NoteKind]. Absent des notes
+  /// enregistrées avant décembre 2026 : relu comme `standard`.
+  final String? noteType;
+
+  /// Notes de réunion seulement : sujet de la réunion et rôle que
+  /// l'utilisateur y tient. Le rôle est ce qui oriente le guide (celui qui
+  /// préside ne prépare pas la même chose que celui qui rapporte).
+  final String? meetingSubject;
+  final String? meetingRole;
+
   AmiinNote({
     required this.id,
     required this.title,
@@ -30,7 +59,13 @@ class AmiinNote {
     this.createdByAgent,
     this.agentContext,
     this.isPinned,
+    this.noteType,
+    this.meetingSubject,
+    this.meetingRole,
   });
+
+  NoteKind get kind => NoteKindExt.fromId(noteType);
+  bool get isMeeting => kind == NoteKind.reunion;
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -42,6 +77,9 @@ class AmiinNote {
         'createdByAgent': createdByAgent,
         'agentContext': agentContext,
         'isPinned': isPinned,
+        'noteType': noteType,
+        'meetingSubject': meetingSubject,
+        'meetingRole': meetingRole,
       };
 
   factory AmiinNote.fromJson(Map<String, dynamic> json) => AmiinNote(
@@ -54,6 +92,9 @@ class AmiinNote {
         createdByAgent: json['createdByAgent'],
         agentContext: json['agentContext'],
         isPinned: json['isPinned'],
+        noteType: json['noteType'],
+        meetingSubject: json['meetingSubject'],
+        meetingRole: json['meetingRole'],
       );
 }
 
@@ -64,6 +105,9 @@ class CreateNotePayload {
   final bool? isPinned;
   final bool? createdByAgent;
   final String? agentContext;
+  final NoteKind kind;
+  final String? meetingSubject;
+  final String? meetingRole;
 
   CreateNotePayload({
     required this.title,
@@ -72,6 +116,9 @@ class CreateNotePayload {
     this.isPinned,
     this.createdByAgent,
     this.agentContext,
+    this.kind = NoteKind.standard,
+    this.meetingSubject,
+    this.meetingRole,
   });
 }
 
@@ -156,13 +203,16 @@ class NotesService {
       createdByAgent: payload.createdByAgent ?? false,
       agentContext: payload.agentContext,
       isPinned: payload.isPinned ?? false,
+      noteType: payload.kind.id,
+      meetingSubject: payload.meetingSubject,
+      meetingRole: payload.meetingRole,
     );
     await _box.put(note.id, note);
 
     MemoryService().recordAction(UserAction(
       type: 'note',
       objectId: note.id,
-      summary: 'Note : ${note.title}',
+      summary: '${payload.kind.label} : ${note.title}',
       timestamp: DateTime.now(),
       context: 'Action manuelle depuis les notes',
     ));
@@ -182,6 +232,11 @@ class NotesService {
       createdByAgent: payload['createdByAgent'] ?? old.createdByAgent,
       agentContext: payload['agentContext'] ?? old.agentContext,
       isPinned: payload['isPinned'] ?? old.isPinned,
+      // La nature d'une note ne change pas : une note de réunion mise à jour
+      // reste une note de réunion.
+      noteType: old.noteType,
+      meetingSubject: payload['meetingSubject'] ?? old.meetingSubject,
+      meetingRole: payload['meetingRole'] ?? old.meetingRole,
     );
     await _box.put(id, updated);
     return updated;

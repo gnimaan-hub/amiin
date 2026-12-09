@@ -284,6 +284,20 @@ def test_parametres_haiku_5_5(api):
     assert api._model_for({"ai_language": "so"}) == api.MODEL_CLAUDE_SO
 
 
+def test_somali_sur_haiku_5_5(api):
+    """Campagne du 07/12/2026 : sur 20 questions, Haiku 5.5 rend un somali plus
+    naturel que Haiku 4.5 (+10,5 ; p = 0,003) à fidélité égale, pour dix fois
+    moins cher. Le somali prend donc le MÊME chemin que le français : thinking
+    coupé, effort bas, pas de température. Ce test échoue si quelqu'un remet le
+    somali sur Haiku 4.5 ou Sonnet 5 sans refaire la mesure."""
+    assert api.MODEL_CLAUDE_SO == "claude-haiku-5-5"
+    assert api._model_for({"ai_language": "so"}) == api._model_for({"ai_language": "fr"})
+    assert api._sampling_kwargs(api.MODEL_CLAUDE_SO) == {
+        "thinking": {"type": "disabled"}, "output_config": {"effort": "low"}}
+    # L'arabe, lui, n'a pas été mesuré : il reste sur Haiku 4.5.
+    assert api.MODEL_CLAUDE_AR.startswith("claude-haiku-4-5")
+
+
 def test_reformulation_lit_le_texte_par_type(api, monkeypatch):
     resp = SimpleNamespace(usage=_u(100, 20), content=[
         SimpleNamespace(type="thinking", thinking=""),

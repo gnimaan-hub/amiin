@@ -19,6 +19,7 @@ import '../../widgets/tag.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/skeleton.dart';
 import '../../widgets/toast.dart';
+import '../../widgets/note_body.dart';
 import '../../services/notes_service.dart';
 import '../../tutorial/tutorial_anchor.dart';
 
@@ -228,84 +229,7 @@ class _NotesScreenState extends State<NotesScreen> {
                                       .push('/notes/${note.id}')
                                       .then((_) => _loadData()),
                                   child: AmiinCard(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Expanded(
-                                              child: Text(
-                                                note.title,
-                                                maxLines: 1,
-                                                overflow:
-                                                    TextOverflow.ellipsis,
-                                                style: TextStyles.cardTitle(context).copyWith(fontSize: 15, fontFamily: FontFamily.geoBold),
-                                              ),
-                                            ),
-                                            if (note.isPinned == true) ...[
-                                              const SizedBox(
-                                                  width: Spacing.sm),
-                                              const Text('📌',
-                                                  style: TextStyle(
-                                                      fontSize: 13)),
-                                            ],
-                                            if (note.createdByAgent ==
-                                                true) ...[
-                                              const SizedBox(
-                                                  width: Spacing.sm),
-                                              Container(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 6,
-                                                        vertical: 2),
-                                                decoration: BoxDecoration(
-                                                  color: context.ac.secretariatAccentLight,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          RadiusAmiin.sm),
-                                                ),
-                                                child: Text(
-                                                  'Amiin',
-                                                  style: TextStyles.cardTitle(context).copyWith(fontSize: 10, color: context.ac.secretariatAccentDark, fontFamily: FontFamily.geoBold),
-                                                ),
-                                              ),
-                                            ],
-                                          ],
-                                        ),
-                                        const SizedBox(height: 4),
-                                        Text(
-                                          note.content,
-                                          maxLines: 3,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyles.body(context).copyWith(fontSize: 13, color: context.ac.midTone, height: 1.4),
-                                        ),
-                                        const SizedBox(height: 8),
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Text(
-                                              DateFormat('d MMM', 'fr').format(
-                                                  DateTime.parse(
-                                                      note.updatedAt)),
-                                              style: TextStyles.caption(context).copyWith(fontSize: 11),
-                                            ),
-                                            if (note.tags.isNotEmpty)
-                                              Wrap(
-                                                spacing: 4,
-                                                children: note.tags
-                                                    .take(3)
-                                                    .map((t) => AmiinTag(
-                                                        label: t,
-                                                        variant: TagVariant
-                                                            .default_))
-                                                    .toList(),
-                                              ),
-                                          ],
-                                        ),
-                                      ],
-                                    ),
+                                    child: _NoteRow(note: note),
                                   ),
                                 ),
                               );
@@ -353,3 +277,135 @@ class _NotesScreenState extends State<NotesScreen> {
 
 }
 
+// ── Carte d'une note dans la liste ─────────────────────────────────
+// Avant : titre, trois lignes de contenu brut (marqueurs markdown compris) et
+// une date, tout du même gris. Maintenant : une vignette qui dit la nature de
+// la note, un titre qui respire, un aperçu débarrassé du markdown et une
+// ligne de bas de carte pour la date et les tags.
+
+class _NoteRow extends StatelessWidget {
+  final AmiinNote note;
+  const _NoteRow({required this.note});
+
+  @override
+  Widget build(BuildContext context) {
+    final ac = context.ac;
+    final meeting = note.isMeeting;
+    final byAgent = note.createdByAgent == true;
+    final preview = notePreview(note.content);
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Vignette : réunion, Amiin, ou note écrite à la main.
+        Container(
+          width: 34,
+          height: 34,
+          decoration: BoxDecoration(
+            color: meeting || byAgent ? ac.secretariatAccentLight : ac.surface2,
+            borderRadius: BorderRadius.circular(RadiusAmiin.md),
+          ),
+          child: Icon(
+            meeting
+                ? Icons.groups_2_outlined
+                : byAgent
+                    ? Icons.auto_awesome_outlined
+                    : Icons.notes_rounded,
+            size: 17,
+            color: meeting || byAgent ? ac.secretariatAccentDark : ac.muted,
+          ),
+        ),
+        const SizedBox(width: Spacing.md),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (meeting)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 3),
+                  child: Text(
+                    'NOTE DE RÉUNION',
+                    style: TextStyles.cardTitle(context).copyWith(
+                        fontSize: 9,
+                        color: ac.secretariatAccentDark,
+                        letterSpacing: 1.0,
+                        fontFamily: FontFamily.geoBold),
+                  ),
+                ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      note.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyles.cardTitle(context).copyWith(
+                          fontSize: 15,
+                          height: 1.3,
+                          letterSpacing: -0.2,
+                          fontFamily: FontFamily.geoBold),
+                    ),
+                  ),
+                  if (note.isPinned == true) ...[
+                    const SizedBox(width: Spacing.sm),
+                    Icon(Icons.push_pin_rounded,
+                        size: 13, color: ac.secretariatAccent),
+                  ],
+                ],
+              ),
+              if (meeting && note.meetingRole != null) ...[
+                const SizedBox(height: 3),
+                Text(
+                  'Votre rôle : ${note.meetingRole}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyles.caption(context)
+                      .copyWith(fontSize: 11, color: ac.secretariatAccentDark),
+                ),
+              ],
+              if (preview.isNotEmpty) ...[
+                const SizedBox(height: 5),
+                Text(
+                  preview,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyles.body(context)
+                      .copyWith(fontSize: 13, color: ac.midTone, height: 1.45),
+                ),
+              ],
+              const SizedBox(height: Spacing.sm),
+              Row(
+                children: [
+                  Text(
+                    DateFormat('d MMM', 'fr')
+                        .format(DateTime.parse(note.updatedAt)),
+                    style: TextStyles.caption(context).copyWith(fontSize: 11),
+                  ),
+                  const SizedBox(width: Spacing.sm),
+                  // Les tags prennent la place qui reste, alignés à droite :
+                  // un seul `Expanded` évite de se partager l'espace libre
+                  // avec un Spacer, qui écrasait les pastilles longues.
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: Wrap(
+                        alignment: WrapAlignment.end,
+                        spacing: 4,
+                        children: note.tags
+                            .take(2)
+                            .map((t) => AmiinTag(
+                                label: t, variant: TagVariant.default_))
+                            .toList(),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
