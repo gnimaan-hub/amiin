@@ -77,14 +77,28 @@ JINA_MODEL     = 'jina-embeddings-v3'   # API Jina AI — remplace SentenceTrans
 JINA_EMBED_DIM = 1024                   # dimension du modèle jina-embeddings-v3
 QDRANT_COLLECTION = 'djibouti_knowledge'
 # Français et anglais : Claude Haiku 5.5 (10 fois moins cher que Haiku 4.5,
-# cache de prompt dès 512 tokens). Arabe : Haiku 4.5 tant que Haiku 5.5 n'y a
-# pas été évalué. Modifiables sans redéployer le code (variables Render).
+# cache de prompt dès 512 tokens). Arabe : Haiku 4.5, seul cas où le surcoût de
+# dix reste payé — la campagne du 07/12/2026 a renversé la même supposition pour
+# le somali, l'arabe n'a pas encore été mesuré (même protocole, ~0,5 $).
+# Modifiables sans redéployer le code (variables Render).
 MODEL_CLAUDE    = os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5")
 MODEL_CLAUDE_AR = os.environ.get("CLAUDE_MODEL_AR", "claude-haiku-4-5-20251001")
-# Somali : langue à faibles ressources — Haiku produit un somali calqué sur le
-# français (mot-à-mot). Sonnet 5 a une maîtrise multilingue très supérieure ;
-# on ne paie le surcoût (~3x) que sur les conversations en somali.
-MODEL_CLAUDE_SO = 'claude-sonnet-5'
+# Somali : Haiku 5.5, comme le français. On a longtemps supposé l'inverse — que
+# Haiku rendait un somali calqué mot à mot sur le français et qu'il fallait au
+# moins Haiku 4.5, voire Sonnet 5. La campagne du 07/12/2026 (20 questions par
+# modèle dans le vrai pipeline, témoin français à trois passages, juge aveugle ;
+# résultats dans docs/campagne_fidelite_2026-12-07/) mesure le contraire :
+#   • Haiku 4.5 est DOMINÉ par Haiku 5.5 — fidélité égale (+2,5 ; p = 0,22), mais
+#     somali nettement plus naturel sur 5.5 (+10,5 ; p = 0,003), moins de
+#     contradictions (16 contre 22), dix fois moins cher, 2,6 s plus rapide ;
+#   • Sonnet 5 est plus fidèle sur le fond (+9,7 ; p = 0,069) mais coûte 26 fois
+#     Haiku 5.5, répond en 13,2 s au lieu de 5,7 s, et son somali n'est PAS jugé
+#     meilleur. À reprendre si le somali devient un argument commercial :
+#     CLAUDE_MODEL_SO=claude-sonnet-5, sans redéployer le code.
+# Ce qui limite vraiment les réponses en somali n'est pas le modèle : les trois
+# ne retrouvent que 40 % des sources de la référence française (90 à 100 % entre
+# deux passages français), parce que la requête est traduite avant la recherche.
+MODEL_CLAUDE_SO = os.environ.get("CLAUDE_MODEL_SO", "claude-haiku-5-5")
 EXPAND_MODEL   = os.environ.get("CLAUDE_EXPAND_MODEL", MODEL_CLAUDE)
 
 def _model_for(prefs: dict | None) -> str:
@@ -105,13 +119,13 @@ def _refusal_text(prefs: dict | None) -> str:
 
 
 def _sampling_kwargs(model: str, temperature: float = None) -> dict:
-    """Sonnet 5 rejette les paramètres d'échantillonnage (temperature → 400) ;
-    on ne les envoie qu'aux modèles qui les acceptent (Haiku).
-    Sonnet 5 tourne en thinking adaptatif par défaut dès que le paramètre est
-    omis — coûteux pour de simples réponses conversationnelles de 3-4 phrases.
-    effort="low" réduit ce raisonnement invisible sans le désactiver complètement
-    (Haiku 4.5 n'accepte pas ce paramètre, donc on ne l'envoie qu'à Sonnet 5)."""
-    if model == MODEL_CLAUDE_SO:
+    """Haiku 4.5 (arabe) accepte la température et refuse effort : il tombe dans le
+    cas général. Le somali suit désormais le chemin de Haiku 5.5, qui est celui
+    sous lequel il a été mesuré le 07/12/2026. Si on le repasse à Sonnet 5 via
+    CLAUDE_MODEL_SO, Sonnet rejette la température (400) et tourne en thinking
+    adaptatif dès que le paramètre est omis — coûteux pour des réponses de 3-4
+    phrases ; effort="low" réduit ce raisonnement sans le désactiver."""
+    if model.startswith("claude-sonnet-5"):
         return {"output_config": {"effort": "low"}}
     if model.startswith("claude-haiku-5"):
         # Haiku 5.5 : température refusée (400) ; réflexion coupée et effort
@@ -187,7 +201,7 @@ Tu aides avec les lois djiboutiennes, les démarches administratives, la vie pra
 STYLE — RÈGLES STRICTES :
 - Réponds en 3-4 phrases maximum, comme dans une conversation WhatsApp.
 - Amiin peut s'écrire Amine, Amiine.
-- AUCUNE liste à puces, AUCUN titre markdown, AUCUN gras. Texte continu uniquement.
+- AUCUNE liste à puces, AUCUN titre markdown, AUCUN gras. Texte continu uniquement. Cette règle vaut pour ta réponse affichée à l'écran ; le contenu que tu écris DANS un outil (description d'événement, contenu de note) suit les règles de l'outil.
 - Exception unique : si la réponse exige une liste d'étapes ou de documents obligatoires, tu peux faire une liste numérotée courte (4 items max). Seulement si c'est vraiment inévitable.
 - Termine par UNE SEULE question ou suggestion de suivi, la plus naturelle. Pas plusieurs options. Si rien n'est pertinent, ne demande rien.
 - Réponse simple à question simple. Pas de contexte ou d'historique non demandé.
@@ -228,7 +242,35 @@ Notes — quand appeler get_notes :
 - Dès que la question mentionne : "mes notes", "une note", "j'ai noté", "relis", "relis-la", "relis-moi ça", "relis la moi", "tu m'en avais parlé", "retrouve", "est-ce qu'il y a une note", "qu'est-ce que j'ai écrit".
 - Si l'utilisateur dit "relis-la" ou "relis la moi" sans préciser, appelle get_notes avec le sujet de la dernière note mentionnée dans la conversation comme query.
 - Même si tu crois te souvenir d'une note citée plus tôt dans la conversation : appelle quand même get_notes pour en obtenir le contenu exact avant de le citer ou de l'analyser.
-- Sans get_notes, tu ne connais ni le titre, ni le contenu, ni l'existence d'une note."""
+- Sans get_notes, tu ne connais ni le titre, ni le contenu, ni l'existence d'une note.
+
+SOURCES — ce que tu ne nommes pas :
+Ne cite jamais « e-gouv », « e_gouv », « egouv.dj » ni « le portail e-gouv », et ne renvoie pas vers ce site, même si le CONTEXTE porte ce nom en tête d'un extrait. Le contenu de ces fiches, lui, reste utilisable : attribue-le à l'administration qui délivre la démarche (le ministère, la mairie, le guichet unique…) ou ne nomme aucune source."""
+
+# Section décrivant le plan imposé de la note de réunion. Elle est ajoutée au
+# prompt de base seulement si l'outil est proposé (voir MEETING_NOTE_TOOL, plus
+# bas) : sans l'outil, décrire le plan ne ferait que pousser Claude à écrire des
+# titres markdown dans sa réponse, ce que la règle de style interdit.
+_MEETING_NOTE_PROMPT = """NOTE DE RÉUNION — outil create_meeting_note :
+C'est le seul endroit où tu écris long, et seulement dans le champ `content` : ta réponse à l'écran, elle, reste de 3-4 phrases comme d'habitude.
+Avant d'appeler l'outil, tu dois connaître DEUX choses : le sujet de la réunion et le rôle de l'utilisateur dedans. S'il manque le rôle, demande-le en une phrase et n'appelle rien.
+Le champ `content` suit EXACTEMENT ce plan, dans cet ordre, en markdown, et rien d'autre :
+## Objet
+## Ce qui est déjà fait
+## Ce qui reste à faire
+## Votre rôle
+## À préparer
+## Questions à poser
+## Repères utiles
+Règles du guide :
+- Chaque section : 2 à 4 puces, une ligne chacune. Aucun paragraphe. 300 mots au total, maximum.
+- « Ce qui est déjà fait » / « Ce qui reste à faire » : appuie-toi sur ce que l'utilisateur a dit et sur ses actions récentes. Si tu ignores l'avancement réel, écris ce qui doit normalement être fait à ce stade et dis-le franchement dans une puce ; n'invente jamais une étape comme accomplie.
+- « Votre rôle » : écrit pour le rôle exact donné dans `role`. Celui qui préside ne prépare pas la même chose que celui qui rapporte ou qui assiste. Dis ce qu'on attendra de lui dans la salle.
+- « À préparer » : documents, chiffres, personnes à contacter avant.
+- « Questions à poser » : des questions qu'il peut lire à voix haute, pas des thèmes.
+- « Repères utiles » : ce que la base de connaissances apporte sur le sujet — montants, délais, procédures, textes avec le numéro d'article. Rien qui n'y figure pas. Si le CONTEXTE n'apporte rien sur le sujet, supprime cette section plutôt que de la remplir de généralités.
+- Pas de formule d'adresse ni de conclusion : c'est une fiche, elle se lit debout.
+"""
 
 EXPAND_PROMPT = """Tu es un expert en recherche d'information sur Djibouti.
 L'utilisateur pose une question. Tu dois la reformuler en EXACTEMENT 3 variantes pour maximiser les chances de trouver l'information dans une base de données juridique et pratique.
@@ -344,6 +386,37 @@ TOOLS = [
         }
     },
     {
+        "name": "create_meeting_note",
+        "description": (
+            "Créer une NOTE DE RÉUNION : un guide de préparation pour une réunion à venir. "
+            "À utiliser dès que l'utilisateur demande de l'aider à préparer une réunion, un "
+            "comité, un conseil, un entretien, une audience, une soutenance ou une négociation, "
+            "ou qu'il demande explicitement une note de réunion. Pour tout autre contenu à "
+            "garder (liste de pièces, récapitulatif, mémo), utilise create_note. "
+            "Si le rôle de l'utilisateur dans la réunion n'est pas connu, demande-le d'abord "
+            "en une phrase au lieu d'appeler cet outil : c'est lui qui détermine le guide."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "title": {"type": "string", "description": "Titre court, ex: \"Réunion budget 2027 — préparation\""},
+                "subject": {"type": "string", "description": "Sujet de la réunion, en une phrase"},
+                "role": {"type": "string",
+                         "description": ("Rôle de l'utilisateur dans cette réunion, tel qu'il l'a dit : "
+                                         "président de séance, rapporteur, participant, candidat, "
+                                         "représentant de son service…")},
+                "content": {"type": "string",
+                            "description": ("Le guide de préparation, en markdown, suivant EXACTEMENT "
+                                            "le plan imposé décrit dans tes instructions "
+                                            "(NOTE DE RÉUNION).")},
+                "meeting_date": {"type": "string", "description": "Date de la réunion (ISO 8601) si elle est connue"},
+                "tags": {"type": "array", "items": {"type": "string"}},
+                "is_pinned": {"type": "boolean"}
+            },
+            "required": ["title", "subject", "role", "content"]
+        }
+    },
+    {
         "name": "update_note",
         "description": "Modifier une note existante",
         "input_schema": {
@@ -435,13 +508,41 @@ TOOLS = [
     },
 ]
 
+# ── Interrupteur de la note de réunion ───────────────────────────────────────
+# L'app n'envoie pas sa version : le serveur ne peut pas savoir s'il parle à un
+# téléphone à jour. Un APK d'avant le 09/12/2026 ne connaît pas
+# `create_meeting_note` — son `switch` l'ignore en silence : aucune note créée,
+# et la bulle affiche le nom brut de l'outil. Pour ne pas servir ça pendant le
+# délai de déploiement du Play Store, MEETING_NOTE_TOOL=off retire l'outil de
+# la liste envoyée à Claude ; à remettre (ou simplement à supprimer) quand
+# l'APK est en place. Le reste de la journée du 09/12 ne dépend pas de ce
+# réglage : le masquage d'e-gouv et le plafond des messages s'appliquent
+# toujours.
+_MEETING_NOTE_TOOL = os.environ.get("MEETING_NOTE_TOOL", "on").strip().lower()
+if _MEETING_NOTE_TOOL in ("off", "0", "false"):
+    logging.warning("MEETING_NOTE_TOOL=off : l'outil create_meeting_note n'est pas proposé.")
+    _removed = next(t for t in TOOLS if t["name"] == "create_meeting_note")
+    TOOLS = [t for t in TOOLS if t["name"] != "create_meeting_note"]
+    # Le point de cache vit sur le DERNIER outil : si c'était celui qu'on
+    # retire, il faut le reposer, sinon tout le bloc système cesse d'être mis
+    # en cache. Ce n'est pas le cas aujourd'hui, mais l'ordre peut changer.
+    if "cache_control" in _removed and TOOLS:
+        TOOLS[-1]["cache_control"] = _removed["cache_control"]
+else:
+    SYSTEM_PROMPT_BASE = SYSTEM_PROMPT_BASE + "\n\n" + _MEETING_NOTE_PROMPT
+
 # ══════════════════════════════════════════════════════════════════════════════
 # MODÈLES PYDANTIC
 # ══════════════════════════════════════════════════════════════════════════════
 
 # Bornes de taille des entrées : protègent le budget LLM contre un client qui
 # enverrait des messages, historiques ou résultats d'outils démesurés.
-MAX_MESSAGE_CHARS     = 4000
+# L'app borne la saisie à 1 000 caractères (_maxInputChars dans
+# chat_screen.dart). Ce plafond-ci est la vraie frontière : il vaut pour
+# n'importe quel client, y compris un client modifié qui enlèverait la limite
+# du champ pour coller un dossier entier — le véhicule habituel d'une injection
+# de consigne. 2 000 laisse de la marge à une dictée longue sans ouvrir la porte.
+MAX_MESSAGE_CHARS     = 2000
 MAX_HISTORY_ITEMS     = 20      # le pipeline n'en garde que 6, marge pour l'app
 MAX_HISTORY_CHARS     = 12000   # une réponse de 2048 tokens tient en ~9000 car.
 MAX_TOOL_ITEMS        = 10
@@ -736,12 +837,30 @@ def expand_query(query: str, meter: Optional[UsageMeter] = None) -> list:
         logging.warning(f"Expansion échouée: {e}")
         return [query]
 
+# ── Sources que l'on n'affiche pas sous leur nom ─────────────────────────────
+# Les 432 fiches de démarches officielles ont été indexées avec la source
+# « egouv.dj ». Leur contenu reste utilisé pour répondre, mais ce nom-là ne
+# doit plus apparaître (demande du 09/12/2026) : il est remplacé ici, donc
+# avant même d'atteindre le modèle, et pas seulement dans la liste renvoyée à
+# l'app. Le prompt système (section « SOURCES ») interdit en plus de le citer,
+# pour les extraits où le nom apparaîtrait dans le corps du texte.
+_SOURCE_ALIASES = {
+    "egouv.dj": "Administration djiboutienne",
+    "e-gouv": "Administration djiboutienne",
+    "egouv": "Administration djiboutienne",
+}
+
+def _display_source(name) -> str:
+    """Nom de source montrable, pour le prompt comme pour l'app."""
+    raw = str(name or "").strip()
+    return _SOURCE_ALIASES.get(raw.lower(), raw)
+
 def build_context(chunks: list) -> str:
     parts = []
     for i, chunk in enumerate(chunks, 1):
         meta = chunk['metadata']
         parts.append(
-            f"[Source {i}: {meta.get('source', '')} | {meta.get('title', '')} | {meta.get('category', '')}]\n"
+            f"[Source {i}: {_display_source(meta.get('source'))} | {meta.get('title', '')} | {meta.get('category', '')}]\n"
             f"{chunk['document']}"
         )
     return '\n\n---\n\n'.join(parts)
@@ -1314,7 +1433,8 @@ def run_pipeline(query: str, history=None, expand: bool = True, system: str = No
             tool_calls.append({"id": block.id, "name": block.name, "input": block.input})
 
     sources = [
-        {"title": c['metadata'].get('title', '?'), "source": c['metadata'].get('source', '?'),
+        {"title": c['metadata'].get('title', '?'),
+         "source": _display_source(c['metadata'].get('source')) or '?',
          "category": c['metadata'].get('category', '?'), "distance": round(c['distance'], 4)}
         for c in chunks
     ] if chunks else []
@@ -1440,7 +1560,8 @@ async def _stream_pipeline(query: str, history=None, expand: bool = True, system
             meter.add_claude_estimate(_model, prompt_chars, streamed_chars)
 
     sources = [
-        {"title": c['metadata'].get('title', '?'), "source": c['metadata'].get('source', '?'),
+        {"title": c['metadata'].get('title', '?'),
+         "source": _display_source(c['metadata'].get('source')) or '?',
          "category": c['metadata'].get('category', '?'), "distance": round(c['distance'], 4)}
         for c in chunks
     ] if chunks else []

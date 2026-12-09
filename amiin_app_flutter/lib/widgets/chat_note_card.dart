@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import '../theme/themes.dart';
 import '../theme/spacing.dart';
 import '../theme/typography.dart';
+import 'note_body.dart';
 
 // Carte cliquable affichée dans la bulle quand Amiin crée/modifie une note
 class ChatNoteCard extends StatelessWidget {
@@ -15,12 +16,17 @@ class ChatNoteCard extends StatelessWidget {
   final String noteContent;
   final bool isUpdate;
 
+  /// Note de réunion (outil create_meeting_note) : la carte le dit, parce que
+  /// ce qu'on va ouvrir est un guide de préparation, pas un mémo.
+  final bool isMeeting;
+
   const ChatNoteCard({
     super.key,
     required this.noteId,
     required this.noteTitle,
     required this.noteContent,
     this.isUpdate = false,
+    this.isMeeting = false,
   });
 
   @override
@@ -46,7 +52,11 @@ class ChatNoteCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(RadiusAmiin.sm),
               ),
               child: Icon(
-                isUpdate ? Icons.edit_note_outlined : Icons.note_outlined,
+                isMeeting
+                    ? Icons.groups_2_outlined
+                    : isUpdate
+                        ? Icons.edit_note_outlined
+                        : Icons.note_outlined,
                 color: context.ac.secretariatAccentDark,
                 size: 18,
               ),
@@ -57,7 +67,11 @@ class ChatNoteCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    isUpdate ? 'Note mise à jour' : 'Note créée',
+                    isMeeting
+                        ? 'Note de réunion prête'
+                        : isUpdate
+                            ? 'Note mise à jour'
+                            : 'Note créée',
                     style: TextStyles.cardTitle(context).copyWith(fontSize: 10, color: context.ac.secretariatAccentDark, letterSpacing: 0.4, fontFamily: FontFamily.geoBold),
                   ),
                   const SizedBox(height: 1),
@@ -67,10 +81,10 @@ class ChatNoteCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyles.cardTitle(context).copyWith(fontSize: 13),
                   ),
-                  if (noteContent.isNotEmpty) ...[
+                  if (notePreview(noteContent).isNotEmpty) ...[
                     const SizedBox(height: 1),
                     Text(
-                      noteContent,
+                      notePreview(noteContent),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyles.caption(context).copyWith(fontSize: 11, height: 1.4),

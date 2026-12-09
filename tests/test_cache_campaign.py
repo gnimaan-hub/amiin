@@ -132,6 +132,31 @@ def test_fiche_pour_amiin_sur_le_vrai_catalogue():
 
 # ── Coût : le TTL change le prix d'une écriture ──────────────────────────────
 
+def test_prix_identiques_a_usage_py():
+    """`PRIX` est une copie de `MODEL_PRICES` : si l'un bouge sans l'autre, une
+    campagne qui compare des modèles chiffre le mauvais tarif en silence.
+    `usage.py` exige JWT_SECRET_KEY à l'import : on la fournit, c'est un test."""
+    os.environ.setdefault("JWT_SECRET_KEY", "test-cache-campaign-prix-32-caracteres")
+    sys.path.insert(0, ROOT)
+    from usage import MODEL_PRICES
+    from cache_campaign_lib import PRIX
+    assert PRIX == MODEL_PRICES
+
+
+def test_cout_modele_inconnu_ne_prend_pas_le_tarif_le_moins_cher():
+    """Un nom de modèle non listé doit coûter CHER, pas Haiku 5.5 : une
+    sous-estimation silencieuse est pire qu'une surestimation visible."""
+    u = {"claude_input": 1_000_000}
+    assert cout_usage(u, "modele-inconnu-xyz", "5m") == pytest.approx(2.00)
+
+
+def test_cout_reconnait_un_modele_date():
+    """Le somali et l'arabe tournent sur « claude-haiku-4-5-20251001 » : le
+    tarif doit être celui de Haiku 4.5, pas le tarif prudent par défaut."""
+    u = {"claude_input": 1_000_000}
+    assert cout_usage(u, "claude-haiku-4-5-20251001", "5m") == pytest.approx(1.00)
+
+
 def test_cout_ecriture_plus_chere_en_1h():
     u = {"claude_input": 0, "claude_output": 0,
          "claude_cache_read": 0, "claude_cache_write": 20000}

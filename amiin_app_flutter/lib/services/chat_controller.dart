@@ -51,7 +51,7 @@ class PendingDeletion {
   PendingDeletion(this.action, this.description);
 }
 
-typedef NoteResult = ({String id, String title, String content});
+typedef NoteResult = ({String id, String title, String content, bool meeting});
 typedef EventResult = ({String id, String title, String date});
 
 class ChatController extends ChangeNotifier {
@@ -385,8 +385,10 @@ class ChatController extends ChangeNotifier {
       notifyListeners();
 
       // Suggestion proactive de note
-      final hasNoteAction = allActions
-          .any((a) => a.name == 'create_note' || a.name == 'update_note');
+      final hasNoteAction = allActions.any((a) =>
+          a.name == 'create_note' ||
+          a.name == 'update_note' ||
+          a.name == 'create_meeting_note');
       if (settingsService.proactiveSuggestions &&
           !hasNoteAction &&
           _shouldSuggestNote(reply, text)) {
@@ -618,6 +620,8 @@ class ChatController extends ChangeNotifier {
         return '🗑️ Événement supprimé';
       case 'create_note':
         return '📝 Note créée';
+      case 'create_meeting_note':
+        return '🤝 Note de réunion créée';
       case 'update_note':
         return '📝 Note modifiée';
       case 'delete_note':
@@ -643,6 +647,7 @@ class ChatController extends ChangeNotifier {
       'update_event': 'Rendez-vous mis à jour',
       'delete_event': 'Rendez-vous supprimé',
       'create_note': 'Note enregistrée',
+      'create_meeting_note': 'Note de réunion prête',
       'update_note': 'Note mise à jour',
       'delete_note': 'Note supprimée',
       'start_demarche': 'Démarche démarrée',
@@ -792,10 +797,52 @@ class ChatController extends ChangeNotifier {
                 id: note.id,
                 title: note.title,
                 content: note.content,
+                meeting: note.isMeeting,
               );
               notifyListeners();
             } else {
               _notice('Note créée : ${note.title}');
+            }
+
+          // Note de réunion : même mécanique que create_note, mais la note porte
+          // sa nature, le sujet et le rôle de l'utilisateur dans la réunion.
+          // Seul Amiin crée ce type de note : l'écran de création manuelle ne
+          // le propose pas.
+          case 'create_meeting_note':
+            final subject = (action.input['subject'] as String?)?.trim();
+            final role = (action.input['role'] as String?)?.trim();
+            final payload = CreateNotePayload(
+              title: action.input['title'] as String? ??
+                  (subject?.isNotEmpty == true
+                      ? 'Réunion : $subject'
+                      : 'Note de réunion'),
+              content: action.input['content'] as String? ?? '',
+              tags: (action.input['tags'] as List?)?.cast<String>(),
+              isPinned: action.input['is_pinned'] as bool?,
+              createdByAgent: true,
+              agentContext: contextText,
+              kind: NoteKind.reunion,
+              meetingSubject: (subject?.isEmpty ?? true) ? null : subject,
+              meetingRole: (role?.isEmpty ?? true) ? null : role,
+            );
+            final note = await notesService.createNote(payload);
+            MemoryService().recordAction(UserAction(
+              type: 'note',
+              objectId: note.id,
+              summary: 'Note de réunion : ${note.title}',
+              timestamp: DateTime.now(),
+              context: contextText ?? 'Créé par Amiin',
+            ));
+            if (msgId != null) {
+              noteResults[msgId] = (
+                id: note.id,
+                title: note.title,
+                content: note.content,
+                meeting: note.isMeeting,
+              );
+              notifyListeners();
+            } else {
+              _notice('Note de réunion créée : ${note.title}');
             }
 
           case 'update_note':
@@ -829,6 +876,7 @@ class ChatController extends ChangeNotifier {
               id: updatedNote.id,
               title: updatedNote.title,
               content: updatedNote.content,
+              meeting: updatedNote.isMeeting,
             );
             notifyListeners();
 
@@ -1026,6 +1074,7 @@ class ChatController extends ChangeNotifier {
         id: note.id,
         title: note.title,
         content: note.content,
+        meeting: note.isMeeting,
       );
       notifyListeners();
       _notice('Note créée : ${note.title}');

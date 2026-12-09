@@ -415,3 +415,72 @@ def test_regle_des_questions_ouvertes_interdit_le_lien_gratuit(api):
     Amiin terminait par un lien avec le concours mentionné dans le profil."""
     assert "jamais sur une question de culture" in api.SYSTEM_PROMPT_BASE
     assert "change ce qu'il doit FAIRE" in api.SYSTEM_PROMPT_BASE
+
+
+# ── Note de réunion & sources masquées (09/12/2026) ──────────────────────────
+
+def test_outil_note_de_reunion_expose(api):
+    """Amiin doit pouvoir créer une note de réunion, et seulement lui :
+    l'écran de création manuelle de l'app ne propose pas ce type."""
+    outil = next(t for t in api.TOOLS if t["name"] == "create_meeting_note")
+    requis = outil["input_schema"]["required"]
+    # Le rôle est obligatoire : c'est lui qui oriente tout le guide.
+    assert {"title", "subject", "role", "content"} == set(requis)
+    assert "préparer une réunion" in outil["description"]
+
+
+def test_plan_impose_de_la_note_de_reunion(api):
+    """Le guide suit un plan fixe : l'app le rend en markdown, section par
+    section. Si le plan bouge ici, la mise en page de la note suit."""
+    p = api.SYSTEM_PROMPT_BASE
+    for section in ("## Objet", "## Ce qui est déjà fait",
+                    "## Ce qui reste à faire", "## Votre rôle",
+                    "## À préparer", "## Questions à poser",
+                    "## Repères utiles"):
+        assert section in p, section
+    # La règle de style (« aucun titre markdown ») ne doit pas interdire le plan
+    assert "suit les règles de l'outil" in p
+
+
+def test_source_egouv_jamais_nommee(api):
+    """Demande du 09/12/2026 : le contenu des fiches reste utilisé, le nom du
+    portail n'apparaît plus — ni dans le prompt, ni dans la liste de sources."""
+    assert api._display_source("egouv.dj") == "Administration djiboutienne"
+    assert api._display_source("EGOUV.DJ") == "Administration djiboutienne"
+    # Les autres sources passent inchangées
+    assert api._display_source("Code du travail") == "Code du travail"
+    assert api._display_source(None) == ""
+
+    contexte = api.build_context([{
+        "metadata": {"source": "egouv.dj", "title": "Passeport", "category": "Identité"},
+        "document": "Pièces à fournir…",
+    }])
+    assert "egouv" not in contexte.lower()
+    assert "Passeport" in contexte and "Pièces à fournir" in contexte
+    assert "e-gouv" in api.SYSTEM_PROMPT_BASE   # interdiction explicite de le citer
+
+
+def test_interrupteur_de_la_note_de_reunion(api, monkeypatch):
+    """MEETING_NOTE_TOOL=off existe pour le délai entre le déploiement du
+    serveur et l'arrivée de l'APK : un vieux téléphone ignore l'outil en
+    silence, aucune note n'est créée et la bulle affiche son nom brut.
+    Avec « off », l'outil ET son plan quittent la requête ; le masquage
+    d'e-gouv, lui, reste actif dans les deux cas."""
+    import importlib
+    monkeypatch.setenv("MEETING_NOTE_TOOL", "off")
+    off = importlib.reload(api)
+    try:
+        assert all(t["name"] != "create_meeting_note" for t in off.TOOLS)
+        # Décrire le plan sans l'outil pousserait Claude à écrire des titres
+        # markdown dans sa réponse, ce que la règle de style interdit.
+        assert "## Questions à poser" not in off.SYSTEM_PROMPT_BASE
+        # Le point de cache des outils doit survivre au retrait.
+        assert "cache_control" in off.TOOLS[-1]
+        assert off._display_source("egouv.dj") == "Administration djiboutienne"
+    finally:
+        monkeypatch.delenv("MEETING_NOTE_TOOL")
+        importlib.reload(api)
+
+    # Par défaut, l'outil et son plan sont là.
+    assert any(t["name"] == "create_meeting_note" for t in api.TOOLS)
+    assert "## Questions à poser" in api.SYSTEM_PROMPT_BASE

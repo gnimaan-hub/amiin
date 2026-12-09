@@ -69,6 +69,9 @@ def _config():
         "catalog_entries":  amiin_api._DEMARCHES_CATALOG.count("[egouv_"),
         "proc_entries":     amiin_api._DEMARCHES_CATALOG.count("(PROC-"),
         "model":            amiin_api.MODEL_CLAUDE,
+        "model_so":         amiin_api.MODEL_CLAUDE_SO,
+        "model_ar":         amiin_api.MODEL_CLAUDE_AR,
+        "model_expand":     amiin_api.EXPAND_MODEL,
     }
 
 
