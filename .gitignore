@@ -66,3 +66,6 @@ Amiin_Migration_Cloud_Documentation.pdf
 
 # Sauvegardes Qdrant (vecteurs + payloads, lourdes)
 _backups_qdrant/
+
+# Archive des documents de travail (docs/documents/)
+!docs/documents/**
