@@ -1081,7 +1081,10 @@
      "theme": "google_places"
     },
     {
-     "theme": ""
+     "theme": "annuaire_vie_pratique"
+    },
+    {
+     "theme": "tourisme_guide"
     }
    ]
   },

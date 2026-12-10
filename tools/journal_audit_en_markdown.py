@@ -45,6 +45,11 @@ EN_TETE = (
     "     tools/journal_audit_en_markdown.py (mode d'emploi en tete du script). -->\n"
 )
 
+# Quand le connecteur Docs est indisponible, la copie du depot est le seul endroit
+# ou l'on peut ecrire : elle prend alors de l'avance sur le doc et porte ce marqueur.
+# Regenerer sans le voir effacerait ces ajouts en silence, donc on refuse.
+MARQUEUR_DESYNC = "COPIE EN AVANCE SUR LE DOC"
+
 # Les caracteres que Markdown interpreterait dans du texte courant.
 _A_ECHAPPER = re.compile(r"([\\`*_\[\]])")
 
@@ -214,6 +219,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Ecrire sur la sortie standard au lieu du fichier.",
     )
+    analyseur.add_argument(
+        "--forcer",
+        action="store_true",
+        help="Ecraser une copie marquee en avance sur le doc (perte des ajouts).",
+    )
     args = analyseur.parse_args(argv)
 
     if not args.entree.exists():
@@ -226,6 +236,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     ancien = args.sortie.read_text(encoding="utf-8") if args.sortie.exists() else ""
+
+    if MARQUEUR_DESYNC in ancien and not args.forcer:
+        raise SystemExit(
+            f"{args.sortie} porte « {MARQUEUR_DESYNC} » : elle contient des mises a\n"
+            "jour ecrites directement, que le doc n'a pas encore. Les regenerer les\n"
+            "effacerait. Reporter ces passages dans le doc, retirer le marqueur, puis\n"
+            "relancer ; ou --forcer pour ecraser en connaissance de cause."
+        )
     args.sortie.write_text(markdown, encoding="utf-8", newline="\n")
     etat = "inchange" if ancien == markdown else "mis a jour"
     print(f"{args.sortie} : {etat} ({len(markdown.encode('utf-8')):,} octets)".replace(",", " "))
