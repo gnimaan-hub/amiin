@@ -84,6 +84,13 @@ services:
       # À supprimer dès que l'app est à jour.
       # - key: MEETING_NOTE_TOOL
 
+      # Note de réunion (outil create_meeting_note, 09/12/2026). Proposée par
+      # défaut. MEETING_NOTE_TOOL=off la retire : à utiliser tant que l'APK du
+      # 09/12 n'est pas sur les téléphones, car une version antérieure ignore
+      # l'outil en silence (aucune note créée, nom brut affiché dans la bulle).
+      # À supprimer dès que l'app est à jour.
+      # - key: MEETING_NOTE_TOOL
+
       # Play Integrity (integrity.py) : vérifie à l'inscription et à la connexion que la
       # requête vient de l'app officielle du Play Store, sur un appareil intègre.
       # INTEGRITY_MODE : off (défaut) → report (mesure sans bloquer) → enforce (bloque).

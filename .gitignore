@@ -73,3 +73,6 @@ _surveillance.log
 
 # Moisson du Journal officiel (58 226 textes, ~90 Mo)
 data_jo/
+
+# Archive des documents de travail (docs/documents/)
+!docs/documents/**
