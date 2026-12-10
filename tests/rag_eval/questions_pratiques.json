@@ -1,0 +1,2229 @@
+{
+ "version": 2,
+ "commentaire": "100 questions d'usager (10/12/2026) : les fiches attendues sont toutes des fiches rédigées, jamais le fonds du JO. Sert à vérifier que le JO ne noie pas la base. prat-101 à prat-200 : formulations courtes (mots-clés, familières, sans verbe) des mêmes besoins.",
+ "questions": [
+  {
+   "id": "prat-001",
+   "lot": "pratique",
+   "q": "Combien coûte le kWh d'électricité pour un foyer ?",
+   "attendu": [
+    {
+     "theme": "edd_tarifs"
+    },
+    {
+     "theme": "gu_raccordements"
+    }
+   ]
+  },
+  {
+   "id": "prat-002",
+   "lot": "pratique",
+   "q": "Ma facture EDD est trop élevée, comment la lire ?",
+   "attendu": [
+    {
+     "theme": "edd_clientele"
+    }
+   ]
+  },
+  {
+   "id": "prat-003",
+   "lot": "pratique",
+   "q": "Je déménage, comment résilier mon contrat d'électricité ?",
+   "attendu": [
+    {
+     "theme": "edd_clientele"
+    }
+   ]
+  },
+  {
+   "id": "prat-004",
+   "lot": "pratique",
+   "q": "Comment augmenter la puissance de mon compteur électrique ?",
+   "attendu": [
+    {
+     "theme": "edd_clientele"
+    }
+   ]
+  },
+  {
+   "id": "prat-005",
+   "lot": "pratique",
+   "q": "Coupure de courant la nuit : quel numéro appeler pour un dépannage EDD ?",
+   "attendu": [
+    {
+     "theme": "edd_clientele"
+    },
+    {
+     "theme_prefixe": "edd_"
+    }
+   ]
+  },
+  {
+   "id": "prat-006",
+   "lot": "pratique",
+   "q": "Quels papiers pour ouvrir un abonnement d'électricité ?",
+   "attendu": [
+    {
+     "theme_prefixe": "edd_"
+    },
+    {
+     "theme": "gu_raccordements"
+    }
+   ]
+  },
+  {
+   "id": "prat-007",
+   "lot": "pratique",
+   "q": "Quel est le prix du mètre cube d'eau à Djibouti ?",
+   "attendu": [
+    {
+     "theme": "onead_tarifs"
+    },
+    {
+     "theme": "onead_clientele"
+    }
+   ]
+  },
+  {
+   "id": "prat-008",
+   "lot": "pratique",
+   "q": "Comment avoir un branchement d'eau neuf pour ma maison ?",
+   "attendu": [
+    {
+     "theme_prefixe": "onead_"
+    },
+    {
+     "theme": "gu_raccordements"
+    }
+   ]
+  },
+  {
+   "id": "prat-009",
+   "lot": "pratique",
+   "q": "Où commander un camion-citerne d'eau potable ?",
+   "attendu": [
+    {
+     "theme": "onead_clientele"
+    }
+   ]
+  },
+  {
+   "id": "prat-010",
+   "lot": "pratique",
+   "q": "Quel est le numéro de l'agence ONEAD de Balbala ?",
+   "attendu": [
+    {
+     "theme": "onead_clientele"
+    },
+    {
+     "theme_prefixe": "onead_"
+    }
+   ]
+  },
+  {
+   "id": "prat-011",
+   "lot": "pratique",
+   "q": "Comment créer mon espace client en ligne ONEAD ?",
+   "attendu": [
+    {
+     "theme": "onead_clientele"
+    }
+   ]
+  },
+  {
+   "id": "prat-012",
+   "lot": "pratique",
+   "q": "Combien coûte le ramassage des ordures chaque mois ?",
+   "attendu": [
+    {
+     "theme": "ovd_tarifs"
+    },
+    {
+     "theme": "ovd_services"
+    }
+   ]
+  },
+  {
+   "id": "prat-013",
+   "lot": "pratique",
+   "q": "Mon voisin jette ses déchets dans la rue, à qui le signaler ?",
+   "attendu": [
+    {
+     "theme_prefixe": "ovd_"
+    }
+   ]
+  },
+  {
+   "id": "prat-014",
+   "lot": "pratique",
+   "q": "Comment joindre l'Office de la voirie ?",
+   "attendu": [
+    {
+     "theme_prefixe": "ovd_"
+    }
+   ]
+  },
+  {
+   "id": "prat-015",
+   "lot": "pratique",
+   "q": "Quel pourcentage du salaire part en cotisation CNSS ?",
+   "attendu": [
+    {
+     "theme": "cnss_cotisations"
+    }
+   ]
+  },
+  {
+   "id": "prat-016",
+   "lot": "pratique",
+   "q": "Mon patron ne m'a pas déclaré à la CNSS, que risque-t-il ?",
+   "attendu": [
+    {
+     "theme": "cnss_cotisations"
+    },
+    {
+     "theme_prefixe": "cnss_"
+    }
+   ]
+  },
+  {
+   "id": "prat-017",
+   "lot": "pratique",
+   "q": "À quel âge peut-on partir à la retraite avec la CNSS ?",
+   "attendu": [
+    {
+     "theme": "cnss_retraite"
+    }
+   ]
+  },
+  {
+   "id": "prat-018",
+   "lot": "pratique",
+   "q": "Ma femme est décédée, puis-je toucher sa pension de réversion ?",
+   "attendu": [
+    {
+     "theme": "cnss_retraite"
+    },
+    {
+     "theme": "cnss_formulaires"
+    }
+   ]
+  },
+  {
+   "id": "prat-019",
+   "lot": "pratique",
+   "q": "Comment déclarer un accident du travail à la CNSS ?",
+   "attendu": [
+    {
+     "theme": "cnss_accident_travail"
+    },
+    {
+     "theme": "egouv_travail"
+    }
+   ]
+  },
+  {
+   "id": "prat-020",
+   "lot": "pratique",
+   "q": "Quelles pièces pour le congé de maternité ?",
+   "attendu": [
+    {
+     "theme": "cnss_prestations_familiales"
+    }
+   ]
+  },
+  {
+   "id": "prat-021",
+   "lot": "pratique",
+   "q": "Existe-t-il une allocation de mariage ?",
+   "attendu": [
+    {
+     "theme": "cnss_prestations_familiales"
+    }
+   ]
+  },
+  {
+   "id": "prat-022",
+   "lot": "pratique",
+   "q": "Comment inscrire mes enfants comme ayants droit ?",
+   "attendu": [
+    {
+     "theme": "cnss_affiliation"
+    },
+    {
+     "theme": "cnss_formulaires"
+    }
+   ]
+  },
+  {
+   "id": "prat-023",
+   "lot": "pratique",
+   "q": "Je suis étudiant, ai-je droit à l'assurance maladie ?",
+   "attendu": [
+    {
+     "theme": "cnss_assurance_maladie"
+    }
+   ]
+  },
+  {
+   "id": "prat-024",
+   "lot": "pratique",
+   "q": "Comment adhérer à l'AMU quand on travaille à son compte ?",
+   "attendu": [
+    {
+     "theme": "cnss_assurance_maladie"
+    },
+    {
+     "theme": "cnss_formulaires"
+    }
+   ]
+  },
+  {
+   "id": "prat-025",
+   "lot": "pratique",
+   "q": "Où se trouvent les centres de soins de la CNSS ?",
+   "attendu": [
+    {
+     "theme": "cnss_centres_de_soins"
+    }
+   ]
+  },
+  {
+   "id": "prat-026",
+   "lot": "pratique",
+   "q": "Comment obtenir la carte de sécurité sociale biométrique ?",
+   "attendu": [
+    {
+     "theme": "cnss_affiliation"
+    }
+   ]
+  },
+  {
+   "id": "prat-027",
+   "lot": "pratique",
+   "q": "Quels sont les horaires d'ouverture de la CNSS ?",
+   "attendu": [
+    {
+     "theme": "cnss_institution"
+    }
+   ]
+  },
+  {
+   "id": "prat-028",
+   "lot": "pratique",
+   "q": "Un employeur doit-il immatriculer un nouveau salarié ?",
+   "attendu": [
+    {
+     "theme": "cnss_affiliation"
+    },
+    {
+     "theme": "cnss_formulaires"
+    },
+    {
+     "theme_prefixe": "cnss_"
+    }
+   ]
+  },
+  {
+   "id": "prat-029",
+   "lot": "pratique",
+   "q": "Comment obtenir un acte de naissance ?",
+   "attendu": [
+    {
+     "theme_prefixe": "egouv_etat_civil"
+    },
+    {
+     "theme_prefixe": "egouv_"
+    }
+   ]
+  },
+  {
+   "id": "prat-030",
+   "lot": "pratique",
+   "q": "Comment faire mon passeport ?",
+   "attendu": [
+    {
+     "theme_prefixe": "egouv_"
+    }
+   ]
+  },
+  {
+   "id": "prat-031",
+   "lot": "pratique",
+   "q": "J'ai perdu ma carte d'identité, que faire ?",
+   "attendu": [
+    {
+     "theme": "egouv_securite"
+    },
+    {
+     "theme_prefixe": "egouv_etat_civil"
+    }
+   ]
+  },
+  {
+   "id": "prat-032",
+   "lot": "pratique",
+   "q": "Comment avoir une carte électorale ?",
+   "attendu": [
+    {
+     "theme": "egouv_etat_civil_identite"
+    }
+   ]
+  },
+  {
+   "id": "prat-033",
+   "lot": "pratique",
+   "q": "Comment obtenir le numéro national d'identification ?",
+   "attendu": [
+    {
+     "theme_prefixe": "egouv_"
+    }
+   ]
+  },
+  {
+   "id": "prat-034",
+   "lot": "pratique",
+   "q": "Je vis à l'étranger, comment déclarer la naissance de mon enfant ?",
+   "attendu": [
+    {
+     "theme_prefixe": "egouv_"
+    }
+   ]
+  },
+  {
+   "id": "prat-035",
+   "lot": "pratique",
+   "q": "Comment renouveler ma carte consulaire ?",
+   "attendu": [
+    {
+     "theme": "egouv_affaires_etrangeres"
+    }
+   ]
+  },
+  {
+   "id": "prat-036",
+   "lot": "pratique",
+   "q": "Comment rapatrier le corps d'un proche décédé à l'étranger ?",
+   "attendu": [
+    {
+     "theme": "egouv_affaires_etrangeres"
+    }
+   ]
+  },
+  {
+   "id": "prat-037",
+   "lot": "pratique",
+   "q": "Comment demander la nationalité djiboutienne ?",
+   "attendu": [
+    {
+     "theme": "egouv_justice"
+    }
+   ]
+  },
+  {
+   "id": "prat-038",
+   "lot": "pratique",
+   "q": "Où porter plainte après un vol ?",
+   "attendu": [
+    {
+     "theme": "securite_fiches"
+    },
+    {
+     "theme": "egouv_securite"
+    }
+   ]
+  },
+  {
+   "id": "prat-039",
+   "lot": "pratique",
+   "q": "Combien de temps peut durer une garde à vue ?",
+   "attendu": [
+    {
+     "theme": "securite_fiches"
+    }
+   ]
+  },
+  {
+   "id": "prat-040",
+   "lot": "pratique",
+   "q": "Je n'ai pas d'argent pour un avocat, l'État peut-il le payer ?",
+   "attendu": [
+    {
+     "theme": "securite_recours"
+    }
+   ]
+  },
+  {
+   "id": "prat-041",
+   "lot": "pratique",
+   "q": "Comment saisir le Médiateur de la République ?",
+   "attendu": [
+    {
+     "theme": "securite_recours"
+    }
+   ]
+  },
+  {
+   "id": "prat-042",
+   "lot": "pratique",
+   "q": "Une femme battue, où peut-elle trouver de l'aide ?",
+   "attendu": [
+    {
+     "theme": "securite_victimes"
+    },
+    {
+     "theme_prefixe": "social_"
+    }
+   ]
+  },
+  {
+   "id": "prat-043",
+   "lot": "pratique",
+   "q": "Comment adopter un enfant ?",
+   "attendu": [
+    {
+     "theme": "egouv_justice"
+    }
+   ]
+  },
+  {
+   "id": "prat-044",
+   "lot": "pratique",
+   "q": "Comment obtenir la garde exclusive de mon enfant ?",
+   "attendu": [
+    {
+     "theme": "egouv_justice"
+    }
+   ]
+  },
+  {
+   "id": "prat-045",
+   "lot": "pratique",
+   "q": "Comment devenir tuteur d'un enfant ?",
+   "attendu": [
+    {
+     "theme": "egouv_justice"
+    }
+   ]
+  },
+  {
+   "id": "prat-046",
+   "lot": "pratique",
+   "q": "Comment s'inscrire au registre social ?",
+   "attendu": [
+    {
+     "theme": "social_fiches"
+    }
+   ]
+  },
+  {
+   "id": "prat-047",
+   "lot": "pratique",
+   "q": "Je suis dans la misère, à qui demander de l'aide ?",
+   "attendu": [
+    {
+     "theme": "social_fiches"
+    },
+    {
+     "theme": "egouv_social"
+    },
+    {
+     "theme_prefixe": "social_"
+    }
+   ]
+  },
+  {
+   "id": "prat-048",
+   "lot": "pratique",
+   "q": "Mon fils est handicapé, quelles aides existent ?",
+   "attendu": [
+    {
+     "theme": "social_fiches"
+    },
+    {
+     "theme": "egouv_social"
+    }
+   ]
+  },
+  {
+   "id": "prat-049",
+   "lot": "pratique",
+   "q": "Qu'est-ce que le programme de filets sociaux de l'ADDS ?",
+   "attendu": [
+    {
+     "theme": "social_adds"
+    }
+   ]
+  },
+  {
+   "id": "prat-050",
+   "lot": "pratique",
+   "q": "Comment obtenir une évacuation sanitaire ?",
+   "attendu": [
+    {
+     "theme": "egouv_social"
+    },
+    {
+     "theme": "egouv_sante"
+    }
+   ]
+  },
+  {
+   "id": "prat-051",
+   "lot": "pratique",
+   "q": "Quelle pharmacie est de garde ce soir ?",
+   "attendu": [
+    {
+     "theme_prefixe": "egouv_sante"
+    },
+    {
+     "titre_contient": [
+      "pharmacie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prat-052",
+   "lot": "pratique",
+   "q": "Comment obtenir un certificat médical ?",
+   "attendu": [
+    {
+     "theme": "egouv_sante"
+    }
+   ]
+  },
+  {
+   "id": "prat-053",
+   "lot": "pratique",
+   "q": "Comment ouvrir une pharmacie privée ?",
+   "attendu": [
+    {
+     "theme": "egouv_sante"
+    }
+   ]
+  },
+  {
+   "id": "prat-054",
+   "lot": "pratique",
+   "q": "Quels médicaments sont disponibles chez Dji-Pharma ?",
+   "attendu": [
+    {
+     "theme": "cnss_centres_de_soins"
+    }
+   ]
+  },
+  {
+   "id": "prat-055",
+   "lot": "pratique",
+   "q": "Comment passer le permis de conduire ?",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    },
+    {
+     "theme": "egouv_transport"
+    }
+   ]
+  },
+  {
+   "id": "prat-056",
+   "lot": "pratique",
+   "q": "Combien coûte la carte grise ?",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    },
+    {
+     "theme": "egouv_transport"
+    }
+   ]
+  },
+  {
+   "id": "prat-057",
+   "lot": "pratique",
+   "q": "Ma voiture doit passer la visite technique tous les combien ?",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    }
+   ]
+  },
+  {
+   "id": "prat-058",
+   "lot": "pratique",
+   "q": "Puis-je aller en Éthiopie avec ma voiture ?",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    }
+   ]
+  },
+  {
+   "id": "prat-059",
+   "lot": "pratique",
+   "q": "Quel âge maximum pour importer une voiture d'occasion ?",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    }
+   ]
+  },
+  {
+   "id": "prat-060",
+   "lot": "pratique",
+   "q": "Comment faire authentifier mon permis de conduire ?",
+   "attendu": [
+    {
+     "theme": "egouv_transport"
+    }
+   ]
+  },
+  {
+   "id": "prat-061",
+   "lot": "pratique",
+   "q": "Comment s'inscrire au registre des transporteurs ?",
+   "attendu": [
+    {
+     "theme": "egouv_transport"
+    }
+   ]
+  },
+  {
+   "id": "prat-062",
+   "lot": "pratique",
+   "q": "Comment obtenir un permis de construire ?",
+   "attendu": [
+    {
+     "theme": "egouv_urbanisme_habitat"
+    },
+    {
+     "theme": "gu_foncier_construction"
+    }
+   ]
+  },
+  {
+   "id": "prat-063",
+   "lot": "pratique",
+   "q": "Comment réserver une parcelle ?",
+   "attendu": [
+    {
+     "theme": "egouv_urbanisme_habitat"
+    },
+    {
+     "theme": "gu_foncier_construction"
+    }
+   ]
+  },
+  {
+   "id": "prat-064",
+   "lot": "pratique",
+   "q": "Comment obtenir un certificat de propriété ?",
+   "attendu": [
+    {
+     "theme": "egouv_budget_impots"
+    }
+   ]
+  },
+  {
+   "id": "prat-065",
+   "lot": "pratique",
+   "q": "Je veux faire délimiter mon terrain par un géomètre",
+   "attendu": [
+    {
+     "theme": "egouv_urbanisme_habitat"
+    }
+   ]
+  },
+  {
+   "id": "prat-066",
+   "lot": "pratique",
+   "q": "Comment avoir un certificat d'urbanisme ?",
+   "attendu": [
+    {
+     "theme": "egouv_urbanisme_habitat"
+    }
+   ]
+  },
+  {
+   "id": "prat-067",
+   "lot": "pratique",
+   "q": "Puis-je démolir un vieux bâtiment, faut-il une autorisation ?",
+   "attendu": [
+    {
+     "theme": "egouv_infrastructure"
+    },
+    {
+     "theme": "egouv_urbanisme_habitat"
+    }
+   ]
+  },
+  {
+   "id": "prat-068",
+   "lot": "pratique",
+   "q": "Quelles sont les étapes pour créer une SARL ?",
+   "attendu": [
+    {
+     "theme": "gu_creation_entreprise"
+    },
+    {
+     "theme": "gu_odpic"
+    }
+   ]
+  },
+  {
+   "id": "prat-069",
+   "lot": "pratique",
+   "q": "Où trouver un modèle de statuts de SAS ?",
+   "attendu": [
+    {
+     "theme": "gu_creation_entreprise"
+    }
+   ]
+  },
+  {
+   "id": "prat-070",
+   "lot": "pratique",
+   "q": "Comment s'inscrire au registre du commerce ?",
+   "attendu": [
+    {
+     "theme": "gu_odpic"
+    },
+    {
+     "theme": "gu_creation_entreprise"
+    }
+   ]
+  },
+  {
+   "id": "prat-071",
+   "lot": "pratique",
+   "q": "Comment protéger mon invention par un brevet ?",
+   "attendu": [
+    {
+     "theme": "gu_odpic"
+    }
+   ]
+  },
+  {
+   "id": "prat-072",
+   "lot": "pratique",
+   "q": "Comment déposer une marque ?",
+   "attendu": [
+    {
+     "theme": "gu_odpic"
+    }
+   ]
+  },
+  {
+   "id": "prat-073",
+   "lot": "pratique",
+   "q": "Comment obtenir un crédit du FDED pour mon projet ?",
+   "attendu": [
+    {
+     "theme": "gu_financement"
+    }
+   ]
+  },
+  {
+   "id": "prat-074",
+   "lot": "pratique",
+   "q": "Qu'est-ce que le label startup à Djibouti ?",
+   "attendu": [
+    {
+     "theme": "gu_investissement"
+    }
+   ]
+  },
+  {
+   "id": "prat-075",
+   "lot": "pratique",
+   "q": "Quels avantages donne le Code des investissements ?",
+   "attendu": [
+    {
+     "theme": "gu_investissement"
+    }
+   ]
+  },
+  {
+   "id": "prat-076",
+   "lot": "pratique",
+   "q": "Comment un étranger obtient-il une autorisation de travail ?",
+   "attendu": [
+    {
+     "theme": "gu_etrangers"
+    },
+    {
+     "theme": "egouv_affaires_etrangeres"
+    }
+   ]
+  },
+  {
+   "id": "prat-077",
+   "lot": "pratique",
+   "q": "Comment raccorder mon entreprise à l'électricité et au téléphone ?",
+   "attendu": [
+    {
+     "theme": "gu_raccordements"
+    }
+   ]
+  },
+  {
+   "id": "prat-078",
+   "lot": "pratique",
+   "q": "Où déposer mes déclarations fiscales d'entreprise ?",
+   "attendu": [
+    {
+     "theme": "egouv_budget_impots"
+    },
+    {
+     "theme": "gu_fiscalite"
+    }
+   ]
+  },
+  {
+   "id": "prat-079",
+   "lot": "pratique",
+   "q": "Comment payer au guichet unique de l'ANPI ?",
+   "attendu": [
+    {
+     "theme": "gu_guichet_unique"
+    }
+   ]
+  },
+  {
+   "id": "prat-080",
+   "lot": "pratique",
+   "q": "Comment déclarer une association ?",
+   "attendu": [
+    {
+     "theme": "egouv_decentralisation"
+    }
+   ]
+  },
+  {
+   "id": "prat-081",
+   "lot": "pratique",
+   "q": "Comment obtenir une licence pour vendre du gaz ?",
+   "attendu": [
+    {
+     "theme": "egouv_energie"
+    }
+   ]
+  },
+  {
+   "id": "prat-082",
+   "lot": "pratique",
+   "q": "Comment installer des panneaux solaires chez moi en autoproduction ?",
+   "attendu": [
+    {
+     "theme": "egouv_energie"
+    }
+   ]
+  },
+  {
+   "id": "prat-083",
+   "lot": "pratique",
+   "q": "Comment s'inscrire à l'Université de Djibouti ?",
+   "attendu": [
+    {
+     "theme": "education_universite"
+    },
+    {
+     "theme": "education_fiches"
+    }
+   ]
+  },
+  {
+   "id": "prat-084",
+   "lot": "pratique",
+   "q": "À quel âge l'école est-elle obligatoire ?",
+   "attendu": [
+    {
+     "theme": "education_fiches"
+    },
+    {
+     "theme_prefixe": "egouv_education"
+    }
+   ]
+  },
+  {
+   "id": "prat-085",
+   "lot": "pratique",
+   "q": "Comment récupérer mon diplôme ?",
+   "attendu": [
+    {
+     "theme": "egouv_education"
+    }
+   ]
+  },
+  {
+   "id": "prat-086",
+   "lot": "pratique",
+   "q": "Il y a une erreur sur mon diplôme, comment la corriger ?",
+   "attendu": [
+    {
+     "theme": "egouv_education"
+    }
+   ]
+  },
+  {
+   "id": "prat-087",
+   "lot": "pratique",
+   "q": "Comment avoir une bourse pour étudier à l'étranger ?",
+   "attendu": [
+    {
+     "theme": "egouv_education"
+    },
+    {
+     "theme": "education_fiches"
+    }
+   ]
+  },
+  {
+   "id": "prat-088",
+   "lot": "pratique",
+   "q": "Quelles formations professionnelles existent après le collège ?",
+   "attendu": [
+    {
+     "theme": "education_fiches"
+    }
+   ]
+  },
+  {
+   "id": "prat-089",
+   "lot": "pratique",
+   "q": "Comment un club sportif peut-il obtenir une subvention ?",
+   "attendu": [
+    {
+     "theme": "egouv_sports_jeunesse"
+    }
+   ]
+  },
+  {
+   "id": "prat-090",
+   "lot": "pratique",
+   "q": "Comment visiter les archives nationales ?",
+   "attendu": [
+    {
+     "theme": "egouv_sports_jeunesse"
+    }
+   ]
+  },
+  {
+   "id": "prat-091",
+   "lot": "pratique",
+   "q": "Un jeune peut-il obtenir un crédit pour lancer son activité ?",
+   "attendu": [
+    {
+     "theme": "egouv_investissement"
+    }
+   ]
+  },
+  {
+   "id": "prat-092",
+   "lot": "pratique",
+   "q": "Comment obtenir l'aide de l'État pour le hajj ?",
+   "attendu": [
+    {
+     "theme": "egouv_affaires_musulmanes"
+    }
+   ]
+  },
+  {
+   "id": "prat-093",
+   "lot": "pratique",
+   "q": "Comment demander un permis d'agriculture ?",
+   "attendu": [
+    {
+     "theme": "egouv_agriculture_eau"
+    }
+   ]
+  },
+  {
+   "id": "prat-094",
+   "lot": "pratique",
+   "q": "Comment transférer la propriété d'un troupeau ?",
+   "attendu": [
+    {
+     "theme": "egouv_agriculture_eau"
+    }
+   ]
+  },
+  {
+   "id": "prat-095",
+   "lot": "pratique",
+   "q": "Comment obtenir une licence télécom ?",
+   "attendu": [
+    {
+     "theme": "egouv_communication"
+    }
+   ]
+  },
+  {
+   "id": "prat-096",
+   "lot": "pratique",
+   "q": "Comment entrer dans un incubateur de startups ?",
+   "attendu": [
+    {
+     "theme": "egouv_communication"
+    }
+   ]
+  },
+  {
+   "id": "prat-097",
+   "lot": "pratique",
+   "q": "Quels sont les sites touristiques à visiter ?",
+   "attendu": [
+    {
+     "theme": "egouv_commerce_tourisme"
+    },
+    {
+     "theme": "google_places"
+    },
+    {
+     "theme": ""
+    }
+   ]
+  },
+  {
+   "id": "prat-098",
+   "lot": "pratique",
+   "q": "Faut-il une étude d'impact environnemental pour mon projet ?",
+   "attendu": [
+    {
+     "theme": "egouv_environnement"
+    }
+   ]
+  },
+  {
+   "id": "prat-099",
+   "lot": "pratique",
+   "q": "Quel est le rôle du ministère de l'Intérieur ?",
+   "attendu": [
+    {
+     "theme": "organes_gouvernement"
+    }
+   ]
+  },
+  {
+   "id": "prat-100",
+   "lot": "pratique",
+   "q": "Comment répondre à un appel d'offres de l'ONEAD ?",
+   "attendu": [
+    {
+     "theme": "onead_marches"
+    }
+   ]
+  },
+  {
+   "id": "prat-101",
+   "lot": "pratique_court",
+   "q": "prix électricité ?",
+   "attendu": [
+    {
+     "theme": "edd_tarifs"
+    },
+    {
+     "theme": "gu_raccordements"
+    }
+   ]
+  },
+  {
+   "id": "prat-102",
+   "lot": "pratique_court",
+   "q": "tarif kwh edd",
+   "attendu": [
+    {
+     "theme": "edd_tarifs"
+    },
+    {
+     "theme": "gu_raccordements"
+    }
+   ]
+  },
+  {
+   "id": "prat-103",
+   "lot": "pratique_court",
+   "q": "courant coupé, je fais quoi ?",
+   "attendu": [
+    {
+     "theme_prefixe": "edd_"
+    }
+   ]
+  },
+  {
+   "id": "prat-104",
+   "lot": "pratique_court",
+   "q": "résilier abonnement edd",
+   "attendu": [
+    {
+     "theme": "edd_clientele"
+    }
+   ]
+  },
+  {
+   "id": "prat-105",
+   "lot": "pratique_court",
+   "q": "compteur électrique déplacer",
+   "attendu": [
+    {
+     "theme": "edd_clientele"
+    }
+   ]
+  },
+  {
+   "id": "prat-106",
+   "lot": "pratique_court",
+   "q": "lire facture électricité",
+   "attendu": [
+    {
+     "theme": "edd_clientele"
+    }
+   ]
+  },
+  {
+   "id": "prat-107",
+   "lot": "pratique_court",
+   "q": "prix de l'eau ?",
+   "attendu": [
+    {
+     "theme": "onead_tarifs"
+    },
+    {
+     "theme": "onead_clientele"
+    }
+   ]
+  },
+  {
+   "id": "prat-108",
+   "lot": "pratique_court",
+   "q": "tarif m3 onead",
+   "attendu": [
+    {
+     "theme": "onead_tarifs"
+    },
+    {
+     "theme": "onead_clientele"
+    }
+   ]
+  },
+  {
+   "id": "prat-109",
+   "lot": "pratique_court",
+   "q": "branchement eau maison",
+   "attendu": [
+    {
+     "theme_prefixe": "onead_"
+    },
+    {
+     "theme": "gu_raccordements"
+    }
+   ]
+  },
+  {
+   "id": "prat-110",
+   "lot": "pratique_court",
+   "q": "camion citerne eau",
+   "attendu": [
+    {
+     "theme": "onead_clientele"
+    }
+   ]
+  },
+  {
+   "id": "prat-111",
+   "lot": "pratique_court",
+   "q": "onead téléphone",
+   "attendu": [
+    {
+     "theme": "onead_clientele"
+    },
+    {
+     "theme_prefixe": "onead_"
+    }
+   ]
+  },
+  {
+   "id": "prat-112",
+   "lot": "pratique_court",
+   "q": "ordures combien par mois ?",
+   "attendu": [
+    {
+     "theme": "ovd_tarifs"
+    },
+    {
+     "theme": "ovd_services"
+    }
+   ]
+  },
+  {
+   "id": "prat-113",
+   "lot": "pratique_court",
+   "q": "poubelles pas ramassées",
+   "attendu": [
+    {
+     "theme_prefixe": "ovd_"
+    }
+   ]
+  },
+  {
+   "id": "prat-114",
+   "lot": "pratique_court",
+   "q": "numéro voirie",
+   "attendu": [
+    {
+     "theme_prefixe": "ovd_"
+    }
+   ]
+  },
+  {
+   "id": "prat-115",
+   "lot": "pratique_court",
+   "q": "taux cnss ?",
+   "attendu": [
+    {
+     "theme": "cnss_cotisations"
+    }
+   ]
+  },
+  {
+   "id": "prat-116",
+   "lot": "pratique_court",
+   "q": "cotisation sécu combien",
+   "attendu": [
+    {
+     "theme": "cnss_cotisations"
+    }
+   ]
+  },
+  {
+   "id": "prat-117",
+   "lot": "pratique_court",
+   "q": "retraite à quel âge ?",
+   "attendu": [
+    {
+     "theme": "cnss_retraite"
+    }
+   ]
+  },
+  {
+   "id": "prat-118",
+   "lot": "pratique_court",
+   "q": "pension veuve",
+   "attendu": [
+    {
+     "theme": "cnss_retraite"
+    },
+    {
+     "theme": "cnss_formulaires"
+    }
+   ]
+  },
+  {
+   "id": "prat-119",
+   "lot": "pratique_court",
+   "q": "accident au boulot",
+   "attendu": [
+    {
+     "theme": "cnss_accident_travail"
+    },
+    {
+     "theme": "egouv_travail"
+    }
+   ]
+  },
+  {
+   "id": "prat-120",
+   "lot": "pratique_court",
+   "q": "congé maternité papiers",
+   "attendu": [
+    {
+     "theme": "cnss_prestations_familiales"
+    }
+   ]
+  },
+  {
+   "id": "prat-121",
+   "lot": "pratique_court",
+   "q": "allocations familiales cnss",
+   "attendu": [
+    {
+     "theme": "cnss_prestations_familiales"
+    },
+    {
+     "theme": "cnss_formulaires"
+    }
+   ]
+  },
+  {
+   "id": "prat-122",
+   "lot": "pratique_court",
+   "q": "amu c'est quoi ?",
+   "attendu": [
+    {
+     "theme": "cnss_assurance_maladie"
+    },
+    {
+     "theme": "cnss_formulaires"
+    }
+   ]
+  },
+  {
+   "id": "prat-123",
+   "lot": "pratique_court",
+   "q": "assurance maladie étudiant",
+   "attendu": [
+    {
+     "theme": "cnss_assurance_maladie"
+    }
+   ]
+  },
+  {
+   "id": "prat-124",
+   "lot": "pratique_court",
+   "q": "carte cnss biométrique",
+   "attendu": [
+    {
+     "theme": "cnss_affiliation"
+    }
+   ]
+  },
+  {
+   "id": "prat-125",
+   "lot": "pratique_court",
+   "q": "cnss horaires",
+   "attendu": [
+    {
+     "theme": "cnss_institution"
+    }
+   ]
+  },
+  {
+   "id": "prat-126",
+   "lot": "pratique_court",
+   "q": "pas déclaré cnss",
+   "attendu": [
+    {
+     "theme_prefixe": "cnss_"
+    }
+   ]
+  },
+  {
+   "id": "prat-127",
+   "lot": "pratique_court",
+   "q": "hôpital cnss où ?",
+   "attendu": [
+    {
+     "theme": "cnss_centres_de_soins"
+    }
+   ]
+  },
+  {
+   "id": "prat-128",
+   "lot": "pratique_court",
+   "q": "acte de naissance",
+   "attendu": [
+    {
+     "theme_prefixe": "egouv_"
+    }
+   ]
+  },
+  {
+   "id": "prat-129",
+   "lot": "pratique_court",
+   "q": "passeport combien ?",
+   "attendu": [
+    {
+     "theme_prefixe": "egouv_"
+    }
+   ]
+  },
+  {
+   "id": "prat-130",
+   "lot": "pratique_court",
+   "q": "carte d'identité perdue",
+   "attendu": [
+    {
+     "theme": "egouv_securite"
+    },
+    {
+     "theme_prefixe": "egouv_etat_civil"
+    }
+   ]
+  },
+  {
+   "id": "prat-131",
+   "lot": "pratique_court",
+   "q": "carte electorale",
+   "attendu": [
+    {
+     "theme": "egouv_etat_civil_identite"
+    }
+   ]
+  },
+  {
+   "id": "prat-132",
+   "lot": "pratique_court",
+   "q": "NNI ?",
+   "attendu": [
+    {
+     "theme_prefixe": "egouv_"
+    }
+   ]
+  },
+  {
+   "id": "prat-133",
+   "lot": "pratique_court",
+   "q": "naissance à l'étranger déclarer",
+   "attendu": [
+    {
+     "theme_prefixe": "egouv_"
+    }
+   ]
+  },
+  {
+   "id": "prat-134",
+   "lot": "pratique_court",
+   "q": "carte consulaire renouveler",
+   "attendu": [
+    {
+     "theme": "egouv_affaires_etrangeres"
+    }
+   ]
+  },
+  {
+   "id": "prat-135",
+   "lot": "pratique_court",
+   "q": "décès à l'étranger rapatriement",
+   "attendu": [
+    {
+     "theme": "egouv_affaires_etrangeres"
+    }
+   ]
+  },
+  {
+   "id": "prat-136",
+   "lot": "pratique_court",
+   "q": "devenir djiboutien",
+   "attendu": [
+    {
+     "theme": "egouv_justice"
+    }
+   ]
+  },
+  {
+   "id": "prat-137",
+   "lot": "pratique_court",
+   "q": "on m'a volé mon téléphone",
+   "attendu": [
+    {
+     "theme": "securite_fiches"
+    },
+    {
+     "theme": "egouv_securite"
+    }
+   ]
+  },
+  {
+   "id": "prat-138",
+   "lot": "pratique_court",
+   "q": "garde à vue durée",
+   "attendu": [
+    {
+     "theme": "securite_fiches"
+    }
+   ]
+  },
+  {
+   "id": "prat-139",
+   "lot": "pratique_court",
+   "q": "avocat gratuit ?",
+   "attendu": [
+    {
+     "theme": "securite_recours"
+    }
+   ]
+  },
+  {
+   "id": "prat-140",
+   "lot": "pratique_court",
+   "q": "médiateur république",
+   "attendu": [
+    {
+     "theme": "securite_recours"
+    }
+   ]
+  },
+  {
+   "id": "prat-141",
+   "lot": "pratique_court",
+   "q": "violences conjugales aide",
+   "attendu": [
+    {
+     "theme": "securite_victimes"
+    },
+    {
+     "theme_prefixe": "social_"
+    }
+   ]
+  },
+  {
+   "id": "prat-142",
+   "lot": "pratique_court",
+   "q": "adopter un enfant",
+   "attendu": [
+    {
+     "theme": "egouv_justice"
+    }
+   ]
+  },
+  {
+   "id": "prat-143",
+   "lot": "pratique_court",
+   "q": "garde enfant divorce démarche",
+   "attendu": [
+    {
+     "theme": "egouv_justice"
+    },
+    {
+     "theme_prefixe": "securite_"
+    }
+   ]
+  },
+  {
+   "id": "prat-144",
+   "lot": "pratique_court",
+   "q": "registre social inscription",
+   "attendu": [
+    {
+     "theme": "social_fiches"
+    }
+   ]
+  },
+  {
+   "id": "prat-145",
+   "lot": "pratique_court",
+   "q": "aide pour les pauvres",
+   "attendu": [
+    {
+     "theme": "social_fiches"
+    },
+    {
+     "theme": "egouv_social"
+    },
+    {
+     "theme_prefixe": "social_"
+    }
+   ]
+  },
+  {
+   "id": "prat-146",
+   "lot": "pratique_court",
+   "q": "handicap aides",
+   "attendu": [
+    {
+     "theme": "social_fiches"
+    },
+    {
+     "theme": "egouv_social"
+    }
+   ]
+  },
+  {
+   "id": "prat-147",
+   "lot": "pratique_court",
+   "q": "filets sociaux adds",
+   "attendu": [
+    {
+     "theme": "social_adds"
+    }
+   ]
+  },
+  {
+   "id": "prat-148",
+   "lot": "pratique_court",
+   "q": "évacuation sanitaire",
+   "attendu": [
+    {
+     "theme": "egouv_social"
+    },
+    {
+     "theme": "egouv_sante"
+    }
+   ]
+  },
+  {
+   "id": "prat-149",
+   "lot": "pratique_court",
+   "q": "pharmacie de garde",
+   "attendu": [
+    {
+     "theme_prefixe": "egouv_sante"
+    },
+    {
+     "titre_contient": [
+      "pharmacie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prat-150",
+   "lot": "pratique_court",
+   "q": "certificat médical où ?",
+   "attendu": [
+    {
+     "theme": "egouv_sante"
+    }
+   ]
+  },
+  {
+   "id": "prat-151",
+   "lot": "pratique_court",
+   "q": "ouvrir une pharmacie",
+   "attendu": [
+    {
+     "theme": "egouv_sante"
+    }
+   ]
+  },
+  {
+   "id": "prat-152",
+   "lot": "pratique_court",
+   "q": "permis de conduire prix",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    },
+    {
+     "theme": "egouv_transport"
+    }
+   ]
+  },
+  {
+   "id": "prat-153",
+   "lot": "pratique_court",
+   "q": "permis voiture âge minimum",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    }
+   ]
+  },
+  {
+   "id": "prat-154",
+   "lot": "pratique_court",
+   "q": "carte grise",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    },
+    {
+     "theme": "egouv_transport"
+    }
+   ]
+  },
+  {
+   "id": "prat-155",
+   "lot": "pratique_court",
+   "q": "contrôle technique",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    }
+   ]
+  },
+  {
+   "id": "prat-156",
+   "lot": "pratique_court",
+   "q": "voiture occasion importer",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    }
+   ]
+  },
+  {
+   "id": "prat-157",
+   "lot": "pratique_court",
+   "q": "rouler en Éthiopie avec ma voiture",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    }
+   ]
+  },
+  {
+   "id": "prat-158",
+   "lot": "pratique_court",
+   "q": "laissez-passer voiture",
+   "attendu": [
+    {
+     "theme": "egouv_transport"
+    }
+   ]
+  },
+  {
+   "id": "prat-159",
+   "lot": "pratique_court",
+   "q": "permis de construire",
+   "attendu": [
+    {
+     "theme": "egouv_urbanisme_habitat"
+    },
+    {
+     "theme": "gu_foncier_construction"
+    }
+   ]
+  },
+  {
+   "id": "prat-160",
+   "lot": "pratique_court",
+   "q": "acheter un terrain",
+   "attendu": [
+    {
+     "theme": "egouv_urbanisme_habitat"
+    },
+    {
+     "theme": "gu_foncier_construction"
+    },
+    {
+     "theme": "egouv_budget_impots"
+    }
+   ]
+  },
+  {
+   "id": "prat-161",
+   "lot": "pratique_court",
+   "q": "certificat de propriété",
+   "attendu": [
+    {
+     "theme": "egouv_budget_impots"
+    }
+   ]
+  },
+  {
+   "id": "prat-162",
+   "lot": "pratique_court",
+   "q": "géomètre bornage",
+   "attendu": [
+    {
+     "theme": "egouv_urbanisme_habitat"
+    }
+   ]
+  },
+  {
+   "id": "prat-163",
+   "lot": "pratique_court",
+   "q": "plan de masse",
+   "attendu": [
+    {
+     "theme": "egouv_budget_impots"
+    }
+   ]
+  },
+  {
+   "id": "prat-164",
+   "lot": "pratique_court",
+   "q": "immeuble en hauteur autorisation",
+   "attendu": [
+    {
+     "theme": "egouv_urbanisme_habitat"
+    }
+   ]
+  },
+  {
+   "id": "prat-165",
+   "lot": "pratique_court",
+   "q": "créer une entreprise",
+   "attendu": [
+    {
+     "theme": "gu_creation_entreprise"
+    },
+    {
+     "theme": "gu_odpic"
+    }
+   ]
+  },
+  {
+   "id": "prat-166",
+   "lot": "pratique_court",
+   "q": "ouvrir une sarl",
+   "attendu": [
+    {
+     "theme": "gu_creation_entreprise"
+    },
+    {
+     "theme": "gu_odpic"
+    }
+   ]
+  },
+  {
+   "id": "prat-167",
+   "lot": "pratique_court",
+   "q": "statuts sas modèle",
+   "attendu": [
+    {
+     "theme": "gu_creation_entreprise"
+    }
+   ]
+  },
+  {
+   "id": "prat-168",
+   "lot": "pratique_court",
+   "q": "auto-entrepreneur djibouti",
+   "attendu": [
+    {
+     "theme": "gu_creation_entreprise"
+    },
+    {
+     "theme": "egouv_investissement"
+    }
+   ]
+  },
+  {
+   "id": "prat-169",
+   "lot": "pratique_court",
+   "q": "brevet invention",
+   "attendu": [
+    {
+     "theme": "gu_odpic"
+    }
+   ]
+  },
+  {
+   "id": "prat-170",
+   "lot": "pratique_court",
+   "q": "déposer marque",
+   "attendu": [
+    {
+     "theme": "gu_odpic"
+    }
+   ]
+  },
+  {
+   "id": "prat-171",
+   "lot": "pratique_court",
+   "q": "prêt fded",
+   "attendu": [
+    {
+     "theme": "gu_financement"
+    }
+   ]
+  },
+  {
+   "id": "prat-172",
+   "lot": "pratique_court",
+   "q": "startup act",
+   "attendu": [
+    {
+     "theme": "gu_investissement"
+    }
+   ]
+  },
+  {
+   "id": "prat-173",
+   "lot": "pratique_court",
+   "q": "code des investissements avantages",
+   "attendu": [
+    {
+     "theme": "gu_investissement"
+    }
+   ]
+  },
+  {
+   "id": "prat-174",
+   "lot": "pratique_court",
+   "q": "permis de travail étranger",
+   "attendu": [
+    {
+     "theme": "gu_etrangers"
+    },
+    {
+     "theme": "egouv_affaires_etrangeres"
+    },
+    {
+     "theme": "egouv_travail"
+    }
+   ]
+  },
+  {
+   "id": "prat-175",
+   "lot": "pratique_court",
+   "q": "titre de séjour",
+   "attendu": [
+    {
+     "theme": "gu_etrangers"
+    },
+    {
+     "theme": "egouv_affaires_etrangeres"
+    }
+   ]
+  },
+  {
+   "id": "prat-176",
+   "lot": "pratique_court",
+   "q": "liasse fiscale dépôt",
+   "attendu": [
+    {
+     "theme": "egouv_budget_impots"
+    },
+    {
+     "theme": "gu_fiscalite"
+    }
+   ]
+  },
+  {
+   "id": "prat-177",
+   "lot": "pratique_court",
+   "q": "créer une association",
+   "attendu": [
+    {
+     "theme": "egouv_decentralisation"
+    }
+   ]
+  },
+  {
+   "id": "prat-178",
+   "lot": "pratique_court",
+   "q": "statut ONG",
+   "attendu": [
+    {
+     "theme": "egouv_decentralisation"
+    }
+   ]
+  },
+  {
+   "id": "prat-179",
+   "lot": "pratique_court",
+   "q": "licence gaz",
+   "attendu": [
+    {
+     "theme": "egouv_energie"
+    }
+   ]
+  },
+  {
+   "id": "prat-180",
+   "lot": "pratique_court",
+   "q": "panneaux solaires maison",
+   "attendu": [
+    {
+     "theme": "egouv_energie"
+    }
+   ]
+  },
+  {
+   "id": "prat-181",
+   "lot": "pratique_court",
+   "q": "inscription université",
+   "attendu": [
+    {
+     "theme": "education_universite"
+    },
+    {
+     "theme": "education_fiches"
+    }
+   ]
+  },
+  {
+   "id": "prat-182",
+   "lot": "pratique_court",
+   "q": "école obligatoire jusqu'à quel âge ?",
+   "attendu": [
+    {
+     "theme": "education_fiches"
+    },
+    {
+     "theme_prefixe": "egouv_education"
+    }
+   ]
+  },
+  {
+   "id": "prat-183",
+   "lot": "pratique_court",
+   "q": "diplôme perdu",
+   "attendu": [
+    {
+     "theme": "egouv_education"
+    }
+   ]
+  },
+  {
+   "id": "prat-184",
+   "lot": "pratique_court",
+   "q": "erreur sur diplôme",
+   "attendu": [
+    {
+     "theme": "egouv_education"
+    }
+   ]
+  },
+  {
+   "id": "prat-185",
+   "lot": "pratique_court",
+   "q": "bourse étranger",
+   "attendu": [
+    {
+     "theme": "egouv_education"
+    },
+    {
+     "theme": "education_fiches"
+    }
+   ]
+  },
+  {
+   "id": "prat-186",
+   "lot": "pratique_court",
+   "q": "formation pro après la 3e",
+   "attendu": [
+    {
+     "theme": "education_fiches"
+    }
+   ]
+  },
+  {
+   "id": "prat-187",
+   "lot": "pratique_court",
+   "q": "subvention club sport",
+   "attendu": [
+    {
+     "theme": "egouv_sports_jeunesse"
+    }
+   ]
+  },
+  {
+   "id": "prat-188",
+   "lot": "pratique_court",
+   "q": "archives nationales visite",
+   "attendu": [
+    {
+     "theme": "egouv_sports_jeunesse"
+    }
+   ]
+  },
+  {
+   "id": "prat-189",
+   "lot": "pratique_court",
+   "q": "crédit jeunes",
+   "attendu": [
+    {
+     "theme": "egouv_investissement"
+    }
+   ]
+  },
+  {
+   "id": "prat-190",
+   "lot": "pratique_court",
+   "q": "hajj aide",
+   "attendu": [
+    {
+     "theme": "egouv_affaires_musulmanes"
+    }
+   ]
+  },
+  {
+   "id": "prat-191",
+   "lot": "pratique_court",
+   "q": "permis agricole",
+   "attendu": [
+    {
+     "theme": "egouv_agriculture_eau"
+    }
+   ]
+  },
+  {
+   "id": "prat-192",
+   "lot": "pratique_court",
+   "q": "vendre son bétail papiers",
+   "attendu": [
+    {
+     "theme": "egouv_agriculture_eau"
+    }
+   ]
+  },
+  {
+   "id": "prat-193",
+   "lot": "pratique_court",
+   "q": "licence télécom",
+   "attendu": [
+    {
+     "theme": "egouv_communication"
+    }
+   ]
+  },
+  {
+   "id": "prat-194",
+   "lot": "pratique_court",
+   "q": "incubateur startup",
+   "attendu": [
+    {
+     "theme": "egouv_communication"
+    }
+   ]
+  },
+  {
+   "id": "prat-195",
+   "lot": "pratique_court",
+   "q": "étude d'impact obligatoire ?",
+   "attendu": [
+    {
+     "theme": "egouv_environnement"
+    }
+   ]
+  },
+  {
+   "id": "prat-196",
+   "lot": "pratique_court",
+   "q": "ministère intérieur rôle",
+   "attendu": [
+    {
+     "theme": "organes_gouvernement"
+    }
+   ]
+  },
+  {
+   "id": "prat-197",
+   "lot": "pratique_court",
+   "q": "appel d'offres onead",
+   "attendu": [
+    {
+     "theme": "onead_marches"
+    }
+   ]
+  },
+  {
+   "id": "prat-198",
+   "lot": "pratique_court",
+   "q": "appel d'offres edd",
+   "attendu": [
+    {
+     "theme": "edd_marches"
+    }
+   ]
+  },
+  {
+   "id": "prat-199",
+   "lot": "pratique_court",
+   "q": "ONEAD c'est qui ?",
+   "attendu": [
+    {
+     "theme": "onead_entreprise"
+    },
+    {
+     "theme_prefixe": "onead_"
+    }
+   ]
+  },
+  {
+   "id": "prat-200",
+   "lot": "pratique_court",
+   "q": "EDD chiffres clés",
+   "attendu": [
+    {
+     "theme": "edd_entreprise"
+    }
+   ]
+  }
+ ]
+}

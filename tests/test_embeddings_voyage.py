@@ -244,3 +244,72 @@ def test_le_jo_ne_passe_devant_que_s_il_est_nettement_plus_proche(monkeypatch):
     hors_jo, seulement_jo = faux.requetes
     assert any(c.key == "theme" for c in hors_jo.filter.must_not)
     assert any(c.key == "theme" for c in seulement_jo.filter.must)
+
+
+# ── Niveaux de source, plafond, mention d'origine (10/12/2026) ───────────────
+
+def _api():
+    os.environ.setdefault("JWT_SECRET_KEY", "test-secret-pour-pytest-uniquement-32o")
+    import amiin_api
+    return amiin_api
+
+
+def _fiche(id_, distance, **meta):
+    return {"id": id_, "distance": distance, "document": "", "metadata": meta}
+
+
+def test_niveaux_de_source():
+    api = _api()
+    assert api.niveau_source({"theme": "edd_tarifs", "type": "fiche_pratique"}) == 1
+    assert api.niveau_source({"theme": "code_civil", "type": "loi_article"}) == 2
+    assert api.niveau_source({"theme": "jo_fonds", "type": "loi_article"}) == 3
+    # Un texte abrogé ou dépassé hors du JO est traité comme le JO…
+    assert api.niveau_source({"theme": "metiers_energie", "type": "reglementation",
+                              "statut_juridique": "abroge"}) == 3
+    assert api.niveau_source({"theme": "metiers_energie",
+                              "statut_juridique": "remplace_tacitement"}) == 3
+    # … mais un texte seulement modifié reste en vigueur.
+    assert api.niveau_source({"theme": "code_travail", "type": "loi_article",
+                              "statut_juridique": "modifie"}) == 2
+
+
+def test_plafond_niveau_3_laisse_place_aux_fiches(monkeypatch):
+    api = _api()
+    monkeypatch.setattr(api, "MAX_FICHES_NIVEAU_3", 2)
+    fiches = [_fiche("jo1", 0.10, theme="jo_fonds"), _fiche("jo2", 0.11, theme="jo_fonds"),
+              _fiche("jo3", 0.12, theme="jo_fonds"), _fiche("a", 0.30, theme="x"),
+              _fiche("b", 0.31, theme="y")]
+    assert [f["id"] for f in api.selectionner_finales(fiches, 4)] == ["jo1", "jo2", "a", "b"]
+
+
+def test_plafond_ne_vide_pas_la_reponse_quand_seul_le_jo_repond(monkeypatch):
+    api = _api()
+    monkeypatch.setattr(api, "MAX_FICHES_NIVEAU_3", 2)
+    fiches = [_fiche("jo%d" % i, 0.1 + i / 100, theme="jo_fonds") for i in range(5)]
+    assert len(api.selectionner_finales(fiches, 4)) == 4
+
+
+def test_texte_abroge_hors_jo_penalise(monkeypatch):
+    api = _api()
+
+    class Q(_FauxQdrant):
+        def search_batch(self, collection_name, requests):
+            h = _Hit("vieux-tarif", 0.80, "metiers_energie")
+            h.payload["statut_juridique"] = "abroge"
+            return [[h, _Hit("tarif-2020", 0.75, "edd_tarifs")], []]
+
+    monkeypatch.setattr(api, "qdrant_client", Q())
+    monkeypatch.setattr(api, "PENALITE_JO", 0.10)
+    assert [f["id"] for f in api._search_with_embedding([0.0], 2)] == ["tarif-2020", "vieux-tarif"]
+
+
+def test_mention_origine_du_jo():
+    api = _api()
+    m = api._mention_origine({"theme": "jo_fonds",
+                              "loi": "Arrêté n°83-0208/PR/EDD portant modification des tarifs"})
+    assert "de 1983" in m and "Journal officiel" in m
+    assert "de 2009" in api._mention_origine({"theme": "jo_fonds", "title": "Arrêté n° 2009-0293/PR/MERN"})
+    assert "de 2011" in api._mention_origine({"theme": "jo_fonds", "title": "Loi n° 152/AN/11/6ème L"})
+    assert api._mention_origine({"theme": "edd_tarifs", "title": "Tarifs EDD"}) == ""
+    contexte = api.build_context([_fiche("x", 0.2, theme="jo_fonds", title="Loi n° 212/AN/82", source="journalofficiel.dj")])
+    assert "texte d'origine de 1982" in contexte

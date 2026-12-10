@@ -1964,3 +1964,66 @@ Toujours à relire à la main : décret 78-065 (logements administratifs, 9 fich
 **Reste à faire** :
 - [ ] Les questions du jeu d'évaluation ne visent que des fiches rédigées : ajouter un lot de
       questions dont seul le JO a la réponse, pour suivre ce que le JO apporte.
+
+## 2026-12-10 — 100 questions pratiques : le JO ne noie pas la base
+
+`tests/rag_eval/questions_pratiques.json` : 100 questions d'usager (électricité, eau, CNSS, état
+civil, justice, social, santé, véhicules, foncier, entreprise, éducation…), fiches attendues
+toujours rédigées, jamais le JO. Même pipeline que la production (Voyage, reformulation) :
+
+| Réglage | Retenues | Pool 30 | Places JO (sur 400) | Questions touchées |
+|---|---:|---:|---:|---:|
+| JO invisible (`PENALITE_JO=5`) | 97 % | 100 % | 0 | 0 |
+| **Production (`0,10`)** | **98 %** | 100 % | **3** | **1** |
+| JO à égalité (`0`) | 94 % | 100 % | 56 | 29 |
+
+En production, le JO ne fait perdre aucune question et en fait gagner une (`prat-091`, crédit
+jeunes). Sans pénalité, il en ferait perdre 4 (kWh, NNI, autorisation de travail, étude
+d'impact) : la pénalité est indispensable. Deux ratés communs aux trois réglages viennent
+d'attendus trop étroits, pas du JO (`prat-055` reçoit le Code de la route réglementaire,
+`prat-070` une fiche « Immatriculation au RC » sans thème).
+Commande : `python tests/rag_eval/score.py --questions tests/rag_eval/questions_pratiques.json
+--reformulation --embeddings voyage --penalite-jo 0.10`.
+
+**Questions courtes** (`prat-101` à `prat-200`, lot `pratique_court` : mots-clés, familier, sans
+verbe), deux passages par réglage pour mesurer le bruit de la reformulation :
+
+| Réglage | Passage 1 | Passage 2 | Ratées où une fiche JO est retenue |
+|---|---:|---:|---|
+| JO invisible (`5`) | 97 % | 95 % | — |
+| **Production (`0,10`)** | 90 % | **95 %** | `prat-132` seulement |
+| JO à égalité (`0`) | 88 % | — | 47 questions touchées, 82 places |
+
+Le bruit de la reformulation Haiku sur les questions courtes atteint ±5 points d'un passage à
+l'autre : l'écart du premier passage (90 %) n'est pas dû au JO (6 des 7 pertes sans aucune fiche
+JO). Au second passage, production = JO invisible. Seule `prat-132` (« NNI ? ») voit le JO
+retenu, et la bonne fiche y est quand même en tête (fiche e-gouv sans thème : attendu à revoir).
+Faiblesses de la base révélées, indépendantes du JO : « EDD chiffres clés », « crédit jeunes »,
+« prêt fded », « contrôle technique » trop court pour être reformulé utilement.
+
+## 2026-12-10 — Niveaux de source, plafond du JO, mention d'origine
+
+Décidé plutôt qu'un cloisonnement en collections séparées (même double recherche, même fusion,
+sauvegardes et index doublés, recherche par référence exacte cassée). Dans `amiin_api.py` :
+- `niveau_source()` : 1 fiche rédigée, 2 texte en vigueur (`loi_article`, `reglementation`),
+  3 fonds du JO **ou tout texte marqué `abroge` / `remplace_tacitement`**, où qu'il soit indexé.
+  `PENALITE_JO` (0,10) s'applique au niveau 3, `PENALITE_NIVEAU_2` (0) au niveau 2. Le côté
+  hors JO de la recherche prend 4 fiches de plus pour remplacer les textes pénalisés.
+- `selectionner_finales()` : au plus `MAX_FICHES_NIVEAU_3` (2) fiches de niveau 3 parmi les 4
+  envoyées à Claude, sauf s'il n'y a pas d'autre candidate (question à laquelle seul le JO
+  répond). La recherche par référence exacte peut ajouter une fiche au-delà, comme voulu.
+- `_mention_origine()` : chaque fiche du JO arrive chez Claude avec « Journal officiel, texte
+  d'origine de AAAA tel que paru : il a pu être modifié ou abrogé depuis… ».
+- `score.py` passe par `selectionner_finales` comme la production. 5 tests ; suite 304 passés.
+
+| Jeu | Avant | Après | Fiches JO retenues |
+|---|---:|---:|---|
+| 219 questions | 97,7 % | **98,2 %** | 4 questions (1 avant) |
+| 100 pratiques | 98 % | 97 % | aucune ratée à cause du JO |
+| 100 courtes | 90 / 95 % | 94 % | 1 ratée avec JO (`prat-132`, attendu à revoir) |
+
+219 : gagnées `edd-01` (le vieil arrêté de tarifs, abrogé, est maintenant pénalisé), `soc-03` ;
+perdue `cnss-13`. Écarts sur les pratiques dans le bruit de la reformulation (±5 points mesurés).
+JO seul : sert toujours 7 questions sur 10.
+Limite vue : `prat-032` (carte électorale) garde 3 fiches JO, la règle de remplissage s'étant
+appliquée faute d'autre candidate dans les 6 ; la fiche e-gouv reste en tête.

@@ -194,9 +194,9 @@ def chercher(api, question: str, taille_pool: int, reformulation: bool):
                     connue = candidats.get(fiche["id"])
                     if connue is None or fiche["distance"] < connue["distance"]:
                         candidats[fiche["id"]] = fiche
-        retenues = sorted(candidats.values(), key=lambda c: c["distance"])[:api.TOP_K_FINAL]
+        retenues = api.selectionner_finales(candidats.values())
     else:
-        retenues = _avec_reprises(lambda: api._search_with_embedding(vecteur, api.TOP_K_FINAL))
+        retenues = api.selectionner_finales(_avec_reprises(lambda: api._search_with_embedding(vecteur, api.TOP_K)))
 
     retenues = _avec_reprises(
         lambda: api.fusionner_references(question, vecteur, retenues))
