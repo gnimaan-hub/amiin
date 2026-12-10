@@ -194,8 +194,18 @@ def paires_candidates(qc) -> list:
     vues, paires = set(), []
     for i in range(0, len(fiches), 64):
         lot = fiches[i:i + 64]
-        reponses = qc.search_batch(E.collection_active(), [
-            SearchRequest(vector=p.vector, limit=7, filter=exclure, with_payload=False) for p in lot])
+        requetes = [SearchRequest(vector=p.vector, limit=7, filter=exclure, with_payload=False) for p in lot]
+        # Qdrant Cloud coupe parfois la connexion (10/12/2026, après 40 min de
+        # sondage) : on réessaie au lieu de tout perdre.
+        for essai in range(6):
+            try:
+                reponses = qc.search_batch(E.collection_active(), requetes)
+                break
+            except Exception as erreur:
+                if essai == 5:
+                    raise
+                print("  ! search_batch (%s), nouvel essai" % str(erreur)[:80], flush=True)
+                time.sleep(10 * (essai + 1))
         for p, hits in zip(lot, reponses):
             a = str(p.id)
             for h in hits:
@@ -248,10 +258,13 @@ def juger(claude, modele: str, a: dict, b: dict, consigne_extra: str = "") -> di
     for essai in range(4):
         try:
             r = claude.messages.create(
-                model=modele, max_tokens=400, temperature=0,
+                # Pas de `temperature` : refusé par les modèles 5.5 (« deprecated »).
+                # Mesuré le 10/12/2026 : 1 643 jugements perdus en erreur 400.
+                model=modele, max_tokens=1500,
                 system=CONSIGNE + consigne_extra,
                 messages=[{"role": "user", "content": _fiche_texte("A", a) + "\n\n" + _fiche_texte("B", b)}])
-            texte = r.content[0].text
+            # Haiku 5.5 peut répondre par un bloc de réflexion avant le texte.
+            texte = "".join(getattr(bloc, "text", "") for bloc in r.content)
             m = re.search(r"\{.*\}", texte, re.S)
             v = json.loads(m.group(0)) if m else {"contradiction": False, "type": "illisible"}
             v["_jetons"] = (r.usage.input_tokens, r.usage.output_tokens)
@@ -265,7 +278,16 @@ def juger(claude, modele: str, a: dict, b: dict, consigne_extra: str = "") -> di
 def contradictions(qc) -> dict:
     from anthropic import Anthropic
     claude = Anthropic(api_key=E.lire_cle("ANTHROPIC_API_KEY"))
-    paires = paires_candidates(qc)
+    # Les paires sont gardées sur disque : leur calcul prend 40 min, une
+    # relance ne doit pas le refaire. Effacer paires.json pour les recalculer.
+    cache_paires = os.path.join(SORTIE, "paires.json")
+    if os.path.exists(cache_paires):
+        paires = [tuple(x) for x in json.load(open(cache_paires, encoding="utf-8"))]
+    else:
+        paires = paires_candidates(qc)
+        os.makedirs(SORTIE, exist_ok=True)
+        with open(cache_paires, "w", encoding="utf-8") as f:
+            json.dump(paires, f, ensure_ascii=False)
     print("  %d paires candidates (distance < %.2f)" % (len(paires), SEUIL_PAIRE))
     # Reprise : chaque jugement est écrit au fil de l'eau, une interruption ne
     # perd que les paires en cours (la session du 10/12 s'était arrêtée à 250).
@@ -279,16 +301,26 @@ def contradictions(qc) -> dict:
     jugees, a_faire = [], []
     for d, a, b in paires:
         v = deja.get((a.get("original_id"), b.get("original_id")))
+        if v is not None and v.get("type") == "erreur":
+            v = None  # un échec d'appel n'est pas un jugement : à refaire
         if v is not None:
             jugees.append({"distance": d, "A": _resume(a), "B": _resume(b), "juge": v, "_a": a, "_b": b})
         else:
             a_faire.append((d, a, b))
     print("  %d déjà jugées, %d à juger" % (len(jugees), len(a_faire)), flush=True)
+    erreurs = 0
     with cf.ThreadPoolExecutor(8) as ex, open(cache, "a", encoding="utf-8") as sortie:
         futurs = {ex.submit(juger, claude, JUGE, a, b): (d, a, b) for d, a, b in a_faire}
         for n, f in enumerate(cf.as_completed(futurs), 1):
             d, a, b = futurs[f]
             j = {"distance": d, "A": _resume(a), "B": _resume(b), "juge": f.result()}
+            if j["juge"].get("type") == "erreur":
+                erreurs += 1
+                # Garde-fou : des appels en échec en série sont un défaut de
+                # configuration, pas des fiches sans contradiction.
+                if erreurs >= 20 and erreurs > n // 2:
+                    raise SystemExit("Arrêt : %d appels à Claude en échec sur %d (%s)"
+                                     % (erreurs, n, j["juge"].get("resume")))
             sortie.write(json.dumps(j, ensure_ascii=False) + chr(10))
             sortie.flush()
             jugees.append(dict(j, _a=a, _b=b))
@@ -303,6 +335,10 @@ def contradictions(qc) -> dict:
         futurs = {ex.submit(juger, claude, CONTRE_EXPERT, j["_a"], j["_b"], extra): j for j in signalees}
         for f in cf.as_completed(futurs):
             futurs[f]["contre_expertise"] = f.result()
+    echecs = [j for j in signalees if j.get("contre_expertise", {}).get("type") == "erreur"]
+    if signalees and len(echecs) > len(signalees) // 2:
+        raise SystemExit("Arrêt : contre-expertise en échec sur %d paires sur %d (%s)"
+                         % (len(echecs), len(signalees), echecs[0]["contre_expertise"].get("resume")))
     confirmees = [j for j in signalees if j.get("contre_expertise", {}).get("contradiction")
                   and j["contre_expertise"].get("type") != "evolution"]
     evolutions = [j for j in jugees if j["juge"].get("type") == "evolution"]

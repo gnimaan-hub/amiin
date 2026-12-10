@@ -4,11 +4,6 @@ Suivi chronologique des changements apportés au projet (backend + app Flutter).
 Chaque entrée indique **quoi**, **pourquoi**, **les fichiers touchés**, **ce qui
 reste à vérifier** et **les actions manuelles** éventuelles.
 
-Ce journal-ci couvre le backend et l'app. La base de connaissances a le sien,
-`JOURNAL_AUDIT_RAG.md` : état de la base, mises en sécurité, chantiers de l'audit
-RAG et scores de référence avant/après. Il est écrit dans un doc Claude et copié
-dans le dépôt par `tools/journal_audit_en_markdown.py`.
-
 Feuille de route en cours (priorités avant l'intégration des paiements) :
 
 1. **APK publiable** — identifiant, signature, R8, sauvegardes, permissions ✅ (code fait, build à valider)
@@ -2027,3 +2022,37 @@ perdue `cnss-13`. Écarts sur les pratiques dans le bruit de la reformulation (�
 JO seul : sert toujours 7 questions sur 10.
 Limite vue : `prat-032` (carte électorale) garde 3 fiches JO, la règle de remplissage s'étant
 appliquée faute d'autre candidate dans les 6 ; la fiche e-gouv reste en tête.
+
+## 2026-12-10 — Thèmes manquants posés, Code minier 2016, Code des marchés publics complet
+
+Outil : `tools/completer_themes_et_codes.py` (constat par défaut, `--appliquer`). Sauvegarde
+avant écriture : `_backups_qdrant/djibouti_knowledge_voyage4_2026-12-10_1014.jsonl.gz`
+(30 403 fiches). Trace complète, identifiants compris, pour défaire :
+`docs/audit_base_2026-12-10/themes_et_codes_applique.json`.
+
+- **2 783 fiches sans thème → 40 thèmes**, selon la source : un thème par code (`code_civil`,
+  `code_commerce`, `code_procedure_civile`, `code_general_impots`, `code_route`,
+  `code_penal`…), `annuaire_vie_pratique`, `justice_site`, `tourisme_guide`,
+  `banque_centrale`, `presidence`, `encyclopedie_<catégorie>` ; les pages egouv.dj rejoignent
+  les thèmes egouv de leur catégorie (la fiche « Obtention du NNI » devient
+  `egouv_etat_civil_identite`). Seul `theme` est posé.
+- **Code minier** : la base servait celui de **1994** (loi 66/AN/94), abrogé par l'article 95 du
+  Code minier de **2016** (loi 138/AN/16), absent. Le code 2016 est indexé depuis la moisson du
+  JO (35 fiches, `theme=code_minier`, niveau 2) ; les 25 fiches de 1994 sont marquées
+  `abroge`, `perime_par=138/AN/16` (niveau 3, pénalisées, signalées à Claude).
+- **Code des marchés publics** (loi 53/AN/09) : les 28 fiches indexées étaient tronquées
+  (articles 1, 2, 28, 29 absents ; 70 000 caractères sur 99 000). Remplacées par le texte
+  complet du JO (51 fiches, `theme=code_marches_publics`).
+- **Pétrolier, investissements, zones franches, pêches** (11 à 18 fiches, signalés par
+  l'inventaire) : vérifiés contre le JO, **complets** — fiches longues, rien à faire.
+- 50 361 jetons Voyage. Base Voyage : **30 461 fiches**. Collection Jina non modifiée.
+
+**Mesure après coup** (même pipeline que la production) : 219 questions **98,2 % → 99,1 %**
+(gagnées `cnss-13`, `trans-13`, aucune perdue) ; 200 pratiques 95,5 % → 94,0 % (rédigées
+97 %, courtes 91 %), pool 99 % inchangé. Aucune perte ne vient des nouveaux codes ; une seule
+vient des thèmes : `prat-097` attendait des fiches « sans thème » devenues
+`annuaire_vie_pratique` — attendu corrigé. Les autres sont le bruit de la reformulation sur
+les questions courtes (±5 points mesurés), et quatre ratées d'avant passent (`prat-055`,
+`prat-114`, `prat-132` grâce au thème posé sur la fiche NNI, `prat-171`).
+Rapports : `tests/rag_eval/resultats/themes_codes_2026-12-10_*.json`.
+
