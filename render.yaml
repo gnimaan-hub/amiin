@@ -1,12 +1,16 @@
 services:
   - type: web
-    name: amiin-api
+    name: amiin
     runtime: docker
     dockerfilePath: ./Dockerfile
-    plan: free
+    # Type d'instance REEL, releve sur le tableau de bord le 10/12/2026 :
+    # 0,5 CPU / 512 Mo, facture 0,0097 $/h. Une instance payante ne se met
+    # JAMAIS en veille — c'est ce qui permet la surveillance par minuteur
+    # interne. Ne pas remettre `free` : le service se rendormirait.
+    plan: starter
 
     # Variables d'environnement — valeurs à remplir dans le dashboard Render
-    # Dashboard → amiin-api → Environment → Add Environment Variable
+    # Dashboard → amiin → Environment → Add Environment Variable
     envVars:
       - key: ANTHROPIC_API_KEY
         sync: false          # valeur saisie manuellement dans Render (jamais dans le code)
@@ -90,6 +94,24 @@ services:
       # l'outil en silence (aucune note créée, nom brut affiché dans la bulle).
       # À supprimer dès que l'app est à jour.
       # - key: MEETING_NOTE_TOOL
+
+      # ── Surveillance de la base de connaissances (surveillance.py) ──────────
+      # Minuteur interne : toutes les 24 h, quatre contrôles (nombre de fiches
+      # contre une référence en base, cohérence fournisseur/collection/dimension,
+      # question témoin, stockage PostgreSQL). Alerte par e-mail en cas de défaut.
+      # Fiable ici parce que l'instance est payante et ne se met jamais en veille.
+      # Destinataire de l'alerte ; à défaut, ADMIN_EMAILS est utilisé.
+      - key: SURVEILLANCE_EMAIL
+        sync: false
+      # - key: SURVEILLANCE_ACTIVE      # "0" arrête le minuteur
+      # - key: SURVEILLANCE_INTERVAL_H  # défaut 24
+      # - key: SURVEILLANCE_TOLERANCE   # fiches manquantes tolérées, défaut 0
+      # - key: SURVEILLANCE_TEMOIN      # question témoin
+      # - key: SURVEILLANCE_TEMOIN_ATTENDU   # défaut PROC-10
+      # - key: SURVEILLANCE_DB_LIMITE_MO     # disque de amiin-db, défaut 1024
+      # Après une suppression VOULUE de fiches, relever la référence :
+      #   curl -X POST -H "X-Log-Secret: $LOG_SECRET" \
+      #     "https://amiin.onrender.com/v1/admin/surveillance/reference?note=..."
 
       # Play Integrity (integrity.py) : vérifie à l'inscription et à la connexion que la
       # requête vient de l'app officielle du Play Store, sur un appareil intègre.

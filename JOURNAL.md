@@ -4,6 +4,11 @@ Suivi chronologique des changements apportés au projet (backend + app Flutter).
 Chaque entrée indique **quoi**, **pourquoi**, **les fichiers touchés**, **ce qui
 reste à vérifier** et **les actions manuelles** éventuelles.
 
+Ce journal-ci couvre le backend et l'app. La base de connaissances a le sien,
+`JOURNAL_AUDIT_RAG.md` : état de la base, mises en sécurité, chantiers de l'audit
+RAG et scores de référence avant/après. Il est écrit dans un doc Claude et copié
+dans le dépôt par `tools/journal_audit_en_markdown.py`.
+
 Feuille de route en cours (priorités avant l'intégration des paiements) :
 
 1. **APK publiable** — identifiant, signature, R8, sauvegardes, permissions ✅ (code fait, build à valider)
@@ -79,7 +84,7 @@ Feuille de route en cours (priorités avant l'intégration des paiements) :
       passe) (session locale, étape 2)
 - [ ] Play Console : activer Play App Signing (étape 1)
 
-**Serveur (Render › amiin-api › Environment)**
+**Serveur (Render › amiin › Environment)**
 - [ ] `ADMIN_EMAILS` = ton adresse e-mail (étape 2). Le rôle admin n'est accordé qu'une fois
       l'adresse vérifiée par le code reçu par e-mail (correctif de la revue de sécurité).
 - [ ] Vérifier dans les journaux de production (`/v1/logs`, champ `claude_cache_read`) si le cache
@@ -1876,7 +1881,7 @@ il ne restait que **1,8 M jetons** sur la clé Jina, ce qui interdisait tout nou
   constate 0 écart le 10/12 à 0 h.
 
 ### Mise en production (à faire par toi — aucun accès Render ici)
-1. Render → amiin-api → Environment : ajouter `VOYAGE_API_KEY` (la clé Atlas du `.env`).
+1. Render → amiin → Environment : ajouter `VOYAGE_API_KEY` (la clé Atlas du `.env`).
    Garder `JINA_API_KEY`.
 2. Déployer la branche qui contient ce travail.
 3. Vérifier `GET /v1/chat/health` : `embed_provider: "voyage"`,
@@ -2056,3 +2061,64 @@ les questions courtes (±5 points mesurés), et quatre ratées d'avant passent (
 `prat-114`, `prat-132` grâce au thème posé sur la fiche NNI, `prat-171`).
 Rapports : `tests/rag_eval/resultats/themes_codes_2026-12-10_*.json`.
 
+## 2026-12-10 — Surveillance de la base portée par le serveur, et deux erreurs de `render.yaml`
+
+**Quoi** : `surveillance.py` — un minuteur dans le `lifespan` de l'API lance toutes les 24 h
+quatre contrôles d'intégrité sur la base de connaissances, et alerte par e-mail. Endpoints
+`GET /v1/admin/surveillance` (état ; `?verifier=1` relance, `?envoyer=1` autorise l'e-mail)
+et `POST /v1/admin/surveillance/reference`, tous deux derrière `LOG_SECRET`.
+
+**Pourquoi côté serveur** : `tools/surveiller_base.py` fait le même travail depuis le PC, mais
+il ne surveille la base que quand ce PC est allumé — et il n'a jamais été armé, aucune tâche
+planifiée ne l'appelait. Le serveur Render tourne en permanence : l'instance est payante
+(0,5 CPU / 512 Mo, 0,0097 $/h) et ne se met donc jamais en veille. Les deux coexistent.
+
+**Les quatre contrôles**, parce que compter les fiches ne suffit pas :
+
+1. **Nombre de fiches** contre une référence. C'est le signal de l'incident du 25/11/2026,
+   découvert cinq jours trop tard. La référence vit dans PostgreSQL (table
+   `surveillance_base`) : le disque de Render est effacé à chaque déploiement, un fichier n'y
+   survivrait pas. Elle est tenue **par collection**, de sorte qu'un changement de fournisseur
+   ouvre une référence neuve au lieu d'annoncer la disparition de 21 000 fiches. Elle monte
+   toute seule quand la base grandit ; après une suppression voulue, la relever à la main.
+2. **Cohérence** fournisseur / collection / dimension des vecteurs. Un décalage ici est
+   silencieux : la recherche rend des résultats faux sans lever la moindre erreur.
+3. **Question témoin** : « Comment obtenir un extrait d'acte de naissance ? » doit ramener
+   `PROC-10` d'egouv.dj dans les 5 premiers. Le compte peut être juste pendant que la
+   recherche est cassée ; c'est le seul contrôle qui teste la chaîne entière (embedding,
+   Qdrant, payload). Choisi après mesure : la fiche sort en tête à 0,690 contre 0,671 à la
+   suivante, c'est une fiche rédigée et non un texte du JO, et « PROC-10 » ne désigne qu'elle.
+4. **Stockage PostgreSQL** : l'autoscaling est désactivé sur `amiin-db` (10 % de 1 Go), et une
+   base pleine cesse d'accepter les écritures, donc les inscriptions.
+
+**Deux défauts trouvés par les tests avant livraison.** `derniere_alerte` était inscrite
+*avant* la décision d'envoyer : le mécanisme anti-spam supprimait la toute première alerte,
+c'est-à-dire précisément celle qui compte. Et une référence illisible s'affichait comme une
+baisse de fiches, ce qui aurait envoyé chercher un incident inexistant ; le message distingue
+maintenant « la base n'est PAS en cause, c'est la surveillance qui est aveugle ».
+
+**Vérifié contre la production** (sans envoi d'e-mail) : témoin en rang 1, cohérence
+voyage/1024 bonne, 30 461 fiches comptées. 27 tests ; suite **337 passés**.
+
+**`render.yaml` décrivait un service qui n'existe pas**, sur deux points. `name: amiin-api`
+alors que le service s'appelle `amiin` (`amiin-api.onrender.com` renvoie un 404 Render), et
+`plan: free` alors que l'instance est payante. Une synchronisation du Blueprint aurait créé un
+second service gratuit aux variables vides au lieu de mettre à jour celui-ci. Corrigé, avec
+les trois consignes qui renvoyaient au mauvais onglet (`JOURNAL.md` ×2, `docs/SESSION_LOCALE.md`).
+
+**Hébergement relevé au passage** : espace de travail Render **Hobby**, qui est à 0 $/mois —
+c'est le *type d'instance* qui est payant, pas le plan de l'espace. `amiin-db` est payante
+aussi, créée il y a 6 mois, donc hors du piège de l'expiration à 30 jours des Postgres
+gratuits. Novembre : 2,49 $ en tout, dont 135,2 heures d'instance seulement.
+
+**À faire de ton côté** :
+- [ ] Poser `SURVEILLANCE_EMAIL` dans Render → amiin → Environment, puis déployer.
+- [ ] Après une suppression voulue de fiches, relever la référence :
+      `curl -X POST -H "X-Log-Secret: $LOG_SECRET" "https://amiin.onrender.com/v1/admin/surveillance/reference?note=..."`
+
+**Reste à faire** :
+- [ ] `tools/surveillance_base.json` garde une référence périmée (`djibouti_knowledge`,
+      9 051 fiches) : à refixer ou à retirer, maintenant que le serveur s'en charge.
+- [ ] `.gitignore` ne protège que `data_jo/` : les autres `data_*/` (302 Mo pour
+      `data_guichet`, 206 Mo pour `data_social`…) ne sont pas ignorés, donc un `git add -A`
+      les embarquerait.

@@ -14,7 +14,12 @@ import pytest
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "tools"))
 
-from journal_audit_en_markdown import en_markdown, xml_du_fichier  # noqa: E402
+from journal_audit_en_markdown import (  # noqa: E402
+    MARQUEUR_DESYNC,
+    en_markdown,
+    main,
+    xml_du_fichier,
+)
 
 
 def _doc(interieur: str) -> str:
@@ -219,6 +224,40 @@ def test_une_entree_inutilisable_est_refusee_clairement(tmp_path):
     chemin.write_text("bonjour", encoding="utf-8")
     with pytest.raises(SystemExit):
         xml_du_fichier(chemin)
+
+
+# --- Garde-fou de desynchronisation -----------------------------------------
+
+def _entree(tmp_path, texte="frais"):
+    chemin = tmp_path / "lu.txt"
+    charge = {"data": {"xml": _doc(f"<paragraph id='.1'><text id='.2'>{texte}</text></paragraph>")}}
+    chemin.write_text(json.dumps(charge), encoding="utf-8")
+    return chemin
+
+
+def test_une_copie_en_avance_sur_le_doc_n_est_pas_ecrasee(tmp_path):
+    """Sans ce refus, des mises a jour ecrites a la main partiraient en silence."""
+    sortie = tmp_path / "copie.md"
+    sortie.write_text(f"> {MARQUEUR_DESYNC} : mise a jour du 10/12\n", encoding="utf-8")
+    with pytest.raises(SystemExit) as refus:
+        main([str(_entree(tmp_path)), "-s", str(sortie)])
+    assert MARQUEUR_DESYNC in str(refus.value)
+    # La copie doit etre intacte.
+    assert "mise a jour du 10/12" in sortie.read_text(encoding="utf-8")
+
+
+def test_forcer_ecrase_la_copie_en_avance(tmp_path):
+    sortie = tmp_path / "copie.md"
+    sortie.write_text(f"> {MARQUEUR_DESYNC}\n", encoding="utf-8")
+    assert main([str(_entree(tmp_path)), "-s", str(sortie), "--forcer"]) == 0
+    assert "frais" in sortie.read_text(encoding="utf-8")
+
+
+def test_une_copie_ordinaire_est_regeneree_sans_rien_demander(tmp_path):
+    sortie = tmp_path / "copie.md"
+    sortie.write_text("ancienne version\n", encoding="utf-8")
+    assert main([str(_entree(tmp_path)), "-s", str(sortie)]) == 0
+    assert "frais" in sortie.read_text(encoding="utf-8")
 
 
 # --- La copie reelle --------------------------------------------------------

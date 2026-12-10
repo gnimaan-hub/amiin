@@ -2019,7 +2019,25 @@ async def lifespan(app: FastAPI):
         usage_meter.ensure_usage_schema()
     except Exception:
         logging.exception("Création de la table usage_events impossible")
-    yield
+    # Surveillance de la base de connaissances. L'instance Render étant payante,
+    # elle ne se met jamais en veille : un minuteur interne tient. Aucune de ces
+    # deux étapes ne doit empêcher l'API de démarrer.
+    tache_surveillance = None
+    try:
+        import surveillance
+        surveillance.ensure_surveillance_schema()
+        tache_surveillance = surveillance.demarrer()
+    except Exception:
+        logging.exception("Surveillance de la base non démarrée")
+    try:
+        yield
+    finally:
+        if tache_surveillance is not None:
+            tache_surveillance.cancel()
+            try:
+                await tache_surveillance
+            except (asyncio.CancelledError, Exception):
+                pass
 
 app = FastAPI(
     title="Amiin API",
@@ -2177,6 +2195,59 @@ def get_logs(n: int = Query(100, ge=1, le=1000),
             except Exception:
                 parsed.append({"raw": line})
     return {"lines": parsed, "total": len(all_lines), "returned": len(parsed)}
+
+def _exiger_log_secret(fourni: Optional[str]) -> None:
+    """Même porte que /v1/logs : LOG_SECRET définie ET fournie dans l'en-tête."""
+    attendu = os.environ.get("LOG_SECRET", "")
+    if not attendu or not fourni or not hmac.compare_digest(fourni, attendu):
+        raise HTTPException(status_code=401, detail="Accès refusé — LOG_SECRET requis.")
+
+
+@app.get("/v1/admin/surveillance")
+async def surveillance_etat(verifier: bool = Query(False),
+                            envoyer: bool = Query(False),
+                            x_log_secret: Optional[str] = Header(None)):
+    """État du contrôle d'intégrité de la base de connaissances.
+
+    Par défaut, lit seulement le dernier passage enregistré — aucun appel à
+    Qdrant ni aux embeddings. `?verifier=1` relance les quatre contrôles tout de
+    suite ; `?envoyer=1` autorise en plus l'envoi de l'alerte par e-mail, qui
+    reste coupé par défaut pour qu'un appel de diagnostic ne réveille personne.
+
+    Derrière LOG_SECRET : cet endpoint peut déclencher des e-mails et des appels
+    facturés, il ne doit pas être ouvert."""
+    _exiger_log_secret(x_log_secret)
+    import surveillance
+    collection = _emb.collection_active()
+    if verifier:
+        return await asyncio.to_thread(surveillance.verifier, envoyer)
+    ref = await asyncio.to_thread(surveillance.reference, collection)
+    return {
+        "collection": collection,
+        "active": surveillance.actif(),
+        "destinataires": len(surveillance.destinataires()),
+        "reference": ref,
+    }
+
+
+@app.post("/v1/admin/surveillance/reference")
+async def surveillance_fixer_reference(note: str = Query("", max_length=200),
+                                       x_log_secret: Optional[str] = Header(None)):
+    """Relève la référence sur le nombre de fiches actuel.
+
+    À appeler après une suppression VOULUE — par exemple le retrait des 223
+    fiches du Code général des impôts en double le 10/12/2026. Sans cela,
+    l'alerte se répéterait à chaque passage pour une baisse déjà expliquée."""
+    _exiger_log_secret(x_log_secret)
+    import surveillance
+    collection = _emb.collection_active()
+
+    def _poser():
+        fiches = qdrant_client.count(collection, exact=True).count
+        return surveillance.fixer_reference(collection, fiches, note or "posée à la main")
+
+    return await asyncio.to_thread(_poser)
+
 
 @app.get("/v1/chat/health", response_model=HealthResponse)
 async def health():

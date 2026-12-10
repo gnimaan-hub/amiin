@@ -107,7 +107,7 @@ vraies clés API et la clé de signature, qui ne sont pas dans le cloud.
    premier lancement.
 
 ## Étape 5 — Mise en production (seulement après validation par le propriétaire)
-1. Le propriétaire règle sur Render (amiin-api › Environment) :
+1. Le propriétaire règle sur Render (amiin › Environment) :
    - `ADMIN_EMAILS` ;
    - `BREVO_API_KEY` et `SMTP_FROM` ;
    - `QUOTA_DAILY_USD` (0,005 envisagé) ;
