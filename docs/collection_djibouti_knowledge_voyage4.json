@@ -1,0 +1,14 @@
+{
+  "collection": "djibouti_knowledge_voyage4",
+  "source": "djibouti_knowledge",
+  "fournisseur": "voyage",
+  "modele": "voyage-4-large",
+  "dimension": 1024,
+  "type_texte": "document",
+  "requete_compatible": "toute la famille voyage-4 (input_type=query)",
+  "commence_le": "2026-12-09T21:33:47",
+  "termine_le": "2026-12-09T21:47:54",
+  "fiches": 9051,
+  "fiches_source": 9051,
+  "jetons_cette_passe": 4477030
+}

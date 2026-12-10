@@ -22,8 +22,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 load_dotenv(ROOT / ".env")
 import kb_schema as S  # noqa: E402
+import embeddings as E  # noqa: E402  fournisseur et collection actifs
 
-COL = "djibouti_knowledge"
+COL = E.collection_active()
 # Les vecteurs actuels ont été recalculés (Jina v3) lors de la reconstruction du 25/11/2026
 LEGACY_DATE = "2026-11-25"
 
@@ -44,13 +45,8 @@ def legacy_type(p: dict) -> str:
 
 
 def jina(texts):
-    r = requests.post("https://api.jina.ai/v1/embeddings",
-                      headers={"Authorization": f"Bearer {os.environ['JINA_API_KEY']}"},
-                      json={"model": "jina-embeddings-v3", "input": texts, "task": "retrieval.passage"},
-                      timeout=60)
-    r.raise_for_status()
-    d = r.json()
-    return [x["embedding"] for x in d["data"]], d.get("usage", {}).get("total_tokens", 0)
+    # Nom historique : passe par embeddings.py (Voyage ou Jina selon la config).
+    return E.vectoriser(texts, "document")
 
 
 def main():

@@ -1,0 +1,1350 @@
+{
+  "fiches_en_base": 9051,
+  "a_corriger": [
+    {
+      "id": "24",
+      "titre": "LA CONSTITUTION DE LA RÉPUBLIQUE DE DJIBOUTI",
+      "source": "presidence.dj",
+      "type": "page_web",
+      "debut_actuel": "la majorité absolue des députés. La durée d'une session extraordinaire ne peut excéder qui",
+      "mots": 500
+    },
+    {
+      "id": "33",
+      "titre": "Allocation de Maternité",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "femmes enceintes misent en congé après la promulgation de ladite loi, à savoir à compter d",
+      "mots": 400
+    },
+    {
+      "id": "34",
+      "titre": "Allocation de Maternité",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "Jours X Salaire Mensuel Brut déclaré N.B : Le salaire brut correspond au salaire plafonné ",
+      "mots": 136
+    },
+    {
+      "id": "35",
+      "titre": "Obtention Numéro National d'Identification",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "De quoi s'agit-il ? Un acte de naissance est un document juridique, delivré par un Officie",
+      "mots": 400
+    },
+    {
+      "id": "36",
+      "titre": "Obtention Numéro National d'Identification",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "de l’accouchement ne compte pas dans ce délai. Par exemple, pour un enfant né le 1er juill",
+      "mots": 351
+    },
+    {
+      "id": "39",
+      "titre": "Délivrance de certificats numérique (PKI)",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "De quoi s'agit-il ? Comme c'est le cas pour toutes les économies en développement, Djibout",
+      "mots": 400
+    },
+    {
+      "id": "40",
+      "titre": "Délivrance de certificats numérique (PKI)",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "des enregistrements électroniques contre l’interception, l’accès non autorisé et la divulg",
+      "mots": 183
+    },
+    {
+      "id": "46",
+      "titre": "Pensions de Retraite Réversion",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "* 30%=13.379 FDJ À qui s’adresser ? Caisse Nationale de la Sécurité Sociale (CNSS) Conditi",
+      "mots": 154
+    },
+    {
+      "id": "52",
+      "titre": "Allocations de mariage",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "De quoi s'agit-il ? Comme son nom l'indique cette allocation est attribuée au travailleur ",
+      "mots": 278
+    },
+    {
+      "id": "56",
+      "titre": "Allocations Familiales",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "De quoi s'agit-il ? L'allocation Familiale est une prestation servie aux salariés et assim",
+      "mots": 285
+    },
+    {
+      "id": "68",
+      "titre": "Obtention d'un certificat négatif",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "De quoi s'agit-il ? La première étape qui marque l’existence d’une entreprise est l’attrib",
+      "mots": 170
+    },
+    {
+      "id": "72",
+      "titre": "Assiduité scolaire et absentéisme",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "De quoi s'agit-il ? Les élèves doivent obligatoirement être présents au collège durant tou",
+      "mots": 179
+    },
+    {
+      "id": "90",
+      "titre": "Obligations de l'Etat",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "De quoi s'agit-il ? - Protéger l'enfant contre toute forme de discrimination et prendre le",
+      "mots": 134
+    },
+    {
+      "id": "91",
+      "titre": "Succession (héritage)",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "À qui s’adresser ? Tribunal de Première Instance Condition à remplir et document à fournir",
+      "mots": 135
+    },
+    {
+      "id": "99",
+      "titre": "Infractions",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "De quoi s'agit-il ? L'enfant âgé de moins de treize ans est présumé irréfragablement n'avo",
+      "mots": 113
+    },
+    {
+      "id": "100",
+      "titre": "Création d'une entreprise",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "À qui s’adresser ? Office Djiboutien de la Propriété Industrielle et Commerciale (ODPIC). ",
+      "mots": 87
+    },
+    {
+      "id": "109",
+      "titre": "Autorisation de l'Accompagnement",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "De quoi s'agit-il ? C'est un certificat qui autorise à ce que la photo de l'enfant mineur ",
+      "mots": 89
+    },
+    {
+      "id": "112",
+      "titre": "Autorité Parentale",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "De quoi s'agit-il ? Ce certificat donne l'autorisation d'une tierce personne à agir à la p",
+      "mots": 84
+    },
+    {
+      "id": "114",
+      "titre": "La réforme du BAC",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "De quoi s'agit-il ? - La série ES : économique et sociale - La série L : littéraire - La s",
+      "mots": 76
+    },
+    {
+      "id": "119",
+      "titre": "Terroir saveur production (T.S.P)",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "À qui s’adresser ? Tribunal de Première Instance Condition à remplir et document à fournir",
+      "mots": 71
+    },
+    {
+      "id": "124",
+      "titre": "Jugement tutelle",
+      "source": "egouv.dj",
+      "type": "page_web",
+      "debut_actuel": "À qui s’adresser ? Tribunal de Première Instance Condition à remplir et document à fournir",
+      "mots": 47
+    },
+    {
+      "id": "2782",
+      "titre": "Articles 1898 a 1902 | Du louage des choses | Aussi longtemps que l’indemnité n’a pas été versée, le preneur peut rester dans les lieux (partie 2)",
+      "source": "Code Civil Djiboutien 2018",
+      "type": "loi_article",
+      "debut_actuel": "en location par des personnes morales exerçant une activité désintéressée, notamment par d",
+      "mots": 317
+    },
+    {
+      "id": "2784",
+      "titre": "Articles 1914 a 1915 | Du louage des choses | Article 1914 En cas de résiliation du bail en raison de la (partie 2)",
+      "source": "Code Civil Djiboutien 2018",
+      "type": "loi_article",
+      "debut_actuel": "dispositions spéciales à cet égard du contrat de bail, le projet de sous-location ou de ce",
+      "mots": 480
+    },
+    {
+      "id": "2785",
+      "titre": "Articles 1914 a 1915 | Du louage des choses | Article 1914 En cas de résiliation du bail en raison de la (partie 3)",
+      "source": "Code Civil Djiboutien 2018",
+      "type": "loi_article",
+      "debut_actuel": "habituellement avec elles ; 4° Qui habitent des locaux faisant l’objet d’une injonction ad",
+      "mots": 480
+    },
+    {
+      "id": "2786",
+      "titre": "Articles 1914 a 1915 | Du louage des choses | Article 1914 En cas de résiliation du bail en raison de la (partie 4)",
+      "source": "Code Civil Djiboutien 2018",
+      "type": "loi_article",
+      "debut_actuel": "à compter de l’évacuation des locaux, les occuper lui-même ou les faire occuper par le bén",
+      "mots": 414
+    },
+    {
+      "id": "2788",
+      "titre": "Articles 2395 a 2399 | Du cours de la prescription | Article 2395 La prescription court contre toutes personnes, à moins qu’elles ne soient dans quelque exception... (partie 2)",
+      "source": "Code Civil Djiboutien 2018",
+      "type": "loi_article",
+      "debut_actuel": "huissiers, pour le salaire des actes qu’ils signifient et des commissions qu’ils exécutent",
+      "mots": 315
+    },
+    {
+      "id": "2790",
+      "titre": "Articles 40 a 44 | Chapitre I NATURE DES PEINES | L'Etat est subrogé de plein droit dans les droits de la victime (partie 2)",
+      "source": "Code Penal Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "peut excéder une durée de cinq ans. 6° l'interdiction d'utiliser des cartes de paiement. C",
+      "mots": 480
+    },
+    {
+      "id": "2791",
+      "titre": "Articles 40 a 44 | Chapitre I NATURE DES PEINES | L'Etat est subrogé de plein droit dans les droits de la victime (partie 3)",
+      "source": "Code Penal Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "ou sociale dans l'exercice de laquelle ou à l'occasion de laquelle l'infraction a été comm",
+      "mots": 388
+    },
+    {
+      "id": "2793",
+      "titre": "Articles L.733-7 a L.800-1 | : LA RECONNAISSANCE ET L’EXÉCUTION DES SENTENCES ARBITRALES RE... | Article L.733-8 Le recours en annulation est porté devant la Cour Suprême (partie 2)",
+      "source": "Code de Procedure Civile Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "1938, les deux Décrets du 25 juillet 2014, sur la Justice Coutumière ainsi que les arrêtés",
+      "mots": 480
+    },
+    {
+      "id": "2794",
+      "titre": "Articles L.733-7 a L.800-1 | : LA RECONNAISSANCE ET L’EXÉCUTION DES SENTENCES ARBITRALES RE... | Article L.733-8 Le recours en annulation est porté devant la Cour Suprême (partie 3)",
+      "source": "Code de Procedure Civile Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "réforme de la Cour Suprême ; - L’article 165 alinéa 1er du Code du Travail du 28 janvier 2",
+      "mots": 102
+    },
+    {
+      "id": "2796",
+      "titre": "Art. L.2301-5 a L.2301-6 | – DE LA PROTECTION DES CONSOMMATEURS | Ces dispositions sont applicables quels que soient la forme ou le support du contrat (partie 2)",
+      "source": "Code de Commerce Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "de la fin du contrat a été fixée comme date limite pour exprimer cette volonté de non pror",
+      "mots": 271
+    },
+    {
+      "id": "2812",
+      "titre": "Art. 27 a 28 | CONDITIONS D’APPLICATION DE LA LOI TARIFAIRE | b) sur un système prévoyant l’acceptation, à des fins douanières, de la plus élevée de deux valeurs possibles (partie 2)",
+      "source": "Code des Douanes Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "lors de la production des marchandises importées ; iii. matières consommées dans la produc",
+      "mots": 373
+    },
+    {
+      "id": "2814",
+      "titre": "Art. 25 a 26 | COMMISSION DES MARCHÉS | Seules les dépenses militaires ne sont pas sujettes à la supervision de la Commission nationale des marchés (partie 2)",
+      "source": "Code des Marches Publics Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "publics ; v) la vérification et l'attestation de la réception des tra - vaux, fournitures ",
+      "mots": 366
+    },
+    {
+      "id": "2816",
+      "titre": "Art. 9 a 10 | Droits miniers | Article 9 Raffinage et fonderie Bien qu’un titulaire ou un commerçant puisse (partie 2)",
+      "source": "Code Minier Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "cas contraire l’autorité de tutelle marquera son refus de délivrer le permis ou le renouve",
+      "mots": 480
+    },
+    {
+      "id": "2817",
+      "titre": "Art. 9 a 10 | Droits miniers | Article 9 Raffinage et fonderie Bien qu’un titulaire ou un commerçant puisse (partie 3)",
+      "source": "Code Minier Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "moins 500 km2. S’agissant d’un permis d’exploration, chaque bloc doit être d’une superfi- ",
+      "mots": 117
+    },
+    {
+      "id": "2819",
+      "titre": "Art. 20 a 21 | Dispositions fiscales et | Article 20 Redevance d’extraction et minière Le titulaire doit payer une redevance (partie 2)",
+      "source": "Code Minier Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "de tourisme. Les biens importés en suspen- sion de droits et taxes doivent être ré-exporté",
+      "mots": 322
+    },
+    {
+      "id": "2822",
+      "titre": "Djibouti - Histoire (partie 2)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "escale de ravitaillement pour les navires sur une route impériale. Cependant, Léonce Lagar",
+      "mots": 480
+    },
+    {
+      "id": "2825",
+      "titre": "Djibouti - Histoire (partie 5)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "à la signature entre cette dernière et le gouvernement d'un accord-cadre politique le 30 d",
+      "mots": 65
+    },
+    {
+      "id": "2831",
+      "titre": "Djibouti - Santé (partie 1)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Maladies endémiques : Les régions reculées ont un faible accès au système de soins alors q",
+      "mots": 480
+    },
+    {
+      "id": "2835",
+      "titre": "Djibouti - Bases militaires étrangères (partie 1)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Outre de nombreuses ambassades, Djibouti accueille depuis son indépendance en 1977 la plus",
+      "mots": 480
+    },
+    {
+      "id": "2836",
+      "titre": "Djibouti - Bases militaires étrangères (partie 2)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "situe en « zone de combat », au même titre que l'Irak ou l'Afghanistan. Les attentats cont",
+      "mots": 480
+    },
+    {
+      "id": "2838",
+      "titre": "Djibouti - Divers",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Population : 858 767 habitants (en 2012). 0-14 ans : 35 % ; 15-64 ans : 62 % ; plus de 65 ",
+      "mots": 238
+    },
+    {
+      "id": "2849",
+      "titre": "Histoire de Djibouti - Un espace de la Corne de l'Afrique",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "L'espace autour du golfe de Tadjourah ne constitue pas un territoire spécifique et autonom",
+      "mots": 238
+    },
+    {
+      "id": "2850",
+      "titre": "Histoire de Djibouti - Colonisation française (partie 1)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Premiers comptoirs et traités : Le 4 juin 1859, le commerçant réunionnais et ancien agent ",
+      "mots": 480
+    },
+    {
+      "id": "2851",
+      "titre": "Histoire de Djibouti - Colonisation française (partie 2)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "de Djibouti se développe ensuite au rythme du commerce avec l'Éthiopie et des besoins de l",
+      "mots": 480
+    },
+    {
+      "id": "2852",
+      "titre": "Histoire de Djibouti - Colonisation française (partie 3)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "ne purent imposer un blocus total, ne pouvant interrompre les réseaux commerciaux sur terr",
+      "mots": 480
+    },
+    {
+      "id": "2853",
+      "titre": "Histoire de Djibouti - Colonisation française (partie 4)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "3 000 personnes venues écouter un discours présidentiel. Ces nouveaux affrontements font o",
+      "mots": 369
+    },
+    {
+      "id": "2855",
+      "titre": "Histoire de Djibouti - Un pays indépendant (partie 2)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "En mai 2014, le pays est victime d'un attentat suicide dans le restaurant La Chaumière. Se",
+      "mots": 121
+    },
+    {
+      "id": "2856",
+      "titre": "Histoire de Djibouti - Annexes (partie 1)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Bibliographie : (fr) Voyages de M. Henri Lambert, agent consulaire de France à Aden, assas",
+      "mots": 480
+    },
+    {
+      "id": "2858",
+      "titre": "Géographie de Djibouti - Présentation générale",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Djibouti est un pays de 23 000 km2, situé dans la Corne de l'Afrique, limitrophe de l'Éthi",
+      "mots": 187
+    },
+    {
+      "id": "2859",
+      "titre": "Géographie de Djibouti - Géographie physique",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Situation : Djibouti partage 127 kilomètres (79 milles) de frontière avec l'Érythrée, 390 ",
+      "mots": 240
+    },
+    {
+      "id": "2860",
+      "titre": "Géographie de Djibouti - Environnement",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Les risques naturels comprennent les tremblements de terre, la sécheresse et les perturbat",
+      "mots": 88
+    },
+    {
+      "id": "2862",
+      "titre": "Économie de Djibouti - Présentation générale",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "La stratégie actuelle du gouvernement djiboutien est de tirer profit de la bonne position ",
+      "mots": 134
+    },
+    {
+      "id": "2863",
+      "titre": "Économie de Djibouti - Activités portuaires",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Le port de Djibouti opère depuis 1892. Le port a connu un regain d'activité en 1998 lors d",
+      "mots": 297
+    },
+    {
+      "id": "2865",
+      "titre": "Économie de Djibouti - Partenaires financiers",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Le développement de ces activités économiques est confronté pour l'instant à un manque de ",
+      "mots": 96
+    },
+    {
+      "id": "2867",
+      "titre": "Politique à Djibouti - Pouvoir exécutif",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Le président est élu pour cinq ans au suffrage universel direct. Chef du gouvernement, il ",
+      "mots": 73
+    },
+    {
+      "id": "2871",
+      "titre": "Indépendance de Djibouti - Le contexte social, politique et économique du Djibouti colonial tardif (années 1960) (partie 2)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "de l'emploi et de rémunération sur le territoire. L'attitude du gouvernement colonial favo",
+      "mots": 202
+    },
+    {
+      "id": "2888",
+      "titre": "Subdivision de Djibouti - Présentation générale",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "La république de Djibouti comprend 5 régions, 20 sous-préfectures, 3 communes, 6 arrondiss",
+      "mots": 99
+    },
+    {
+      "id": "2901",
+      "titre": "Tadjoura (Djibouti) - Politique et administration",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Sultans : Entre 1985 et le 17 mai 2019, date de sa mort, le sultan de Tadjoura est Abd'ul ",
+      "mots": 36
+    },
+    {
+      "id": "2903",
+      "titre": "Tadjoura (Djibouti) - Culture et patrimoine",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Lieux et monuments : Golfe de Tadjoura Maisons coloniale en corail Togori eela, puits hist",
+      "mots": 120
+    },
+    {
+      "id": "2926",
+      "titre": "Arta (Djibouti) - Géographie",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "À 750 m d'altitude, sur une petite montagne qui domine le golfe de Tadjoura, la ville est ",
+      "mots": 61
+    },
+    {
+      "id": "2932",
+      "titre": "Lac Assal - Géographie (partie 2)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "généralement de couleur jaune miel, peuvent atteindre jusqu’à 15 centimètres de longueur. ",
+      "mots": 377
+    },
+    {
+      "id": "2943",
+      "titre": "Île Moucha - Tourisme",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "En avril 2008, le président Guelleh a annoncé le projet de louer l'île à des investisseurs",
+      "mots": 58
+    },
+    {
+      "id": "2951",
+      "titre": "Ardoukôba - Annexes",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Articles connexes : Rift est-africain Liens externes : Ressources relatives à la géographi",
+      "mots": 34
+    },
+    {
+      "id": "2958",
+      "titre": "Dépression de l'Afar - Site paléontologique",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Les eaux de ruissellement en provenance des hauts plateaux et les sources hydrothermales c",
+      "mots": 240
+    },
+    {
+      "id": "2967",
+      "titre": "Chemin de fer djibouto-éthiopien - Construction (partie 3)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "à ce moment. Les travaux reprennent en janvier 1910. Soixante-six kilomètres sont mis en e",
+      "mots": 99
+    },
+    {
+      "id": "2971",
+      "titre": "Ismaïl Omar Guelleh - Biographie (partie 2)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "est accusé d'être impliqué dans l'affaire Borrel ainsi que dans l'attentat du Café de Pari",
+      "mots": 480
+    },
+    {
+      "id": "2974",
+      "titre": "Ismaïl Omar Guelleh - Affaire Borrel",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "À partir de 2004, l'affaire Borrel complique les relations avec la France car Élisabeth Bo",
+      "mots": 274
+    },
+    {
+      "id": "2979",
+      "titre": "Hassan Gouled Aptidon - Carrière politique (partie 2)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "son clan, les Mamassan, visant à exclure les Djiboutiens Afars. La pratique de la torture ",
+      "mots": 130
+    },
+    {
+      "id": "2985",
+      "titre": "Afars - Ethnonyme",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Le terme « Afar » ne possède pas de signification claire dans leur langue. Une première me",
+      "mots": 83
+    },
+    {
+      "id": "2988",
+      "titre": "Afars - Société",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Organisation politique et sociale : Le territoire afar est structuré en unités territorial",
+      "mots": 279
+    },
+    {
+      "id": "2989",
+      "titre": "Afars - Commerce",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Le sel qui provient du lac Assal, à Djibouti, est récolté lorsqu'il est tout à fait sec. I",
+      "mots": 85
+    },
+    {
+      "id": "2991",
+      "titre": "Afars - Culture",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "La littérature afar est essentiellement orale. La poésie traditionnelle (gad) est publique",
+      "mots": 118
+    },
+    {
+      "id": "2992",
+      "titre": "Afars - Personnalités afares",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Abdallah Lee, chanteur (1963-2007) Ahmed Ali Silay (1954-2019), homme politique djiboutien",
+      "mots": 161
+    },
+    {
+      "id": "2994",
+      "titre": "Issas - Organisation sociale et politique",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Les relations entre les groupes et à l'intérieur de ceux-ci sont réglementées par un droit",
+      "mots": 140
+    },
+    {
+      "id": "2995",
+      "titre": "Issas - Personnalités issas",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Il n'existe pas d'état civil à Djibouti pour les «indigènes» avant 1935, ce qui explique l",
+      "mots": 250
+    },
+    {
+      "id": "2999",
+      "titre": "Cuisine djiboutienne - Collations et desserts",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Les sambuusas, la version somalienne de la collation triangulaire samosa, sont fréquemment",
+      "mots": 128
+    },
+    {
+      "id": "3006",
+      "titre": "Somali - Description (partie 2)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "de pronoms : les uns, accentués, sont indépendants ; les autres sont clitiques et s'attach",
+      "mots": 480
+    },
+    {
+      "id": "3008",
+      "titre": "Somali - Écriture",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Dans un rapport adressé en 1878 à la Société géographique royale de Grande-Bretagne (Royal",
+      "mots": 471
+    },
+    {
+      "id": "3014",
+      "titre": "Bab-el-Mandeb - Un corridor stratégique (partie 1)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "En 1799, les Britanniques s'emparent de l'île de Périm qui se dresse à l'entrée sud du dét",
+      "mots": 480
+    },
+    {
+      "id": "3015",
+      "titre": "Bab-el-Mandeb - Un corridor stratégique (partie 2)",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Confidence. Le trafic maritime chute de 42 % en deux mois, se détournant vers le cap de Bo",
+      "mots": 153
+    },
+    {
+      "id": "3017",
+      "titre": "Bab-el-Mandeb - Géographie",
+      "source": "Wikipedia FR",
+      "type": "encyclopedie",
+      "debut_actuel": "Le détroit est long d'environ 75 km. L'entrée méridionale du détroit se situe entre le ras",
+      "mots": 216
+    },
+    {
+      "id": "d4562204-83e7-5feb-963f-beb2197fb397",
+      "titre": "CNSS | Présentation, contacts et horaires (1/2)",
+      "source": "cnss.dj",
+      "type": "fiche_pratique",
+      "debut_actuel": "CNSS — Caisse nationale de sécurité sociale de la République de Djibouti : ce qu'elle fait",
+      "mots": 379
+    }
+  ],
+  "ecartees": [
+    {
+      "id": "130",
+      "titre": "Organigramme Le Cabinet du Ministre est composé d’un",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "communication et l'information relatives à la politique juridique et judiciaire du pays en",
+      "mots": 400,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "131",
+      "titre": "Organigramme Le Cabinet du Ministre est composé d’un",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "la procédure. Elle apprécie l'activité, le fonctionnement et la performance des juridictio",
+      "mots": 400,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "132",
+      "titre": "Organigramme Le Cabinet du Ministre est composé d’un",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "pouvoir général d'investigation , de vérification et de contrôle sur les juridictions , di",
+      "mots": 400,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "133",
+      "titre": "Organigramme Le Cabinet du Ministre est composé d’un",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "missions, les liaisons avec le secrétariat général et les directions et services du minist",
+      "mots": 281,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "142",
+      "titre": "Tribunal Administratif Le Tribunal Administratif de Première Instance",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "L.117-10 La requête introductive d’instance mentionne en outre les nom et domicile ou rési",
+      "mots": 400,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "153",
+      "titre": "Le Ministre de la Justice rencontre la nouvelle",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "que les bailleurs peuvent contribuer à savoir la santé et la réinsertion de la Prison. Pou",
+      "mots": 248,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "168",
+      "titre": "Visite de la délégation conduite par Monsieur le",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "commerce a permis de créer un environnement d'investissement attractif au Qatar, ce pays é",
+      "mots": 84,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "177",
+      "titre": "Atelier de réflexion sur la Réforme du code",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "en exprimant mes sincères condoléances à la famille et aux collègues du Premier président ",
+      "mots": 397,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "178",
+      "titre": "Atelier de réflexion sur la Réforme du code",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "ambitionne d’améliorer la gouvernance judiciaire et renforcer la protection des droits de ",
+      "mots": 37,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "183",
+      "titre": "Ministère de la Justice Rapports sur les droits",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "protection juridique, novateur a été promulgué. Il respecte l’équilibre qui prévaut dans n",
+      "mots": 130,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "191",
+      "titre": "Appel à manifestation d'intérêts RÉPUBLIQUE DE DJIBOUTI Unité-Egalité-Paix",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "éligibles (« Consultants ») à indiquer leur intérêt à fournir les Services. Les Consultant",
+      "mots": 159,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "194",
+      "titre": "Table ronde sur la lutte contre la traite",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "discussions ont tourné autour de la migration illégale, les flux migratoires étant propice",
+      "mots": 400,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "195",
+      "titre": "Table ronde sur la lutte contre la traite",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "temps, souvent les infractions pouvant relever de la traite des personnes sont requalifiée",
+      "mots": 216,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "200",
+      "titre": "Entretien du Ministre de la Justice, Garde des",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "ceux qui sont reconnus coupables d’infractions telles que définies par la loi citée plus h",
+      "mots": 33,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "202",
+      "titre": "Lancement des activités du Programme Appui à la Justice",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "Pnud, le représentant de la délégation de l’Union Européenne, l’Ambassadeur ont tour à tou",
+      "mots": 173,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "210",
+      "titre": "30ème session du Groupe de Travail sur l’Examen",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "mon gouvernement. nsieur le Président, La première source de cet arsenal est notre Constit",
+      "mots": 400,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "211",
+      "titre": "30ème session du Groupe de Travail sur l’Examen",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "l’enfant, - La convention sur toutes les formes de discrimination à l’égard des femmes, - ",
+      "mots": 400,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "212",
+      "titre": "30ème session du Groupe de Travail sur l’Examen",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "les droits de l’Homme sont constamment renforcées en particulier l’organe central qu’est l",
+      "mots": 400,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "213",
+      "titre": "30ème session du Groupe de Travail sur l’Examen",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "revendication n’a été enregistrée contrairement à la période antérieure à la création de l",
+      "mots": 400,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "214",
+      "titre": "30ème session du Groupe de Travail sur l’Examen",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "des personnes. La sauvegarde de la paix est surtout ce qui a conduit notre gouvernement a ",
+      "mots": 400,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "215",
+      "titre": "30ème session du Groupe de Travail sur l’Examen",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "du personnel soignant soit 95 médecins généralistes en 2015 contre 124 en 2018. Quant aux ",
+      "mots": 400,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "216",
+      "titre": "30ème session du Groupe de Travail sur l’Examen",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "la réalisation de forages. - de l’usine de dessalement de l’eau de mer Monsieur le préside",
+      "mots": 352,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "219",
+      "titre": "Justice à Djibouti : Adoption du nouveau Code",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "aux personnes qui contient les dispositions sur l’état civil- ce qui est très important ta",
+      "mots": 400,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "220",
+      "titre": "Justice à Djibouti : Adoption du nouveau Code",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "le Code civil, en éviter un poids trop important du juge sur le droit privé. – Les citoyen",
+      "mots": 257,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "222",
+      "titre": "Dans le cadre du lancement de la Zone",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "de libre Echange Continentale Africaine (ZLECAf) ; -Projet de Protocole sur le commerce de",
+      "mots": 61,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "224",
+      "titre": "Automatisation de la chaîne judiciaire : Une nouvelle",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "la prise en compte par le service, la création d’affaire ou rattachement à une affaire exi",
+      "mots": 400,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "225",
+      "titre": "Automatisation de la chaîne judiciaire : Une nouvelle",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "En connaissance de cause, le directeur général de l’ANPI, Mahdi Darar Obsieh, a saisi l’oc",
+      "mots": 400,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "226",
+      "titre": "Automatisation de la chaîne judiciaire : Une nouvelle",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "et l’insécurité juridique des investissements C’est un évènement majeur que la justice dji",
+      "mots": 400,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "227",
+      "titre": "Automatisation de la chaîne judiciaire : Une nouvelle",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "d’offrir aux patriciens et aux justiciables un outil de travail adapté et cohérent qui con",
+      "mots": 149,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "229",
+      "titre": "Palais de justice : Moments forts de la",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "affaires. Un nombre de 3714 décisions ont été rendues par le tribunal de première instance",
+      "mots": 344,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "231",
+      "titre": "La parole à…Moumin Ahmed Cheick Ministre de la",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "choses, notamment d’intervenir auprès des juges. Ce qui est préjudiciable au bon fonctionn",
+      "mots": 78,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "235",
+      "titre": "Intervention du Ministre de la Justice à l’occasion",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "individus et qui sont très fréquentes sur les réseaux sociaux. Plus les propos diffamatoir",
+      "mots": 260,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "252",
+      "titre": "Communique sur la visite de courtoisie de l’Ambassadeur",
+      "source": "justice.gouv.dj",
+      "type": "page_web",
+      "debut_actuel": "aux détenus, en leur offrant une formation professionnelle. Cette formation leur permettra",
+      "mots": 32,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "2599",
+      "titre": "La Mer Rouge, Restaurant Jules Verne, Corniche Beach Restaurant | Fruits de Mer | Restauration",
+      "source": "Annuaire Djibouti - Vie Pratique",
+      "type": "etablissement",
+      "debut_actuel": "La Mer Rouge (Fruits de Mer)\nAdresse : Rue De Venice, Corniche, Quartier Bord de Mer\nTél :",
+      "mots": 171,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "2798",
+      "titre": "Art. 7 a 8 | Dispositions diverses et finales | • d’encaisser les fruits du domaine de l’Etat (partie 2)",
+      "source": "Code General des Impots Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "CGI 139 11.82.02 du CGI 128 11.12.01 du CGI 140 11.83.01 du CGI 129 11.12.02 du CGI 141 12",
+      "mots": 480,
+      "ecartee_car": "surtout des nombres : grille ou table de concordance"
+    },
+    {
+      "id": "2799",
+      "titre": "Art. 7 a 8 | Dispositions diverses et finales | • d’encaisser les fruits du domaine de l’Etat (partie 3)",
+      "source": "Code General des Impots Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "CGI 236 15.21.07 du CGI 288 13.51.01 du CGI 237 15.21.08 du CGI 289 13.51.02 du CGI 238 15",
+      "mots": 480,
+      "ecartee_car": "surtout des nombres : grille ou table de concordance"
+    },
+    {
+      "id": "2800",
+      "titre": "Art. 7 a 8 | Dispositions diverses et finales | • d’encaisser les fruits du domaine de l’Etat (partie 4)",
+      "source": "Code General des Impots Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "377 15.40.24 du CGI 337 16.13.02 du CGI 378 15.40.25 du CGI 338 16.13.03 du CGI 379 15.40.",
+      "mots": 480,
+      "ecartee_car": "surtout des nombres : grille ou table de concordance"
+    },
+    {
+      "id": "2801",
+      "titre": "Art. 7 a 8 | Dispositions diverses et finales | • d’encaisser les fruits du domaine de l’Etat (partie 5)",
+      "source": "Code General des Impots Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "Abrogé 17.44.05 du CGI 39 17.93.01 du CGI 59 17.44.06 du CGI 40 17.93.02 du CGI 60 17.44.0",
+      "mots": 480,
+      "ecartee_car": "surtout des nombres : grille ou table de concordance"
+    },
+    {
+      "id": "2802",
+      "titre": "Art. 7 a 8 | Dispositions diverses et finales | • d’encaisser les fruits du domaine de l’Etat (partie 6)",
+      "source": "Code General des Impots Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "de la loi TVA 263 25 de la loi TVA 195 58 de la loi TVA 264 26 de la loi TVA 196 59 de la ",
+      "mots": 480,
+      "ecartee_car": "surtout des nombres : grille ou table de concordance"
+    },
+    {
+      "id": "2803",
+      "titre": "Art. 7 a 8 | Dispositions diverses et finales | • d’encaisser les fruits du domaine de l’Etat (partie 7)",
+      "source": "Code General des Impots Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "l’Enreg. Supprimé 37 de l’Enreg. 449 71 à 76 de l’Enreg. Abrogés 38 de l’Enreg. 450 77 de ",
+      "mots": 480,
+      "ecartee_car": "surtout des nombres : grille ou table de concordance"
+    },
+    {
+      "id": "2804",
+      "titre": "Art. 7 a 8 | Dispositions diverses et finales | • d’encaisser les fruits du domaine de l’Etat (partie 8)",
+      "source": "Code General des Impots Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "17.42.08 du CGI 67 17.74.01 du CGI 26 17.42.09 du CGI 68 17.75.01 du CGI 27 17.43.01 du CG",
+      "mots": 480,
+      "ecartee_car": "surtout des nombres : grille ou table de concordance"
+    },
+    {
+      "id": "2805",
+      "titre": "Art. 7 a 8 | Dispositions diverses et finales | • d’encaisser les fruits du domaine de l’Etat (partie 9)",
+      "source": "Code General des Impots Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "12.21.05 du CGI 168 9 de la loi de finances 1994 121 12.22.01 du CGI 169 Loi n°239/AN/87 1",
+      "mots": 480,
+      "ecartee_car": "surtout des nombres : grille ou table de concordance"
+    },
+    {
+      "id": "2806",
+      "titre": "Art. 7 a 8 | Dispositions diverses et finales | • d’encaisser les fruits du domaine de l’Etat (partie 10)",
+      "source": "Code General des Impots Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "du CGI 211 43 de la loi TVA 259 14.30.03 du CGI 212 18.11.01 du CGI 260 54 de la loi TVA 2",
+      "mots": 480,
+      "ecartee_car": "surtout des nombres : grille ou table de concordance"
+    },
+    {
+      "id": "2807",
+      "titre": "Art. 7 a 8 | Dispositions diverses et finales | • d’encaisser les fruits du domaine de l’Etat (partie 11)",
+      "source": "Code General des Impots Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "CGI 355 15.40.46 du CGI 310 15.30.04 du CGI 356 15.40.47 du CGI 311 15.30.06 du CGI 357 15",
+      "mots": 480,
+      "ecartee_car": "surtout des nombres : grille ou table de concordance"
+    },
+    {
+      "id": "2808",
+      "titre": "Art. 7 a 8 | Dispositions diverses et finales | • d’encaisser les fruits du domaine de l’Etat (partie 12)",
+      "source": "Code General des Impots Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "43 de l’Enregistrement 409 18 de l’Enregistrement 456 44 de l’Enregistrement 410 18-1 à 18",
+      "mots": 480,
+      "ecartee_car": "surtout des nombres : grille ou table de concordance"
+    },
+    {
+      "id": "2809",
+      "titre": "Art. 7 a 8 | Dispositions diverses et finales | • d’encaisser les fruits du domaine de l’Etat (partie 13)",
+      "source": "Code General des Impots Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": "70 de l’Enregistrement 542 13.31.02 du CGI 500 70-2 de l’Enregistrement 543 13.31.03 du CG",
+      "mots": 480,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "2810",
+      "titre": "Art. 7 a 8 | Dispositions diverses et finales | • d’encaisser les fruits du domaine de l’Etat (partie 14)",
+      "source": "Code General des Impots Djiboutien",
+      "type": "loi_article",
+      "debut_actuel": ": 49 - exonérations : 22 - minimum d’imposition : 57 s. - recouvrement : 292 - régimes d’i",
+      "mots": 304,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3019",
+      "titre": "Djibouti - Informations générales (partie 1)",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": "En général La République de Djibouti couvre une superficie de 23.200 km et possède 520 km ",
+      "mots": 480,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3020",
+      "titre": "Djibouti - Informations générales (partie 2)",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": "des pluies est très irrégulier et les hauteurs annuelles de précipitations varient énormém",
+      "mots": 480,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3021",
+      "titre": "Djibouti - Informations générales (partie 3)",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": "douter, le territoire de Djibouti, sur lequel l’érosion du temps a eu fort peu de prise, e",
+      "mots": 480,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3022",
+      "titre": "Djibouti - Informations générales (partie 4)",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": "soufflent deux vents secs : le Sabo du sud-ouest et le Khamsin du nord-ouest. Les mois de ",
+      "mots": 480,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3023",
+      "titre": "Djibouti - Informations générales (partie 5)",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": "d’un mérou se prélassant à l’ombre d’une grande table d’Acropora. Fréquemment sur le bord ",
+      "mots": 90,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3028",
+      "titre": "Visa et formalités d'entrée à Djibouti (partie 2)",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": "ISMAIL Kuala Lumpur 50480, Malaysia Tél. :00603 404 23933 Fax : 00603 404 13939 MAROC 51 O",
+      "mots": 480,
+      "ecartee_car": "surtout des nombres : grille ou table de concordance"
+    },
+    {
+      "id": "3029",
+      "titre": "Visa et formalités d'entrée à Djibouti (partie 3)",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": "35 02 03 Fax. :21 35 64 05 Consulat de l’Autriche Tél. :21 35 23 50 Fax. :21 35 11 03 Cons",
+      "mots": 480,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3030",
+      "titre": "Visa et formalités d'entrée à Djibouti (partie 4)",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": "Poste Pour ceux qui collectionnnent les timbres, Djibouti a longtemps été l’un des pays fr",
+      "mots": 480,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3031",
+      "titre": "Visa et formalités d'entrée à Djibouti (partie 5)",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": "la ville (compter environ 1 500 DJF). B.P. 204 Tél. : (00 253) 21 34 01 01 Fax : ( 00 253)",
+      "mots": 480,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3032",
+      "titre": "Visa et formalités d'entrée à Djibouti (partie 6)",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": "6353 Auberge Sharaf Gabode Tél. : (253) 21 34 43 41 Email : sherafhoteldj@yahoo.com Auberg",
+      "mots": 480,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3033",
+      "titre": "Visa et formalités d'entrée à Djibouti (partie 7)",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": ": 21.35.04.10 Moukbassa Hamdani (gastronomie yéménite) Poisson braisé et galettes – Avenue",
+      "mots": 480,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3034",
+      "titre": "Visa et formalités d'entrée à Djibouti (partie 8)",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": "la ville de Dikhil, Visite de la Plaine de Gagaddé. Le goubet Avenue Cheick Osman B.P. 125",
+      "mots": 257,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3036",
+      "titre": "Conseils pratiques de voyage à Djibouti (partie 2)",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": "ceux de Djibouti-Ville et de Balbala. Les numéros commençant par 27 sont ceux des régions ",
+      "mots": 322,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3038",
+      "titre": "Danses et joutes oratoires djiboutiennes",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": "S P L E N D E U R D E S J O U T E S O R A T O I R E S ET DES D A N S E S R Y T H M ÉE S Da",
+      "mots": 296,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3040",
+      "titre": "Liste des hôtels touristiques à Djibouti (partie 1)",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": "DJIBOUTI PALACE KEMPINSKI Adresse : ilot du Héron Tél : (253) 21 32 55 55 Fax : (253) 21 3",
+      "mots": 480,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3041",
+      "titre": "Liste des hôtels touristiques à Djibouti (partie 2)",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": ": +253 77 33 82 79 EMAIL : reservations@aubergeboulaos.com HOTEL AL RAHMA Adresse : Avenue",
+      "mots": 358,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3042",
+      "titre": "Campements touristiques à Djibouti (partie 1)",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": "Tadjourah Campement : SABLE BLANC M. Omar Houssein Adresse : 4km de Tadjourah Tel: +00253 ",
+      "mots": 480,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3043",
+      "titre": "Campements touristiques à Djibouti (partie 2)",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": ": La Maison des Randonneurs Camping.Restaurant.Rando.4×4.VTT M. Ali Liaquat Adresse : ARTA",
+      "mots": 51,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3044",
+      "titre": "Hôtels dans les régions de Djibouti",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": "CORTO MALTESE Adresse : Tadjourah Tel : 77 85 95 74 /27 42 49 49/27 51 03 00 Email : Mouss",
+      "mots": 121,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3045",
+      "titre": "Randonnées et trekking à Djibouti",
+      "source": "guide.visitdjibouti.dj",
+      "type": "page_web",
+      "debut_actuel": "RANDONNEE RICHE EN CONTRASTES ET RENCONTRES IDYLLIQUES Si vous ne craignez pas de prendre ",
+      "mots": 125,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3065",
+      "titre": "Infrastructures (ATS+)",
+      "source": "banque-centrale.dj",
+      "type": "page_web",
+      "debut_actuel": "A. QU’EST-CE QUE LE SYSTEME SYRAD Le SYRAD (Système de Règlement Automatisé de Djibouti) e",
+      "mots": 480,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3070",
+      "titre": "Lois",
+      "source": "banque-centrale.dj",
+      "type": "page_web",
+      "debut_actuel": "📄 Loi n° 104/AN/24/9ème L modifiant la Loi n°110/AN/11/6ème L relative à la lutte contre l",
+      "mots": 107,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3077",
+      "titre": "Situations publiables BCD",
+      "source": "banque-centrale.dj",
+      "type": "page_web",
+      "debut_actuel": "BILAN DE LA BANQUE CENTRALE DE DJIBOUTI Bilan de la Banque Centrale de Djibouti – Exercice",
+      "mots": 100,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3083",
+      "titre": "Actualités",
+      "source": "banque-centrale.dj",
+      "type": "page_web",
+      "debut_actuel": "21 Oct COMMUNIQUE : Candidats retenus à participer au concours Il est rappelé aux candidat",
+      "mots": 209,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3090",
+      "titre": "Billets et Monnaies",
+      "source": "banque-centrale.dj",
+      "type": "page_web",
+      "debut_actuel": "Franc de Djibouti Le 20 mars 1949 le Gouvernement Français décide par le décret 49/374 de ",
+      "mots": 61,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3096",
+      "titre": "Organisation",
+      "source": "banque-centrale.dj",
+      "type": "page_web",
+      "debut_actuel": "Au lendemain de l’Indépendance nationale, l’Ordonnance du 3 décembre 1977, complétée par l",
+      "mots": 192,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    },
+    {
+      "id": "3097",
+      "titre": "Les Circulaires",
+      "source": "banque-centrale.dj",
+      "type": "page_web",
+      "debut_actuel": "Circulaire n°2025-01 Portant régime des prestataires de services sur cryptoactifs sur le t",
+      "mots": 139,
+      "ecartee_car": "source hors liste blanche : titre non verifie comme libelle de sujet"
+    }
+  ],
+  "sources_sures": [
+    "Code Civil Djiboutien 2018",
+    "Code Minier Djiboutien",
+    "Code Penal Djiboutien",
+    "Code de Commerce Djiboutien",
+    "Code de Procedure Civile Djiboutien",
+    "Code des Douanes Djiboutien",
+    "Code des Marches Publics Djiboutien",
+    "Wikipedia FR",
+    "cnss.dj",
+    "egouv.dj",
+    "presidence.dj"
+  ]
+}

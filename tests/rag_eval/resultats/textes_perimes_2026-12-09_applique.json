@@ -1,0 +1,311 @@
+{
+  "fiches_en_base": 9051,
+  "journal_officiel": {
+    "fichier": "D:\\projet\\Agent_Amiin\\data_jo\\textes.jsonl",
+    "textes_lus": 58226,
+    "relations_ajoutees": 205
+  },
+  "textes_perimes": [
+    {
+      "numero": "83-0208",
+      "relation": "abroge",
+      "perime_par": [
+        "2000-0002/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 9,
+      "fiches": 8,
+      "titre": "Arrêté n°83-0208/PR/EDD portant modification des tarifs de vente d'énergie électrique et de redevances accessoires | Art",
+      "ids": [
+        "4e4b7743-a001-57f4-a472-64b0b10c8bcc",
+        "62f89377-5668-5681-bb93-84abbba30fbb",
+        "8d81b678-bc32-5e7a-865b-543a4f67137c",
+        "9c520318-4fb2-5a04-8a4c-b7f348511b7f",
+        "bc54f841-9c78-5626-b05f-37d83fb933c4",
+        "d499a212-48ad-5940-9511-77c3a923789b",
+        "dfc29a13-b2ec-5382-81bf-f8f0dcb9f75c",
+        "fcb2075d-414d-52e7-8b1d-f644f505a68a"
+      ]
+    },
+    {
+      "numero": "2008-0064",
+      "relation": "modifie",
+      "perime_par": [
+        "2010-0216/PR/MPICRP"
+      ],
+      "ecartes_car_anterieurs": [
+        "2007-0117"
+      ],
+      "signale_fois": 15,
+      "fiches": 11,
+      "titre": "Décret n°2008-0064/PRE modifiant le décret n°2007-0117/PR/MEFPP portant organisation et fonctionnement du Fonds de  | Ar",
+      "ids": [
+        "1331f693-3e39-50da-854f-ff2f70c6f07e",
+        "140b9860-3765-5e2d-9939-0f54060bfbec",
+        "24574e2b-38b7-5e7d-85e5-cb4a3c5a1297",
+        "41f6949b-369e-52b6-a9d3-fa1b10b164c0",
+        "44ffa61e-2904-58f1-b059-3f96566a2138",
+        "665ca234-78de-529a-88a9-a63cdac1abe0",
+        "6e50556a-9d6a-560c-964d-f86ba91a221a",
+        "8c3efab2-c46b-5e8e-b299-2a45fc0b67e7",
+        "c6e8eca7-867b-56f0-8583-ee1c61891917",
+        "ef6f3530-86e0-5545-a966-655bd7ffb9aa",
+        "f661be5e-4b8f-5e1e-a518-e78504ab9243"
+      ]
+    },
+    {
+      "numero": "2007-0117",
+      "relation": "modifie",
+      "perime_par": [
+        "2008-0064/PRE",
+        "2010-0216/PR/MPICRP"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 17,
+      "fiches": 10,
+      "titre": "Décret n° 2007-0117/PR/MEFPCP portant organisation et fonctionnement du Fonds de Développement Economique de Djibou | Ar",
+      "ids": [
+        "1701caea-1162-5f4c-95c2-8f06b4d39dbb",
+        "1a52256e-061b-559d-a476-f63319485cfd",
+        "483fb5c4-dfd0-595b-9604-fd069ba0741e",
+        "5127243b-e7bf-5c25-9b66-b3b6c6f57bc0",
+        "922f6b8d-2dfd-5bc9-8f9b-f4de9c95ad80",
+        "92c2c1a1-c959-5d12-beda-ef095323e655",
+        "c0e998e7-2112-590d-b833-a39144bc56ce",
+        "e161eb11-1759-5109-b14a-8c03da4f7459",
+        "ece9453e-9410-5049-93b2-f59ddded343d",
+        "f328fd52-f1bc-5c55-9367-f7d2e48bfd29"
+      ]
+    },
+    {
+      "numero": "80-090",
+      "relation": "modifie",
+      "perime_par": [
+        "80-107/PR"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 7,
+      "titre": "Décret n° 80-090/PR portant statuts de l’Établissement Public des Hydrocarbures. | Art. 26 à 33",
+      "ids": [
+        "5350ee09-1118-5119-b04d-33bf09ad45ef",
+        "5f4fada9-0c86-54e1-bb38-91fc5fa56e51",
+        "69445a5e-3b75-5352-85f0-634ce534cf0a",
+        "7eef41c2-00db-5ba6-9ffc-32e928c3ac97",
+        "882a040d-bfb1-57b0-a466-f5db6f3d3f77",
+        "bb400bda-88d8-50bc-9703-bdd15f67f607",
+        "ef02f9b0-9b41-5e32-a960-3bf44154547a"
+      ]
+    },
+    {
+      "numero": "2002-0062",
+      "relation": "modifie",
+      "perime_par": [
+        "2011-0159/PR/MJCDH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 1,
+      "fiches": 5,
+      "titre": "Décret n° 2002-0062/PR/MJAPM fixant les modalités d'application du Statut de la Magistrature | Art. 11 (suite) à 18",
+      "ids": [
+        "0e02b406-1410-568e-bec4-a8a484a9a0a3",
+        "72ff28d8-514b-56f0-ac0d-936225fadf35",
+        "88bb22f6-ca4f-5ce2-9c83-9b1b5dc21666",
+        "bf1b0c22-703d-5b20-9d87-4b011025efa2",
+        "cfdd93b1-1ff9-54ee-82a7-06de2158931b"
+      ]
+    },
+    {
+      "numero": "2001-0123",
+      "relation": "modifie",
+      "perime_par": [
+        "2002-0133/PR/MEFPCP",
+        "2003-0168/PR/MEFPCP"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 3,
+      "fiches": 4,
+      "titre": "Décret n° 2001-0123/PR/MEFPP modifiant le décret n° 2000-0104/PRE portant création du Fonds de Développement É | Art. 23",
+      "ids": [
+        "83a1ccda-6f21-5127-ab0c-4ed5aa2ed31f",
+        "be2f4e37-609a-516a-94a0-4bb9067e0e64",
+        "cec9aab2-29d9-5d9a-b8ba-a54f541e958b",
+        "e63e0e12-a5ae-55eb-be63-6d74a6db3172"
+      ]
+    },
+    {
+      "numero": "2009-049",
+      "relation": "modifie",
+      "perime_par": [
+        "2018-104/PR/MEF"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 1,
+      "fiches": 4,
+      "titre": "Décret n° 2009-049/PR/MPFBF portant création du “Comité de Coordination National pour la Prise en Charge des O | Art. 9",
+      "ids": [
+        "382d6753-d43f-57ab-a188-bdeee1474f97",
+        "674777a7-f3f4-5039-a1f5-30e795fbbff2",
+        "af35404c-afdb-5f6a-9e66-c5704f90ccb1",
+        "c60913f4-0fc2-5378-a5e5-94a9d21a1afb"
+      ]
+    },
+    {
+      "numero": "2014-156",
+      "relation": "modifie",
+      "perime_par": [
+        "2019-237/PR/MTRA"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 4,
+      "fiches": 3,
+      "titre": "Décret n° 2014-156/PR/NITRA  portant création du Fonds de Solidarité Santé de l’Assurance Maladie Universelle. | Art. 6 ",
+      "ids": [
+        "3e3d991d-d4d8-5b39-a04c-29d240096c8c",
+        "c5a05102-39cd-5ea7-897a-2ae415a5134e",
+        "fa0ef234-7099-58ce-9bf1-de0166b3a8ba"
+      ]
+    },
+    {
+      "numero": "2009-0218",
+      "relation": "modifie",
+      "perime_par": [
+        "2019-342/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 2,
+      "titre": "Décret n° 2009-0218/PR/MERN portant création de la Commission Nationale de l’Energie. | Art. 1er à 4",
+      "ids": [
+        "adee3244-c485-5071-ad24-c882bcc0a40e",
+        "d81a59c2-f24f-5be0-851c-2d99adf59ffb"
+      ]
+    },
+    {
+      "numero": "2014-132",
+      "relation": "modifie",
+      "perime_par": [
+        "2019-236/PR/MTRA"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 4,
+      "fiches": 2,
+      "titre": "Décret n° 2014-132/PR/MTRA portant organisation et fonctionnement de la Commission Nationale de l’Assurance Ma | Art. 1e",
+      "ids": [
+        "a63e7982-e079-5f27-89bf-11d945a16c3d",
+        "de2898c5-e2a9-5971-b910-7368d1faea15"
+      ]
+    },
+    {
+      "numero": "2000-0002",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2016-199/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2000-01-02",
+      "date_remplacant": "2016-03-22",
+      "objet_partage": "accessoires electrique energie mern redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 2016-199/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Accessoires.",
+      "fiches": 9,
+      "titre": "Arrêté n° 2000-0002 /MERN Abrogeant l'arrêté 83-0208/PR/ED et portant modification des tarifs de Vente d'Énergie Él | Ar",
+      "ids": [
+        "1ba1ed17-f47b-5b33-9222-50f6fc80e184",
+        "3d86b681-e80c-5a59-83a5-8503aa7b0d03",
+        "3e1b37c0-2d4a-5e16-99e4-4743070d82d2",
+        "4932f628-1fd6-5d5a-a187-42735fe57531",
+        "c70e74ee-6451-5f12-b818-b2312ee3f5b9",
+        "ce4f90a3-b483-56f3-9308-2efc9897422b",
+        "d97f1f0e-4bec-5b36-b2f1-388feba8b111",
+        "f09797d8-358b-56d7-87f9-76422f2daa01",
+        "fc98f143-fd6c-589e-8bf2-0ea8ca8b50b4"
+      ]
+    },
+    {
+      "numero": "93-0779",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1993-08-02",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n°93-0779/PR/MEC/EPH Fixant les prix CAF des Hydrocarbures vendus au détail | Art. 1 à 2",
+      "ids": [
+        "b641827a-92f2-5fb3-9f43-291b179d6a03"
+      ]
+    }
+  ],
+  "abrogations_tacites": [
+    {
+      "numero": "2000-0002",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2016-199/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2000-01-02",
+      "date_remplacant": "2016-03-22",
+      "objet_partage": "accessoires electrique energie mern redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 2016-199/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Accessoires.",
+      "fiches": 9,
+      "titre": "Arrêté n° 2000-0002 /MERN Abrogeant l'arrêté 83-0208/PR/ED et portant modification des tarifs de Vente d'Énergie Él | Ar",
+      "ids": [
+        "1ba1ed17-f47b-5b33-9222-50f6fc80e184",
+        "3d86b681-e80c-5a59-83a5-8503aa7b0d03",
+        "3e1b37c0-2d4a-5e16-99e4-4743070d82d2",
+        "4932f628-1fd6-5d5a-a187-42735fe57531",
+        "c70e74ee-6451-5f12-b818-b2312ee3f5b9",
+        "ce4f90a3-b483-56f3-9308-2efc9897422b",
+        "d97f1f0e-4bec-5b36-b2f1-388feba8b111",
+        "f09797d8-358b-56d7-87f9-76422f2daa01",
+        "fc98f143-fd6c-589e-8bf2-0ea8ca8b50b4"
+      ]
+    },
+    {
+      "numero": "93-0779",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1993-08-02",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n°93-0779/PR/MEC/EPH Fixant les prix CAF des Hydrocarbures vendus au détail | Art. 1 à 2",
+      "ids": [
+        "b641827a-92f2-5fb3-9f43-291b179d6a03"
+      ]
+    }
+  ],
+  "a_relire_a_la_main": [
+    {
+      "numero": "2008-0103",
+      "relation": "abroge",
+      "perime_par": [],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 3,
+      "fiches": 8,
+      "titre": "Décret n° 2008-0103/PR/MJAP portant création de la Commission Nationale des Droits de l’Homme (CNDH). | Art. 11",
+      "ids": [
+        "11a3a533-631c-5258-b594-c7c6a9f848a1",
+        "1860a2fa-bfb9-5018-ab75-bb2004256faf",
+        "5bafc79a-59af-50b9-abda-c0be3f0a0304",
+        "686966b6-ec8e-5797-9480-dfed0f892b65",
+        "95a8bb8b-c618-528e-8373-2090424877a1",
+        "962eb281-c85d-53f3-ad60-a1a061760076",
+        "df990d29-f563-5519-a114-faad2acf3455",
+        "e5bdee1d-50bd-54b8-929d-9662bf0a385e"
+      ]
+    }
+  ]
+}

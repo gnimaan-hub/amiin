@@ -82,6 +82,10 @@ if __name__ == "__main__":
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
     if a.action == "backup":
-        backup(a.collection or "djibouti_knowledge")
+        if not a.collection:
+            sys.path.insert(0, str(ROOT))
+            import embeddings as E
+            a.collection = E.collection_active()   # Voyage 4 depuis le 10/12/2026
+        backup(a.collection)
     else:
         restore(a.file, a.collection, a.force)

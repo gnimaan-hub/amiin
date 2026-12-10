@@ -24,6 +24,7 @@ Python : amiin_env, PYTHONPATH=D:/pip/packages (truststore, fitz).
 """
 from __future__ import annotations
 
+import embeddings as E  # embeddings et collection actifs
 import argparse, json, re, sys, time, uuid
 from collections import Counter
 from pathlib import Path
@@ -361,7 +362,7 @@ def urls_jo_en_base() -> set:
     c = QdrantClient(url=os.environ["QDRANT_URL"], api_key=os.environ["QDRANT_API_KEY"], timeout=120)
     off, urls = None, set()
     while True:
-        pts, off = c.scroll("djibouti_knowledge", limit=1000, offset=off, with_payload=["url", "theme"], with_vectors=False)
+        pts, off = c.scroll(E.collection_active(), limit=1000, offset=off, with_payload=["url", "theme"], with_vectors=False)
         for p in pts:
             if "journalofficiel" in (p.payload.get("url") or "") and not (p.payload.get("theme") or "").startswith("gu_"):
                 urls.add(p.payload["url"])
@@ -514,7 +515,7 @@ def ingest(dry_run: bool):
     from qdrant_client import QdrantClient
     from qdrant_client.models import FieldCondition, Filter, MatchAny, MatchValue, PointStruct
     load_dotenv(ROOT / ".env")
-    COL = "djibouti_knowledge"
+    COL = E.collection_active()   # Voyage 4 depuis le 10/12/2026 (embeddings.py)
     c = QdrantClient(url=os.environ["QDRANT_URL"], api_key=os.environ["QDRANT_API_KEY"], timeout=120)
     chunks = [json.loads(l) for l in CHUNKS.read_text(encoding="utf-8").splitlines()]
     filters = {
@@ -528,22 +529,16 @@ def ingest(dry_run: bool):
     print(f"  à ajouter : {len(chunks)} | base actuelle : {before}")
     if dry_run:
         print("[DRY RUN] rien n'a été écrit."); return
-    subprocess.run([sys.executable, str(ROOT / "tools" / "qdrant_backup.py"), "backup"], check=True)
+    subprocess.run([sys.executable, str(ROOT / "tools" / "qdrant_backup.py"), "backup", "--collection", COL], check=True)
     for f in filters.values():
         c.delete(COL, points_selector=f, wait=True)
     tokens = 0
     for i in range(0, len(chunks), 32):
         batch = chunks[i:i + 32]
-        for a in range(5):
-            try:
-                r = requests.post("https://api.jina.ai/v1/embeddings", headers={"Authorization": f"Bearer {os.environ['JINA_API_KEY']}"},
-                                  json={"model": "jina-embeddings-v3", "input": [b["document"] for b in batch], "task": "retrieval.passage"}, timeout=120)
-            except requests.RequestException:
-                time.sleep(15 * (a + 1)); continue
-            if r.status_code == 429:
-                time.sleep(60 * (a + 1)); continue
-            r.raise_for_status(); break
-        d = r.json(); tokens += d.get("usage", {}).get("total_tokens", 0)
+        # Fournisseur et collection actifs : embeddings.py (Voyage 4 depuis le 10/12/2026).
+        vecs, n = E.vectoriser([b["document"] for b in batch], "document")
+        tokens += n
+        d = {"data": [{"embedding": v} for v in vecs]}
         pts = [PointStruct(id=str(uuid.uuid5(uuid.NAMESPACE_URL, "amiin:" + b["original_id"])), vector=e["embedding"], payload=b)
                for b, e in zip(batch, d["data"])]
         for a in range(4):
@@ -554,7 +549,7 @@ def ingest(dry_run: bool):
                     raise
                 time.sleep(10 * (a + 1))
         print(f"  {min(i + 32, len(chunks))}/{len(chunks)}", flush=True)
-    print(f"TERMINÉ | base : {before} → {c.get_collection(COL).points_count} points | {tokens} tokens Jina")
+    print(f"TERMINÉ | base : {before} → {c.get_collection(COL).points_count} points | {tokens} tokens d'embedding ({E.fournisseur_actif()})")
 
 
 

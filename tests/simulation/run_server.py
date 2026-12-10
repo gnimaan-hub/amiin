@@ -27,7 +27,7 @@ def _fake_load_components():
 
 
 amiin_api.load_components = _fake_load_components
-amiin_api._jina_embed_batch = lambda texts, task="retrieval.query": (
+amiin_api._embed_batch = lambda texts, task="retrieval.query": (
     [[0.0] * amiin_api.JINA_EMBED_DIM for _ in texts], sum(max(1, len(t) // 4) for t in texts))
 amiin_api._search_with_embedding = lambda *a, **k: []
 

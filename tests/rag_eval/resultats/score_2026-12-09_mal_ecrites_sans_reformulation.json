@@ -1,0 +1,562 @@
+{
+  "date": "2026-12-09",
+  "fiches_en_base": 9051,
+  "modele_embeddings": "jina-embeddings-v3",
+  "collection": "djibouti_knowledge",
+  "top_k": 6,
+  "top_k_final": 4,
+  "taille_pool": 30,
+  "reformulation": false,
+  "seuil_reformulation": 55,
+  "jeu_de_questions": "questions.json",
+  "recherche_hybride": true,
+  "max_fiches_exactes": 1,
+  "global": {
+    "questions": 18,
+    "rappel_retenues": 72.2,
+    "rappel_pool": 83.3,
+    "rang_moyen": 2.3,
+    "rang_median": 1,
+    "introuvables": [
+      "mal-03",
+      "mal-06",
+      "mal-14"
+    ]
+  },
+  "calibrage_seuil": {
+    "bonnes": {
+      "n": 15,
+      "p50": 0.4726,
+      "p90": 0.5573,
+      "p95": 0.5931,
+      "max": 0.6546
+    },
+    "hors_sujet": {
+      "n": 12,
+      "p05": 0.694,
+      "p50": 0.7288,
+      "min": 0.6831
+    },
+    "seuil_possible": 0.6435
+  },
+  "par_lot": {
+    "mal_ecrites": {
+      "questions": 18,
+      "rappel_retenues": 72.2,
+      "rappel_pool": 83.3,
+      "rang_moyen": 2.3,
+      "rang_median": 1,
+      "introuvables": [
+        "mal-03",
+        "mal-06",
+        "mal-14"
+      ]
+    }
+  },
+  "detail": [
+    {
+      "id": "mal-01",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "immatricul cnss salarie coment faire",
+      "trouvee_dans_retenues": false,
+      "rang_dans_retenues": null,
+      "rang_dans_pool": 8,
+      "titres_retenus": [
+        "Formulaire CNSS | Demande d'immatriculation d'un salarié",
+        "Formulaire CNSS | Certificat d'emploi (employeur / salarié)",
+        "Formulaire CNSS | Demande d'immatriculation d'un employeur professionnel",
+        "CNSS | Déclaration et versement des cotisations"
+      ],
+      "themes_retenus": [
+        "cnss_formulaires",
+        "cnss_formulaires",
+        "cnss_formulaires",
+        "cnss_cotisations"
+      ],
+      "distances_retenues": [
+        0.4095,
+        0.4725,
+        0.4916,
+        0.4963
+      ],
+      "distance_premiere_bonne": 0.5193
+    },
+    {
+      "id": "mal-02",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "age retraite anticipe",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 2,
+      "rang_dans_pool": 2,
+      "titres_retenus": [
+        "Pension de Retraite Anticipée",
+        "Loi n° 154/AN/02/4ème L portant codification du fonctionnement de l’OPS et du régime général de retraite des t | Art. 67 à 71",
+        "CNSS | Pensions de retraite Anticipée (1/2)",
+        "Pension de Retraite Anticipée"
+      ],
+      "themes_retenus": [
+        null,
+        "cnss_retraite",
+        "cnss_retraite",
+        null
+      ],
+      "distances_retenues": [
+        0.3967,
+        0.4289,
+        0.4447,
+        0.459
+      ],
+      "distance_premiere_bonne": 0.4289
+    },
+    {
+      "id": "mal-03",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "amu c koi",
+      "trouvee_dans_retenues": false,
+      "rang_dans_retenues": null,
+      "rang_dans_pool": null,
+      "titres_retenus": [
+        "ONEAD | Avis à manifestation d'intérêt PROSPERO : recrutement d'un assistant-exploitant (1/2)",
+        "Arrêté n°2000-0728/PR/MAEM relatif aux critères microbiologiques auxquels doivent satisfaire certaines denrées anim | Art. 10 à 11",
+        "Arrêté n°2000-0725/PR/MAEM relatif aux conditions d'hygiène applicables dans les établissements de manipulation des | Art. 2",
+        "ONEAD | Avis à manifestation d'intérêt PROSPERO : recrutement d'un assistant-exploitant (2/2)"
+      ],
+      "themes_retenus": [
+        "onead_marches",
+        "metiers_agriculture",
+        "metiers_agriculture",
+        "onead_marches"
+      ],
+      "distances_retenues": [
+        0.7704,
+        0.7755,
+        0.7827,
+        0.7835
+      ],
+      "distance_premiere_bonne": null
+    },
+    {
+      "id": "mal-04",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "penalite retar cotisation cnss",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "CNSS | Pénalités sanctions et poursuites",
+        "CNSS | Taux de cotisation par régime (en vigueur) (2/2)",
+        "CNSS | Bordereau de cotisations : notice (verso) — éléments de salaire soumis à cotisation (1/3)",
+        "CNSS | Déclaration et versement des cotisations"
+      ],
+      "themes_retenus": [
+        "cnss_cotisations",
+        "cnss_cotisations",
+        "cnss_cotisations",
+        "cnss_cotisations"
+      ],
+      "distances_retenues": [
+        0.3854,
+        0.4443,
+        0.465,
+        0.4849
+      ],
+      "distance_premiere_bonne": 0.3854
+    },
+    {
+      "id": "mal-05",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "plafon salaire cotisation",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "CNSS | Plafond des salaires soumis à cotisation et avantages en nature (arrêté n° 2015-605/PR/MTRA)",
+        "CNSS | Taux de cotisation par régime (en vigueur) (2/2)",
+        "Décret n° 2020-208/PR/MTRA déterminant la quotité des fractions du salaire soumise à prélèvements progressifs  | Art. 1 à 6",
+        "CNSS | Taux de cotisation par régime (en vigueur) (1/2)"
+      ],
+      "themes_retenus": [
+        "cnss_cotisations",
+        "cnss_cotisations",
+        "cnss_cotisations",
+        "cnss_cotisations"
+      ],
+      "distances_retenues": [
+        0.4124,
+        0.4935,
+        0.4953,
+        0.5272
+      ],
+      "distance_premiere_bonne": 0.4124
+    },
+    {
+      "id": "mal-06",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "cni comment lavoir",
+      "trouvee_dans_retenues": false,
+      "rang_dans_retenues": null,
+      "rang_dans_pool": null,
+      "titres_retenus": [
+        "CNSS | Clauses générales d'utilisation du portail en ligne de la CNSS (2/2)",
+        "Formulaire CNSS | Attestation de travailleur indépendant",
+        "CNSS | APPEL A CONVENTIONNEMENT DE PRESTATAIRES DE SOINS (28/10/2018)",
+        "Formulaire CNSS | Demande d'immatriculation d'un salarié"
+      ],
+      "themes_retenus": [
+        "cnss_cotisations",
+        "cnss_formulaires",
+        "cnss_centres_de_soins",
+        "cnss_formulaires"
+      ],
+      "distances_retenues": [
+        0.7029,
+        0.7193,
+        0.7209,
+        0.7289
+      ],
+      "distance_premiere_bonne": null
+    },
+    {
+      "id": "mal-07",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "nif attestation ou",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Demande d'attestation de numéro d'immatriculation fiscale (NIF) (PROC-274)",
+        "Décret n° 2019-250/PR/MENFOP créant le Certificat de Formation Professionnelle, définissant les conditions d’a | Art. 14 à 15",
+        "Demande d'attestation de reconnaissance de la qualité d'ONG (PROC-120)",
+        "Décret n° 2024-105/PR/MENFOP portant création du Brevet de l’Enseignement Fondamental. | Art. 5 à 7"
+      ],
+      "themes_retenus": [
+        "egouv_budget_impots",
+        "education_textes",
+        "egouv_decentralisation",
+        "education_textes"
+      ],
+      "distances_retenues": [
+        0.5211,
+        0.6132,
+        0.6157,
+        0.6164
+      ],
+      "distance_premiere_bonne": 0.5211
+    },
+    {
+      "id": "mal-08",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "permi de construir demarche",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Arrêté n° 2015-228 relatif au permis de construire (2/10)",
+        "Art. 24 | Droits et obligations | Article 24 Infrastructures et autres constructions A) Infrastructures 1° Infrastructures propres Le",
+        "Décret n° 2017-142/PR/MHUE définissant les compétences et expériences requises pour la conception des plans ar | Art. 10 à 14",
+        "Décret n° 2017-142/PR/MHUE définissant les compétences et expériences requises pour la conception des plans ar | Art. 9"
+      ],
+      "themes_retenus": [
+        "gu_foncier_construction",
+        null,
+        "gu_foncier_construction",
+        "gu_foncier_construction"
+      ],
+      "distances_retenues": [
+        0.4404,
+        0.4563,
+        0.4747,
+        0.4756
+      ],
+      "distance_premiere_bonne": 0.4404
+    },
+    {
+      "id": "mal-09",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "prix kwh",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Tarifs de l'électricité à Djibouti (EDD) en vigueur depuis juillet 2020 : prix du kWh, tranches, prime fixe, avance sur  (3/4)",
+        "Arrêté n°83-0208/PR/EDD portant modification des tarifs de vente d'énergie électrique et de redevances accessoires (4/8)",
+        "Tarifs de l'électricité à Djibouti (EDD) en vigueur depuis juillet 2020 : prix du kWh, tranches, prime fixe, avance sur  (2/4)",
+        "Arrêté n° 2000-0002 /MERN Abrogeant l'arrêté 83-0208/PR/ED et portant modification des tarifs de Vente d'Énergie Él | Art. 4"
+      ],
+      "themes_retenus": [
+        "edd_tarifs",
+        "metiers_energie",
+        "edd_tarifs",
+        "metiers_energie"
+      ],
+      "distances_retenues": [
+        0.4454,
+        0.4611,
+        0.4635,
+        0.4694
+      ],
+      "distance_premiere_bonne": 0.4454
+    },
+    {
+      "id": "mal-10",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "je demenage je veu arreter mon contra edd",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "EDD | Particuliers : résilier son contrat (je déménage)",
+        "EDD : lutte contre la fraude à l'électricité, sanctions du Code pénal (communiqué du…",
+        "Électricité (EDD) : ouvrir ou rouvrir un abonnement, résilier en cas de déménagement, compteur et puissance (2/2)",
+        "Avis d'expulsion de propriété (PROC-154)"
+      ],
+      "themes_retenus": [
+        "edd_clientele",
+        "edd_clientele",
+        "edd_clientele",
+        "egouv_travail"
+      ],
+      "distances_retenues": [
+        0.5433,
+        0.561,
+        0.607,
+        0.6206
+      ],
+      "distance_premiere_bonne": 0.5433
+    },
+    {
+      "id": "mal-11",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "depanage edd numero",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "EDD | Accueil : services en ligne, dépannage 24h/24",
+        "EDD : lire et payer sa facture d'électricité, espace client, dépannage 24h/24, contacts et indemnisation (1/2)",
+        "EDD | Contacts : direction générale, agences des régions, dépannage",
+        "ONEAD | Nous contacter : standard, dépannage, téléphones des agences"
+      ],
+      "themes_retenus": [
+        "edd_clientele",
+        "edd_clientele",
+        "edd_clientele",
+        "onead_clientele"
+      ],
+      "distances_retenues": [
+        0.473,
+        0.4746,
+        0.4783,
+        0.5245
+      ],
+      "distance_premiere_bonne": 0.473
+    },
+    {
+      "id": "mal-12",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "prix m3 eau",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 3,
+      "rang_dans_pool": 3,
+      "titres_retenus": [
+        "Arrêté n°2001-0021/PR/MAEM portant modification de certains tarifs de vente de l’eau | Art. 1er à 3",
+        "Arrêté n°79-0021/PR/RI portant tarification des cessions d'eau par la Régie des eaux de Djibouti dans les chefs lie | Art. 1er à 3",
+        "Tarifs de l'eau et de l'assainissement à Djibouti (ONEAD) : prix du m³ par tranche, location du compteur, frais de branc (1/4)",
+        "Arrêté n° 2014-738/PR/MAEPE-RH fixant nouvelle tarification de l’ONEAD pour la vente de l’eau et la collecte d | Art. 3"
+      ],
+      "themes_retenus": [
+        "metiers_iaa",
+        "metiers_iaa",
+        "onead_tarifs",
+        "onead_tarifs"
+      ],
+      "distances_retenues": [
+        0.4545,
+        0.4547,
+        0.4712,
+        0.4883
+      ],
+      "distance_premiere_bonne": 0.4712
+    },
+    {
+      "id": "mal-13",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "papier pour branchemen eau",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "ONEAD : documents à fournir pour un branchement neuf d'eau (quartiers résidentiels…",
+        "Branchement neuf ONEAD (PROC-376)",
+        "Branchement neuf ONEAD (PROC-171)",
+        "ONEAD | Branchement neuf : pièces à fournir, délai, coût"
+      ],
+      "themes_retenus": [
+        "onead_clientele",
+        "egouv_agriculture_eau",
+        "egouv_agriculture_eau",
+        "onead_clientele"
+      ],
+      "distances_retenues": [
+        0.5667,
+        0.5697,
+        0.5765,
+        0.6065
+      ],
+      "distance_premiere_bonne": 0.5667
+    },
+    {
+      "id": "mal-14",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "combien sarl prix delai",
+      "trouvee_dans_retenues": false,
+      "rang_dans_retenues": null,
+      "rang_dans_pool": null,
+      "titres_retenus": [
+        "Arrêté n°98-0584/PR/MERN portant redevances d'extraction du sel | Art. 1er à 3",
+        "Décret n° 2002-0226/PR/MERN Portant réglementation spécifique de l’extraction, de traitement et de commercialisatio | Art. 6 à 10",
+        "Décret n° 2002-0226/PR/MERN Portant réglementation spécifique de l’extraction, de traitement et de commercialisatio | Art. 19 à 23",
+        "Décret n°91-117/PRE portant approbation du Cahier de Charges pour le Projet de Privatisation de la Laiterie de Djib | Art. 2"
+      ],
+      "themes_retenus": [
+        "metiers_iaa",
+        "metiers_iaa",
+        "metiers_iaa",
+        "metiers_iaa"
+      ],
+      "distances_retenues": [
+        0.6831,
+        0.7241,
+        0.7288,
+        0.7329
+      ],
+      "distance_premiere_bonne": null
+    },
+    {
+      "id": "mal-15",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "enregistrer marq djibouti",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Loi n° 50/AN/09/6ème L Portant Protection de la Propriété Industrielle | Art. 148 à 150",
+        "Loi n° 50/AN/09/6ème L Portant Protection de la Propriété Industrielle | Art. 143",
+        "Loi n° 50/AN/09/6ème L Portant Protection de la Propriété Industrielle | Art. 139 à 142",
+        "ODPIC | Marque:S’informer (4/4)"
+      ],
+      "themes_retenus": [
+        "gu_odpic",
+        "gu_odpic",
+        "gu_odpic",
+        "gu_odpic"
+      ],
+      "distances_retenues": [
+        0.3521,
+        0.3618,
+        0.3951,
+        0.3983
+      ],
+      "distance_premiere_bonne": 0.3521
+    },
+    {
+      "id": "mal-16",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "garde a vu duree",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Garde à vue et contrôle d'identité : durée et droits de la personne (1/2)",
+        "Code de procédure pénale de Djibouti | Art. 63 (suite) à 64",
+        "Code de procédure pénale de Djibouti | Art. 65 à 66",
+        "Garde à vue et contrôle d'identité : durée et droits de la personne (2/2)"
+      ],
+      "themes_retenus": [
+        "securite_fiches",
+        "securite_procedure_penale",
+        "securite_procedure_penale",
+        "securite_fiches"
+      ],
+      "distances_retenues": [
+        0.6546,
+        0.6881,
+        0.7101,
+        0.7232
+      ],
+      "distance_premiere_bonne": 0.6546
+    },
+    {
+      "id": "mal-17",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "aide judiciair ki a droi",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 3,
+      "rang_dans_pool": 3,
+      "titres_retenus": [
+        "L'Aide Judiciaire",
+        "Aide judiciaire",
+        "Aide judiciaire : avoir un avocat ou un huissier pris en charge par l'État (1/2)",
+        "Loi n° 136/AN/11/6ème L relative à l’aide judiciaire. | Art. 22 à 25"
+      ],
+      "themes_retenus": [
+        null,
+        null,
+        "securite_recours",
+        "securite_recours"
+      ],
+      "distances_retenues": [
+        0.4063,
+        0.4579,
+        0.4848,
+        0.4907
+      ],
+      "distance_premiere_bonne": 0.4848
+    },
+    {
+      "id": "mal-18",
+      "lot": "mal_ecrites",
+      "langue": "fr",
+      "question": "permi de conduir comment",
+      "trouvee_dans_retenues": false,
+      "rang_dans_retenues": null,
+      "rang_dans_pool": 9,
+      "titres_retenus": [
+        "Le permis de conduire",
+        "Code de la route (partie réglementaire, décret 2010-0230) | Art. R103 (suite) à R105-1",
+        "Code de la route (partie réglementaire, décret 2010-0230) | Art. R97",
+        "Code de la route (partie réglementaire, décret 2010-0230) | Art. R108"
+      ],
+      "themes_retenus": [
+        null,
+        "transport_code_route_reglementaire",
+        "transport_code_route_reglementaire",
+        "transport_code_route_reglementaire"
+      ],
+      "distances_retenues": [
+        0.4084,
+        0.4264,
+        0.4327,
+        0.4465
+      ],
+      "distance_premiere_bonne": 0.4726
+    }
+  ]
+}

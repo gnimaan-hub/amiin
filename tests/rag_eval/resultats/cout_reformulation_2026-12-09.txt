@@ -1,0 +1,20 @@
+Modele de reformulation : claude-haiku-5-5
+Tarif applique (table du projet) : 0.1 $/M entree, 0.5 $/M sortie
+Tarif Jina : 0.05 $/M jetons
+Seuil actuel de reformulation : 55 caracteres
+
+  25/30 questions mesurees...
+
+Mesure sur 30 questions (reformulation forcee sur toutes)
+  declenchees par la regle actuelle des 55 caracteres : 3 / 30
+
+  jetons Haiku  : 10836 en entree, 4843 en sortie (moyenne 361 + 161 par question)
+  jetons Jina   : 3819 pour les variantes (moyenne 127 par question)
+
+  SURCOUT TOTAL : 0.0037 $ pour 30 questions
+  soit 0.000123 $ par question, ou 0.123 $ pour 1 000 questions
+
+       1000 questions reformulees ->    0.12 $
+       5000 questions reformulees ->    0.62 $
+      20000 questions reformulees ->    2.46 $
+     100000 questions reformulees ->   12.32 $

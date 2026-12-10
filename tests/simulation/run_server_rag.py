@@ -86,7 +86,7 @@ def _recherche(corps: dict):
     """
     requete = corps["query"]
     top_k = int(corps.get("top_k") or amiin_api.TOP_K_FINAL)
-    embeddings, jetons = amiin_api._jina_embed_batch([requete])
+    embeddings, jetons = amiin_api._embed_batch([requete])
     chunks = amiin_api._search_with_embedding(embeddings[0], top_k)
     return {
         "jina_tokens": jetons,
