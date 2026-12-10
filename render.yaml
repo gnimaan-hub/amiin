@@ -10,6 +10,19 @@ services:
     envVars:
       - key: ANTHROPIC_API_KEY
         sync: false          # valeur saisie manuellement dans Render (jamais dans le code)
+      # Embeddings (embeddings.py). Depuis le 10/12/2026 : Voyage 4 large sur la
+      # collection djibouti_knowledge_voyage4 DÈS QUE VOYAGE_API_KEY est posée ;
+      # sans elle, repli automatique sur Jina et djibouti_knowledge (sauvegarde).
+      # Clé créée dans MongoDB Atlas (AI Model APIs) : vaut sur ai.mongodb.com.
+      - key: VOYAGE_API_KEY
+        sync: false
+      # Retour arrière sans redéployer : EMBEDDINGS_PROVIDER=jina
+      # (lancer d'abord tools/synchroniser_sauvegarde_jina.py --appliquer en local
+      #  si des fiches ont été ajoutées depuis la bascule). Voir JOURNAL.md.
+      # - key: EMBEDDINGS_PROVIDER
+      # - key: VOYAGE_API_URL          # seulement pour une ancienne clé api.voyageai.com
+      # - key: ANNUAIRE_DISTANCE_MAX   # défaut 0.85 avec Voyage, 1.4 avec Jina
+      # Garder JINA_API_KEY : elle sert au retour arrière.
       - key: JINA_API_KEY
         sync: false
       - key: QDRANT_URL
@@ -62,7 +75,7 @@ services:
       #           CLAUDE_EXPAND_MODEL
       #           — somali plus fidèle mais 26 fois plus cher : CLAUDE_MODEL_SO=claude-sonnet-5
       # Tarifs de la voix (optionnels) : STT_USD_PER_HOUR (0.111), STT_MIN_SECONDS (10),
-      # TTS_USD_PER_MILLION_CHARS (4.0), JINA_USD_PER_MILLION (0.05)
+      # TTS_USD_PER_MILLION_CHARS (4.0), EMBED_USD_PER_MILLION (0.12 Voyage, 0.05 Jina)
 
       # Note de réunion (outil create_meeting_note, 09/12/2026). Proposée par
       # défaut. MEETING_NOTE_TOOL=off la retire : à utiliser tant que l'APK du

@@ -22,6 +22,7 @@ Python : amiin_env (bs4). Certificats : magasin Windows via `truststore` (PYTHON
 """
 from __future__ import annotations
 
+import embeddings as E  # embeddings et collection actifs
 import argparse, datetime, hashlib, html, json, re, sys, time, unicodedata, uuid
 from collections import Counter
 from pathlib import Path
@@ -730,7 +731,7 @@ def ingest(dry_run: bool):
     from qdrant_client import QdrantClient
     from qdrant_client.models import FieldCondition, Filter, MatchAny, MatchValue, PointStruct
     load_dotenv(ROOT / ".env")
-    COL = "djibouti_knowledge"
+    COL = E.collection_active()   # Voyage 4 depuis le 10/12/2026 (embeddings.py)
     c = QdrantClient(url=os.environ["QDRANT_URL"], api_key=os.environ["QDRANT_API_KEY"], timeout=120)
     chunks = [json.loads(l) for l in CHUNKS.read_text(encoding="utf-8").splitlines()]
 
@@ -755,24 +756,21 @@ def ingest(dry_run: bool):
         print("[DRY RUN] rien n'a été écrit."); return
 
     import subprocess
-    subprocess.run([sys.executable, str(ROOT / "tools" / "qdrant_backup.py"), "backup"], check=True)
+    subprocess.run([sys.executable, str(ROOT / "tools" / "qdrant_backup.py"), "backup", "--collection", COL], check=True)
     for label, f in filters.items():
         c.delete(COL, points_selector=f, wait=True)
     tokens = 0
     for i in range(0, len(chunks), 32):
         batch = chunks[i:i + 32]
-        for a in range(4):
-            r = requests.post("https://api.jina.ai/v1/embeddings", headers={"Authorization": f"Bearer {os.environ['JINA_API_KEY']}"},
-                              json={"model": "jina-embeddings-v3", "input": [b["document"] for b in batch], "task": "retrieval.passage"}, timeout=90)
-            if r.status_code == 429:
-                time.sleep(60 * (a + 1)); continue
-            r.raise_for_status(); break
-        d = r.json(); tokens += d.get("usage", {}).get("total_tokens", 0)
+        # Fournisseur et collection actifs : embeddings.py (Voyage 4 depuis le 10/12/2026).
+        vecs, n = E.vectoriser([b["document"] for b in batch], "document")
+        tokens += n
+        d = {"data": [{"embedding": v} for v in vecs]}
         pts = [PointStruct(id=str(uuid.uuid5(uuid.NAMESPACE_URL, "amiin:" + b["original_id"])), vector=e["embedding"], payload=b)
                for b, e in zip(batch, d["data"])]
         c.upsert(COL, pts, wait=True)
         print(f"  {min(i + 32, len(chunks))}/{len(chunks)}")
-    print(f"TERMINÉ | base : {before} → {c.get_collection(COL).points_count} points | {tokens} tokens Jina")
+    print(f"TERMINÉ | base : {before} → {c.get_collection(COL).points_count} points | {tokens} tokens d'embedding ({E.fournisseur_actif()})")
 
 
 if __name__ == "__main__":

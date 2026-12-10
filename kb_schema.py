@@ -18,6 +18,10 @@ Champs communs (toutes les fiches)
   url              str   adresse web réelle, ABSENTE si la fiche n'a pas d'URL
   chunk_index      int   rang du morceau dans son document d'origine (si découpé)
   theme            str   sous-thème libre (ex. CNSS : retraite, cotisations…), facultatif
+  statut_juridique str   « abroge » ou « modifie », ABSENT si le texte n'est pas signalé
+                         périmé — voir STATUTS_JURIDIQUES et tools/detecter_textes_perimes.py
+  perime_par       str   numéro(s) du ou des textes qui l'abrogent ou le modifient,
+                         séparés par « , ». Toujours postérieurs au texte visé.
 
 Champs propres aux articles de loi (type=loi_article)
   loi, livre, titre, chapitre, section, paragraphe, contexte, article_debut, article_fin
@@ -33,6 +37,28 @@ from __future__ import annotations
 
 import datetime as _dt
 import re
+
+# Statut juridique d'un texte, quand un AUTRE texte le signale périmé.
+# « abroge » : le texte n'a plus aucune valeur, le citer comme en vigueur est
+# une faute. « modifie » : il reste en vigueur pour tout ce que la modification
+# n'a pas touché, donc l'écarter serait une faute inverse, souvent plus grave.
+# Posé par tools/detecter_textes_perimes.py, lu par amiin_api.build_context()
+# qui en informe Claude. Aucune fiche n'est jamais écartée de la recherche sur
+# ce seul fondement.
+STATUTS_JURIDIQUES = {
+    "abroge":  "Abrogé par un texte postérieur — ne plus présenter comme en vigueur",
+    "modifie": "Modifié par un texte postérieur — en vigueur pour le reste",
+    # Abrogation tacite : aucun texte ne déclare l'abrogation, mais un texte
+    # postérieur fixe les MÊMES valeurs (tarif, taux, prix, montant). Les
+    # valeurs anciennes ne valent plus, et c'est un constat déduit de la
+    # chronologie, pas une abrogation écrite — d'où un statut distinct, qui
+    # n'affirme que ce qu'on sait. Mesuré le 09/12/2026 sur le fonds du
+    # Journal officiel : trois arrêtés successifs modifient les tarifs de
+    # vente d'énergie électrique (2001, 2005, 2007) sans qu'aucun n'abroge
+    # le précédent.
+    "remplace_tacitement": "Valeurs remplacées par un texte postérieur qui fixe "
+                           "les mêmes montants, sans abrogation écrite",
+}
 
 TYPES = {
     "loi_article":    "Article(s) d'un code ou d'une loi nationale",
@@ -75,8 +101,12 @@ LOI_FIELDS = ("loi", "livre", "titre", "chapitre", "section", "paragraphe", "con
 COMMON_FIELDS = ("document", "title", "source", "type", "category", "original_id", "langue",
                  "date_indexation", "url", "chunk_index", "theme")
 
+# `statut_juridique` y figure pour qu'on puisse COMPTER et AUDITER les textes
+# périmés sans relire les 9 000 fiches, pas pour filtrer la recherche : la
+# décision de ne pas écarter ces fiches est documentée dans STATUTS_JURIDIQUES.
 PAYLOAD_INDEXES = ("type", "category", "source", "url", "original_id", "theme",
-                   "categorie", "sous_categorie", "quartier", "ville_region")
+                   "categorie", "sous_categorie", "quartier", "ville_region",
+                   "statut_juridique")
 
 _NAN = {"", "nan", "none", "null"}
 
@@ -154,6 +184,24 @@ def normalize_payload(p: dict, *, type_: str | None = None, date: str | None = N
     if _clean(p.get("theme")):
         out["theme"] = _clean(p["theme"])
 
+    # Statut juridique : jeu fermé, et refus net plutôt qu'un silence. Sans ce
+    # contrôle, une valeur fautive passerait et build_context() l'afficherait
+    # telle quelle à Claude.
+    statut = _clean(p.get("statut_juridique"))
+    if statut:
+        if statut not in STATUTS_JURIDIQUES:
+            raise ValueError(
+                "statut_juridique invalide : %r (attendu : %s)"
+                % (statut, ", ".join(sorted(STATUTS_JURIDIQUES))))
+        out["statut_juridique"] = statut
+        perime_par = _clean(p.get("perime_par"))
+        if not perime_par:
+            raise ValueError(
+                "statut_juridique=%r sans perime_par (original_id=%r) : une fiche "
+                "marquee perimee doit nommer le texte qui la perime, sinon la "
+                "mention est invérifiable" % (statut, p.get("original_id")))
+        out["perime_par"] = perime_par
+
     if t == "loi_article":
         out["article_debut"] = _clean(p.get("article_debut") or p.get("article_num") or p.get("article_ref"))
         out["article_fin"] = _clean(p.get("article_fin") or p.get("article_num_fin") or p.get("article_ref_fin"))
@@ -181,9 +229,12 @@ def normalize_payload(p: dict, *, type_: str | None = None, date: str | None = N
     return out
 
 
-def ensure_indexes(client, collection: str = "djibouti_knowledge") -> list:
+def ensure_indexes(client, collection: str = None) -> list:
     """Crée les index keyword manquants. Renvoie la liste des index créés."""
     from qdrant_client.models import PayloadSchemaType
+    if collection is None:
+        import embeddings
+        collection = embeddings.collection_active()
     existing = set((client.get_collection(collection).payload_schema or {}).keys())
     created = []
     for f in PAYLOAD_INDEXES:

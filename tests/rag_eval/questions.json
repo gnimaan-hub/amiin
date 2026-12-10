@@ -1,0 +1,2644 @@
+{
+ "version": 4,
+ "commentaire": "Jeu de questions permanent pour mesurer la recherche. Chaque question porte les fiches attendues sous forme de conditions sur le payload Qdrant : une fiche convient si elle satisfait AU MOINS UNE des alternatives de `attendu`, chaque alternative etant un ET de ses conditions. Conditions disponibles : theme, theme_prefixe, source, type, category, loi_contient, titre_contient (liste), texte_contient (liste). Comparaisons sans accents ni casse. | v4 (09/12/2026) : lot sujet_dans_le_titre, 12 questions visant les fiches dont le sujet n'est que dans le titre (decoupage par fenetre de mots d'avril 2026). Chaque attente a ete verifiee comme touchant au moins une des 83 fiches concernees, sinon la mesure du correctif ne prouverait rien. | 09/12/2026 : attente de code-03 resserree, elle reussissait sur une fiche qui ne repond pas (voir la note de la question).",
+ "etat_base_a_la_redaction": {
+  "fiches": 9051,
+  "date": "2026-12-09"
+ },
+ "questions": [
+  {
+   "id": "cnss-01",
+   "lot": "cnss",
+   "q": "Quel est le taux de cotisation CNSS ?",
+   "attendu": [
+    {
+     "theme": "cnss_cotisations"
+    }
+   ]
+  },
+  {
+   "id": "cnss-02",
+   "lot": "cnss",
+   "q": "Comment m'immatriculer a la CNSS en tant que salarie ?",
+   "attendu": [
+    {
+     "theme": "cnss_affiliation"
+    }
+   ]
+  },
+  {
+   "id": "cnss-03",
+   "lot": "cnss",
+   "q": "Comment affilier mon entreprise a la CNSS ?",
+   "attendu": [
+    {
+     "theme": "cnss_affiliation"
+    },
+    {
+     "theme": "egouv_travail",
+     "titre_contient": [
+      "immatriculation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cnss-04",
+   "lot": "cnss",
+   "q": "Quelles sont les conditions de la pension de retraite normale ?",
+   "attendu": [
+    {
+     "theme": "cnss_retraite"
+    },
+    {
+     "titre_contient": [
+      "retraite normale"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cnss-05",
+   "lot": "cnss",
+   "q": "Qu'est-ce que la pension de reversion ?",
+   "attendu": [
+    {
+     "theme": "cnss_retraite"
+    },
+    {
+     "theme": "egouv_travail",
+     "titre_contient": [
+      "reversion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cnss-06",
+   "lot": "cnss",
+   "q": "A quel age puis-je partir en retraite anticipee ?",
+   "attendu": [
+    {
+     "theme": "cnss_retraite"
+    }
+   ]
+  },
+  {
+   "id": "cnss-07",
+   "lot": "cnss",
+   "q": "Comment obtenir l'allocation de maternite ?",
+   "attendu": [
+    {
+     "theme": "cnss_prestations_familiales"
+    },
+    {
+     "theme": "egouv_travail",
+     "titre_contient": [
+      "maternite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cnss-08",
+   "lot": "cnss",
+   "q": "Quelles sont les allocations de mariage a la CNSS ?",
+   "attendu": [
+    {
+     "theme": "cnss_prestations_familiales"
+    },
+    {
+     "theme": "egouv_travail",
+     "titre_contient": [
+      "mariage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cnss-09",
+   "lot": "cnss",
+   "q": "Comment declarer un accident du travail ?",
+   "attendu": [
+    {
+     "theme": "cnss_accident_travail"
+    },
+    {
+     "theme": "cnss_formulaires"
+    },
+    {
+     "theme": "egouv_travail",
+     "titre_contient": [
+      "accident"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cnss-10",
+   "lot": "cnss",
+   "q": "Qu'est-ce que l'assurance maladie universelle AMU ?",
+   "attendu": [
+    {
+     "theme": "cnss_assurance_maladie"
+    }
+   ]
+  },
+  {
+   "id": "cnss-11",
+   "lot": "cnss",
+   "q": "Comment adherer a l'AMU pour ma famille ?",
+   "attendu": [
+    {
+     "theme": "cnss_assurance_maladie"
+    }
+   ]
+  },
+  {
+   "id": "cnss-12",
+   "lot": "cnss",
+   "q": "Ou sont les centres de soins de la CNSS ?",
+   "attendu": [
+    {
+     "theme": "cnss_centres_de_soins"
+    }
+   ]
+  },
+  {
+   "id": "cnss-13",
+   "lot": "cnss",
+   "q": "Qu'est-ce que Dji-Pharma ?",
+   "attendu": [
+    {
+     "theme": "cnss_centres_de_soins"
+    }
+   ]
+  },
+  {
+   "id": "cnss-14",
+   "lot": "cnss",
+   "q": "Quelles penalites en cas de retard de paiement des cotisations CNSS ?",
+   "attendu": [
+    {
+     "theme": "cnss_cotisations"
+    },
+    {
+     "theme": "cnss_institution"
+    }
+   ]
+  },
+  {
+   "id": "cnss-15",
+   "lot": "cnss",
+   "q": "Qui est la directrice generale de la CNSS ?",
+   "attendu": [
+    {
+     "theme": "cnss_institution"
+    }
+   ]
+  },
+  {
+   "id": "cnss-16",
+   "lot": "cnss",
+   "q": "Quel est le plafond des salaires soumis a cotisation ?",
+   "attendu": [
+    {
+     "theme": "cnss_cotisations"
+    }
+   ]
+  },
+  {
+   "id": "cnss-17",
+   "lot": "cnss",
+   "q": "Comment obtenir ma carte de securite sociale biometrique ?",
+   "attendu": [
+    {
+     "theme": "cnss_affiliation"
+    }
+   ]
+  },
+  {
+   "id": "cnss-18",
+   "lot": "cnss",
+   "q": "Quel formulaire pour demander une pension de retraite ?",
+   "attendu": [
+    {
+     "theme": "cnss_formulaires"
+    }
+   ]
+  },
+  {
+   "id": "egouv-01",
+   "lot": "egouv",
+   "q": "Comment demander un acte de naissance ?",
+   "attendu": [
+    {
+     "theme": "egouv_etat_civil_identite"
+    }
+   ]
+  },
+  {
+   "id": "egouv-02",
+   "lot": "egouv",
+   "q": "Comment faire un passeport a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "egouv_etat_civil_identite"
+    }
+   ]
+  },
+  {
+   "id": "egouv-03",
+   "lot": "egouv",
+   "q": "Comment obtenir la carte d'identite nationale ?",
+   "attendu": [
+    {
+     "theme": "egouv_etat_civil_identite"
+    }
+   ]
+  },
+  {
+   "id": "egouv-04",
+   "lot": "egouv",
+   "q": "Comment obtenir un numero national d'identification ?",
+   "attendu": [
+    {
+     "theme": "egouv_etat_civil_identite"
+    },
+    {
+     "titre_contient": [
+      "numero national d'identification"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "egouv-05",
+   "lot": "egouv",
+   "q": "Que dit la demarche PROC-29 ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "proc-29"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "egouv-06",
+   "lot": "egouv",
+   "q": "Comment demander une fiche familiale ?",
+   "attendu": [
+    {
+     "theme": "egouv_etat_civil_identite"
+    }
+   ]
+  },
+  {
+   "id": "egouv-07",
+   "lot": "egouv",
+   "q": "Comment obtenir un casier judiciaire ?",
+   "attendu": [
+    {
+     "theme": "egouv_justice"
+    }
+   ]
+  },
+  {
+   "id": "egouv-08",
+   "lot": "egouv",
+   "q": "Comment obtenir un certificat de nationalite djiboutienne ?",
+   "attendu": [
+    {
+     "theme": "egouv_justice"
+    }
+   ]
+  },
+  {
+   "id": "egouv-09",
+   "lot": "egouv",
+   "q": "Comment demander la patente ?",
+   "attendu": [
+    {
+     "theme": "egouv_budget_impots"
+    }
+   ]
+  },
+  {
+   "id": "egouv-10",
+   "lot": "egouv",
+   "q": "Comment obtenir une attestation de numero d'immatriculation fiscale NIF ?",
+   "attendu": [
+    {
+     "theme": "egouv_budget_impots"
+    }
+   ]
+  },
+  {
+   "id": "egouv-11",
+   "lot": "egouv",
+   "q": "Comment demander un permis de construire ?",
+   "attendu": [
+    {
+     "theme": "egouv_urbanisme_habitat"
+    },
+    {
+     "theme": "gu_foncier_construction"
+    }
+   ]
+  },
+  {
+   "id": "egouv-12",
+   "lot": "egouv",
+   "q": "Comment demander un permis de conduire ?",
+   "attendu": [
+    {
+     "theme": "egouv_transport"
+    },
+    {
+     "theme": "transport_fiches"
+    }
+   ]
+  },
+  {
+   "id": "egouv-13",
+   "lot": "egouv",
+   "q": "Comment obtenir une carte grise ?",
+   "attendu": [
+    {
+     "theme": "egouv_transport"
+    },
+    {
+     "theme": "transport_fiches"
+    }
+   ]
+  },
+  {
+   "id": "egouv-14",
+   "lot": "egouv",
+   "q": "Comment ouvrir une boulangerie a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "egouv_commerce_tourisme"
+    },
+    {
+     "theme_prefixe": "metiers_"
+    }
+   ]
+  },
+  {
+   "id": "egouv-15",
+   "lot": "egouv",
+   "q": "Comment obtenir une licence de guide touristique ?",
+   "attendu": [
+    {
+     "theme": "egouv_commerce_tourisme"
+    }
+   ]
+  },
+  {
+   "id": "egouv-16",
+   "lot": "egouv",
+   "q": "Comment consulter les resultats d'un examen ou d'un concours ?",
+   "attendu": [
+    {
+     "theme": "egouv_education"
+    }
+   ]
+  },
+  {
+   "id": "egouv-17",
+   "lot": "egouv",
+   "q": "Comment demander un branchement neuf d'eau ?",
+   "attendu": [
+    {
+     "theme": "egouv_agriculture_eau"
+    },
+    {
+     "theme": "onead_clientele"
+    },
+    {
+     "theme": "onead_tarifs"
+    }
+   ]
+  },
+  {
+   "id": "egouv-18",
+   "lot": "egouv",
+   "q": "Comment demander une aide sociale pour une personne vulnerable ?",
+   "attendu": [
+    {
+     "theme": "egouv_social"
+    },
+    {
+     "theme": "social_fiches"
+    }
+   ]
+  },
+  {
+   "id": "edd-01",
+   "lot": "edd",
+   "q": "Quel est le prix du kWh d'electricite a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "edd_tarifs"
+    }
+   ]
+  },
+  {
+   "id": "edd-02",
+   "lot": "edd",
+   "q": "Comment payer ma facture d'electricite ?",
+   "attendu": [
+    {
+     "theme": "edd_clientele"
+    }
+   ]
+  },
+  {
+   "id": "edd-03",
+   "lot": "edd",
+   "q": "Comment souscrire un abonnement a l'electricite ?",
+   "attendu": [
+    {
+     "theme": "edd_clientele"
+    }
+   ]
+  },
+  {
+   "id": "edd-04",
+   "lot": "edd",
+   "q": "Comment resilier mon contrat d'electricite quand je demenage ?",
+   "attendu": [
+    {
+     "theme": "edd_clientele"
+    }
+   ]
+  },
+  {
+   "id": "edd-05",
+   "lot": "edd",
+   "q": "Comment obtenir un branchement neuf a l'electricite ?",
+   "attendu": [
+    {
+     "theme": "edd_clientele"
+    },
+    {
+     "theme": "gu_raccordements"
+    }
+   ]
+  },
+  {
+   "id": "edd-06",
+   "lot": "edd",
+   "q": "Que dit l'arrete 2016-199 sur les tarifs d'electricite ?",
+   "attendu": [
+    {
+     "theme": "edd_tarifs",
+     "loi_contient": "2016-199"
+    }
+   ]
+  },
+  {
+   "id": "edd-07",
+   "lot": "edd",
+   "q": "Comment modifier la puissance de mon compteur electrique ?",
+   "attendu": [
+    {
+     "theme": "edd_clientele"
+    }
+   ]
+  },
+  {
+   "id": "edd-08",
+   "lot": "edd",
+   "q": "Quelles sanctions en cas de fraude a l'electricite ?",
+   "attendu": [
+    {
+     "theme": "edd_clientele"
+    },
+    {
+     "theme": "edd_reglementation"
+    }
+   ]
+  },
+  {
+   "id": "edd-09",
+   "lot": "edd",
+   "q": "Qu'est-ce que l'avance sur consommation d'electricite ?",
+   "attendu": [
+    {
+     "theme": "edd_tarifs"
+    },
+    {
+     "theme": "edd_clientele"
+    }
+   ]
+  },
+  {
+   "id": "edd-10",
+   "lot": "edd",
+   "q": "Quels sont les grands projets electriques de Djibouti ?",
+   "attendu": [
+    {
+     "theme": "edd_projets"
+    },
+    {
+     "theme": "edd_entreprise"
+    }
+   ]
+  },
+  {
+   "id": "edd-11",
+   "lot": "edd",
+   "q": "Comment joindre le depannage electrique 24h sur 24 ?",
+   "attendu": [
+    {
+     "theme": "edd_clientele"
+    }
+   ]
+  },
+  {
+   "id": "onead-01",
+   "lot": "onead",
+   "q": "Quel est le prix du metre cube d'eau a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "onead_tarifs"
+    }
+   ]
+  },
+  {
+   "id": "onead-02",
+   "lot": "onead",
+   "q": "Comment m'abonner a l'eau ?",
+   "attendu": [
+    {
+     "theme": "onead_clientele"
+    }
+   ]
+  },
+  {
+   "id": "onead-03",
+   "lot": "onead",
+   "q": "Quels documents fournir pour un branchement neuf d'eau ?",
+   "attendu": [
+    {
+     "theme": "onead_clientele"
+    }
+   ]
+  },
+  {
+   "id": "onead-04",
+   "lot": "onead",
+   "q": "Combien coute la pose d'un compteur d'eau ?",
+   "attendu": [
+    {
+     "theme": "onead_tarifs"
+    },
+    {
+     "theme": "onead_clientele"
+    }
+   ]
+  },
+  {
+   "id": "onead-05",
+   "lot": "onead",
+   "q": "Comment resilier mon contrat d'eau ?",
+   "attendu": [
+    {
+     "theme": "onead_clientele"
+    },
+    {
+     "theme": "egouv_agriculture_eau"
+    }
+   ]
+  },
+  {
+   "id": "onead-06",
+   "lot": "onead",
+   "q": "Quels sont les numeros de telephone des agences ONEAD ?",
+   "attendu": [
+    {
+     "theme": "onead_clientele"
+    }
+   ]
+  },
+  {
+   "id": "onead-07",
+   "lot": "onead",
+   "q": "Ou se trouve l'agence ONEAD de Balbala ?",
+   "attendu": [
+    {
+     "theme": "onead_clientele"
+    },
+    {
+     "theme": "onead_entreprise"
+    }
+   ]
+  },
+  {
+   "id": "onead-08",
+   "lot": "onead",
+   "q": "Qui est le directeur general de l'ONEAD ?",
+   "attendu": [
+    {
+     "theme": "onead_entreprise"
+    }
+   ]
+  },
+  {
+   "id": "onead-09",
+   "lot": "onead",
+   "q": "Ai-je le droit de brancher un surpresseur sur le reseau d'eau ?",
+   "attendu": [
+    {
+     "theme": "onead_clientele"
+    }
+   ]
+  },
+  {
+   "id": "onead-10",
+   "lot": "onead",
+   "q": "Comment obtenir un camion-citerne d'eau potable ?",
+   "attendu": [
+    {
+     "theme": "onead_clientele"
+    }
+   ]
+  },
+  {
+   "id": "onead-11",
+   "lot": "onead",
+   "q": "Qu'est-ce que la station d'epuration de Douda ?",
+   "attendu": [
+    {
+     "theme": "onead_entreprise"
+    },
+    {
+     "theme": "onead_projets"
+    }
+   ]
+  },
+  {
+   "id": "gu-01",
+   "lot": "guichet_unique",
+   "q": "Comment creer une entreprise a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "gu_creation_entreprise"
+    }
+   ]
+  },
+  {
+   "id": "gu-02",
+   "lot": "guichet_unique",
+   "q": "Quels sont les statuts type d'une SARL a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "gu_creation_entreprise"
+    }
+   ]
+  },
+  {
+   "id": "gu-03",
+   "lot": "guichet_unique",
+   "q": "Combien coute la creation d'une SARL et en combien de temps ?",
+   "attendu": [
+    {
+     "theme": "gu_creation_entreprise"
+    }
+   ]
+  },
+  {
+   "id": "gu-04",
+   "lot": "guichet_unique",
+   "q": "Comment creer une entreprise individuelle en personne physique ?",
+   "attendu": [
+    {
+     "theme": "gu_creation_entreprise"
+    }
+   ]
+  },
+  {
+   "id": "gu-05",
+   "lot": "guichet_unique",
+   "q": "Ou se trouve le Guichet unique de l'ANPI et quels sont ses contacts ?",
+   "attendu": [
+    {
+     "theme": "gu_guichet_unique"
+    },
+    {
+     "theme": "gu_creation_entreprise"
+    }
+   ]
+  },
+  {
+   "id": "gu-06",
+   "lot": "guichet_unique",
+   "q": "Comment obtenir une autorisation de travail pour un travailleur etranger ?",
+   "attendu": [
+    {
+     "theme": "gu_etrangers"
+    }
+   ]
+  },
+  {
+   "id": "gu-07",
+   "lot": "guichet_unique",
+   "q": "Comment obtenir un titre de sejour pour un promoteur etranger ?",
+   "attendu": [
+    {
+     "theme": "gu_etrangers"
+    }
+   ]
+  },
+  {
+   "id": "gu-08",
+   "lot": "guichet_unique",
+   "q": "Qu'est-ce que l'ODPIC et que fait-il ?",
+   "attendu": [
+    {
+     "theme": "gu_odpic"
+    }
+   ]
+  },
+  {
+   "id": "gu-09",
+   "lot": "guichet_unique",
+   "q": "Comment enregistrer une marque a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "gu_odpic"
+    }
+   ]
+  },
+  {
+   "id": "gu-10",
+   "lot": "guichet_unique",
+   "q": "Comment inscrire ma societe au registre du commerce ?",
+   "attendu": [
+    {
+     "theme": "gu_odpic"
+    },
+    {
+     "theme": "gu_creation_entreprise"
+    },
+    {
+     "titre_contient": [
+      "registre du commerce"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gu-11",
+   "lot": "guichet_unique",
+   "q": "Quels avantages prevoit le code des investissements de Djibouti ?",
+   "attendu": [
+    {
+     "theme": "gu_investissement"
+    }
+   ]
+  },
+  {
+   "id": "gu-12",
+   "lot": "guichet_unique",
+   "q": "Comment obtenir un financement du FDED pour mon projet ?",
+   "attendu": [
+    {
+     "theme": "gu_financement"
+    }
+   ]
+  },
+  {
+   "id": "gu-13",
+   "lot": "guichet_unique",
+   "q": "Qu'est-ce que l'ANPI, l'Agence nationale pour la promotion des investissements ?",
+   "attendu": [
+    {
+     "theme": "gu_guichet_unique"
+    },
+    {
+     "theme": "gu_investissement"
+    }
+   ]
+  },
+  {
+   "id": "sec-01",
+   "lot": "securite",
+   "q": "Comment porter plainte a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "securite_fiches"
+    },
+    {
+     "theme": "securite_police"
+    },
+    {
+     "theme": "securite_procedure_penale"
+    }
+   ]
+  },
+  {
+   "id": "sec-02",
+   "lot": "securite",
+   "q": "Combien de temps peut durer une garde a vue ?",
+   "attendu": [
+    {
+     "theme": "securite_fiches"
+    },
+    {
+     "theme": "securite_procedure_penale"
+    }
+   ]
+  },
+  {
+   "id": "sec-03",
+   "lot": "securite",
+   "q": "Quels sont mes droits pendant une garde a vue ?",
+   "attendu": [
+    {
+     "theme": "securite_fiches"
+    },
+    {
+     "theme": "securite_procedure_penale"
+    }
+   ]
+  },
+  {
+   "id": "sec-04",
+   "lot": "securite",
+   "q": "Que dit l'article 148 du Code de l'environnement ?",
+   "attendu": [
+    {
+     "theme": "environnement_code"
+    }
+   ]
+  },
+  {
+   "id": "sec-05",
+   "lot": "securite",
+   "q": "Comment faire appel d'un jugement ?",
+   "attendu": [
+    {
+     "theme": "securite_procedure_penale"
+    },
+    {
+     "theme": "securite_justice_organisation"
+    },
+    {
+     "theme": "securite_recours"
+    }
+   ]
+  },
+  {
+   "id": "sec-06",
+   "lot": "securite",
+   "q": "Qu'est-ce que l'aide judiciaire et qui peut en beneficier ?",
+   "attendu": [
+    {
+     "theme": "securite_recours"
+    }
+   ]
+  },
+  {
+   "id": "sec-07",
+   "lot": "securite",
+   "q": "Quel est le role du Mediateur de la Republique ?",
+   "attendu": [
+    {
+     "theme": "securite_recours"
+    }
+   ]
+  },
+  {
+   "id": "sec-08",
+   "lot": "securite",
+   "q": "Comment saisir la Commission nationale des droits de l'homme ?",
+   "attendu": [
+    {
+     "theme": "securite_recours"
+    }
+   ]
+  },
+  {
+   "id": "sec-09",
+   "lot": "securite",
+   "q": "Comment devenir avocat a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "securite_justice_organisation"
+    }
+   ]
+  },
+  {
+   "id": "sec-10",
+   "lot": "securite",
+   "q": "Quelles sont les peines prevues contre la cybercriminalite ?",
+   "attendu": [
+    {
+     "theme": "securite_victimes"
+    }
+   ]
+  },
+  {
+   "id": "sec-11",
+   "lot": "securite",
+   "q": "Que prevoit la loi contre la traite des personnes ?",
+   "attendu": [
+    {
+     "theme": "securite_victimes"
+    }
+   ]
+  },
+  {
+   "id": "sec-12",
+   "lot": "securite",
+   "q": "Quels sont les droits des detenus dans les etablissements penitentiaires ?",
+   "attendu": [
+    {
+     "theme": "securite_penitentiaire"
+    }
+   ]
+  },
+  {
+   "id": "sec-13",
+   "lot": "securite",
+   "q": "Quelle est l'organisation de la Police nationale de Djibouti ?",
+   "attendu": [
+    {
+     "theme": "securite_police"
+    }
+   ]
+  },
+  {
+   "id": "sec-14",
+   "lot": "securite",
+   "q": "Quelles sont les missions de la Protection civile ?",
+   "attendu": [
+    {
+     "theme": "securite_police"
+    }
+   ]
+  },
+  {
+   "id": "trans-01",
+   "lot": "transport",
+   "q": "Comment passer le permis de conduire a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    },
+    {
+     "theme": "egouv_transport"
+    }
+   ]
+  },
+  {
+   "id": "trans-02",
+   "lot": "transport",
+   "q": "Quelles sont les differentes categories de permis de conduire ?",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    },
+    {
+     "titre_contient": [
+      "permis de conduire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans-03",
+   "lot": "transport",
+   "q": "Combien coute une carte grise et comment immatriculer un vehicule ?",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    },
+    {
+     "theme": "egouv_transport"
+    }
+   ]
+  },
+  {
+   "id": "trans-04",
+   "lot": "transport",
+   "q": "Comment declarer la vente de mon vehicule ?",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    },
+    {
+     "theme": "egouv_transport"
+    }
+   ]
+  },
+  {
+   "id": "trans-05",
+   "lot": "transport",
+   "q": "Y a-t-il une limite d'age pour importer un vehicule a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    },
+    {
+     "theme": "metiers_automobile"
+    },
+    {
+     "theme": "transport_textes",
+     "titre_contient": [
+      "limitation d"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans-06",
+   "lot": "transport",
+   "q": "Que faire apres un accident de la route ?",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    },
+    {
+     "theme": "transport_textes"
+    }
+   ]
+  },
+  {
+   "id": "trans-07",
+   "lot": "transport",
+   "q": "Comment est indemnisee une victime d'accident de la circulation ?",
+   "attendu": [
+    {
+     "theme": "transport_textes"
+    }
+   ]
+  },
+  {
+   "id": "trans-08",
+   "lot": "transport",
+   "q": "Le controle technique automobile est-il obligatoire a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "transport_textes"
+    }
+   ]
+  },
+  {
+   "id": "trans-09",
+   "lot": "transport",
+   "q": "Qu'est-ce que l'Agence djiboutienne des routes ?",
+   "attendu": [
+    {
+     "theme": "transport_textes"
+    }
+   ]
+  },
+  {
+   "id": "trans-10",
+   "lot": "transport",
+   "q": "Comment obtenir une carte de transport regional pour un chauffeur de camion ?",
+   "attendu": [
+    {
+     "theme": "egouv_transport"
+    },
+    {
+     "theme": "metiers_transport"
+    }
+   ]
+  },
+  {
+   "id": "trans-11",
+   "lot": "transport",
+   "q": "Quelles regles s'appliquent aux transports en commun ?",
+   "attendu": [
+    {
+     "theme": "transport_textes"
+    },
+    {
+     "theme": "transport_code_route_reglementaire"
+    },
+    {
+     "theme": "metiers_transport"
+    }
+   ]
+  },
+  {
+   "id": "trans-12",
+   "lot": "transport",
+   "q": "Quelles sont les limitations de vitesse a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "transport_code_route_reglementaire"
+    },
+    {
+     "loi_contient": "code de la route"
+    }
+   ]
+  },
+  {
+   "id": "trans-13",
+   "lot": "transport",
+   "q": "Ou se trouve la Direction des Mines et de la Securite routiere ?",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    }
+   ]
+  },
+  {
+   "id": "educ-01",
+   "lot": "education",
+   "q": "Comment s'inscrire a l'Universite de Djibouti apres le bac ?",
+   "attendu": [
+    {
+     "theme": "education_universite"
+    },
+    {
+     "theme": "education_fiches"
+    }
+   ]
+  },
+  {
+   "id": "educ-02",
+   "lot": "education",
+   "q": "Comment obtenir une bourse d'etudes a l'etranger ?",
+   "attendu": [
+    {
+     "theme": "education_textes"
+    },
+    {
+     "theme": "education_fiches"
+    }
+   ]
+  },
+  {
+   "id": "educ-03",
+   "lot": "education",
+   "q": "Comment faire reconnaitre un diplome obtenu a l'etranger ?",
+   "attendu": [
+    {
+     "theme": "education_textes"
+    },
+    {
+     "theme": "egouv_education"
+    }
+   ]
+  },
+  {
+   "id": "educ-04",
+   "lot": "education",
+   "q": "Jusqu'a quel age l'ecole est-elle obligatoire a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "education_fiches"
+    },
+    {
+     "theme": "education_textes"
+    }
+   ]
+  },
+  {
+   "id": "educ-05",
+   "lot": "education",
+   "q": "Qu'est-ce que le Brevet de l'enseignement fondamental ?",
+   "attendu": [
+    {
+     "theme": "education_textes"
+    },
+    {
+     "theme": "education_fiches"
+    }
+   ]
+  },
+  {
+   "id": "educ-06",
+   "lot": "education",
+   "q": "Comment ouvrir un etablissement scolaire prive ?",
+   "attendu": [
+    {
+     "theme": "egouv_education"
+    },
+    {
+     "theme": "education_textes"
+    }
+   ]
+  },
+  {
+   "id": "educ-07",
+   "lot": "education",
+   "q": "Comment fonctionne le systeme LMD a l'Universite de Djibouti ?",
+   "attendu": [
+    {
+     "theme": "education_universite"
+    }
+   ]
+  },
+  {
+   "id": "educ-08",
+   "lot": "education",
+   "q": "Comment demander un releve de notes ou un duplicata de diplome ?",
+   "attendu": [
+    {
+     "theme": "egouv_education"
+    }
+   ]
+  },
+  {
+   "id": "soc-01",
+   "lot": "social",
+   "q": "Quelles aides sociales existent a Djibouti et a qui s'adresser ?",
+   "attendu": [
+    {
+     "theme": "social_fiches"
+    },
+    {
+     "theme": "egouv_social"
+    },
+    {
+     "theme": "social_adds"
+    }
+   ]
+  },
+  {
+   "id": "soc-02",
+   "lot": "social",
+   "q": "Qu'est-ce que le Programme national de solidarite famille ?",
+   "attendu": [
+    {
+     "theme": "protection_sociale_non_contributive"
+    }
+   ]
+  },
+  {
+   "id": "soc-03",
+   "lot": "social",
+   "q": "Qu'est-ce que le registre social et comment s'y inscrire ?",
+   "attendu": [
+    {
+     "theme": "social_fiches"
+    },
+    {
+     "theme": "protection_sociale_non_contributive"
+    }
+   ]
+  },
+  {
+   "id": "soc-04",
+   "lot": "social",
+   "q": "Quels sont les droits des personnes handicapees a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "social_fiches"
+    },
+    {
+     "theme": "social_textes"
+    }
+   ]
+  },
+  {
+   "id": "soc-05",
+   "lot": "social",
+   "q": "Qu'est-ce que l'Agence nationale des personnes handicapees ?",
+   "attendu": [
+    {
+     "theme": "social_textes"
+    },
+    {
+     "theme": "social_fiches"
+    }
+   ]
+  },
+  {
+   "id": "soc-06",
+   "lot": "social",
+   "q": "Que fait l'Agence djiboutienne de developpement social ?",
+   "attendu": [
+    {
+     "theme": "social_adds"
+    },
+    {
+     "theme": "social_textes"
+    }
+   ]
+  },
+  {
+   "id": "soc-07",
+   "lot": "social",
+   "q": "Qu'est-ce que le programme des filets sociaux ?",
+   "attendu": [
+    {
+     "theme": "social_adds"
+    },
+    {
+     "theme": "protection_sociale_non_contributive"
+    }
+   ]
+  },
+  {
+   "id": "soc-08",
+   "lot": "social",
+   "q": "Qu'est-ce que le Fonds de solidarite nationale ?",
+   "attendu": [
+    {
+     "theme": "social_textes"
+    }
+   ]
+  },
+  {
+   "id": "soc-09",
+   "lot": "social",
+   "q": "Qu'est-ce que le Diwan de la Zakat ?",
+   "attendu": [
+    {
+     "theme": "social_textes"
+    }
+   ]
+  },
+  {
+   "id": "soc-10",
+   "lot": "social",
+   "q": "Qu'est-ce que l'ARULOS et le logement social a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "social_textes"
+    }
+   ]
+  },
+  {
+   "id": "ovd-01",
+   "lot": "ovd",
+   "q": "Combien coute le ramassage des ordures a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "ovd_tarifs"
+    }
+   ]
+  },
+  {
+   "id": "ovd-02",
+   "lot": "ovd",
+   "q": "Qui est le directeur general de l'Office de la voirie de Djibouti ?",
+   "attendu": [
+    {
+     "theme": "ovd_services"
+    },
+    {
+     "theme": "ovd_institution"
+    }
+   ]
+  },
+  {
+   "id": "ovd-03",
+   "lot": "ovd",
+   "q": "Comment contacter l'Office de la voirie de Djibouti ?",
+   "attendu": [
+    {
+     "theme": "ovd_services"
+    }
+   ]
+  },
+  {
+   "id": "ovd-04",
+   "lot": "ovd",
+   "q": "Que faire de mes gravats et dechets de chantier ?",
+   "attendu": [
+    {
+     "theme": "ovd_services"
+    },
+    {
+     "theme": "ovd_tarifs"
+    }
+   ]
+  },
+  {
+   "id": "ovd-05",
+   "lot": "ovd",
+   "q": "Quelle amende pour un depot sauvage d'ordures ?",
+   "attendu": [
+    {
+     "theme": "ovd_services"
+    },
+    {
+     "theme": "ovd_reglementation"
+    }
+   ]
+  },
+  {
+   "id": "ovd-06",
+   "lot": "ovd",
+   "q": "Comment sont nommees les rues et avenues de Djibouti ?",
+   "attendu": [
+    {
+     "theme": "ovd_adressage"
+    }
+   ]
+  },
+  {
+   "id": "gouv-01",
+   "lot": "gouvernement",
+   "q": "Qui est le ministre de la Sante ?",
+   "attendu": [
+    {
+     "theme": "organes_gouvernement"
+    }
+   ]
+  },
+  {
+   "id": "gouv-02",
+   "lot": "gouvernement",
+   "q": "Qui est le Premier ministre de Djibouti ?",
+   "attendu": [
+    {
+     "theme": "organes_gouvernement"
+    }
+   ]
+  },
+  {
+   "id": "gouv-03",
+   "lot": "gouvernement",
+   "q": "Qui est le ministre de la Defense ?",
+   "attendu": [
+    {
+     "theme": "organes_gouvernement"
+    }
+   ]
+  },
+  {
+   "id": "gouv-04",
+   "lot": "gouvernement",
+   "q": "Qui est le ministre de l'Interieur ?",
+   "attendu": [
+    {
+     "theme": "organes_gouvernement"
+    }
+   ]
+  },
+  {
+   "id": "gouv-05",
+   "lot": "gouvernement",
+   "q": "Quelles sont les attributions du ministere de l'Interieur ?",
+   "attendu": [
+    {
+     "theme": "organes_gouvernement"
+    },
+    {
+     "type": "reglementation"
+    }
+   ]
+  },
+  {
+   "id": "gouv-06",
+   "lot": "gouvernement",
+   "q": "Quelles sont les directions du ministere de la Justice ?",
+   "attendu": [
+    {
+     "theme": "organes_gouvernement"
+    },
+    {
+     "theme": "securite_justice_organisation"
+    }
+   ]
+  },
+  {
+   "id": "gouv-07",
+   "lot": "gouvernement",
+   "q": "Qui est le president de la Republique de Djibouti ?",
+   "attendu": [
+    {
+     "theme": "organes_gouvernement"
+    }
+   ]
+  },
+  {
+   "id": "gouv-08",
+   "lot": "gouvernement",
+   "q": "Qu'est-ce que le Conseil superieur de la magistrature ?",
+   "attendu": [
+    {
+     "theme": "organes_gouvernement"
+    },
+    {
+     "theme": "securite_justice_organisation"
+    }
+   ]
+  },
+  {
+   "id": "gouv-09",
+   "lot": "gouvernement",
+   "q": "Comment est organise le ministere de l'Education nationale ?",
+   "attendu": [
+    {
+     "theme": "organes_gouvernement"
+    },
+    {
+     "theme": "education_textes"
+    }
+   ]
+  },
+  {
+   "id": "gouv-10",
+   "lot": "gouvernement",
+   "q": "Que dit le decret 2026-105 sur les attributions des ministeres ?",
+   "attendu": [
+    {
+     "theme": "organes_gouvernement"
+    },
+    {
+     "type": "reglementation"
+    }
+   ]
+  },
+  {
+   "id": "code-01",
+   "lot": "codes",
+   "q": "Quelle est la duree du preavis de licenciement ?",
+   "attendu": [
+    {
+     "loi_contient": "133/an/05"
+    },
+    {
+     "titre_contient": [
+      "code du travail"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code-02",
+   "lot": "codes",
+   "q": "Combien de jours de conges payes par an au Code du travail ?",
+   "attendu": [
+    {
+     "loi_contient": "133/an/05"
+    },
+    {
+     "titre_contient": [
+      "code du travail"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code-03",
+   "lot": "codes",
+   "q": "Quel est l'age de la majorite civile a Djibouti ?",
+   "attendu": [
+    {
+     "texte_contient": [
+      "18 ans revolus"
+     ]
+    }
+   ],
+   "note": "Attente resserree le 09/12/2026. L'ancienne (loi_contient n152/an/02, titre_contient code civil) ne designait AUCUNE fiche contenant l'age de la majorite : elle passait sur une fiche qui ne fait que modifier les titres 6 et 7 du Code de la famille. La reponse est dans la base, a l'article 169 du Code de la famille (<< l'age de la majorite fixe a 18 ans revolus >>), et c'est elle qu'il faut retrouver."
+  },
+  {
+   "id": "code-04",
+   "lot": "codes",
+   "q": "Comment se deroule un divorce a Djibouti ?",
+   "attendu": [
+    {
+     "loi_contient": "n152/an/02"
+    },
+    {
+     "titre_contient": [
+      "code de la famille"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code-05",
+   "lot": "codes",
+   "q": "Qui obtient la garde des enfants apres un divorce ?",
+   "attendu": [
+    {
+     "loi_contient": "n152/an/02"
+    },
+    {
+     "titre_contient": [
+      "code de la famille"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code-06",
+   "lot": "codes",
+   "q": "Quelle peine le Code penal prevoit-il pour le vol ?",
+   "attendu": [
+    {
+     "loi_contient": "code penal"
+    }
+   ]
+  },
+  {
+   "id": "code-07",
+   "lot": "codes",
+   "q": "Quel est le taux de la TVA a Djibouti ?",
+   "attendu": [
+    {
+     "loi_contient": "43/an/08"
+    },
+    {
+     "loi_contient": "code general des impots"
+    },
+    {
+     "theme": "metiers_commerce"
+    },
+    {
+     "theme": "gu_fiscalite"
+    }
+   ]
+  },
+  {
+   "id": "code-08",
+   "lot": "codes",
+   "q": "Comment creer une societe anonyme selon le Code de commerce ?",
+   "attendu": [
+    {
+     "loi_contient": "n134/an/11"
+    },
+    {
+     "loi_contient": "code de commerce"
+    },
+    {
+     "titre_contient": [
+      "code de commerce"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code-09",
+   "lot": "codes",
+   "q": "Quelles sont les obligations du conducteur selon le Code de la route ?",
+   "attendu": [
+    {
+     "loi_contient": "code de la route"
+    },
+    {
+     "theme": "transport_code_route_reglementaire"
+    }
+   ]
+  },
+  {
+   "id": "code-10",
+   "lot": "codes",
+   "q": "Quand une etude d'impact environnemental est-elle obligatoire ?",
+   "attendu": [
+    {
+     "theme": "environnement_code"
+    },
+    {
+     "loi_contient": "code de l"
+    }
+   ]
+  },
+  {
+   "id": "code-11",
+   "lot": "codes",
+   "q": "Quelles sont les regles de passation des marches publics ?",
+   "attendu": [
+    {
+     "loi_contient": "marches publics"
+    },
+    {
+     "titre_contient": [
+      "marches publics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code-12",
+   "lot": "codes",
+   "q": "Quelles sont les formalites de dedouanement des marchandises ?",
+   "attendu": [
+    {
+     "loi_contient": "code des douanes"
+    },
+    {
+     "loi_contient": "n101/an/11"
+    },
+    {
+     "theme": "egouv_budget_impots"
+    }
+   ]
+  },
+  {
+   "id": "code-13",
+   "lot": "codes",
+   "q": "Comment obtenir un permis de recherche miniere ?",
+   "attendu": [
+    {
+     "loi_contient": "code minier"
+    },
+    {
+     "theme": "metiers_energie"
+    }
+   ]
+  },
+  {
+   "id": "code-14",
+   "lot": "codes",
+   "q": "Quelle juridiction est competente pour le statut personnel ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "statut personnel"
+     ]
+    },
+    {
+     "loi_contient": "n152/an/02"
+    },
+    {
+     "theme": "securite_justice_organisation"
+    }
+   ]
+  },
+  {
+   "id": "code-15",
+   "lot": "codes",
+   "q": "Quels droits la Constitution de Djibouti garantit-elle ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "constitution"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ann-01",
+   "lot": "annuaire",
+   "q": "Ou trouver une pharmacie a Balbala ?",
+   "attendu": [
+    {
+     "type": "annuaire"
+    },
+    {
+     "type": "etablissement"
+    }
+   ]
+  },
+  {
+   "id": "ann-02",
+   "lot": "annuaire",
+   "q": "Quelle est l'adresse de l'ambassade de France a Djibouti ?",
+   "attendu": [
+    {
+     "type": "annuaire"
+    },
+    {
+     "type": "etablissement"
+    }
+   ]
+  },
+  {
+   "id": "ann-03",
+   "lot": "annuaire",
+   "q": "Ou est le commissariat de police du 1er arrondissement ?",
+   "attendu": [
+    {
+     "type": "annuaire"
+    },
+    {
+     "type": "etablissement"
+    }
+   ]
+  },
+  {
+   "id": "ann-04",
+   "lot": "annuaire",
+   "q": "Quels sont les hopitaux de Djibouti ?",
+   "attendu": [
+    {
+     "type": "annuaire"
+    },
+    {
+     "type": "etablissement"
+    }
+   ]
+  },
+  {
+   "id": "ann-05",
+   "lot": "annuaire",
+   "q": "Quel est le numero des urgences a Djibouti ?",
+   "attendu": [
+    {
+     "type": "annuaire"
+    },
+    {
+     "type": "etablissement"
+    },
+    {
+     "theme": "securite_police"
+    }
+   ]
+  },
+  {
+   "id": "ann-06",
+   "lot": "annuaire",
+   "q": "Ou se trouve l'Imprimerie nationale de Djibouti ?",
+   "attendu": [
+    {
+     "type": "annuaire"
+    },
+    {
+     "type": "etablissement"
+    }
+   ]
+  },
+  {
+   "id": "ann-07",
+   "lot": "annuaire",
+   "q": "Y a-t-il des espaces de coworking a Djibouti ?",
+   "attendu": [
+    {
+     "type": "annuaire"
+    },
+    {
+     "type": "etablissement"
+    }
+   ]
+  },
+  {
+   "id": "ann-08",
+   "lot": "annuaire",
+   "q": "Ou se trouve l'ANSIE, l'Agence nationale des systemes d'information de l'Etat ?",
+   "attendu": [
+    {
+     "type": "annuaire"
+    },
+    {
+     "type": "etablissement"
+    },
+    {
+     "theme": "organes_gouvernement"
+    }
+   ]
+  },
+  {
+   "id": "met-01",
+   "lot": "metiers",
+   "q": "Quelles regles pour ouvrir un restaurant a Djibouti ?",
+   "attendu": [
+    {
+     "theme_prefixe": "metiers_"
+    },
+    {
+     "theme": "egouv_commerce_tourisme"
+    }
+   ]
+  },
+  {
+   "id": "met-02",
+   "lot": "metiers",
+   "q": "Comment ouvrir une pharmacie privee ?",
+   "attendu": [
+    {
+     "theme": "metiers_sante"
+    },
+    {
+     "theme": "egouv_sante"
+    }
+   ]
+  },
+  {
+   "id": "met-03",
+   "lot": "metiers",
+   "q": "Quelle reglementation s'applique aux entreprises d'assurance ?",
+   "attendu": [
+    {
+     "theme": "metiers_finance"
+    }
+   ]
+  },
+  {
+   "id": "met-04",
+   "lot": "metiers",
+   "q": "Comment etablir une banque islamique a Djibouti ?",
+   "attendu": [
+    {
+     "theme": "metiers_finance"
+    }
+   ]
+  },
+  {
+   "id": "met-05",
+   "lot": "metiers",
+   "q": "Quelle reglementation pour les activites de microfinance ?",
+   "attendu": [
+    {
+     "theme": "metiers_finance"
+    }
+   ]
+  },
+  {
+   "id": "met-06",
+   "lot": "metiers",
+   "q": "Quelles regles pour le transport de produits dangereux ?",
+   "attendu": [
+    {
+     "theme": "metiers_transport"
+    }
+   ]
+  },
+  {
+   "id": "met-07",
+   "lot": "metiers",
+   "q": "Comment exercer la profession de transitaire ?",
+   "attendu": [
+    {
+     "theme": "metiers_transport"
+    }
+   ]
+  },
+  {
+   "id": "met-08",
+   "lot": "metiers",
+   "q": "Qu'est-ce que le Startup Act djiboutien ?",
+   "attendu": [
+    {
+     "loi_contient": "startup act"
+    },
+    {
+     "theme": "metiers_tic"
+    },
+    {
+     "theme": "egouv_investissement"
+    }
+   ]
+  },
+  {
+   "id": "met-09",
+   "lot": "metiers",
+   "q": "Quelles regles d'hygiene s'appliquent aux commerces alimentaires ?",
+   "attendu": [
+    {
+     "theme_prefixe": "metiers_"
+    },
+    {
+     "loi_contient": "hygiene"
+    }
+   ]
+  },
+  {
+   "id": "lang-so-01",
+   "lot": "langues",
+   "langue": "so",
+   "q": "Yaa ah wasiirka caafimaadka Jabuuti?",
+   "attendu": [
+    {
+     "theme": "organes_gouvernement"
+    }
+   ]
+  },
+  {
+   "id": "lang-so-02",
+   "lot": "langues",
+   "langue": "so",
+   "q": "Sidee baan u helaa kaarka aqoonsiga qaranka?",
+   "attendu": [
+    {
+     "theme": "egouv_etat_civil_identite"
+    }
+   ]
+  },
+  {
+   "id": "lang-so-03",
+   "lot": "langues",
+   "langue": "so",
+   "q": "Qiimaha biyaha ee mitir cubic waa imisa?",
+   "attendu": [
+    {
+     "theme": "onead_tarifs"
+    },
+    {
+     "theme": "onead_clientele"
+    }
+   ]
+  },
+  {
+   "id": "lang-so-04",
+   "lot": "langues",
+   "langue": "so",
+   "q": "Sidee baan isugu diiwaangeliyaa CNSS?",
+   "attendu": [
+    {
+     "theme": "cnss_affiliation"
+    }
+   ]
+  },
+  {
+   "id": "lang-ar-01",
+   "lot": "langues",
+   "langue": "ar",
+   "q": "من هو رئيس وزراء جيبوتي؟",
+   "attendu": [
+    {
+     "theme": "organes_gouvernement"
+    }
+   ]
+  },
+  {
+   "id": "lang-ar-02",
+   "lot": "langues",
+   "langue": "ar",
+   "q": "كيف أحصل على جواز سفر في جيبوتي؟",
+   "attendu": [
+    {
+     "theme": "egouv_etat_civil_identite"
+    }
+   ]
+  },
+  {
+   "id": "lang-ar-03",
+   "lot": "langues",
+   "langue": "ar",
+   "q": "ما هو سعر الكيلوواط ساعة من الكهرباء؟",
+   "attendu": [
+    {
+     "theme": "edd_tarifs"
+    }
+   ]
+  },
+  {
+   "id": "lang-ar-04",
+   "lot": "langues",
+   "langue": "ar",
+   "q": "كيف أقدم شكوى إلى الشرطة؟",
+   "attendu": [
+    {
+     "theme": "securite_fiches"
+    },
+    {
+     "theme": "securite_police"
+    }
+   ]
+  },
+  {
+   "id": "ref-01",
+   "lot": "references",
+   "q": "Que dit la loi 111/AN/15 sur le recouvrement des cotisations sociales ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "111/an/15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-02",
+   "lot": "references",
+   "q": "La loi 108/AN/15 a-t-elle supprime l'impot de solidarite sur les pensions ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "108/an/15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-03",
+   "lot": "references",
+   "q": "Qu'a modifie la loi 005/AN/18 dans le Code general des impots ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "005/an/18"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-04",
+   "lot": "references",
+   "q": "Que prevoit la loi 044/AN/19 sur l'economie sociale et solidaire ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "044/an/19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-05",
+   "lot": "references",
+   "q": "Que dit la loi 114/AN/01 qui a cree l'ANPI ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "114/an/01"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-06",
+   "lot": "references",
+   "q": "Que porte la loi 043/AN/19 sur la protection sociale ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "043/an/19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-07",
+   "lot": "references",
+   "q": "Que dit la loi 103/AN/05 sur les societes commerciales de zone franche ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "103/an/05"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-08",
+   "lot": "references",
+   "q": "Qu'a change la loi 001/AN/18 dans le Code de commerce ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "001/an/18"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-09",
+   "lot": "references",
+   "q": "Que ratifie la loi 129/AN/21 ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "129/an/21"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-10",
+   "lot": "references",
+   "q": "Que dit l'arrete 2000-0002 sur les tarifs de vente d'energie ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "2000-0002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-11",
+   "lot": "references",
+   "q": "Que prevoit l'arrete 2002-0775 sur la denomination des rues ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "2002-0775"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-12",
+   "lot": "references",
+   "q": "Que dit l'arrete 2000-0905 sur les etablissements de boissons alcoolisees ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "2000-0905"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-13",
+   "lot": "references",
+   "q": "Que modifie l'arrete 2003-0038 sur les tarifs d'energie electrique ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "2003-0038"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-14",
+   "lot": "references",
+   "q": "Comment se deroule la demarche PROC-12 ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "proc-12)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-15",
+   "lot": "references",
+   "q": "Que demande la demarche PROC-118 pour enregistrer une association ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "proc-118"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-16",
+   "lot": "references",
+   "q": "Quelles pieces faut-il pour la demarche PROC-115 ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "proc-115"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-17",
+   "lot": "references",
+   "q": "A quoi sert la demarche PROC-121 ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "proc-121"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mal-01",
+   "lot": "mal_ecrites",
+   "q": "immatricul cnss salarie coment faire",
+   "origine": "cnss-02",
+   "attendu": [
+    {
+     "theme": "cnss_affiliation"
+    }
+   ]
+  },
+  {
+   "id": "mal-02",
+   "lot": "mal_ecrites",
+   "q": "age retraite anticipe",
+   "origine": "cnss-06",
+   "attendu": [
+    {
+     "theme": "cnss_retraite"
+    }
+   ]
+  },
+  {
+   "id": "mal-03",
+   "lot": "mal_ecrites",
+   "q": "amu c koi",
+   "origine": "cnss-10",
+   "attendu": [
+    {
+     "theme": "cnss_assurance_maladie"
+    }
+   ]
+  },
+  {
+   "id": "mal-04",
+   "lot": "mal_ecrites",
+   "q": "penalite retar cotisation cnss",
+   "origine": "cnss-14",
+   "attendu": [
+    {
+     "theme": "cnss_cotisations"
+    },
+    {
+     "theme": "cnss_institution"
+    }
+   ]
+  },
+  {
+   "id": "mal-05",
+   "lot": "mal_ecrites",
+   "q": "plafon salaire cotisation",
+   "origine": "cnss-16",
+   "attendu": [
+    {
+     "theme": "cnss_cotisations"
+    }
+   ]
+  },
+  {
+   "id": "mal-06",
+   "lot": "mal_ecrites",
+   "q": "cni comment lavoir",
+   "origine": "egouv-03",
+   "attendu": [
+    {
+     "theme": "egouv_etat_civil_identite"
+    }
+   ]
+  },
+  {
+   "id": "mal-07",
+   "lot": "mal_ecrites",
+   "q": "nif attestation ou",
+   "origine": "egouv-10",
+   "attendu": [
+    {
+     "theme": "egouv_budget_impots"
+    }
+   ]
+  },
+  {
+   "id": "mal-08",
+   "lot": "mal_ecrites",
+   "q": "permi de construir demarche",
+   "origine": "egouv-11",
+   "attendu": [
+    {
+     "theme": "egouv_urbanisme_habitat"
+    },
+    {
+     "theme": "gu_foncier_construction"
+    }
+   ]
+  },
+  {
+   "id": "mal-09",
+   "lot": "mal_ecrites",
+   "q": "prix kwh",
+   "origine": "edd-01",
+   "attendu": [
+    {
+     "theme": "edd_tarifs"
+    }
+   ]
+  },
+  {
+   "id": "mal-10",
+   "lot": "mal_ecrites",
+   "q": "je demenage je veu arreter mon contra edd",
+   "origine": "edd-04",
+   "attendu": [
+    {
+     "theme": "edd_clientele"
+    }
+   ]
+  },
+  {
+   "id": "mal-11",
+   "lot": "mal_ecrites",
+   "q": "depanage edd numero",
+   "origine": "edd-11",
+   "attendu": [
+    {
+     "theme": "edd_clientele"
+    }
+   ]
+  },
+  {
+   "id": "mal-12",
+   "lot": "mal_ecrites",
+   "q": "prix m3 eau",
+   "origine": "onead-01",
+   "attendu": [
+    {
+     "theme": "onead_tarifs"
+    }
+   ]
+  },
+  {
+   "id": "mal-13",
+   "lot": "mal_ecrites",
+   "q": "papier pour branchemen eau",
+   "origine": "onead-03",
+   "attendu": [
+    {
+     "theme": "onead_clientele"
+    }
+   ]
+  },
+  {
+   "id": "mal-14",
+   "lot": "mal_ecrites",
+   "q": "combien sarl prix delai",
+   "origine": "gu-03",
+   "attendu": [
+    {
+     "theme": "gu_creation_entreprise"
+    }
+   ]
+  },
+  {
+   "id": "mal-15",
+   "lot": "mal_ecrites",
+   "q": "enregistrer marq djibouti",
+   "origine": "gu-09",
+   "attendu": [
+    {
+     "theme": "gu_odpic"
+    }
+   ]
+  },
+  {
+   "id": "mal-16",
+   "lot": "mal_ecrites",
+   "q": "garde a vu duree",
+   "origine": "sec-02",
+   "attendu": [
+    {
+     "theme": "securite_fiches"
+    },
+    {
+     "theme": "securite_procedure_penale"
+    }
+   ]
+  },
+  {
+   "id": "mal-17",
+   "lot": "mal_ecrites",
+   "q": "aide judiciair ki a droi",
+   "origine": "sec-06",
+   "attendu": [
+    {
+     "theme": "securite_recours"
+    }
+   ]
+  },
+  {
+   "id": "mal-18",
+   "lot": "mal_ecrites",
+   "q": "permi de conduir comment",
+   "origine": "trans-01",
+   "attendu": [
+    {
+     "theme": "transport_fiches"
+    },
+    {
+     "theme": "egouv_transport"
+    }
+   ]
+  },
+  {
+   "id": "titre-01",
+   "lot": "sujet_dans_le_titre",
+   "q": "Quelles bases militaires etrangeres sont installees a Djibouti ?",
+   "attendu": [
+    {
+     "texte_contient": [
+      "la plus grande base militaire fran"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "titre-02",
+   "lot": "sujet_dans_le_titre",
+   "q": "Quelles maladies endemiques touchent Djibouti ?",
+   "attendu": [
+    {
+     "texte_contient": [
+      "Maladies endemiques"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "titre-03",
+   "lot": "sujet_dans_le_titre",
+   "q": "Qui etait Henri Lambert, assassine en 1859 ?",
+   "attendu": [
+    {
+     "texte_contient": [
+      "Henri Lambert"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "titre-04",
+   "lot": "sujet_dans_le_titre",
+   "q": "Comment la France a-t-elle colonise Djibouti ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "Colonisation fran"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "titre-05",
+   "lot": "sujet_dans_le_titre",
+   "q": "Combien de temps peut durer une session extraordinaire de l'Assemblee nationale ?",
+   "attendu": [
+    {
+     "texte_contient": [
+      "session extraordinaire ne peut exceder"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "titre-06",
+   "lot": "sujet_dans_le_titre",
+   "q": "Comment obtenir une allocation de mariage a Djibouti ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "Allocations de mariage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "titre-07",
+   "lot": "sujet_dans_le_titre",
+   "q": "Qui a droit aux allocations familiales a Djibouti ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "Allocations Familiales"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "titre-08",
+   "lot": "sujet_dans_le_titre",
+   "q": "Comment demander une pension de retraite de reversion ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "Pensions de Retraite Reversion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "titre-09",
+   "lot": "sujet_dans_le_titre",
+   "q": "Comment obtenir un certificat negatif pour creer une entreprise ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "certificat negatif"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "titre-10",
+   "lot": "sujet_dans_le_titre",
+   "q": "Qu'est-ce qu'un certificat numerique PKI a Djibouti ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "PKI"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "titre-11",
+   "lot": "sujet_dans_le_titre",
+   "q": "Puis-je sous-louer mon logement a Djibouti ?",
+   "attendu": [
+    {
+     "texte_contient": [
+      "sous-location ou de cession de bail"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "titre-12",
+   "lot": "sujet_dans_le_titre",
+   "q": "Comment demander l'allocation de maternite ?",
+   "attendu": [
+    {
+     "titre_contient": [
+      "Allocation de Maternite"
+     ]
+    }
+   ]
+  }
+ ]
+}

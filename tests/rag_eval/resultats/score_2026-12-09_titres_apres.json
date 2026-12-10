@@ -1,0 +1,396 @@
+{
+  "date": "2026-12-09",
+  "fiches_en_base": 9051,
+  "fournisseur_embeddings": "jina",
+  "modele_embeddings": "jina-embeddings-v3",
+  "latence_embedding_ms": {
+    "p50": 669.2523,
+    "p95": 793.5378
+  },
+  "collection": "djibouti_knowledge",
+  "top_k": 6,
+  "top_k_final": 4,
+  "taille_pool": 30,
+  "reformulation": true,
+  "seuil_reformulation": 0,
+  "plafond_reformulation": 0,
+  "jeu_de_questions": "questions.json",
+  "recherche_hybride": true,
+  "max_fiches_exactes": 1,
+  "global": {
+    "questions": 12,
+    "rappel_retenues": 83.3,
+    "rappel_pool": 91.7,
+    "rang_moyen": 1.5,
+    "rang_median": 1,
+    "introuvables": [
+      "titre-11"
+    ]
+  },
+  "calibrage_seuil": {
+    "bonnes": {
+      "n": 11,
+      "p50": 0.283,
+      "p90": 0.5207,
+      "p95": 0.5988,
+      "max": 0.6768
+    },
+    "hors_sujet": {
+      "n": 4,
+      "p05": 0.3782,
+      "p50": 0.3851,
+      "min": 0.3778
+    },
+    "seuil_possible": null
+  },
+  "par_lot": {
+    "sujet_dans_le_titre": {
+      "questions": 12,
+      "rappel_retenues": 83.3,
+      "rappel_pool": 91.7,
+      "rang_moyen": 1.5,
+      "rang_median": 1,
+      "introuvables": [
+        "titre-11"
+      ]
+    }
+  },
+  "detail": [
+    {
+      "id": "titre-01",
+      "lot": "sujet_dans_le_titre",
+      "langue": "fr",
+      "question": "Quelles bases militaires etrangeres sont installees a Djibouti ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Djibouti - Bases militaires étrangères (partie 1)",
+        "Djibouti - Bases militaires étrangères (partie 2)",
+        "Économie de Djibouti - Présentation générale",
+        "Djibouti - Bases militaires étrangères (partie 3)"
+      ],
+      "themes_retenus": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "distances_retenues": [
+        0.1348,
+        0.1827,
+        0.2959,
+        0.3559
+      ],
+      "distance_premiere_bonne": 0.1348
+    },
+    {
+      "id": "titre-02",
+      "lot": "sujet_dans_le_titre",
+      "langue": "fr",
+      "question": "Quelles maladies endemiques touchent Djibouti ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Djibouti - Santé (partie 1)",
+        "Loi n° 48/AN/99/4ème L portant Orientation de la Politique de Santé | Art. 110 à 113",
+        "Loi n° 48/AN/99/4ème L portant Orientation de la Politique de Santé | Art. 20 à 21",
+        "Loi n° 48/AN/99/4ème L portant Orientation de la Politique de Santé | Art. 9 à 14"
+      ],
+      "themes_retenus": [
+        null,
+        "metiers_sante",
+        "metiers_sante",
+        "metiers_sante"
+      ],
+      "distances_retenues": [
+        0.283,
+        0.3406,
+        0.3492,
+        0.3952
+      ],
+      "distance_premiere_bonne": 0.283
+    },
+    {
+      "id": "titre-03",
+      "lot": "sujet_dans_le_titre",
+      "langue": "fr",
+      "question": "Qui etait Henri Lambert, assassine en 1859 ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Histoire de Djibouti - Colonisation française (partie 1)",
+        "Loi n° 40/AN/99/4éme L fixant la réglementation applicable aux entreprises d’assurance. | Art. 159 à 161",
+        "Articles 820 a 824 | Des qualités requises pour succéder - De la preuve de la ... | Article 820 Pour succéder, il faut nécessairement exister à l’instant de l’ouverture de la succession ou,...",
+        "Ismaïl Omar Guelleh - Affaire Borrel"
+      ],
+      "themes_retenus": [
+        null,
+        "metiers_finance",
+        null,
+        null
+      ],
+      "distances_retenues": [
+        0.6768,
+        0.8018,
+        0.8048,
+        0.8058
+      ],
+      "distance_premiere_bonne": 0.6768
+    },
+    {
+      "id": "titre-04",
+      "lot": "sujet_dans_le_titre",
+      "langue": "fr",
+      "question": "Comment la France a-t-elle colonise Djibouti ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Histoire de Djibouti - Colonisation française (partie 1)",
+        "Djibouti (ville) - Histoire",
+        "Histoire de Djibouti - Colonisation française (partie 2)",
+        "Histoire de Djibouti - Colonisation française (partie 4)"
+      ],
+      "themes_retenus": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "distances_retenues": [
+        0.2144,
+        0.2736,
+        0.2858,
+        0.2896
+      ],
+      "distance_premiere_bonne": 0.2144
+    },
+    {
+      "id": "titre-05",
+      "lot": "sujet_dans_le_titre",
+      "langue": "fr",
+      "question": "Combien de temps peut durer une session extraordinaire de l'Assemblee nationale ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 2,
+      "rang_dans_pool": 2,
+      "titres_retenus": [
+        "Loi n° 52/AN/94/3ème L portant création d'une Cour d'Appel et d'un Tribunal de Première Instance | Art. 32 (suite) à 40",
+        "LA CONSTITUTION DE LA RÉPUBLIQUE DE DJIBOUTI",
+        "LA CONSTITUTION DE LA RÉPUBLIQUE DE DJIBOUTI",
+        "LA CONSTITUTION DE LA RÉPUBLIQUE DE DJIBOUTI"
+      ],
+      "themes_retenus": [
+        "securite_justice_organisation",
+        null,
+        null,
+        null
+      ],
+      "distances_retenues": [
+        0.5104,
+        0.5207,
+        0.5589,
+        0.5662
+      ],
+      "distance_premiere_bonne": 0.5207
+    },
+    {
+      "id": "titre-06",
+      "lot": "sujet_dans_le_titre",
+      "langue": "fr",
+      "question": "Comment obtenir une allocation de mariage a Djibouti ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Demande d'une Allocations de mariage (PROC-145)",
+        "Loi n° 73/AN/89/2ème L portant codification du régime des prestations familiales. | Art. 5",
+        "CNSS | Allocations de mariage",
+        "Allocations de mariage"
+      ],
+      "themes_retenus": [
+        "egouv_travail",
+        "cnss_prestations_familiales",
+        "cnss_prestations_familiales",
+        null
+      ],
+      "distances_retenues": [
+        0.2283,
+        0.2316,
+        0.278,
+        0.2822
+      ],
+      "distance_premiere_bonne": 0.2283
+    },
+    {
+      "id": "titre-07",
+      "lot": "sujet_dans_le_titre",
+      "langue": "fr",
+      "question": "Qui a droit aux allocations familiales a Djibouti ?",
+      "trouvee_dans_retenues": false,
+      "rang_dans_retenues": null,
+      "rang_dans_pool": 5,
+      "titres_retenus": [
+        "Loi n° 73/AN/89/2ème L portant codification du régime des prestations familiales. | Art. 6 à 7",
+        "Loi n° 73/AN/89/2ème L portant codification du régime des prestations familiales. | Art. 8",
+        "Loi n° 73/AN/89/2ème L portant codification du régime des prestations familiales. | Art. 1er à 3",
+        "Loi n° 73/AN/89/2ème L portant codification du régime des prestations familiales. | Art. 9 à 10"
+      ],
+      "themes_retenus": [
+        "cnss_prestations_familiales",
+        "cnss_prestations_familiales",
+        "cnss_prestations_familiales",
+        "cnss_prestations_familiales"
+      ],
+      "distances_retenues": [
+        0.2491,
+        0.2551,
+        0.2576,
+        0.2616
+      ],
+      "distance_premiere_bonne": 0.2658
+    },
+    {
+      "id": "titre-08",
+      "lot": "sujet_dans_le_titre",
+      "langue": "fr",
+      "question": "Comment demander une pension de retraite de reversion ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Pensions de Retraite Réversion",
+        "Demande d'une Pensions de Retraite Réversion (PROC-149)",
+        "Formulaire CNSS | Formulaire de demande de pension de réversion",
+        "Formulaire CNSS | Formulaire de demande de pension de réversion"
+      ],
+      "themes_retenus": [
+        null,
+        "egouv_travail",
+        "cnss_formulaires",
+        "cnss_formulaires"
+      ],
+      "distances_retenues": [
+        0.3437,
+        0.3553,
+        0.382,
+        0.4278
+      ],
+      "distance_premiere_bonne": 0.3437
+    },
+    {
+      "id": "titre-09",
+      "lot": "sujet_dans_le_titre",
+      "langue": "fr",
+      "question": "Comment obtenir un certificat negatif pour creer une entreprise ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Obtention d'un certificat négatif",
+        "ODPIC | Formulaire pour enseigne",
+        "Obtention de la patente",
+        "ODPIC | Création D’Entreprise (2/4)"
+      ],
+      "themes_retenus": [
+        null,
+        "gu_odpic",
+        null,
+        "gu_creation_entreprise"
+      ],
+      "distances_retenues": [
+        0.3064,
+        0.4054,
+        0.4346,
+        0.4469
+      ],
+      "distance_premiere_bonne": 0.3064
+    },
+    {
+      "id": "titre-10",
+      "lot": "sujet_dans_le_titre",
+      "langue": "fr",
+      "question": "Qu'est-ce qu'un certificat numerique PKI a Djibouti ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Délivrance de certificats numérique (PKI)",
+        "Délivrance de certificats numérique (PKI)",
+        "Demande de Certificat Administratif (PROC-25)",
+        "Certificat Administratif"
+      ],
+      "themes_retenus": [
+        null,
+        null,
+        "egouv_etat_civil_identite",
+        null
+      ],
+      "distances_retenues": [
+        0.1849,
+        0.2104,
+        0.3692,
+        0.3708
+      ],
+      "distance_premiere_bonne": 0.1849
+    },
+    {
+      "id": "titre-11",
+      "lot": "sujet_dans_le_titre",
+      "langue": "fr",
+      "question": "Puis-je sous-louer mon logement a Djibouti ?",
+      "trouvee_dans_retenues": false,
+      "rang_dans_retenues": null,
+      "rang_dans_pool": null,
+      "titres_retenus": [
+        "Loi n° 183/AN/17/7ème L  portant sur le crédit bail. | Art. 3 à 6",
+        "Loi n° 183/AN/17/7ème L  portant sur le crédit bail. | Art. 2",
+        "Loi n° 183/AN/17/7ème L  portant sur le crédit bail. | Art. 32 (suite) à 34",
+        "Loi n° 183/AN/17/7ème L  portant sur le crédit bail. | Art. 2"
+      ],
+      "themes_retenus": [
+        "gu_financement",
+        "gu_financement",
+        "gu_financement",
+        "gu_financement"
+      ],
+      "distances_retenues": [
+        0.3778,
+        0.3803,
+        0.3898,
+        0.39
+      ],
+      "distance_premiere_bonne": null
+    },
+    {
+      "id": "titre-12",
+      "lot": "sujet_dans_le_titre",
+      "langue": "fr",
+      "question": "Comment demander l'allocation de maternite ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Demande d'une Allocation de Maternité (PROC-143)",
+        "Allocation de Maternité",
+        "Allocation de Maternité",
+        "Demande d'une allocation familiale (PROC-144)"
+      ],
+      "themes_retenus": [
+        "egouv_travail",
+        null,
+        null,
+        "egouv_travail"
+      ],
+      "distances_retenues": [
+        0.3227,
+        0.3402,
+        0.4777,
+        0.485
+      ],
+      "distance_premiere_bonne": 0.3227
+    }
+  ]
+}

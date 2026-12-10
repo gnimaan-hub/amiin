@@ -1,4 +1,22 @@
 # -*- coding: utf-8 -*-
+# --- GARDE-FOU (archive le 09/12/2026) ---------------------------------------
+# Ce script ecrit dans la base Qdrant de PRODUCTION et il est perime.
+# Il reconstruit la collection Qdrant depuis la base ChromaDB locale
+# (./amiin_db), figee en avril 2026. C'est lui qui a reconstruit la base le
+# 25/11/2026 et fait perdre les enrichissements du 29/08.
+# Il ne doit plus etre relance : voir archives/README.md.
+# Pour l'executer sciemment : AMIIN_ARCHIVE_AUTORISEE=oui
+import os as _os_garde
+import sys as _sys_garde
+
+if _os_garde.environ.get("AMIIN_ARCHIVE_AUTORISEE") != "oui":
+    _sys_garde.exit(
+        "Refus : script archive qui ecrit dans le Qdrant de production.\n"
+        "Voir archives/README.md.\n"
+        "Pour l'executer malgre tout : AMIIN_ARCHIVE_AUTORISEE=oui"
+    )
+# -----------------------------------------------------------------------------
+
 """
 migrate_to_qdrant.py
 Migre tous les chunks de ChromaDB vers Qdrant Cloud avec embeddings Jina AI.

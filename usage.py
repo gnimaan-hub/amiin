@@ -22,7 +22,11 @@ Variables d'environnement :
   TTS_USD_PER_MILLION_CHARS tarif retenu pour la synthèse vocale (défaut 4.0 — Edge TTS
                             est gratuit ; tarif volontairement modéré pour que l'oral
                             consomme un peu plus que l'écrit sans pénaliser la voix)
-  JINA_USD_PER_MILLION      tarif embeddings (défaut 0.05)
+  EMBED_USD_PER_MILLION     tarif embeddings ; défaut selon le fournisseur actif
+                            (embeddings.py) : 0.12 pour voyage-4-large, 0.05 pour Jina.
+                            JINA_USD_PER_MILLION reste lu en mode Jina (ancien nom).
+                            La colonne `jina_tokens` compte les jetons d'embedding,
+                            quel que soit le fournisseur (nom gardé pour la base).
   QUOTA_KEY_SECRET          secret du hachage des adresses (défaut : JWT_SECRET_KEY).
                             Ne jamais le changer : les quotas repartiraient de zéro.
 """
@@ -59,6 +63,20 @@ def _env_float(name: str, default: float) -> float:
         return float(os.environ.get(name, default))
     except ValueError:
         return default
+
+
+def _tarif_embedding() -> float:
+    """Dollars par million de jetons d'embedding, selon le fournisseur actif."""
+    if os.environ.get("EMBED_USD_PER_MILLION"):
+        return _env_float("EMBED_USD_PER_MILLION", 0.12)
+    try:
+        import embeddings
+        voyage = embeddings.fournisseur_actif() == "voyage"
+    except Exception:
+        voyage = False
+    # voyage-4-large : 0,12 $/M (les 200 M premiers jetons sont offerts, mais
+    # le quota se calcule au vrai prix pour ne pas changer à leur épuisement).
+    return 0.12 if voyage else _env_float("JINA_USD_PER_MILLION", 0.05)
 
 
 def daily_quota_usd() -> float:
@@ -131,9 +149,10 @@ class UsageMeter:
             self.estimated = True
 
     def add_jina(self, tokens: int) -> None:
+        """Jetons d'embedding de la requête (Voyage ou Jina, nom historique)."""
         with self._lock:
             self.jina_tokens += tokens or 0
-            self.cost_usd += (tokens or 0) * _env_float("JINA_USD_PER_MILLION", 0.05) / 1_000_000
+            self.cost_usd += (tokens or 0) * _tarif_embedding() / 1_000_000
 
     def add_stt(self, seconds: float) -> None:
         billed = max(seconds or 0.0, _env_float("STT_MIN_SECONDS", 10))

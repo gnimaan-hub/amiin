@@ -1,0 +1,480 @@
+{
+  "date": "2026-12-09",
+  "fiches_en_base": 9051,
+  "fournisseur_embeddings": "jina",
+  "modele_embeddings": "jina-embeddings-v3",
+  "latence_embedding_ms": {
+    "p50": 753.1663,
+    "p95": 853.6356
+  },
+  "collection": "djibouti_knowledge",
+  "top_k": 6,
+  "top_k_final": 4,
+  "taille_pool": 30,
+  "reformulation": true,
+  "seuil_reformulation": 0,
+  "plafond_reformulation": 0,
+  "jeu_de_questions": "questions.json",
+  "recherche_hybride": true,
+  "max_fiches_exactes": 1,
+  "global": {
+    "questions": 15,
+    "rappel_retenues": 93.3,
+    "rappel_pool": 93.3,
+    "rang_moyen": 1.4,
+    "rang_median": 1.0,
+    "introuvables": [
+      "code-03"
+    ]
+  },
+  "calibrage_seuil": {
+    "bonnes": {
+      "n": 14,
+      "p50": 0.3631,
+      "p90": 0.4381,
+      "p95": 0.4577,
+      "max": 0.4892
+    },
+    "hors_sujet": {
+      "n": 4,
+      "p05": 0.2951,
+      "p50": 0.3144,
+      "min": 0.2923
+    },
+    "seuil_possible": null
+  },
+  "par_lot": {
+    "codes": {
+      "questions": 15,
+      "rappel_retenues": 93.3,
+      "rappel_pool": 93.3,
+      "rang_moyen": 1.4,
+      "rang_median": 1.0,
+      "introuvables": [
+        "code-03"
+      ]
+    }
+  },
+  "detail": [
+    {
+      "id": "code-01",
+      "lot": "codes",
+      "langue": "fr",
+      "question": "Quelle est la duree du preavis de licenciement ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 3,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Loi n° 187/AN/07/5ème L portant Statut du Personnel de la Presse et de l’Audiovisuel. | Art. 36 à 37",
+        "Loi n° 187/AN/07/5ème L portant Statut du Personnel de la Presse et de l’Audiovisuel. | Art. 40 à 41",
+        "Seconde ligne d'interconnexion Éthiopie–Djibouti : procédures de gestion de la… — Conditions de travail selon le Code du travail (4/5)",
+        "Articles 56 a 58 | DU PRÉAVIS | 2) un mois pour les employés, ouvriers et manoeuvres"
+      ],
+      "themes_retenus": [
+        "metiers_tic",
+        "metiers_tic",
+        "edd_projets",
+        null
+      ],
+      "distances_retenues": [
+        0.2522,
+        0.2765,
+        0.2829,
+        0.3467
+      ],
+      "distance_premiere_bonne": 0.3653
+    },
+    {
+      "id": "code-02",
+      "lot": "codes",
+      "langue": "fr",
+      "question": "Combien de jours de conges payes par an au Code du travail ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Articles 102 a 107 | DES CONGES PAYÉS | Article 103 Le congé doit être effectivement pris dans les douze mois suivant la période de référence",
+        "Articles 99 a 101 | DES CONGES PAYÉS | Article 99 Sauf dispositions plus favorables des conventions et accords collectifs ou",
+        "Articles 136 a 140 | Article 136 Au sens du présent Code, le terme \"salaire\" désigne, quels",
+        "Seconde ligne d'interconnexion Éthiopie–Djibouti : procédures de gestion de la… — Conditions de travail selon le Code du travail (2/5)"
+      ],
+      "themes_retenus": [
+        null,
+        null,
+        null,
+        "edd_projets"
+      ],
+      "distances_retenues": [
+        0.3929,
+        0.4415,
+        0.4805,
+        0.492
+      ],
+      "distance_premiere_bonne": 0.3929
+    },
+    {
+      "id": "code-03",
+      "lot": "codes",
+      "langue": "fr",
+      "question": "Quel est l'age de la majorite civile a Djibouti ?",
+      "trouvee_dans_retenues": false,
+      "rang_dans_retenues": null,
+      "rang_dans_pool": null,
+      "titres_retenus": [
+        "Loi n° 95/AN/15/7ème L portant code de Protection juridique des mineurs. | Art. 31 à 34",
+        "Code de procédure pénale de Djibouti | Art. 497 à 500",
+        "Loi n° 95/AN/15/7ème L portant code de Protection juridique des mineurs. | Art. 1 à 7",
+        "Loi n° 209/AN/17/7ème L relative à la promotion et à la protection des droits des personnes âgées. | Art. 1 à 3"
+      ],
+      "themes_retenus": [
+        "securite_victimes",
+        "securite_procedure_penale",
+        "securite_victimes",
+        "social_textes"
+      ],
+      "distances_retenues": [
+        0.2923,
+        0.311,
+        0.3178,
+        0.3396
+      ],
+      "distance_premiere_bonne": null
+    },
+    {
+      "id": "code-04",
+      "lot": "codes",
+      "langue": "fr",
+      "question": "Comment se deroule un divorce a Djibouti ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 3,
+      "rang_dans_pool": 3,
+      "titres_retenus": [
+        "Articles L.622-7 a L.622-15 | LES DROITS DES EPOUX ET LES REGIMES MATRIMONIAUX | L’aveu de l’époux défendeur ne fait pas preuve, même s’il n’y a pas de créancier",
+        "Articles L.622-1 a L.622-6 | LES DROITS DES EPOUX ET LES REGIMES MATRIMONIAUX | Article L.622-1 La demande d’autorisation ou d’habilitation faite par un conjoint est formée, instruite et jugée...",
+        "Articles 7 a 10 | De la formation du mariage | Article 7 Le mariage est conclu en République de Djibouti par devant Al Ma’doun Al Char-i...",
+        "Articles 218 a 222 | Des effets de la donation | Dans le premier cas, il sera alloué au donataire une indemnité équitable pour le préjudice qu’il a subi"
+      ],
+      "themes_retenus": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "distances_retenues": [
+        0.2986,
+        0.3221,
+        0.3262,
+        0.3843
+      ],
+      "distance_premiere_bonne": 0.3262
+    },
+    {
+      "id": "code-05",
+      "lot": "codes",
+      "langue": "fr",
+      "question": "Qui obtient la garde des enfants apres un divorce ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 4,
+      "rang_dans_pool": 4,
+      "titres_retenus": [
+        "Articles 316 a 320 | Des conséquences du divorce | 2° Lorsque le divorce a été prononcé à la demande de l’époux propriétaire, pour rupture de la vie commune",
+        "Articles 321 a 328 | Des conséquences du divorce | Article 322 Le juge tient compte : 1° Des accords passés entre les époux",
+        "Articles 482 a 486 | Chapitre Ier : De l’autorité parentale relativement à la ... | Mais le tribunal, en désignant un tiers comme gardien provisoire, peut décider qu’il devra requérir l’ouverture...",
+        "Articles 63 a 68 | De la Garde | Article 63 La garde consiste à élever l’enfant et à assurer sa protection dans sa demeure"
+      ],
+      "themes_retenus": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "distances_retenues": [
+        0.3961,
+        0.406,
+        0.411,
+        0.4319
+      ],
+      "distance_premiere_bonne": 0.4319
+    },
+    {
+      "id": "code-06",
+      "lot": "codes",
+      "langue": "fr",
+      "question": "Quelle peine le Code penal prevoit-il pour le vol ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Articles 277 a 284 | Chapitre V LES ATTEINTES A LA CONFIANCE PUBLIQUE | Article 277 La contrefaçon ou la falsification des pièces de monnaie ou",
+        "Articles 485 a 490 | Chapitre I LE VOL | Article 485 Le vol est la soustraction frauduleuse de la chose d'autrui",
+        "Code de procédure pénale de Djibouti | Art. 44 (suite) à 48",
+        "Loi n° 133/AN/16/7ème L portant sur la lutte contre la traite des personnes et le trafic illicite des migrants | Art. 27 à 30"
+      ],
+      "themes_retenus": [
+        null,
+        null,
+        "securite_procedure_penale",
+        "securite_victimes"
+      ],
+      "distances_retenues": [
+        0.2712,
+        0.2771,
+        0.3106,
+        0.313
+      ],
+      "distance_premiere_bonne": 0.2771
+    },
+    {
+      "id": "code-07",
+      "lot": "codes",
+      "langue": "fr",
+      "question": "Quel est le taux de la TVA a Djibouti ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Loi n° 43/AN/08/6ème L portant création de la Taxe sur la Valeur Ajoutée et définissant les dispositifs d’applicati | Art. 1 à 2",
+        "Loi n° 43/AN/08/6ème L portant création de la Taxe sur la Valeur Ajoutée et définissant les dispositifs d’applicati | Art. 19",
+        "Loi n° 43/AN/08/6ème L portant création de la Taxe sur la Valeur Ajoutée et définissant les dispositifs d’applicati | Art. 16",
+        "Art. 171 a 172 | Taxe sur la valeur ajoutée (TVA) | Article 171 Sont soumises à la taxe sur la valeur ajoutée (TVA)"
+      ],
+      "themes_retenus": [
+        "metiers_commerce",
+        "metiers_commerce",
+        "metiers_commerce",
+        null
+      ],
+      "distances_retenues": [
+        0.2211,
+        0.237,
+        0.249,
+        0.2596
+      ],
+      "distance_premiere_bonne": 0.2595
+    },
+    {
+      "id": "code-08",
+      "lot": "codes",
+      "langue": "fr",
+      "question": "Comment creer une societe anonyme selon le Code de commerce ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Art. L.315-1 a L.315-8 | Des sociétés anonymes | L.315-2 Le capital doit être intégralement souscrit",
+        "Art. L.315-134 a L.315-139 | Des sociétés anonymes | Art. L.315-134 Un ou plusieurs actionnaires représentant au moins 5 % du",
+        "Art. L.315-123 a L.315-125 | Des sociétés anonymes | Art. L.315-123 Lorsque l'assemblée approuve un projet de réduction du capital non",
+        "Art. L.315-19 a L.315-23 | Des sociétés anonymes | Art. L.315-19 Toute convention intervenant directement ou par personne interposée entre la"
+      ],
+      "themes_retenus": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "distances_retenues": [
+        0.3254,
+        0.4111,
+        0.4187,
+        0.4314
+      ],
+      "distance_premiere_bonne": 0.3254
+    },
+    {
+      "id": "code-09",
+      "lot": "codes",
+      "langue": "fr",
+      "question": "Quelles sont les obligations du conducteur selon le Code de la route ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Code de la route (partie réglementaire, décret 2010-0230) | Art. R3 à R3-5",
+        "Code de la route (partie réglementaire, décret 2010-0230) | Art. R127",
+        "Code de la route (partie réglementaire, décret 2010-0230) | Art. R3-25 à R3-28",
+        "Code de la route (partie réglementaire, décret 2010-0230) | Art. R3-15 à R3-17"
+      ],
+      "themes_retenus": [
+        "transport_code_route_reglementaire",
+        "transport_code_route_reglementaire",
+        "transport_code_route_reglementaire",
+        "transport_code_route_reglementaire"
+      ],
+      "distances_retenues": [
+        0.2367,
+        0.2409,
+        0.2509,
+        0.2548
+      ],
+      "distance_premiere_bonne": 0.3991
+    },
+    {
+      "id": "code-10",
+      "lot": "codes",
+      "langue": "fr",
+      "question": "Quand une etude d'impact environnemental est-elle obligatoire ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Loi n° 51/AN/09/6ème L portant Code de l’Environnement. | Art. 97 à 102",
+        "Demande d'étude d'impact environnementale et sociale (PROC-431)",
+        "Décret n° 2019-013/PR/MERN pris pour l’application de la Loi n° 88/AN/15/7eL portant réglementation des activi | Art. 31",
+        "Plan de gestion environnementale et sociale du financement additionnel (projet de… (3/4)"
+      ],
+      "themes_retenus": [
+        "environnement_code",
+        "egouv_environnement",
+        "edd_reglementation",
+        "edd_projets"
+      ],
+      "distances_retenues": [
+        0.4407,
+        0.4461,
+        0.4812,
+        0.5305
+      ],
+      "distance_premiere_bonne": 0.4407
+    },
+    {
+      "id": "code-11",
+      "lot": "codes",
+      "langue": "fr",
+      "question": "Quelles sont les regles de passation des marches publics ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 2,
+      "rang_dans_pool": 2,
+      "titres_retenus": [
+        "Décret n° 2019-013/PR/MERN pris pour l’application de la Loi n° 88/AN/15/7eL portant réglementation des activi | Art. 58",
+        "Art. 11 | FORME ET CONTENU DES MARCHÉS | Régime des cautions personnelles et solidaires 11.1",
+        "Décret n° 2019-013/PR/MERN pris pour l’application de la Loi n° 88/AN/15/7eL portant réglementation des activi | Art. 59 à 60",
+        "Décret n°91-118/PRE portant Approbation du Cahier de Charges pour le Projet de Privatisation de la Société d'Exploi | Art. 2"
+      ],
+      "themes_retenus": [
+        "edd_reglementation",
+        null,
+        "edd_reglementation",
+        "metiers_iaa"
+      ],
+      "distances_retenues": [
+        0.2876,
+        0.2987,
+        0.3039,
+        0.3039
+      ],
+      "distance_premiere_bonne": 0.4892
+    },
+    {
+      "id": "code-12",
+      "lot": "codes",
+      "langue": "fr",
+      "question": "Quelles sont les formalites de dedouanement des marchandises ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Dédouanement des marchandises (PROC-289)",
+        "Art. 104 a 111 | LIQUIDATION, RECOUVREMENT, ACQUITTEMENT ET REMBOURSEMENT | Article 104 1- La liquidation des droits de douane, d’accises, taxes, redevances",
+        "Art. 68 a 74 | IMPORTATION | 2 - Les marchandises prohibées doivent être portées sur cette feuille de route sous leur véritable...",
+        "Art. 119 a 123 | ENLEVEMENT ET EMBARQUEMENT DES MARCHANDISES | Cette remise n’est perçue qu’en cas d’acquittement des sommes dues, en numéraire ou par chèque"
+      ],
+      "themes_retenus": [
+        "egouv_budget_impots",
+        null,
+        null,
+        null
+      ],
+      "distances_retenues": [
+        0.2421,
+        0.2459,
+        0.2535,
+        0.2591
+      ],
+      "distance_premiere_bonne": 0.3831
+    },
+    {
+      "id": "code-13",
+      "lot": "codes",
+      "langue": "fr",
+      "question": "Comment obtenir un permis de recherche miniere ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Art. 4 a 5 | Droits miniers | Article 4 Généralités Toutes opérations seront exécutées en vertu d’un permis de",
+        "Demande du permis de reconnaissance de terrain (PROC-333)",
+        "Demande du permis d’exploration (PROC-334)",
+        "Art. 9 a 10 | Droits miniers | Article 9 Raffinage et fonderie Bien qu’un titulaire ou un commerçant puisse (partie 1)"
+      ],
+      "themes_retenus": [
+        null,
+        "egouv_energie",
+        "egouv_energie",
+        null
+      ],
+      "distances_retenues": [
+        0.3518,
+        0.4102,
+        0.4228,
+        0.4385
+      ],
+      "distance_premiere_bonne": 0.3518
+    },
+    {
+      "id": "code-14",
+      "lot": "codes",
+      "langue": "fr",
+      "question": "Quelle juridiction est competente pour le statut personnel ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "Le Tribunal de Statut Personnel La loi du",
+        "Articles L.115-16 a L.116-3 | Article L.115-17 Le règlement des conflits collectifs intervient conformément aux articles 176 à 191 du Code...",
+        "Tribunal de statut personnel",
+        "Loi n° 73/AN/89/2ème L portant codification du régime des prestations familiales. | Art. 9 à 10"
+      ],
+      "themes_retenus": [
+        null,
+        null,
+        null,
+        "cnss_prestations_familiales"
+      ],
+      "distances_retenues": [
+        0.224,
+        0.2471,
+        0.2505,
+        0.3066
+      ],
+      "distance_premiere_bonne": 0.361
+    },
+    {
+      "id": "code-15",
+      "lot": "codes",
+      "langue": "fr",
+      "question": "Quels droits la Constitution de Djibouti garantit-elle ?",
+      "trouvee_dans_retenues": true,
+      "rang_dans_retenues": 1,
+      "rang_dans_pool": 1,
+      "titres_retenus": [
+        "LA CONSTITUTION DE LA RÉPUBLIQUE DE DJIBOUTI",
+        "30ème session du Groupe de Travail sur l’Examen",
+        "LA CONSTITUTION DE LA RÉPUBLIQUE DE DJIBOUTI",
+        "Articles 7 a 13 | Chapitre Ier : De la jouissance des droits civils | Article 8 Toute personne jouit de la personnalité juridique"
+      ],
+      "themes_retenus": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "distances_retenues": [
+        0.2223,
+        0.2351,
+        0.238,
+        0.2474
+      ],
+      "distance_premiere_bonne": 0.2223
+    }
+  ]
+}

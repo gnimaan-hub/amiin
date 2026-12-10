@@ -14,6 +14,7 @@ import time
 import uuid
 import asyncio
 import difflib
+import collections
 import logging
 import functools
 from concurrent.futures import ThreadPoolExecutor
@@ -40,7 +41,8 @@ from dotenv import load_dotenv
 load_dotenv()   # charge .env en local ; no-op sur Render (env vars injectées)
 
 from qdrant_client import QdrantClient
-from qdrant_client.models import Distance, VectorParams, Filter, FieldCondition, MatchValue, MatchAny
+from qdrant_client.models import (Distance, VectorParams, Filter, FieldCondition,
+                                  MatchValue, MatchAny, MatchText)
 from anthropic import Anthropic, AsyncAnthropic
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -73,9 +75,20 @@ def _log_request(data: dict) -> None:
 # CONFIGURATION
 # ══════════════════════════════════════════════════════════════════════════════
 
-JINA_MODEL     = 'jina-embeddings-v3'   # API Jina AI — remplace SentenceTransformers local
-JINA_EMBED_DIM = 1024                   # dimension du modèle jina-embeddings-v3
-QDRANT_COLLECTION = 'djibouti_knowledge'
+# Embeddings : choisis par embeddings.py (un seul endroit pour tout le projet).
+# Depuis le 10/12/2026 : Voyage 4 large sur `djibouti_knowledge_voyage4` dès
+# que VOYAGE_API_KEY existe ; sinon repli automatique sur Jina v3 et
+# `djibouti_knowledge`, conservée intacte comme sauvegarde. Retour arrière
+# sans redéployer : EMBEDDINGS_PROVIDER=jina sur Render.
+# Mesure (tests/rag_eval, 219 questions, 09/12/2026) : fiche retrouvée 95,0 %
+# avec Jina, 97,7 % avec voyage-4-large ; questions mal écrites 77,8 -> 100 %.
+import embeddings as _emb
+EMBED_PROVIDER    = _emb.fournisseur_actif()
+EMBED_MODEL       = _emb.modele_actif(EMBED_PROVIDER)
+EMBED_DIM         = 1024
+QDRANT_COLLECTION = _emb.collection_active(EMBED_PROVIDER)
+JINA_MODEL        = EMBED_MODEL      # ancien nom, gardé pour /health et les outils
+JINA_EMBED_DIM    = EMBED_DIM
 # Français et anglais : Claude Haiku 5.5 (10 fois moins cher que Haiku 4.5,
 # cache de prompt dès 512 tokens). Arabe : Haiku 4.5, seul cas où le surcoût de
 # dix reste payé — la campagne du 07/12/2026 a renversé la même supposition pour
@@ -645,6 +658,11 @@ class HealthResponse(BaseModel):
     chunks_count: int
     model_embed: str
     model_llm: str
+    embed_provider: str = ""
+    collection: str = ""
+    # Latence des derniers appels d'embedding vus par CE serveur (ms) :
+    # {"n": .., "p50": .., "p95": ..}. Vide tant qu'aucune question n'est passée.
+    embed_latency_ms: Dict[str, int] = {}
 
 class StatsResponse(BaseModel):
     total_chunks: int
@@ -675,7 +693,7 @@ class AmiinServiceOut(BaseModel):
 # COMPOSANTS GLOBAUX
 # ══════════════════════════════════════════════════════════════════════════════
 
-jina_api_key: str = ""
+embed_api_key: str = ""     # clé du fournisseur d'embeddings actif (Voyage ou Jina)
 qdrant_client: QdrantClient = None
 claude_client: Anthropic = None
 async_claude: AsyncAnthropic = None
@@ -699,15 +717,15 @@ def _load_env_key(key_name: str) -> str:
     return val
 
 def load_components():
-    global jina_api_key, qdrant_client, claude_client, async_claude
+    global embed_api_key, qdrant_client, claude_client, async_claude
 
-    # ── Jina AI (embeddings) ──────────────────────────────────────────────────
-    logging.info("Chargement de la clé Jina AI...")
-    jina_key = _load_env_key('JINA_API_KEY')
-    if not jina_key or 'REMPLIR' in jina_key:
-        raise RuntimeError("JINA_API_KEY manquante ! Ajouter dans .env : JINA_API_KEY=jina_...")
-    jina_api_key = jina_key
-    logging.info("✅ Clé Jina AI chargée.")
+    # ── Embeddings (Voyage 4 ou Jina, voir embeddings.py) ─────────────────────
+    nom_cle = 'VOYAGE_API_KEY' if EMBED_PROVIDER == 'voyage' else 'JINA_API_KEY'
+    cle = _load_env_key(nom_cle)
+    if not cle or 'REMPLIR' in cle:
+        raise RuntimeError(f"{nom_cle} manquante ! Ajouter dans .env : {nom_cle}=...")
+    embed_api_key = cle
+    logging.info(f"✅ Embeddings : {EMBED_PROVIDER} ({EMBED_MODEL}) sur '{QDRANT_COLLECTION}'.")
 
     # ── Qdrant Cloud (base vectorielle) ──────────────────────────────────────
     logging.info("Connexion à Qdrant Cloud...")
@@ -742,9 +760,56 @@ def load_components():
 
 # ── B : skip expand pour requêtes courtes ou de suivi ────────────────────────
 
+# Longueur en deçà de laquelle on ne reformule pas. Était écrite en dur à 55,
+# donc invisible et jamais mesurée ; nommée, réglable, et ramenée à 0 le
+# 09/12/2026 parce que la mesure a montré que la règle marchait à l'envers.
+#
+# Une question mal écrite est COURTE, une question bien écrite est LONGUE. Le
+# seuil de 55 réservait donc la reformulation aux questions qui n'en avaient
+# pas besoin, et l'interdisait à celles qui en vivaient :
+#
+#   - les 18 questions volontairement mal écrites du lot `mal_ecrites` font
+#     toutes 55 caractères ou moins : la règle ne s'y déclenchait jamais.
+#     72,2 % avec elle, 94,4 % sans elle (contre 100 % pour les mêmes questions
+#     bien écrites : mal écrire coûtait 27,8 points) ;
+#   - les 8 questions en somali et en arabe font 37 à 44 caractères :
+#     62,5 % avec la règle, 100 % sans elle. Le « retard des langues » mesuré
+#     le matin du 09/12 était pour l'essentiel ce verrou, pas un manque de
+#     fiches ;
+#   - sur les 189 questions du jeu v2, passer de 55 à 0 gagne 5 questions et en
+#     perd 1 (`ann-07`), et les six concernées font 37 à 58 caractères.
+#
+# Coût mesuré avec la table de tarifs du projet (usage.MODEL_PRICES) :
+# 361 + 161 jetons Haiku 5.5 et 127 jetons Jina par question reformulée, soit
+# 0,000123 $ — 0,12 $ pour mille questions. Environ 10 % du coût d'une requête
+# sans cache de prompt, environ 29 % avec le cache actif (la réponse devient
+# bon marché, la reformulation ne se cache pas).
+#
+# Les salutations ne paient rien : `_is_conversational` court-circuite le RAG
+# avant d'arriver ici, et `_FOLLOWUP_PREFIXES` exclut toujours les reprises de
+# conversation. Repli immédiat sans redéploiement :
+# LONGUEUR_MIN_REFORMULATION=55.
+#
+# Piste non retenue faute de preuve : ne reformuler QUE les questions courtes.
+# Sur les questions longues et propres, la reformulation ne gagne rien et perd
+# `onead-09` — mais une seule question ne suffit pas à justifier d'en exclure
+# tout un pan, et `code-11` a changé d'avis d'un relevé à l'autre, ce qui
+# rappelle que Haiku n'est pas tout à fait déterministe même à température 0.
+LONGUEUR_MIN_REFORMULATION = int(os.environ.get('LONGUEUR_MIN_REFORMULATION', '0'))
+
+# Longueur au-delà de laquelle on ne reformule plus. 0 = pas de plafond.
+# Existe pour que la piste « ne reformuler que les questions courtes » soit
+# mesurable au lieu d'être débattue : les questions longues et bien écrites
+# sont celles où la reformulation ne gagne rien et où elle a déjà fait perdre
+# `onead-09` (63 caractères).
+LONGUEUR_MAX_REFORMULATION = int(os.environ.get('LONGUEUR_MAX_REFORMULATION', '0'))
+
+
 def _should_expand(query: str) -> bool:
     q = query.strip().lower()
-    if len(q) < 55:
+    if len(q) < LONGUEUR_MIN_REFORMULATION:
+        return False
+    if LONGUEUR_MAX_REFORMULATION and len(q) > LONGUEUR_MAX_REFORMULATION:
         return False
     if any(q.startswith(p) for p in _FOLLOWUP_PREFIXES):
         return False
@@ -759,21 +824,25 @@ def _is_conversational(query: str) -> bool:
 
 # ── C : cache LRU sur les embeddings ─────────────────────────────────────────
 
-def _jina_embed_batch(texts: list, task: str = "retrieval.query") -> tuple:
-    """Appel API Jina AI — retourne (list_of_embeddings, total_tokens_used)."""
-    resp = _requests.post(
-        "https://api.jina.ai/v1/embeddings",
-        headers={
-            "Authorization": f"Bearer {jina_api_key}",
-            "Content-Type": "application/json"
-        },
-        json={"model": JINA_MODEL, "input": texts, "task": task},
-        timeout=15
-    )
-    resp.raise_for_status()
-    data = resp.json()
-    tokens = data.get("usage", {}).get("total_tokens", 0)
-    return [item["embedding"] for item in data["data"]], tokens
+def _embed_batch(texts: list, task: str = "retrieval.query") -> tuple:
+    """Vecteurs du fournisseur actif — retourne (list_of_embeddings, total_tokens_used).
+
+    Une question est TOUJOURS vectorisée en mode « query ». Deux essais au plus
+    (une reprise sur 429/5xx) : un utilisateur attend derrière.
+    """
+    t0 = time.perf_counter()
+    if EMBED_PROVIDER == 'voyage':
+        vecs, tokens = _emb.voyage(list(texts), task, embed_api_key, modele=EMBED_MODEL,
+                                   dimension=EMBED_DIM, timeout=15, essais=2)
+    else:
+        vecs, tokens = _emb.jina(list(texts), task, embed_api_key, timeout=15, essais=2)
+    _EMBED_LATENCES.append(round((time.perf_counter() - t0) * 1000))
+    return vecs, tokens
+
+# Latences des derniers appels d'embedding (ms), lues par /v1/chat/health pour
+# mesurer Voyage depuis Render même (le réseau du PC de dev passe par un
+# boîtier Fortinet et ne dit rien de la production).
+_EMBED_LATENCES = collections.deque(maxlen=200)
 
 # Cache manuel (remplace @lru_cache) pour permettre le suivi des tokens Jina
 _embed_cache: dict = {}   # {text: embedding_list}
@@ -783,7 +852,7 @@ def _cached_embed(text: str, token_acc: list = None) -> tuple:
     """Retourne l'embedding (tuple).  Si token_acc=[0], cumule les tokens Jina consommés."""
     if text in _embed_cache:
         return tuple(_embed_cache[text])   # cache hit — aucun appel Jina
-    embeddings, tokens = _jina_embed_batch([text])
+    embeddings, tokens = _embed_batch([text])
     result = embeddings[0]
     if len(_embed_cache) >= _EMBED_CACHE_MAX:
         del _embed_cache[next(iter(_embed_cache))]   # éviction FIFO
@@ -799,22 +868,177 @@ def _search_with_embedding(embedding: list, top_k: int, category: str = None,
         query_filter = Filter(
             must=[FieldCondition(key="category", match=MatchValue(value=category))]
         )
-    hits = qdrant_client.search(
-        collection_name=QDRANT_COLLECTION,
-        query_vector=embedding,
-        limit=top_k,
-        query_filter=query_filter,
-        with_payload=True
-    )
-    return [
-        {
-            'id': str(hit.id),
-            'document': hit.payload.get('document', ''),
-            'metadata': {k: v for k, v in hit.payload.items() if k != 'document'},
-            'distance': 1.0 - hit.score,  # score cosine → distance (0=identique, 2=opposé)
-        }
-        for hit in hits
-    ]
+    if PENALITE_JO <= 0:
+        hits = qdrant_client.search(
+            collection_name=QDRANT_COLLECTION,
+            query_vector=embedding,
+            limit=top_k,
+            query_filter=query_filter,
+            with_payload=True
+        )
+        return [_hit_en_fiche(hit) for hit in hits]
+    # Deux recherches en un seul aller-retour : les fiches rédigées d'un côté,
+    # le fonds du Journal officiel de l'autre, puis fusion avec la pénalité.
+    from qdrant_client.models import SearchRequest
+    jo = FieldCondition(key="theme", match=MatchValue(value=THEME_FONDS_JO))
+    base = query_filter or Filter()
+    hors_jo = Filter(must=base.must, should=base.should,
+                     must_not=list(_en_liste(base.must_not)) + [jo])
+    seulement_jo = Filter(must=list(_en_liste(base.must)) + [jo], should=base.should,
+                          must_not=base.must_not)
+    reponses = qdrant_client.search_batch(collection_name=QDRANT_COLLECTION, requests=[
+        SearchRequest(vector=embedding, limit=top_k, filter=hors_jo, with_payload=True),
+        SearchRequest(vector=embedding, limit=top_k, filter=seulement_jo, with_payload=True),
+    ])
+    fiches = [_hit_en_fiche(h) for h in reponses[0]]
+    fiches += [_hit_en_fiche(h, PENALITE_JO) for h in reponses[1]]
+    return sorted(fiches, key=lambda c: c['distance'])[:top_k]
+
+
+# Fonds du Journal officiel depuis 1977 (tools/ingerer_journal_officiel.py,
+# 21 575 fiches, 10/12/2026). Indexé tel quel, il évinçait les fiches rédigées :
+# mesuré sur les 219 questions, fiches retenues 97,7 % -> 94,1 %, 20 % des
+# places prises par le JO, au profit d'anciens textes (décrets d'attributions
+# de 2011 à 2021 devant celui de 2026, tarifs EDD de 2001, aménagement de 1997
+# du Code du travail de 1952). Une fiche du JO doit donc être NETTEMENT plus
+# proche de la question qu'une fiche rédigée pour passer devant : on ajoute
+# PENALITE_JO à sa distance. Réglage mesuré : voir JOURNAL.md (10/12/2026).
+# PENALITE_JO=0 : recherche d'avant, une seule requête, JO traité à égalité.
+THEME_FONDS_JO = 'jo_fonds'
+PENALITE_JO = float(os.environ.get('PENALITE_JO', '0.10'))
+
+
+def _en_liste(valeur) -> list:
+    if valeur is None:
+        return []
+    return list(valeur) if isinstance(valeur, (list, tuple)) else [valeur]
+
+
+def _hit_en_fiche(hit, penalite: float = 0.0) -> dict:
+    return {
+        'id': str(hit.id),
+        'document': hit.payload.get('document', ''),
+        'metadata': {k: v for k, v in hit.payload.items() if k != 'document'},
+        'distance': 1.0 - hit.score + penalite,  # cosinus → distance (0 = identique)
+    }
+
+# ── Recherche par mots exacts (hybride) ──────────────────────────────────────
+# Un vecteur de sens ne voit pas une référence. Mesuré le 09/12/2026 sur
+# tests/rag_eval : « Que dit la démarche PROC-29 ? » ne ramène aucune fiche
+# pertinente dans les 30 premières, et renvoie des textes sur les marchés
+# publics. Même constat pour « arrêté 2016-199 » ou « loi 212/AN/07 ».
+#
+# Le correctif ne remplace pas la recherche par le sens, il la filtre : on
+# cherche le même vecteur de question, restreint aux fiches qui contiennent la
+# référence. L'ordre reste donc sémantique à l'intérieur du bon sous-ensemble —
+# « article 148 du Code de l'environnement » n'y ramène pas l'article 148 du
+# Code civil en premier. Aucun appel Jina de plus : le vecteur est déjà calculé.
+#
+# Suppose les index plein texte sur `document` et `title`
+# (tools/creer_index_texte.py).
+#
+# Par défaut à 1 depuis le 09/12/2026, parce que la mesure le valide. A/B sur
+# le même jeu de 189 questions, seul ce drapeau changeant (relevés dans
+# tests/rag_eval/resultats/score_2026-12-09_jeu_v2_hybride_{off,on}.json) :
+# ensemble 94,2 % -> 97,4 %, lot `references` 70,6 % -> 100 %, aucun lot en
+# baisse, et seules les 15 questions portant une référence voient leurs fiches
+# changer — les 174 autres ne bougent pas d'un pouce. Six questions passent de
+# l'échec à la réussite, aucune l'inverse. Les cinq échecs du lot `references`
+# étaient introuvables même dans un pool de 30 : aucun reclassement ne les
+# aurait récupérés. Se coupe par RECHERCHE_HYBRIDE=0 sur Render, sans
+# redéploiement, si un effet de bord apparaît à l'usage.
+RECHERCHE_HYBRIDE = os.environ.get('RECHERCHE_HYBRIDE', '1') == '1'
+# Une seule place reservee, pas deux : la verification en direct du 09/12/2026
+# a montre que la deuxieme fiche filtree est deja du bruit (le systeme
+# scolaire pour PROC-29, la contribution fonciere pour l'article 148, un
+# arrete de 2000 pour 2016-199). Reglable a la hausse sans redeploiement.
+MAX_FICHES_EXACTES = int(os.environ.get('MAX_FICHES_EXACTES', '1'))
+
+# Chaque motif capture la partie signifiante ; le préfixe sert à exiger aussi
+# le mot-clé (« PROC », « article ») dans la fiche.
+_MOTIFS_REFERENCE = (
+    (r"\bPROC[\s\-‑]?(\d{1,4})\b", "PROC"),
+    (r"\b(\d{1,4}\s*/\s*AN\s*/\s*\d{2})\b", None),
+    (r"\b(?:arr[eê]t[eé]|d[eé]cret|loi|ordonnance|circulaire)\s*"
+     r"(?:n[°o]?\s*)?(\d{2,4}\s*[-/]\s*\d{1,4})", None),
+    (r"\bart(?:icle)?s?\.?\s*(\d{1,4})\b", "article"),
+)
+
+
+def extraire_references(query: str) -> list:
+    """Références administratives citées dans la question, en jetons.
+
+    Rend une liste de chaînes prêtes pour `MatchText`, qui exige que tous les
+    jetons soient présents. Le tokeniseur `word` de l'index découpe sur tout ce
+    qui n'est pas alphanumérique : « PROC-29 » devient « PROC 29 », et « 29 »
+    ne matche donc pas « PROC-290 », dont le jeton est « 290 ».
+    """
+    references = []
+    for motif, prefixe in _MOTIFS_REFERENCE:
+        for trouvaille in re.finditer(motif, query, re.IGNORECASE):
+            jetons = [j for j in re.split(r"[^0-9A-Za-z]+", trouvaille.group(1)) if j]
+            if prefixe:
+                jetons = [prefixe] + jetons
+            texte = " ".join(jetons)
+            if texte and texte not in references:
+                references.append(texte)
+    return references
+
+
+def _filtre_references(references: list, champ: str):
+    """Fiches dont `champ` contient l'une des références."""
+    return Filter(should=[FieldCondition(key=champ, match=MatchText(text=reference))
+                          for reference in references])
+
+
+def fusionner_references(query: str, embedding: list, chunks: list) -> list:
+    """Réserve jusqu'à MAX_FICHES_EXACTES places aux fiches qui citent la référence.
+
+    Les autres places restent à la recherche par le sens, dans son ordre. Sans
+    référence dans la question, ou sans aucune fiche la contenant, rien ne
+    change : la très grande majorité des questions n'est pas concernée.
+
+    Le titre passe avant le corps, et c'est mesuré : la fiche qui EST le texte
+    référencé porte la référence dans son titre (« Loi n° 129/AN/21… »), alors
+    que les fiches qui ne font que la citer la portent dans leur corps. Cherché
+    sur les deux champs à la fois le 09/12/2026, le filtre remontait la fiche
+    citante — « Dispositions diverses et finales » pour 129/AN/21, une page sur
+    la formation professionnelle pour PROC-115 — parce que son vecteur était
+    plus proche de la question. Le corps reste utile en secours : une référence
+    citée dans un texte qui ne la porte pas en titre vaut mieux que rien.
+    """
+    if not RECHERCHE_HYBRIDE:
+        return chunks
+    references = extraire_references(query)
+    if not references:
+        return chunks
+    try:
+        exactes = _search_with_embedding(embedding, MAX_FICHES_EXACTES,
+                                         query_filter=_filtre_references(references, "title"))
+        if not exactes:
+            exactes = _search_with_embedding(embedding, MAX_FICHES_EXACTES,
+                                             query_filter=_filtre_references(references, "document"))
+    except Exception as erreur:
+        # Une recherche hybride qui échoue ne doit jamais priver Claude du
+        # contexte que la recherche par le sens a déjà trouvé.
+        logging.warning("Recherche par mots exacts échouée (%s) : %s", references, erreur)
+        return chunks
+    if not exactes:
+        return chunks
+
+    retenues, vus = [], set()
+    for fiche in exactes:
+        retenues.append(fiche)
+        vus.add(fiche['id'])
+    for fiche in chunks:
+        if len(retenues) >= TOP_K_FINAL:
+            break
+        if fiche['id'] not in vus:
+            retenues.append(fiche)
+            vus.add(fiche['id'])
+    logging.info("[hybride] %s -> %d fiche(s) par mots exacts", references, len(exactes))
+    return retenues[:TOP_K_FINAL]
+
 
 def expand_query(query: str, meter: Optional[UsageMeter] = None) -> list:
     try:
@@ -860,10 +1084,47 @@ def build_context(chunks: list) -> str:
     for i, chunk in enumerate(chunks, 1):
         meta = chunk['metadata']
         parts.append(
-            f"[Source {i}: {_display_source(meta.get('source'))} | {meta.get('title', '')} | {meta.get('category', '')}]\n"
+            f"[Source {i}: {_display_source(meta.get('source'))} | {meta.get('title', '')} | {meta.get('category', '')}"
+            f"{_mention_statut(meta)}]\n"
             f"{chunk['document']}"
         )
     return '\n\n---\n\n'.join(parts)
+
+
+# Formulations vues par Claude quand un texte est signalé périmé. Posées par
+# tools/detecter_textes_perimes.py dans `statut_juridique` et `perime_par`
+# (jeu fermé dans kb_schema.STATUTS_JURIDIQUES).
+#
+# Pourquoi prévenir plutôt qu'écarter : mesuré le 09/12/2026, à la question
+# « Quel est le prix du kWh d'électricité à Djibouti ? », la quatrième fiche
+# envoyée à Claude était l'arrêté n° 83-0208 de 1983, abrogé par l'arrêté
+# n° 2000-0002, sans que rien ne le signale. Mais un texte « modifié » reste en
+# vigueur pour ce que la modification n'a pas touché : l'écarter de la
+# recherche serait une faute inverse, souvent plus grave. On informe donc le
+# modèle, qui a le texte sous les yeux, au lieu de décider à sa place sur la
+# foi d'une expression régulière.
+_MENTIONS_STATUT = {
+    "abroge": "ATTENTION : texte ABROGE par {par} — ne pas le presenter comme "
+              "en vigueur ; ne le citer que pour dire ce qu'il disait avant",
+    "modifie": "texte MODIFIE par {par} — en vigueur pour ce que la "
+               "modification n'a pas touche ; le signaler dans la reponse",
+    # Abrogation tacite : on ne prétend pas que le texte est abrogé, puisque
+    # rien ne le dit. On dit ce qu'on sait — un texte posterieur fixe les
+    # memes valeurs — et on interdit de donner les anciens montants pour
+    # actuels, ce qui est la seule faute qui compte ici.
+    "remplace_tacitement": "ATTENTION : les montants de ce texte sont "
+                           "DEPASSES — {par} fixe les memes valeurs plus "
+                           "tard, sans abroger celui-ci. Ne jamais donner ces "
+                           "montants comme actuels ; renvoyer a {par}",
+}
+
+
+def _mention_statut(meta: dict) -> str:
+    """Mention de statut à coller dans l'en-tête d'une source, ou ''."""
+    modele = _MENTIONS_STATUT.get(meta.get('statut_juridique'))
+    if not modele:
+        return ""
+    return " | " + modele.format(par=meta.get('perime_par') or "un texte posterieur")
 
 def _log_usage(usage, label: str = ""):
     cache_write = getattr(usage, 'cache_creation_input_tokens', 0) or 0
@@ -1394,7 +1655,7 @@ def run_pipeline(query: str, history=None, expand: bool = True, system: str = No
             extras = [q for q in queries[1:] if q.strip()]
             all_chunks: dict = {c['id']: c for c in direct_chunks}
             if extras:
-                extra_embeddings, extra_tokens = _jina_embed_batch(extras)
+                extra_embeddings, extra_tokens = _embed_batch(extras)
                 jina_acc[0] += extra_tokens
                 for emb in extra_embeddings:
                     for chunk in _search_with_embedding(emb, TOP_K):
@@ -1405,6 +1666,7 @@ def run_pipeline(query: str, history=None, expand: bool = True, system: str = No
         else:
             chunks = _search_with_embedding(direct_embedding, TOP_K_FINAL)
 
+        chunks = fusionner_references(query, direct_embedding, chunks)
         context = build_context(chunks)
 
     prefs_text = _build_preferences_fragment(user_preferences or {})
@@ -1501,7 +1763,7 @@ async def _stream_pipeline(query: str, history=None, expand: bool = True, system
             all_chunks: dict = {c['id']: c for c in direct_chunks}
             if extras:
                 extra_embs_raw, extra_tokens = await loop.run_in_executor(
-                    None, lambda: _jina_embed_batch(extras)
+                    None, lambda: _embed_batch(extras)
                 )
                 jina_acc[0] += extra_tokens
                 extra_results = await asyncio.gather(*(
@@ -1517,6 +1779,10 @@ async def _stream_pipeline(query: str, history=None, expand: bool = True, system
         else:
             chunks = await loop.run_in_executor(None, _search_with_embedding, direct_embedding, TOP_K_FINAL)
 
+        # La recherche par mots exacts fait un appel Qdrant : hors de la boucle
+        # d'événements, comme les autres appels réseau de ce pipeline.
+        chunks = await loop.run_in_executor(
+            None, fusionner_references, query, direct_embedding, chunks)
         context = build_context(chunks)
         yield f'data: {json.dumps({"type": "status", "text": st_think})}\n\n'
 
@@ -1831,8 +2097,13 @@ async def health():
             chunks_count = qdrant_client.get_collection(QDRANT_COLLECTION).points_count
         except Exception:
             pass
+    lat = sorted(_EMBED_LATENCES)
+    resume = ({"n": len(lat), "p50": lat[len(lat) // 2],
+               "p95": lat[min(len(lat) - 1, int(len(lat) * 0.95))]} if lat else {})
     return HealthResponse(status="ok", chunks_count=chunks_count,
-                          model_embed=JINA_MODEL, model_llm=MODEL_CLAUDE)
+                          model_embed=EMBED_MODEL, model_llm=MODEL_CLAUDE,
+                          embed_provider=EMBED_PROVIDER, collection=QDRANT_COLLECTION,
+                          embed_latency_ms=resume)
 
 # ─── Chat non-streaming (fallback) ────────────────────────────────────────────
 
@@ -2052,6 +2323,21 @@ async def annuaire_browse(
     return {"services": services, "count": len(services)}
 
 
+# Distance maximale d'un résultat de recherche dans l'annuaire (cosinus, 0 = identique).
+# Jina : 1.4, c.-à-d. aucun filtre réel (score >= -0,4). Voyage 4 large, mesuré le
+# 10/12/2026 (tools/mesurer_seuil_annuaire.py, résultats dans
+# tests/rag_eval/resultats/seuil_annuaire_voyage_2026-12-10.json) sur 40 recherches
+# réelles (dont somali et arabe) et 10 hors sujet, 25 résultats chacune :
+#   - la PIRE distance d'un résultat des 40 recherches légitimes est 0,836 ;
+#   - 0,85 garde 100 % de leurs résultats et retire 19 % des résultats hors sujet ;
+#   - le meilleur résultat d'une recherche légitime va jusqu'à 0,743 (« isbitaal »)
+#     et celui d'une recherche hors sujet descend à 0,641 (« météo à Paris ») :
+#     les deux se chevauchent, AUCUN seuil ne sépare une recherche hors sujet
+#     d'une vraie. Le seuil ne fait que couper la traîne, sans rien cacher d'utile.
+ANNUAIRE_DISTANCE_MAX = float(os.environ.get(
+    'ANNUAIRE_DISTANCE_MAX', '0.85' if EMBED_PROVIDER == 'voyage' else '1.4'))
+
+
 @app.get("/v1/annuaire/services")
 async def annuaire_search(
     q:              str,
@@ -2062,10 +2348,10 @@ async def annuaire_search(
     ville:          Optional[str] = None,
     category:       Optional[str] = None,   # ancien paramètre — rétrocompat
 ):
-    if not jina_api_key or not qdrant_client:
+    if not embed_api_key or not qdrant_client:
         raise HTTPException(status_code=503, detail="Base non chargée")
     loop = asyncio.get_event_loop()
-    emb = await loop.run_in_executor(None, lambda: _jina_embed_batch([q])[0][0])
+    emb = await loop.run_in_executor(None, lambda: _embed_batch([q])[0][0])
     # Toujours filtrer sur type=annuaire — évite que les docs juridiques dominent
     ann_filter = _annuaire_filter(categorie, sous_categorie, quartier, ville)
     chunks = await loop.run_in_executor(None, lambda: _search_with_embedding(emb, 25, query_filter=ann_filter))
@@ -2077,7 +2363,7 @@ async def annuaire_search(
             is_favorite=(c['metadata'].get('original_id', c['id']) in favs)
         )
         for c in chunks
-        if c['distance'] <= 1.4   # seuil élargi — annuaire déjà filtré par type
+        if c['distance'] <= ANNUAIRE_DISTANCE_MAX
     ]
     return {"services": services}
 

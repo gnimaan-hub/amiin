@@ -1,0 +1,3400 @@
+{
+  "fiches_en_base": 30626,
+  "journal_officiel": {
+    "fichier": "D:\\projet\\Agent_Amiin\\data_jo\\textes.jsonl",
+    "textes_lus": 58226,
+    "relations_ajoutees": 205
+  },
+  "textes_perimes": [
+    {
+      "numero": "82-029",
+      "relation": "abroge",
+      "perime_par": [
+        "88-044/PRE"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 1,
+      "fiches": 36,
+      "titre": "Décret n° 82-029/PR/DEF portant statut des militaires. | Art. 8",
+      "ids": [
+        "01ac1b0a-4152-592e-9fbd-7c459dc4322e",
+        "075e4ec6-0063-557b-9fb5-2b0eccd80106",
+        "09374e38-740f-5d50-82ea-ad60dc60f1bd",
+        "09d5d0a5-3b0e-5ca8-8d8c-10afdeb09c03",
+        "0a5fe2e8-b346-544c-ae58-b883c44bcea7",
+        "0a7f6314-85c6-58b6-b116-ff7a559967a6",
+        "0c9f59a2-a951-5895-a9a3-dd43563e887e",
+        "16ce25bf-4812-500d-ba5d-593454fcd41e",
+        "269c87a2-26b6-5a88-bf36-bb6c72040155",
+        "2d09ea4d-7cd2-5d9a-a1e8-95c8879a2683",
+        "326f0d04-6fa9-5bf5-83e9-1101540fcf70",
+        "3546fb48-48c4-5d39-a861-5e0afa34db93",
+        "37d6e1d3-7017-5f03-a635-56cf97631d06",
+        "51086ef5-f6cd-5bb7-ac93-a54f9e77e990",
+        "62b4336a-3aa2-5931-a0f0-933cea3eadd2",
+        "62e84c63-617c-560b-a192-767d2d4f65c6",
+        "63fa17fd-7373-5e03-b4c7-07c2d812910a",
+        "67113b7c-3ef3-5bf2-9e8a-0f3d68c86d87",
+        "7820dd1e-12cd-58cc-896b-2d82d487b8b0",
+        "81f15089-dcaa-582c-b737-74938e02faaa",
+        "913d7f0b-c08f-5a41-a4df-f4df283716c5",
+        "918065a1-f059-59bd-973e-ecd4f6d4a3a4",
+        "92314f8e-531e-54ae-84bd-9b8d8a439197",
+        "95ea2566-5ebc-574f-b060-ff855ee47d5e",
+        "a426dd0f-0689-525c-9ef4-3bb3608243f4",
+        "aa594cfb-f8c0-5dbc-a162-8ac1204e2e11",
+        "b1fbc50d-1f78-522e-9abb-ebb83aa12bbf",
+        "b9fa1ddd-f84b-5bad-98ca-5861398bf0ce",
+        "ecf051b5-84fc-50df-a019-8428a53b5536",
+        "edcb6241-b398-5db9-a233-3fa3d10060f1",
+        "eff80302-cd39-5e78-9ee0-4575c4f80be7",
+        "f1b3d7bd-03d1-5adf-a1b6-b50bfe70dae9",
+        "f4c5f228-4f29-5994-8a30-32e67bad72bc",
+        "f92546df-2540-53c4-b5c1-8ab9454dfbc4",
+        "fa571ee4-bd8e-548e-ab3f-c9caf5ea1127",
+        "fdbd617c-0c6d-587f-9df9-ce03532dc31f"
+      ]
+    },
+    {
+      "numero": "2017-114",
+      "relation": "abroge",
+      "perime_par": [
+        "2020-007/PR/MTRA"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 21,
+      "titre": "Décret n° 2017-114/PR/MS portant sur la Tarification des Etablissements sanitaires du Ministère de la Santé. | Art. 21 (",
+      "ids": [
+        "0602b82e-5c04-51b4-8b87-66fb9a96051b",
+        "23cbca15-30ad-5997-bea4-50e430aff6f1",
+        "32f2051a-cf79-552a-9063-5cd2cd1919b5",
+        "3f571220-11f2-5306-9b03-182b3175ba55",
+        "405676df-db99-5e3a-a9d5-96bb7ea19f1a",
+        "42bcdaeb-3572-5d60-9ef3-077e214a9b11",
+        "463456dd-e5ed-5a76-bb91-4a11d9c77822",
+        "4b335901-db47-5fba-aa31-acac822f5c98",
+        "4c421b0f-9af1-5dac-a0a3-1b7243346771",
+        "57853883-abb3-586f-bac6-ea5cc0c90e45",
+        "5961cda5-a1bf-5542-8a11-4201c6ed9374",
+        "64610478-8679-5560-8f2b-b4644f62f76b",
+        "75567adb-0913-5b0f-af3a-c42a03aa68ab",
+        "7a0c769e-b766-5ace-9dea-f7cd21369088",
+        "7c4f21eb-9499-505c-91d3-d11ccfa45929",
+        "88a0427e-2e0e-5abb-8222-ac50da74b081",
+        "b617e856-9687-5834-8e5f-5851d7c03abc",
+        "bdbb9102-5473-5412-9a97-c608f35881dd",
+        "c1de5e7f-c827-54e6-9196-f6163dca77ee",
+        "ea877f8d-6671-55d1-b9f9-29f73608670a",
+        "fe7e6c21-85fc-53be-b8e9-6242a503e3cf"
+      ]
+    },
+    {
+      "numero": "83-0208",
+      "relation": "abroge",
+      "perime_par": [
+        "2000-0002/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 9,
+      "fiches": 16,
+      "titre": "Arrêté n° 83-0208/PR/EDD portant modification des tarifs de vente d’énergie électrique et de redevances access | Art. 1e",
+      "ids": [
+        "337bd037-6f17-5aaf-aa68-5af855794cd2",
+        "4e4b7743-a001-57f4-a472-64b0b10c8bcc",
+        "62f89377-5668-5681-bb93-84abbba30fbb",
+        "64b20267-9dae-51c7-aaf6-40a890113d65",
+        "6a4da4d6-b616-5409-93ce-002c4273b544",
+        "8d81b678-bc32-5e7a-865b-543a4f67137c",
+        "94e528ca-5473-5b02-ae17-c8d8b6c6171c",
+        "9c520318-4fb2-5a04-8a4c-b7f348511b7f",
+        "b02a99b4-faac-5e66-b152-928e406cd1dd",
+        "b119cb88-9524-5d7c-ae3c-1a2e4acd1af6",
+        "b2692103-a399-5570-ae0e-da0814d9ffcd",
+        "bc54f841-9c78-5626-b05f-37d83fb933c4",
+        "bcf4bee8-ad89-524e-8123-fd1e6a9b92c2",
+        "d499a212-48ad-5940-9511-77c3a923789b",
+        "dfc29a13-b2ec-5382-81bf-f8f0dcb9f75c",
+        "fcb2075d-414d-52e7-8b1d-f644f505a68a"
+      ]
+    },
+    {
+      "numero": "83-097",
+      "relation": "abroge",
+      "perime_par": [
+        "89-102/PR/FP"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 7,
+      "fiches": 8,
+      "titre": "Décret n° 83-097/PR/FP portant réparation pécuniaire accordée aux fonctionnaires et agents de l’État en cas de | Art. 1e",
+      "ids": [
+        "1cdc3f35-8b93-5a9f-adc4-c4d9f4993751",
+        "43070116-bc77-50c4-9097-fe1d707d8407",
+        "866857e3-4f07-5273-8829-4f5b00582422",
+        "998e1801-d9fa-5558-8e7d-0c35e4821f5d",
+        "a7110033-2c98-50e5-8b0f-75384af43426",
+        "ea82c98b-d33d-58ea-b1b2-d999c0c01d77",
+        "eeb6caa2-cabf-5210-b3e7-64f8dacf5a04",
+        "f80ff4b4-31b1-5a9d-bdce-a3ea256aeab1"
+      ]
+    },
+    {
+      "numero": "2004-0026",
+      "relation": "abroge",
+      "perime_par": [
+        "2005-0053/PRE"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 3,
+      "titre": "Décret n° 2004-0026/PRE portant approbation du Contrat d’Aménagement Urbain de la Zone HARAMOUS. | Art. 6 à 8",
+      "ids": [
+        "017fbc4a-7360-58f1-b755-89022cf2ca60",
+        "1c511e93-8568-520b-99c9-42c267987274",
+        "e67903c0-b988-5dd1-9699-56df4e472ff0"
+      ]
+    },
+    {
+      "numero": "84-052",
+      "relation": "abroge",
+      "perime_par": [
+        "88-105/PR/MIDI"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 1,
+      "fiches": 3,
+      "titre": "Décret n° 84-052/PR/SG portant organigramme de l’Office National des Eaux de Djibouti. | Art. 2",
+      "ids": [
+        "0d2bd018-bff9-53d1-8b9e-52b7ebfcb560",
+        "329cbd6e-9559-5047-8c47-d0ab21f41f7e",
+        "7cbbe68f-52b2-5101-8f43-6ef026913078"
+      ]
+    },
+    {
+      "numero": "86-0717",
+      "relation": "abroge",
+      "perime_par": [
+        "97-0179/PR/MCT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 1,
+      "fiches": 2,
+      "titre": "Arrêté n° 86-0717/PR/MCTT relatif aux abris de camping sur les îles, les plages et leurs abords. | Art. 1er à 6",
+      "ids": [
+        "c149e60a-c765-505c-bfef-1b0b64db5ef3",
+        "c33e61bb-fdba-5c17-ae6f-dcfd49fd2dbc"
+      ]
+    },
+    {
+      "numero": "81-011",
+      "relation": "abroge",
+      "perime_par": [
+        "94-0081/PR/EN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 3,
+      "fiches": 2,
+      "titre": "Décret n° 81-011/PR/EN instituant les brevets d’Études Professionnelles. | Art. 8 à 10",
+      "ids": [
+        "7538f3a5-3349-548b-906d-58d1147678e0",
+        "a2582206-6189-5920-a60b-715183c5331b"
+      ]
+    },
+    {
+      "numero": "97-0170",
+      "relation": "abroge",
+      "perime_par": [
+        "97-0175/PRE"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 5,
+      "fiches": 1,
+      "titre": "Arrêté n° 97-0170/PR/ISERST rendant exécutoire la délibération n° 97-01 du 20 novembre 1996 du Conseil d’Admin",
+      "ids": [
+        "e84367a2-d022-5c24-94b0-d4be2cd32e9e"
+      ]
+    },
+    {
+      "numero": "2000-0207",
+      "relation": "abroge",
+      "perime_par": [
+        "2000-0237/PR/MESN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 1,
+      "fiches": 1,
+      "titre": "Décret n° 2000-0207/PR/MESN portant additif au décret n° 99-018/PR/MEFCP relatif au droit et aux avantages en  | Art. 1e",
+      "ids": [
+        "183ea3e7-5f61-5415-9654-83f7e4324658"
+      ]
+    },
+    {
+      "numero": "82-115",
+      "relation": "abroge",
+      "perime_par": [
+        "88-042/PR/DEF"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 1,
+      "fiches": 1,
+      "titre": "Décret n° 82-115/PR/DEF relatif aux conditions du port et à la description des tenues dans l’Armée nationale. | Art. 1er",
+      "ids": [
+        "7ec6e9d1-2ac1-5dc4-a9f9-063f6987e3d4"
+      ]
+    },
+    {
+      "numero": "99-0025",
+      "relation": "modifie",
+      "perime_par": [
+        "2001-0124/PR/MEFPP",
+        "2010-0042/PR/MEFPCP"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 17,
+      "fiches": 52,
+      "titre": "Décret n° 99-0025/PR/MEFPP portant attribution et organisation du Ministère de l’Économie, des Finances et de  | Art. 29",
+      "ids": [
+        "000df432-5900-50d8-81db-08b737250d1a",
+        "001bbe35-fcc6-5e64-861a-f809a39ca291",
+        "03808df4-fc1c-5a2d-b042-98de659c35ba",
+        "0c27f81c-af34-5872-8bb6-7a3f7dbd2c03",
+        "0dd222f7-bdb3-5747-b3f9-57cd568893f1",
+        "12fca174-70a6-5d16-9179-acb6e81d9e0f",
+        "1aeb9348-20a7-5264-9189-0301b4b4db6f",
+        "1d7b8fda-af92-52bf-bd91-653ab116901a",
+        "1dcbe933-5a78-5de0-962e-a0a370227cea",
+        "244a129d-af11-519f-a8cc-b28155190f73",
+        "25453f60-8f36-56fa-a238-c21ae96f6333",
+        "30a249bf-18af-55bc-b78a-641ad17349e9",
+        "4a539ff5-392c-50c5-86c5-e36f718340f7",
+        "4b5d31c5-24d5-58ee-9713-05b0ae883d09",
+        "4ed21b2d-58ce-5ebb-ad3c-b1c53a5f9f20",
+        "5b00e82f-e865-5b12-910e-dcdd496100ae",
+        "69289b7d-00cd-5f5f-9776-6c56abb9b416",
+        "69767486-6d3d-5ce7-8eee-a8b37da02df8",
+        "6dbeb74b-4122-5b2a-8c05-c71067e1a492",
+        "72297017-0c95-5fd2-97a6-b36a6bfb0e43",
+        "73fd9aa3-8edc-5dcb-82fc-bafe52e0b082",
+        "74ffaf29-8554-53db-8322-87cc191f1c4e",
+        "7f25b500-8e09-5c04-bd9d-0cfb685a017d",
+        "87aef292-d12c-5279-8ac0-593c5f945133",
+        "88624b0d-6f37-57dc-a473-b4f06b7f8edf",
+        "900e0733-58fe-5971-8e0c-836c47f6bb17",
+        "94c2163b-aa90-5714-9d8c-3f0e1c24dc41",
+        "968fa02b-400c-5d6a-91cb-c8d06a1f8b2b",
+        "9799619d-93ef-52be-80d4-b87b2e90ac6d",
+        "9b98ba8a-7a4b-53b9-91e8-8374a2e56322",
+        "9dc54276-3d2c-519c-9f12-6bfa35116737",
+        "9ec1f93c-0f29-5486-97d4-be772877fd36",
+        "9f29a385-fb8a-5505-9fd7-7e15b1da91ef",
+        "9f87dc48-add4-50b7-8ac5-c40818e27f03",
+        "a502d59c-a1a1-5576-ba40-02677c220296",
+        "ad4b6e8d-ef04-5313-950b-8942899fe8de",
+        "b3acbdf1-c88c-54a4-92a8-7a3c2f7e22ee",
+        "c0d8ac1c-724d-5519-bcb6-1992109891f6",
+        "c1dca51e-b013-5347-b94b-06045e5f5139",
+        "c2b802be-7764-530f-9324-209691d050bb",
+        "c8b44476-87d1-5455-884f-b66fbc856d4f",
+        "c93a16c0-1036-5b26-a0bd-eb19ecbdbaa3",
+        "e25507ce-ecc9-5aed-b07c-4c3f6b7fdcba",
+        "e3bcb9b1-e766-5727-8118-cb0c03eba396",
+        "e4600348-ea29-5289-bdbc-3bef52bc3305",
+        "e5972aec-1d78-519d-bec1-20eb497f5d3e",
+        "e639c0d3-75a1-5f60-9308-001591bb26df",
+        "ebd34401-c941-53f2-b7b1-eecf15795b37",
+        "f747d2b1-4b88-50b4-9758-8c36b630eac0",
+        "f7c555f2-3959-544c-9024-bebe24edec2e",
+        "fa2c1f97-3f48-5730-a07b-bef1532aeec3",
+        "fd92ae03-0e48-5ad5-8ee9-c224f8736537"
+      ]
+    },
+    {
+      "numero": "2015-272",
+      "relation": "modifie",
+      "perime_par": [
+        "2016-072/PR/MET",
+        "2017-214/PR/MET"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 28,
+      "fiches": 26,
+      "titre": "Décret n° 2015-272/PR/MET portant Organisation et Fonctionnement de l’Autorité de l’Aviation Civile. | Art. 20",
+      "ids": [
+        "02a5114b-9444-5115-8578-f80243bb5139",
+        "04610a6d-cb10-5423-a6c9-ce2da6cc39ea",
+        "0914cc6d-7f2d-5d45-a3c0-56222fdcc950",
+        "101c8c65-a6e5-5116-add5-553d914bd4da",
+        "1a434cbc-ca2b-5917-9821-ad5b67d23f0c",
+        "3381a0b0-bfa9-5022-b17b-109643d85123",
+        "53c9881d-467d-579b-886f-57c67f79c4fe",
+        "5b542bb0-2813-595a-8d7e-881b44db4427",
+        "679170f0-174a-5edf-8717-e9c751376048",
+        "82e5366b-eed9-5708-adb7-b1dd77d454fb",
+        "8435925d-4af6-5720-9456-10ed5088bb2f",
+        "87ec8aa7-4d9a-5c07-a25e-ccb2ac7a7eac",
+        "939b702e-0821-5285-af7f-b6e1810fb7f3",
+        "9c96f607-0223-5053-adc6-ec43da3aa92e",
+        "9d775df1-8daa-5761-a60d-295e3d03136f",
+        "b39d016b-d241-593e-b84a-68f0df5422d4",
+        "bf7b4254-87ad-5a80-88ca-bfda773f1ee7",
+        "c017a44c-e56b-55b6-9d83-fbce0f1b7d78",
+        "c42e6e64-8df3-5272-ad5b-f354b5b82a70",
+        "c6196611-32d4-5bc5-a060-12b7bd1c71a8",
+        "c826fc5b-5fbd-5c93-8c04-4c928b85e4a2",
+        "dd05411d-d7ae-543c-b47d-4c7ba4ef6ef6",
+        "e45fcc2d-3e6f-55d2-b364-a9c20fc8d2d2",
+        "e46ada19-189d-52e4-9370-6d8c6f0bd3b9",
+        "f3117952-21ee-5b7f-903e-d2dd8ec0e933",
+        "f6fa673b-fab3-5bf2-91c3-ea6e6adb4459"
+      ]
+    },
+    {
+      "numero": "2016-072",
+      "relation": "modifie",
+      "perime_par": [
+        "2017-214/PR/MET",
+        "2021-045/PR/MET"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 37,
+      "fiches": 25,
+      "titre": "Décret n° 2016-072/PR/MET modifiant le Décret n° 2015-272/PR/MET portant Organisation et Fonctionnement de l’A | Art. 2",
+      "ids": [
+        "02840364-2ded-5dd6-9e46-f34d4fb3c743",
+        "0b293ca7-75d7-55b2-959c-9fa5e9ec5dd8",
+        "0dc722fe-5868-549f-9451-863f1bac8f2f",
+        "2f52e5c2-09c3-5a41-aaeb-b7924c1f9c50",
+        "308588a1-2242-5b37-b50e-ff4a1cafe87d",
+        "33a9e77a-6f87-5f99-96a5-4f670d245e2d",
+        "393c8de1-a1f0-50c7-bd55-7d00c8f2866a",
+        "3cbbb4ce-a188-5884-b15c-d982f2886fa0",
+        "3d46f26b-1939-5bcf-8cbb-a908822672bc",
+        "4414c13e-44fc-5617-9b03-6a08ff6fc8b5",
+        "4967cd15-7730-5023-b3f4-0304bbadf4a5",
+        "4a8c06da-28b9-51b0-a429-f82bb6084154",
+        "4b99ee7a-6f71-5e7c-bed2-99a85c94507a",
+        "507437c7-a7b5-5324-951b-9343cd08248d",
+        "7b496a47-90bc-571f-abf7-b27408bfcdc6",
+        "7c101097-35a1-587d-9286-79d0ea4d29b2",
+        "afad1601-fa89-518a-a485-b5fbc15f8fd3",
+        "b1197bd8-9772-5397-af18-7c312bde56e0",
+        "bbaf80ae-7eaf-5564-b4ec-b6627717b5ac",
+        "bc390867-571f-5666-9659-e77910b0e23c",
+        "bf8f32aa-ba81-5db3-ad5a-34f8a8a8878f",
+        "c7fcb28f-ddbf-582c-a021-6e2a1d4a50fc",
+        "cebb23dd-b026-5f85-9969-dd02a59b1f2f",
+        "d3249daf-f03f-5067-b850-9f9a523a0eeb",
+        "e5a1c46d-365a-5d49-8cce-95d1136d8a9b"
+      ]
+    },
+    {
+      "numero": "2009-0291",
+      "relation": "modifie",
+      "perime_par": [
+        "2010-0222/PR/MS"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 7,
+      "fiches": 24,
+      "titre": "Décret n° 2009-0291/PR/MS portant statuts de l’Ecole de Médecine de Djibouti. | Art. 13 à 14",
+      "ids": [
+        "034bce74-870d-5bf2-9e6a-2387243b17c4",
+        "0f033ebe-6de0-589c-bb17-7a15eb966f51",
+        "11d1b0d8-8d77-57d2-96aa-4cd470db91ee",
+        "18aff975-75f6-5830-ba9d-a6ec459a5666",
+        "246f27f3-5898-5d9d-bbaf-0aa66c9f18e9",
+        "37485543-00a1-5ed7-91d1-07dc307db04e",
+        "3f397fa5-0d63-5d9b-a248-bb0bf3494cdc",
+        "3f42dc77-d906-5046-ac8f-7febe3094ffe",
+        "42ce9f16-78af-57c2-aa9c-d5499154ea0a",
+        "56f50b8c-05f1-5585-9605-4ab2f7cbdc3a",
+        "5fdb5a24-5246-511c-9470-9801dee8167c",
+        "62d7e172-b31e-59d2-a075-1bd0f85509ab",
+        "6539ffbe-156a-58fb-a8d3-0dc06e008000",
+        "7d7c425e-c895-5b09-99a4-ead4d2a3b6ae",
+        "7e698cd5-a208-5ab2-8488-b34a12e50252",
+        "80d83a95-1af5-5dd5-894d-c3c879765d0c",
+        "8a97a41a-9288-5176-9b86-5fa4bda0133a",
+        "a51e5b80-811e-5a17-92a6-91e00a2750ff",
+        "ab79c630-3ba4-5a5c-ba0e-7ee2c8b421b4",
+        "b190b330-1d2a-512f-a7ef-cec63a539bb2",
+        "ba2c3bfc-1c80-58be-8235-4e6986b621a0",
+        "e2d53692-bce1-567d-8b08-344841f70be5",
+        "e43545d5-34ab-568f-8df3-c454c10d854b",
+        "fa952e58-0642-507b-9f58-758ece37d055"
+      ]
+    },
+    {
+      "numero": "99-0170",
+      "relation": "modifie",
+      "perime_par": [
+        "2000-0256/PR/MCCPT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 19,
+      "titre": "Décret n° 99-0170/PR/MCC portant statuts et cahier des charges de la Radiodiffusion Télévision de Djibouti. | Art. 4",
+      "ids": [
+        "15640e9e-e555-5b29-8b7b-1d508fabebea",
+        "2400cae4-3775-5804-95c0-ce7622da66bd",
+        "33fbc3cd-d1db-537b-be87-96513bfad686",
+        "4ad04515-ea5d-58d8-b3f1-05253ae28063",
+        "57713a31-62dc-5fbe-b8ad-b4bf8d20f80f",
+        "5e91ee56-ca45-56ef-a733-cbd577d7e689",
+        "814904b5-48fd-59e2-b476-acdd94edfb05",
+        "8791779b-fab4-5e27-99f5-a4684dc51557",
+        "b08c2cc5-0d01-5320-89c0-43215987afb8",
+        "bdd2304e-3c9c-51d9-b1e2-7f4e93490fcd",
+        "bebc00ed-7610-5c95-8551-656b72de2dc7",
+        "c93d9f81-f13b-50e7-a0aa-591cfd48db91",
+        "ca354363-016e-5617-a4b6-ae989c70f714",
+        "cfab84b7-dc06-5803-a68d-1fbc331eab36",
+        "e730e8d9-c8aa-56ce-a806-d8d520ba9989",
+        "eab6303b-795b-59a4-a50f-0a7c53ed16b1",
+        "ed89df46-7fa5-5c29-b574-5faa454f19db",
+        "f5ce3b5c-8468-5919-a2fa-1fe002ab9f5c",
+        "fa2d0cc9-e702-508a-aead-25d2ec1dbad7"
+      ]
+    },
+    {
+      "numero": "79-102",
+      "relation": "modifie",
+      "perime_par": [
+        "82-121/PR",
+        "82/121/PR",
+        "85-015/PRE/MINT",
+        "86-041/PR/FIN",
+        "86-080/PR/INT",
+        "86-088/PR/FIN",
+        "88-036/PR/MFIN",
+        "89-038/PR/INT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 17,
+      "fiches": 18,
+      "titre": "Décret n° 79-102/PR relatif aux logements administratifs et avantages en nature. | Art. 6 à 10",
+      "ids": [
+        "08b3f8db-9645-533f-93b2-d0926883166a",
+        "21ad57ff-63fd-5087-93b7-5290c1fafe21",
+        "3e4e8711-0f81-56a9-956c-1d9db86137ca",
+        "4285b23a-5053-5e43-a600-a1c41042bd24",
+        "441530fc-e787-5503-a15a-75335b892508",
+        "631dda7e-b807-5b97-ac38-b745d61c821f",
+        "6605e78c-da67-5c73-b263-effb13c3a248",
+        "69a2eace-376d-52c9-b824-aa6a3feb4ec7",
+        "7532eab8-c72a-5bcf-9b37-ef93e84be97f",
+        "82297f07-cc26-57d0-9f34-9404a7b1208c",
+        "946778f2-3c53-565c-a6f1-d2c725fcfcff",
+        "a1130a3f-fe8f-5ec4-bbce-1e4f5e27fa37",
+        "d41393f3-8df6-515f-b07a-3c5215d3ecde",
+        "d4be9982-c2a2-5a71-bf27-07dd283eea9c",
+        "e6a90a7e-1fa8-5c48-8d25-7da7541e619c",
+        "f07dbd69-ad01-550d-a537-5c4ebcb35c97",
+        "f5e51ca6-850d-518b-9f3a-2c2d77fc5cc8",
+        "f73dfec1-bcd0-504e-b762-ec5741262c6a"
+      ]
+    },
+    {
+      "numero": "2010-0083",
+      "relation": "modifie",
+      "perime_par": [
+        "2018-174/PR/MEFI"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 4,
+      "fiches": 17,
+      "titre": "Décret n° 2010-0083/PRE fixant les attributions, la composition, les modalités d’organisation et de fonctionne | Art. 6 ",
+      "ids": [
+        "1446580b-13da-56ef-956b-91d5dea68283",
+        "1628f653-6586-524c-9202-5448d68717c7",
+        "2234a782-22fc-5fa3-82b3-2e51c0ff6330",
+        "31015e92-9ad7-5a49-b6e1-9b29da10075e",
+        "378791e4-353d-5d19-be96-4cd67e233470",
+        "39dc70d3-ec79-5ba2-aab8-845cbe9ee4c4",
+        "3e4c6f33-1777-5ba1-a5c8-e44e63219d12",
+        "47b445a9-25c2-514f-8138-01b7c044b85e",
+        "55c7b82d-72da-5369-a787-064a4d70c1b7",
+        "7bf3b1a9-cb9b-5419-a427-c88c171d7bb9",
+        "84e637ee-c0df-538f-b651-4cc804f9ea69",
+        "878bd1f2-c278-5b5e-9fc9-26abf4a757a7",
+        "92e93f84-867a-5378-b6e2-b5af7e7161cc",
+        "bd10c261-4345-58fc-8b0f-4f1368f9d875",
+        "c24462cd-0d33-5064-bb40-ff777ba7ad7f",
+        "d874282e-cf5b-5b9c-98b0-784ab554e655",
+        "f80a733d-9ffd-5291-aa09-b88f2b911029"
+      ]
+    },
+    {
+      "numero": "99-0078",
+      "relation": "modifie",
+      "perime_par": [
+        "2001-0133/PR/PM",
+        "2014-108/PR/MS"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 3,
+      "fiches": 16,
+      "titre": "Décret n° 99-0078/PR/MFEN portant sur la définition et la gestion des établissements publics à caractère admin | Art. 44",
+      "ids": [
+        "0599f6b0-b275-52ca-bfa8-d9384da95026",
+        "18221a45-6385-58c6-8caf-286e1e4d9450",
+        "315cf59d-0c64-51da-9a3a-0d9f830f49b1",
+        "3ed5db11-7811-53ce-8765-21977baa1efd",
+        "53ca9555-2444-5835-86de-a7c03a62db7a",
+        "579be675-dc63-5c3c-9d5a-39c42cc554fd",
+        "5a05c5e9-c313-5d87-a63a-8183c47903db",
+        "8deca8d6-323e-54b5-bb84-72fb18cbb068",
+        "9529549d-73e4-5c85-aed9-d9aa3b7efba7",
+        "a1311d33-bf3a-59dd-9f77-c1ddb027a4e5",
+        "a6afe0c0-117e-5b0b-8d98-cc0651b15364",
+        "b399ac75-3623-5181-9acb-4a0141ef68b1",
+        "c4503603-305f-5eaa-8244-0c4e8393c062",
+        "d9db9273-07a5-5aab-a304-7cf702f03f90",
+        "dda86b2b-9ca9-55a0-8d98-c97ccf6076b2",
+        "dff50d8d-9b69-5312-a84a-af48a69be940"
+      ]
+    },
+    {
+      "numero": "2006-0043",
+      "relation": "modifie",
+      "perime_par": [
+        "2006-0060/PR/MID"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 13,
+      "titre": "Décret n° 2006-0043/PR/MID portant publication des listes candidates aux Elections Régionales et Communales du | Art. 1e",
+      "ids": [
+        "3cc1ce4a-b6f9-56a8-93da-9801678a821c",
+        "3ccd6c93-d003-5af8-a298-434f5ab5210c",
+        "50d9b7dc-4807-5d38-a371-172f954a1a96",
+        "5226376f-b3b1-5e0e-ba9b-53a707ed633e",
+        "55240d4c-89b8-5323-ac25-622de461ec8a",
+        "6dab642c-8be0-5101-825f-d9fd9d4c710c",
+        "6e0d661f-dcfe-5bbe-bf0e-72cf73954e95",
+        "8018c971-f82d-54e5-bbc5-7f34f0ce1b69",
+        "9d31be6c-f3fa-5346-8d77-e98812a22ac2",
+        "bcd30400-95c5-5596-a2a1-8c25d83f845f",
+        "c1441f79-6738-5ef7-a9fe-b2e92358cd6d",
+        "ef4ae0db-f16c-5d46-9197-111d3619831c",
+        "f5e15004-e5fc-5ff6-9a38-dd9ef93a3020"
+      ]
+    },
+    {
+      "numero": "99-0077",
+      "relation": "modifie",
+      "perime_par": [
+        "2001-0134/PR/PM"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 13,
+      "titre": "Décret n° 99-0077/PR/MFEN portant réforme des sociétés d’État, des sociétés d’économie mixte et des établissem | Art. 24",
+      "ids": [
+        "1b60ebc4-c208-5c6d-9dd0-aba8c03d7545",
+        "3faf6115-3b55-5c42-9565-9dc41359991a",
+        "40466eb6-7c9d-5dec-9563-fa6fec51cec7",
+        "40be8174-fbd4-5849-a27c-410066cda3fb",
+        "42f9d768-f5be-5385-9266-e29d2eccb78f",
+        "75679fd4-8b4d-5ded-a314-c66e3ff386fb",
+        "7f77e45f-e05d-5aef-a05f-1311bfaaca02",
+        "833c57ca-8861-5cf2-be77-1ec4c5816dce",
+        "862eea88-555b-5ab1-890f-6299a46c99e1",
+        "9606f6f1-3fb3-5b31-b0d9-62bb078316b0",
+        "bc1aa3a0-05aa-5ff7-bad4-5916f5ef8a7e",
+        "cdc77aa0-061d-56f9-a944-38e95b75e198",
+        "e203ea37-d314-56ce-b021-7df77b640949"
+      ]
+    },
+    {
+      "numero": "2008-0064",
+      "relation": "modifie",
+      "perime_par": [
+        "2010-0216/PR/MPICRP"
+      ],
+      "ecartes_car_anterieurs": [
+        "2007-0117"
+      ],
+      "signale_fois": 15,
+      "fiches": 11,
+      "titre": "Décret n°2008-0064/PRE modifiant le décret n°2007-0117/PR/MEFPP portant organisation et fonctionnement du Fonds de  | Ar",
+      "ids": [
+        "1331f693-3e39-50da-854f-ff2f70c6f07e",
+        "140b9860-3765-5e2d-9939-0f54060bfbec",
+        "24574e2b-38b7-5e7d-85e5-cb4a3c5a1297",
+        "41f6949b-369e-52b6-a9d3-fa1b10b164c0",
+        "44ffa61e-2904-58f1-b059-3f96566a2138",
+        "665ca234-78de-529a-88a9-a63cdac1abe0",
+        "6e50556a-9d6a-560c-964d-f86ba91a221a",
+        "8c3efab2-c46b-5e8e-b299-2a45fc0b67e7",
+        "c6e8eca7-867b-56f0-8583-ee1c61891917",
+        "ef6f3530-86e0-5545-a966-655bd7ffb9aa",
+        "f661be5e-4b8f-5e1e-a518-e78504ab9243"
+      ]
+    },
+    {
+      "numero": "2004-0085",
+      "relation": "modifie",
+      "perime_par": [
+        "2004-0134/PR/MEFPCP"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 5,
+      "fiches": 11,
+      "titre": "Décret n° 2004-0085/PR/MEFPP modifiant le Décret n° 99/025/PR/MEFPP du 31mars 1999 portant organisation du Min | Art. 4 ",
+      "ids": [
+        "13f6c666-df63-565d-92fa-f464e45376e2",
+        "1454a179-2376-57fb-8b83-f6b8574c5ea5",
+        "1811b16d-9165-51a9-878b-188a20fb644e",
+        "4764efa7-9da8-5211-973d-1130a74c07ca",
+        "64612639-e734-5074-a0b1-edd165ad859e",
+        "80c460c7-c978-57cc-9d54-ee477406a2ca",
+        "a0244eec-669e-5847-8baf-ee5ee2450226",
+        "a900798f-9566-5452-a5a6-2b78a6a4d36b",
+        "ca1d116d-cdcb-5057-8d0c-40c4b2490a54",
+        "d09e5185-0a4e-5a42-a0cd-73b5e711d4f5",
+        "dc171c7f-a4cf-58fc-ba85-b810b653d99e"
+      ]
+    },
+    {
+      "numero": "2007-0117",
+      "relation": "modifie",
+      "perime_par": [
+        "2008-0064/PRE",
+        "2010-0216/PR/MPICRP"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 17,
+      "fiches": 10,
+      "titre": "Décret n° 2007-0117/PR/MEFPCP portant organisation et fonctionnement du Fonds de Développement Economique de Djibou | Ar",
+      "ids": [
+        "1701caea-1162-5f4c-95c2-8f06b4d39dbb",
+        "1a52256e-061b-559d-a476-f63319485cfd",
+        "483fb5c4-dfd0-595b-9604-fd069ba0741e",
+        "5127243b-e7bf-5c25-9b66-b3b6c6f57bc0",
+        "922f6b8d-2dfd-5bc9-8f9b-f4de9c95ad80",
+        "92c2c1a1-c959-5d12-beda-ef095323e655",
+        "c0e998e7-2112-590d-b833-a39144bc56ce",
+        "e161eb11-1759-5109-b14a-8c03da4f7459",
+        "ece9453e-9410-5049-93b2-f59ddded343d",
+        "f328fd52-f1bc-5c55-9367-f7d2e48bfd29"
+      ]
+    },
+    {
+      "numero": "2011-0217",
+      "relation": "modifie",
+      "perime_par": [
+        "2014-042/PR/MI"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 4,
+      "fiches": 10,
+      "titre": "Décret n° 2011-0217/PR/MEFCIP portant modification du décret n° 96-0147/PR/MFEN relatif aux indemnités, aux lo | Art. 3",
+      "ids": [
+        "0953b76d-9cf2-5d10-816a-b0e0b55825e8",
+        "0ca563fe-07b8-5af4-96b9-8d5539d9445b",
+        "390889d5-345f-5104-87fc-95d2422d7fac",
+        "426c6434-b88b-5cef-ab4b-746cddde818d",
+        "614663c5-191e-5e9b-808f-7e25adbaeff1",
+        "656e8742-7c97-5565-85bc-fcfa32d72471",
+        "7b09786b-0f6c-5f7a-89fb-6401bcdca48d",
+        "8169a4a3-2b90-58b0-b3b3-87de706a7e40",
+        "8b650759-0465-5d1e-9954-24468de3f9fb",
+        "a54dd1ba-f66e-5ebe-865d-c9794475c2d8"
+      ]
+    },
+    {
+      "numero": "2002-0062",
+      "relation": "modifie",
+      "perime_par": [
+        "2011-0159/PR/MJCDH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 3,
+      "fiches": 10,
+      "titre": "Décret n° 2002-0062/PR/MJAPM fixant les modalités d'application du Statut de la Magistrature | Art. 11 (suite) à 18",
+      "ids": [
+        "0e02b406-1410-568e-bec4-a8a484a9a0a3",
+        "139f5bfe-4053-5847-8e95-779e36e12c32",
+        "1581e87a-69ad-5c9b-9cac-109534578dd7",
+        "72ff28d8-514b-56f0-ac0d-936225fadf35",
+        "88bb22f6-ca4f-5ce2-9c83-9b1b5dc21666",
+        "aa4b86d7-cca4-52be-8111-c1938dda7312",
+        "bf1b0c22-703d-5b20-9d87-4b011025efa2",
+        "cfdd93b1-1ff9-54ee-82a7-06de2158931b",
+        "d15a655b-a026-5d5d-a0c2-5c726ca82317",
+        "dc169520-51b2-53fc-b6de-06230df9f57f"
+      ]
+    },
+    {
+      "numero": "96-0147",
+      "relation": "modifie",
+      "perime_par": [
+        "97-0109/PRE"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 9,
+      "titre": "Décret n° 96-0147/PR/MFEN relatif aux indemnités, aux logements administratifs et aux avantages en nature. | Art. 1er à ",
+      "ids": [
+        "15746212-ee85-599e-a109-f0d995b5cdd5",
+        "24fcb764-9a90-5323-9dde-0aaba4976d97",
+        "7207ed10-94a6-5f79-ac90-58b464e192da",
+        "911557a3-140c-5a27-94c6-bc3ddaabb520",
+        "95ee873d-6b03-5873-840b-f763067e6d3d",
+        "9ed54d1f-762d-53a7-9fd8-48a65dad6113",
+        "b2d7e976-d87c-5915-b683-049d4e0df6c1",
+        "df3c7332-dc5e-55ed-9eae-3b55cf2ba827",
+        "f489ef10-b8fd-5fe4-afb2-dccabd09286f"
+      ]
+    },
+    {
+      "numero": "2015-153",
+      "relation": "modifie",
+      "perime_par": [
+        "2015-330/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 9,
+      "titre": "Décret n° 2015-153/PR/MERN définissant les modalités d’octroi des licences des activités d’Importation, de Sto | Art. 17",
+      "ids": [
+        "17ab3f11-a2a5-5bbb-8032-7848692b9e3b",
+        "218a7ea1-20d6-5b1b-ba6a-efdd77a1ecd9",
+        "262c7457-b793-5eae-b843-57635b7c37c0",
+        "2a14591c-e7e4-5c0e-8fc8-08931739fdaa",
+        "369c4ba6-96db-515f-804a-16357844fbb7",
+        "5a5c403e-44ae-5827-9137-bd3caae1498e",
+        "8a6592b3-90d9-508f-bdb6-7079ae5a6892",
+        "8a7e6519-fda1-5aa9-9ae9-8936032756fd",
+        "8eb50472-43fa-539c-8ff5-4c4ab0d0afb3"
+      ]
+    },
+    {
+      "numero": "97-0165",
+      "relation": "modifie",
+      "perime_par": [
+        "97-0172/PR/MI"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 9,
+      "titre": "Décret n° 97-0165/PR/MI Relatif à la création dans chaque district d’une commission chargée de distribuer les  | Art. 1e",
+      "ids": [
+        "4cd87a56-3989-5e64-92b3-1c3c9d866d63",
+        "54951099-ba29-5e22-83df-7ee9e747bcc8",
+        "87b57618-1553-5539-a214-43636b4ffcbe",
+        "9cc8529b-88ad-53c1-a51c-71afb9918492",
+        "a354bc9b-5cf9-50f9-b1ad-f0754b58ee69",
+        "abeea431-38b2-522d-9027-6f8aa25f8ef2",
+        "c203a71f-83c8-508c-8297-0e4acb616e2b",
+        "c70230df-60fe-5045-a84f-7df8efa6779a",
+        "d15d9612-6a8e-568e-b0e8-923fce4cc949"
+      ]
+    },
+    {
+      "numero": "80-008",
+      "relation": "modifie",
+      "perime_par": [
+        "83-026/PRE"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 10,
+      "fiches": 8,
+      "titre": "Loi n° 80-008/PR portant statuts de la Société hôtelière d’Etat de Djibouti. | Art. 23 à 25",
+      "ids": [
+        "031a6b59-82c9-5e1d-906c-cf1ecc563a36",
+        "0ecfc4c6-d740-5af3-ab16-059c13a4d705",
+        "3fbec8ff-a9a7-5b93-b1fd-0ab72afb9814",
+        "4b6c0a35-7b75-50e4-82ae-d6d8c43bbb45",
+        "93490251-dc49-5f8e-b471-f274eb4c77bc",
+        "9384ec43-3236-5cf8-8de4-a6a76cf74425",
+        "b7899576-0bde-5ab0-afc7-1f9d38800192",
+        "c631194f-c64e-5538-ae29-d016dcc9fb6e"
+      ]
+    },
+    {
+      "numero": "80-090",
+      "relation": "modifie",
+      "perime_par": [
+        "80-107/PR"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 7,
+      "titre": "Décret n° 80-090/PR portant statuts de l’Établissement Public des Hydrocarbures. | Art. 26 à 33",
+      "ids": [
+        "5350ee09-1118-5119-b04d-33bf09ad45ef",
+        "5f4fada9-0c86-54e1-bb38-91fc5fa56e51",
+        "69445a5e-3b75-5352-85f0-634ce534cf0a",
+        "7eef41c2-00db-5ba6-9ffc-32e928c3ac97",
+        "882a040d-bfb1-57b0-a466-f5db6f3d3f77",
+        "bb400bda-88d8-50bc-9703-bdd15f67f607",
+        "ef02f9b0-9b41-5e32-a960-3bf44154547a"
+      ]
+    },
+    {
+      "numero": "90-0109",
+      "relation": "modifie",
+      "perime_par": [
+        "2002-0054/PR/MENESUP"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 3,
+      "fiches": 6,
+      "titre": "Décret n° 90-0109/PR/EN Créant les Brevets de Technicien Supérieur, définissant les conditions d’accès à ce di | Art. 12",
+      "ids": [
+        "2f4ed5d0-7ef8-5c8d-97c9-516e981e1c67",
+        "a62d8a85-5029-552a-a072-6dc4ab7a98fd",
+        "aa9702ed-b8de-5eed-b85d-cbed48e54568",
+        "ab623543-53af-52e2-9cc6-77c0779aaeaf",
+        "b4b96bb3-fe43-52ca-9f2b-23e21a59e469",
+        "bde0734b-125b-5eb3-87c1-5f89eb8804ec"
+      ]
+    },
+    {
+      "numero": "98-0035",
+      "relation": "modifie",
+      "perime_par": [
+        "2001-0157/PRE"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 6,
+      "titre": "Décret n° 98-0035/PR/MEFPCP rationalisant l’octroi des indemnités. | Art. 3",
+      "ids": [
+        "3f2f9574-1f04-5781-bdf4-f2506061bd25",
+        "5e66917b-e9e3-5fe6-8f45-3b1a92c12863",
+        "62b6de41-5b71-585a-ad3f-c9ae3f1aedd9",
+        "88a4ac12-2f8a-5d5d-956c-531bb47d5d63",
+        "8abd3ddf-4d04-55fb-a1ec-c286e3ee6fb9",
+        "c3d64165-6c9f-559a-bd2e-360bae4546c4"
+      ]
+    },
+    {
+      "numero": "89-101",
+      "relation": "modifie",
+      "perime_par": [
+        "91-078/PR/J"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 3,
+      "fiches": 6,
+      "titre": "Décret n° 89-101/PR/J relatif aux syndics-administrateurs judiciaires. | Art. 22 à 24",
+      "ids": [
+        "5946eb99-5823-521d-85a4-d7c5076f0edd",
+        "8105198e-ddaa-5586-a954-e305a7ef084c",
+        "b3ae13b1-5fc7-52a2-a26c-e4b2085afda2",
+        "d26bc321-d4d4-52e8-8365-99bd72d3fe28",
+        "f5191298-c21c-5cfa-b05c-7a7338c04495",
+        "fab32d93-a42b-5f72-9bad-dc04e31c0647"
+      ]
+    },
+    {
+      "numero": "80-153",
+      "relation": "modifie",
+      "perime_par": [
+        "83-058/PR"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 3,
+      "fiches": 6,
+      "titre": "Décret n° 80-153 /PR/MI complétant le Code de la Route et relatif à la mise en circulation et à l’immatriculat | Art. 10",
+      "ids": [
+        "62cbceac-cda4-5ccf-a68b-0a44cc54369b",
+        "82ca7831-881b-5c23-8420-45a825a312e4",
+        "9169d9d9-32b8-5470-afb4-57d114e8843a",
+        "a527ac4a-1adc-5dac-ab05-92d7c66cd31e",
+        "ab421168-a09b-50c6-9092-0f7d8aeb5103",
+        "c1c29972-eaec-518f-baa0-28c0021af771"
+      ]
+    },
+    {
+      "numero": "2002-0133",
+      "relation": "modifie",
+      "perime_par": [
+        "2003-0168/PR/MEFPCP"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 6,
+      "titre": "Décret n° 2002-0133/PR/MEFPCP modifiant Le décret n° 2001-0123/PR/MEF Portant Création du Fonds de Développeme | Art. 27",
+      "ids": [
+        "25b678bf-cac1-5ab3-a9c8-ad2c00ad8140",
+        "436af05e-286e-5f1f-8b80-eabfff92df5a",
+        "5ee9c02f-5170-5609-b047-ad63f0a4c59a",
+        "828466a5-4785-538c-bdae-f69286d7964e",
+        "afacaf4c-6a25-529f-b529-d00688e14819",
+        "f8a0cf02-8700-5017-b7de-ac80a22405da"
+      ]
+    },
+    {
+      "numero": "2008-0093",
+      "relation": "modifie",
+      "perime_par": [
+        "2008-0178/PRE"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 6,
+      "titre": "Décret n° 2008-0093/PRE. fixant les Attributions des Membres du Gouvernement. | Art. 1er",
+      "ids": [
+        "0b60966a-d4b8-5846-9f08-2e9d336cbbf3",
+        "5f69bb38-d0dc-5a6a-a6d3-af3336a8366d",
+        "65d72420-97f9-51aa-a29a-ae0178ff1ac5",
+        "91442b31-d5f7-54b9-99ab-72569a0249b4",
+        "9b9d5fef-d042-5055-971a-0fb71333f0b4",
+        "a6f95c0b-002a-57ec-bf3f-e36508099937"
+      ]
+    },
+    {
+      "numero": "2005-0185",
+      "relation": "modifie",
+      "perime_par": [
+        "2006-0024"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 7,
+      "fiches": 5,
+      "titre": "Décret n° 2005-0185/PR/MID Fixant les modalités d’organisation du scrutin portant élection des membres des Ass | Art. 1 ",
+      "ids": [
+        "172248ee-ec87-5b52-954d-594e7a77d15c",
+        "46d2e832-7dae-526b-ba83-e418005f7de8",
+        "7f680f50-d121-5541-893c-a8b13491020b",
+        "d3938cda-d4cc-5dad-a9a7-bbc6014c2200",
+        "ffabcd94-dd37-504c-b1cc-6deb2a98ad6a"
+      ],
+      "perime_par_ambigus": [
+        "2006-0024"
+      ]
+    },
+    {
+      "numero": "2021-017",
+      "relation": "modifie",
+      "perime_par": [
+        "2022-263/PR/MI"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 5,
+      "fiches": 5,
+      "titre": "Arrêté n° 2021-017/PR/MTRA portant ouverture d’un concours pour le recrutement des Elèves Professeurs session  | Art. 7 ",
+      "ids": [
+        "4d3b9365-cbaf-5620-b9ce-3f5b17e27082",
+        "5024a200-4dad-5db1-901c-92d350f3dd1d",
+        "7ae3927e-0e73-595f-80f1-6b5bf9bc4360",
+        "830ddc75-69f7-5262-976b-602dbf27ac81",
+        "d09c4989-0b9e-5d4a-8e83-6bb7f437c737"
+      ]
+    },
+    {
+      "numero": "2006-0149",
+      "relation": "modifie",
+      "perime_par": [
+        "2010-0176/PR/MEFPCP"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 3,
+      "fiches": 5,
+      "titre": "Décret n° 2006-0149/PRE relatif à la cession de terrains et accordant diverses exonérations. | Art. 21 à 22",
+      "ids": [
+        "24205015-4cea-50f5-8693-69c3d8bec606",
+        "a711bbe7-cfb1-5dff-9bcb-222b50ce2813",
+        "d2161198-a2d7-556b-b2ec-81ba31a0daa6",
+        "eb6046aa-d082-5ba3-b991-936c6db444e1",
+        "f1861417-00b2-5ce1-9f24-a0309dc023d1"
+      ]
+    },
+    {
+      "numero": "2003-0240",
+      "relation": "modifie",
+      "perime_par": [
+        "2015-022/PR/MB"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 5,
+      "fiches": 4,
+      "titre": "Décret n° 2003-0240/MDN portant création du Service National Adapté. | Art. 15 à 19",
+      "ids": [
+        "15037aa5-6222-5b75-a8d6-46a918dc519e",
+        "94d6d0b3-1605-54a8-a25b-ff96b08a095b",
+        "ae38a912-8c78-5a26-9dea-cdf47b386da2",
+        "d58b8c2b-5e80-5639-96d8-db57bd463ea5"
+      ]
+    },
+    {
+      "numero": "2001-0123",
+      "relation": "modifie",
+      "perime_par": [
+        "2002-0133/PR/MEFPCP",
+        "2003-0168/PR/MEFPCP"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 10,
+      "fiches": 4,
+      "titre": "Décret n° 2001-0123/PR/MEFPP modifiant le décret n° 2000-0104/PRE portant création du Fonds de Développement É | Art. 23",
+      "ids": [
+        "83a1ccda-6f21-5127-ab0c-4ed5aa2ed31f",
+        "be2f4e37-609a-516a-94a0-4bb9067e0e64",
+        "cec9aab2-29d9-5d9a-b8ba-a54f541e958b",
+        "e63e0e12-a5ae-55eb-be63-6d74a6db3172"
+      ]
+    },
+    {
+      "numero": "2010-0103",
+      "relation": "modifie",
+      "perime_par": [
+        "2017-353/PR/MFF"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 4,
+      "fiches": 4,
+      "titre": "Arrêté n° 2010-0103/PR/MCCPT portant adoption du projet du Budget prévisionnel 2010 de Djibouti-Télécom. | Art. 1er à 2",
+      "ids": [
+        "490ed497-58f1-5d90-aed4-d20fc87eff8b",
+        "4cdd076f-7770-5bbe-91fb-88a5a7e16dbb",
+        "f3ab705a-6864-5ba3-b853-ce48f8652cad",
+        "ffabbb1a-bb8a-5846-b711-08d66261fa2f"
+      ]
+    },
+    {
+      "numero": "2009-049",
+      "relation": "modifie",
+      "perime_par": [
+        "2018-104/PR/MEF"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 3,
+      "fiches": 4,
+      "titre": "Décret n° 2009-049/PR/MPFBF portant création du “Comité de Coordination National pour la Prise en Charge des O | Art. 9",
+      "ids": [
+        "382d6753-d43f-57ab-a188-bdeee1474f97",
+        "674777a7-f3f4-5039-a1f5-30e795fbbff2",
+        "af35404c-afdb-5f6a-9e66-c5704f90ccb1",
+        "c60913f4-0fc2-5378-a5e5-94a9d21a1afb"
+      ]
+    },
+    {
+      "numero": "81-125",
+      "relation": "modifie",
+      "perime_par": [
+        "92-0042/PRE/MI"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 4,
+      "titre": "Décret n° 81-125/PR Instituant une carte nationale d’identité | Art. 1er à 5",
+      "ids": [
+        "7d2c14a2-91ee-5871-8493-3ea8da84ae81",
+        "81956e46-fdc6-5a58-ac53-53c903dce579",
+        "df850e1b-d193-5c0c-a3e6-5a5a26ef21fe",
+        "f6a65d9b-b4d8-549d-a619-7538b2b9368c"
+      ]
+    },
+    {
+      "numero": "2012-067",
+      "relation": "modifie",
+      "perime_par": [
+        "2017-354/PR/MFF"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 4,
+      "fiches": 3,
+      "titre": "Décret n° 2012-067/PR/MPF portant création et organisation du Conseil National de l’Enfant (CNE). | Art. 3 à 8",
+      "ids": [
+        "190368e3-097d-5d8c-be63-9b319773376d",
+        "64b95397-d8b1-5e2e-8e4e-283d0d08a404",
+        "834ace6c-c02c-5831-b06d-e6e84f87c797"
+      ]
+    },
+    {
+      "numero": "2014-156",
+      "relation": "modifie",
+      "perime_par": [
+        "2019-237/PR/MTRA"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 4,
+      "fiches": 3,
+      "titre": "Décret n° 2014-156/PR/NITRA  portant création du Fonds de Solidarité Santé de l’Assurance Maladie Universelle. | Art. 6 ",
+      "ids": [
+        "3e3d991d-d4d8-5b39-a04c-29d240096c8c",
+        "c5a05102-39cd-5ea7-897a-2ae415a5134e",
+        "fa0ef234-7099-58ce-9bf1-de0166b3a8ba"
+      ]
+    },
+    {
+      "numero": "2012-097",
+      "relation": "modifie",
+      "perime_par": [
+        "2012-0263/PRE"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 3,
+      "titre": "Décret n° 2012-097/PR/MAECI portant nomination des membres de la Commission Nationale de mise en oeuvre du Méc | Art. 1",
+      "ids": [
+        "5eedc3af-3d8c-542f-ba9e-388caff45acc",
+        "6140378d-9f04-5308-8652-21445e8644a8",
+        "6b65a6d7-9dcb-502c-ab5e-08bfc8df025f"
+      ]
+    },
+    {
+      "numero": "77-054",
+      "relation": "modifie",
+      "perime_par": [
+        "2001-0101/PR/MI",
+        "2001-101/PR/MI",
+        "2017-409/PR/MI"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 7,
+      "fiches": 2,
+      "titre": "Décret n° 77-054/PR/AE portant création de la Commission nationale d’éligibilité des réfugiés. | Art. 7 à 9",
+      "ids": [
+        "84a09cbf-3f57-5fdf-8af8-fe5b67582c6e",
+        "9736642e-4841-57d1-92fd-9f50efca004e"
+      ]
+    },
+    {
+      "numero": "2002-0064",
+      "relation": "modifie",
+      "perime_par": [
+        "2002-0235/PR/MJAPM",
+        "2003-0134/PR/MJAPM"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 4,
+      "fiches": 2,
+      "titre": "Décret n° 2002-0064/PR/MJAPM fixant les indemnités allouées aux Magistrats de l’ordre judiciaire. | Art. 1er à 4",
+      "ids": [
+        "03e4d49f-b794-5d8f-9c5b-d8856ea436af",
+        "63389017-72db-5034-8036-330da9b667d3"
+      ]
+    },
+    {
+      "numero": "2009-0218",
+      "relation": "modifie",
+      "perime_par": [
+        "2019-342/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 2,
+      "titre": "Décret n° 2009-0218/PR/MERN portant création de la Commission Nationale de l’Energie. | Art. 1er à 4",
+      "ids": [
+        "adee3244-c485-5071-ad24-c882bcc0a40e",
+        "d81a59c2-f24f-5be0-851c-2d99adf59ffb"
+      ]
+    },
+    {
+      "numero": "80-062",
+      "relation": "modifie",
+      "perime_par": [
+        "85-103/PR/AG"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 3,
+      "fiches": 2,
+      "titre": "Décret n° 80-062/PR/MCTT DU 25 MAI 1980 portant sur la protection de la faune et des fonds sous-marins | Art. 11 à 15",
+      "ids": [
+        "3bf67218-5935-5df6-9e9b-8eb9c726e725",
+        "9abdb1e3-dc8c-5b04-ab9e-d96c31e4df15"
+      ]
+    },
+    {
+      "numero": "2014-132",
+      "relation": "modifie",
+      "perime_par": [
+        "2019-236/PR/MTRA"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 4,
+      "fiches": 2,
+      "titre": "Décret n° 2014-132/PR/MTRA portant organisation et fonctionnement de la Commission Nationale de l’Assurance Ma | Art. 1e",
+      "ids": [
+        "a63e7982-e079-5f27-89bf-11d945a16c3d",
+        "de2898c5-e2a9-5971-b910-7368d1faea15"
+      ]
+    },
+    {
+      "numero": "78-020",
+      "relation": "modifie",
+      "perime_par": [
+        "78-077/PR"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 2,
+      "titre": "Décret n° 78-020/PR portant création d’un comité national d’assistance aux réfugiés et aux sinistrés ainsi qu’ | Art. 1e",
+      "ids": [
+        "0e1e30d7-6f13-5456-ae79-bfc954d092ce",
+        "1c086866-fd4f-5e84-9c27-27a87a7a4edb"
+      ]
+    },
+    {
+      "numero": "2002-0053",
+      "relation": "modifie",
+      "perime_par": [
+        "2002-0077/PR/MESN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 2,
+      "titre": "Arrêté n° 2002-0053/PR/MJSLT portant approbation du Budget prévisionnel-excercice 2002-du Stade «El Hadj Hassa | Art. 1e",
+      "ids": [
+        "624cf3ae-b496-5694-bfad-ca685ddd15e6",
+        "b3d32fdf-e86d-58e9-8823-fb9cb121836d"
+      ]
+    },
+    {
+      "numero": "77-064",
+      "relation": "modifie",
+      "perime_par": [
+        "80-024/PR"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 2,
+      "titre": "Décret n° 77-064/PR/JSAC portant réorganisation du sport national. | Art. 12 à 14",
+      "ids": [
+        "91746f45-a2cb-57f3-b84f-010701b43575",
+        "cf25f7ee-d59a-5271-a041-1da815ab0e26"
+      ]
+    },
+    {
+      "numero": "2009-0292",
+      "relation": "modifie",
+      "perime_par": [
+        "2010-0237/PR/MID"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 2,
+      "titre": "Décret n° 2009-0292/PR/MID relatif au changement de la CNI. | Art. 1 à 4",
+      "ids": [
+        "1fd71b7b-ac00-5d86-9f05-4f734b0c54d4",
+        "bdcf468e-10f3-5014-b97e-cb4b914e4663"
+      ]
+    },
+    {
+      "numero": "2008-0179",
+      "relation": "modifie",
+      "perime_par": [
+        "2008-0188/PRE"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 2,
+      "titre": "Décret n° 2008-0179/PRE modifiant l’organisation interne de la Présidence de la République. | Art. 1er à 6",
+      "ids": [
+        "e2638ede-5c53-5286-8efc-4d1efcfd680f",
+        "fe8b19a5-083d-5b52-bd89-0ebbcc90a2c9"
+      ]
+    },
+    {
+      "numero": "77-011",
+      "relation": "modifie",
+      "perime_par": [
+        "78-66/PR/FIN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 2,
+      "titre": "Décret n° 77-011/PR/FIN DU 21 JUILLET 1977 instituant une agence spéciale à Paris. | Art. 1er à 4",
+      "ids": [
+        "4b29bbf8-ae95-5645-b56d-58457aeae47e",
+        "d726e575-34d2-51cd-b5ea-92302edf5e2d"
+      ]
+    },
+    {
+      "numero": "2017-194",
+      "relation": "modifie",
+      "perime_par": [
+        "2020-136/PR/ML"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 3,
+      "fiches": 2,
+      "titre": "Décret n° 2017-194/PR/MDMHUEL portant déclaration d’utilité publique le périmètre d’étude du Projet de Dévelop | Art. 1 ",
+      "ids": [
+        "5895d7a5-29f1-5ad2-a0d6-bfed88b80eb2",
+        "c337c766-e634-5a1d-8743-fb98da880955"
+      ]
+    },
+    {
+      "numero": "2002-0010",
+      "relation": "modifie",
+      "perime_par": [
+        "2002-0076/PR/MET"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 1,
+      "titre": "Décret n° 2002-0010/PR/MET portant nomination de la liste des membres du Conseil d’Administration de l’Aéropor | Art. 1e",
+      "ids": [
+        "03d5beaa-bd8c-581e-8a4d-eb71fd32387e"
+      ]
+    },
+    {
+      "numero": "2005-0212",
+      "relation": "modifie",
+      "perime_par": [
+        "2013-061/PR/MJ"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 1,
+      "titre": "Décret n° 2005-0212/PR/MJAPM Modifiant le décret n° 2001-019/PRE portant création d’un Comité Nationale de Lut | Art. 1e",
+      "ids": [
+        "81dfb538-f912-5b91-8621-bb66a2914842"
+      ]
+    },
+    {
+      "numero": "2005-0186",
+      "relation": "modifie",
+      "perime_par": [
+        "2006-0025/PR/MID"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 1,
+      "titre": "Décret n° 2005-0186/PR/MID Fixant les dates d’ouverture et de fermeture de la campagne électorale pour les éle | Art. 1e",
+      "ids": [
+        "a38e83c1-70f0-5a95-a48f-937e3b6110a6"
+      ]
+    },
+    {
+      "numero": "2004-0122",
+      "relation": "modifie",
+      "perime_par": [
+        "2006-0252/PR/MEFPCP"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 1,
+      "titre": "Décret n° 2004-0122/PR/MEFPCP portant nomination des membres du Comité de crédits du F.D.E.D. | Art. 1er à 3",
+      "ids": [
+        "3ff299a8-50a9-5963-b6b0-d39ea0e7abdf"
+      ]
+    },
+    {
+      "numero": "2002-0170",
+      "relation": "modifie",
+      "perime_par": [
+        "2006-0131/PR/MESN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 5,
+      "fiches": 1,
+      "titre": "Décret n° 2002-0170/PRE fixant les Conditions de Recrutements du Personnel de l’Etat. | Art. 1er à 8",
+      "ids": [
+        "5ffc36b6-02c9-5ccc-8875-2fc84fe60ed3"
+      ]
+    },
+    {
+      "numero": "2005-0201",
+      "relation": "modifie",
+      "perime_par": [
+        "2006-0137/PR/MAPCPI"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 1,
+      "titre": "Décret n° 2005-0201/PR/MAPCPI portant attribution d’un projet de Promotion Immobilière dans la Zone de Haramou | Art. 1e",
+      "ids": [
+        "a2aeeb56-992d-5709-88e6-b49da9fd5c44"
+      ]
+    },
+    {
+      "numero": "2004-0051",
+      "relation": "modifie",
+      "perime_par": [
+        "2004-0069/PRE/MEFPP"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 1,
+      "titre": "Décret n° 2004-0051/PR/MEFPP portant octroi d’une prime d’alimentation. | Art. 1er à 4",
+      "ids": [
+        "1c4c9c87-6510-5bfc-83fe-158bbb8d42b2"
+      ]
+    },
+    {
+      "numero": "2007-0203",
+      "relation": "modifie",
+      "perime_par": [
+        "2014-293/PRE"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 1,
+      "titre": "Décret n° 2007-0203/PRE modifiant le Décret n° 2007-0197/PRE fixant les membres du Conseil d’Administration de | Art. 1e",
+      "ids": [
+        "82976ca7-4704-5615-b80f-6b7c6e113182"
+      ]
+    },
+    {
+      "numero": "2007-0197",
+      "relation": "modifie",
+      "perime_par": [
+        "2007-0203/PRE"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 1,
+      "titre": "Décret n° 2007-0197/PR/MET fixant les membres du Conseil d’Administration de l’Autorité des Ports et des Zones | Art. 1e",
+      "ids": [
+        "6b1e747d-78ec-5419-a325-a5e24a66a819"
+      ]
+    },
+    {
+      "numero": "2000-0104",
+      "relation": "modifie",
+      "perime_par": [
+        "2001-0123/PR/MEFPP"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 5,
+      "fiches": 1,
+      "titre": "Décret n° 2000-0104/PRE portant approbation des statuts du Fonds pour le Développement Economique de Djibouti. | Art. 1e",
+      "ids": [
+        "b4f95732-20c4-506c-9018-aef6842194bd"
+      ]
+    },
+    {
+      "numero": "82-050",
+      "relation": "modifie",
+      "perime_par": [
+        "93-0070/PR/TP"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 1,
+      "titre": "Décret n° 82-050/PR/TP portant sur la classification du réseau routier. | Art. 1er à 4",
+      "ids": [
+        "c564e1f8-1ebe-56b7-80d1-957d62e122fa"
+      ]
+    },
+    {
+      "numero": "2003-0067",
+      "relation": "modifie",
+      "perime_par": [
+        "2011-0229/PR"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 1,
+      "titre": "Décret n° 2003-0067/PR/MEF portant création d’une commission nationale chargé de l’élaboration d’une nouvelle  | Art. 1 ",
+      "ids": [
+        "100cfc7f-d161-53e4-90b1-2f001ae4c10c"
+      ]
+    },
+    {
+      "numero": "2002-0136",
+      "relation": "modifie",
+      "perime_par": [
+        "2021-179/PR/MEFI"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 1,
+      "titre": "Décret n° 2002-0136/PR/MEFPCP portant création du Bureau National d’assurance de la COMESA | Art. 1er à 4",
+      "ids": [
+        "6fd8a962-ff62-59f2-bdb8-99d1af0a3e3c"
+      ]
+    },
+    {
+      "numero": "2014-055",
+      "relation": "modifie",
+      "perime_par": [
+        "2016-300/PR/MTRA"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 1,
+      "titre": "Décret n° 2014-055/PR/MTRA portant nomination des membres du Conseil d’Administration de la Caisse Nationale d | Art. 1 ",
+      "ids": [
+        "9deb1eff-4532-50c5-9005-37f361f8dfef"
+      ]
+    },
+    {
+      "numero": "2013-012",
+      "relation": "modifie",
+      "perime_par": [
+        "2014-292/PRE"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 1,
+      "titre": "Décret n° 2013-012/PRE portant constitution du Conseil d’Administration du Port de Djibouti SA. | Art. 1 à 3",
+      "ids": [
+        "6bfdd3e4-b6ce-5b0a-9d74-86680b77149f"
+      ]
+    },
+    {
+      "numero": "2017-348",
+      "relation": "modifie",
+      "perime_par": [
+        "2018-179/PR/MTRA",
+        "2019-077/PR/MTRA"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 4,
+      "fiches": 1,
+      "titre": "Décret n° 2017-348/PR/MTRA portant nomination des membres du Conseil d’Administration de la Caisse Nationale d | Art. 1 ",
+      "ids": [
+        "c9ad7c85-b31b-5b20-a05c-0f36d886561c"
+      ]
+    },
+    {
+      "numero": "2003-0093",
+      "relation": "modifie",
+      "perime_par": [
+        "2003-0201/PRE"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 2,
+      "fiches": 1,
+      "titre": "Décret n° 2003-0093/PRE portant constitution du Conseil d’Administration de l’autorité de Zone Franche de Djib | Art. 1e",
+      "ids": [
+        "423b6266-4c3b-505b-9f4c-e1915254cbb9"
+      ]
+    },
+    {
+      "numero": "81-0867",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "83-0208/PR/EDD"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1981-07-12",
+      "date_remplacant": "1983-02-14",
+      "objet_partage": "accessoires electrique energie redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 83-0208/PR/EDD portant modification des tarifs de vente d’énergie électrique et de redevances accessoires.",
+      "fiches": 18,
+      "titre": "Arrêté n° 81-0867/PR/MRI portant modification des tarifs de vente d’énergie électrique et des redevances acces | Art. 4 ",
+      "ids": [
+        "00add692-28fb-5bf1-9b8a-63adc41f6337",
+        "2538e6c0-373a-544d-95ce-b628677d2d88",
+        "3389c8ba-29e5-5383-b1db-a8f0cdd2bb9d",
+        "39998c60-d16d-58a4-a477-a59bff437fac",
+        "49357a13-bc3d-532e-bb04-82742c702c45",
+        "6aff439c-189e-528f-9a57-e84aa555ca71",
+        "90422d03-e35e-5c27-8c43-f94716e78362",
+        "b4e5afcc-5844-57c9-929e-219711c2ef13",
+        "b55d5265-fcda-5856-afa8-bd6aa874b8e2",
+        "c0ea0d8f-e357-51dd-bdab-4747ab8c1d44",
+        "c3977536-b036-59b6-a700-1fd7c4e1d9a5",
+        "c73ba39e-e93f-59c8-a871-f01c9968d5c4",
+        "cea37e6d-939e-53e0-b6f8-242f4e482979",
+        "cff548d5-2450-57fe-97ed-1284b14d64cb",
+        "d7201003-65cf-51e7-b2bd-30db86c3e9e0",
+        "d98d198b-c021-5df5-8ddf-65fa9c4b5198",
+        "e17ed092-533a-55db-bbf8-82f3237cd489",
+        "f33a2d79-2e31-5905-8ddd-724af2076d65"
+      ]
+    },
+    {
+      "numero": "81-0867",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "83-0208/PR/EDD"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1981-07-12",
+      "date_remplacant": "1983-02-14",
+      "objet_partage": "accessoires electrique energie redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 83-0208/PR/EDD portant modification des tarifs de vente d’énergie électrique et de redevances accessoires.",
+      "fiches": 18,
+      "titre": "Arrêté n° 81-0867/PR/MRI portant modification des tarifs de vente d’énergie électrique et des redevances acces | Art. 4 ",
+      "ids": [
+        "00add692-28fb-5bf1-9b8a-63adc41f6337",
+        "2538e6c0-373a-544d-95ce-b628677d2d88",
+        "3389c8ba-29e5-5383-b1db-a8f0cdd2bb9d",
+        "39998c60-d16d-58a4-a477-a59bff437fac",
+        "49357a13-bc3d-532e-bb04-82742c702c45",
+        "6aff439c-189e-528f-9a57-e84aa555ca71",
+        "90422d03-e35e-5c27-8c43-f94716e78362",
+        "b4e5afcc-5844-57c9-929e-219711c2ef13",
+        "b55d5265-fcda-5856-afa8-bd6aa874b8e2",
+        "c0ea0d8f-e357-51dd-bdab-4747ab8c1d44",
+        "c3977536-b036-59b6-a700-1fd7c4e1d9a5",
+        "c73ba39e-e93f-59c8-a871-f01c9968d5c4",
+        "cea37e6d-939e-53e0-b6f8-242f4e482979",
+        "cff548d5-2450-57fe-97ed-1284b14d64cb",
+        "d7201003-65cf-51e7-b2bd-30db86c3e9e0",
+        "d98d198b-c021-5df5-8ddf-65fa9c4b5198",
+        "e17ed092-533a-55db-bbf8-82f3237cd489",
+        "f33a2d79-2e31-5905-8ddd-724af2076d65"
+      ]
+    },
+    {
+      "numero": "2000-0002",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2016-199/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2000-01-02",
+      "date_remplacant": "2016-03-22",
+      "objet_partage": "accessoires electrique energie mern redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 2016-199/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Accessoires.",
+      "fiches": 17,
+      "titre": "Arrêté n° 2000-0002 /MERN abrogeant l’arrêté n° 83-0208/PR/ED portant modification des tarifs de vente d’énerg | Art. 5 ",
+      "ids": [
+        "0ae1945f-3695-5240-a828-efc9be613fb9",
+        "17537240-563e-5e2f-98d0-b2393ca904b6",
+        "1ba1ed17-f47b-5b33-9222-50f6fc80e184",
+        "3d86b681-e80c-5a59-83a5-8503aa7b0d03",
+        "3e1b37c0-2d4a-5e16-99e4-4743070d82d2",
+        "4932f628-1fd6-5d5a-a187-42735fe57531",
+        "547fee2b-4e83-5459-9a03-e1e6f113c24b",
+        "773a8fb4-0dda-57ca-bd90-69026975a65c",
+        "7be09acd-f2c2-5cfc-81b8-794a8b2ec041",
+        "8e284e94-c829-549e-bd23-10c80aa6e37f",
+        "b449835b-c9a1-560a-bebf-2100a53812db",
+        "c2204cfd-6ae7-513a-a84d-de541ab928cd",
+        "c70e74ee-6451-5f12-b818-b2312ee3f5b9",
+        "ce4f90a3-b483-56f3-9308-2efc9897422b",
+        "d97f1f0e-4bec-5b36-b2f1-388feba8b111",
+        "f09797d8-358b-56d7-87f9-76422f2daa01",
+        "fc98f143-fd6c-589e-8bf2-0ea8ca8b50b4"
+      ]
+    },
+    {
+      "numero": "2009-0293",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2016-199/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2009-04-11",
+      "date_remplacant": "2016-03-22",
+      "objet_partage": "accessoires electrique energie mern redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 2016-199/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Accessoires.",
+      "fiches": 9,
+      "titre": "Arrêté n° 2009-0293/PR/MERN portant modification des Tarifs de Vente d’Energie Electrique et des Redevances Ac | Art. 20",
+      "ids": [
+        "01eb1871-751c-5de8-8326-7a7ef0082062",
+        "0516a399-5865-5a3b-b238-6c4787f9cc9f",
+        "1e047a82-a111-5401-ad34-f6dfd7b905f7",
+        "2a5de614-a231-5794-a054-078a83f80a93",
+        "43eea459-2349-59c1-9d39-28521150fd84",
+        "976bfda8-398a-57c4-b2ed-16cb046729d3",
+        "c6fee587-d44b-59fd-868c-0ca909449594",
+        "e6066c9f-43a5-5d3e-bb27-a46a40a1607d",
+        "facf25b6-ffde-5e38-8171-7cea2626568c"
+      ]
+    },
+    {
+      "numero": "2010-0059",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2016-199/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2010-01-23",
+      "date_remplacant": "2016-03-22",
+      "objet_partage": "accessoires electrique energie mern redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 2016-199/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Accessoires.",
+      "fiches": 9,
+      "titre": "Arrêté n° 2010-0059/PR/MERN portant modification des Tarifs de Vente d’Energie Electrique et des Redevances Ac | Art. 11",
+      "ids": [
+        "06380903-9cac-5f4f-8e8c-382b89b8a9a8",
+        "19c850c7-d540-57b7-b2a7-8b1e07cd8005",
+        "36a65670-d1fb-5fc1-b6d6-8cf887362daa",
+        "95dac443-5d70-5483-a731-ef5d809a4165",
+        "a470de6b-aac9-57b6-9547-0cad0ef9756a",
+        "c7dd3a2a-b0c2-55dd-b19a-6b297baf9995",
+        "d80476ca-fa85-51fe-87de-e3c8a0e0adb0",
+        "e43fb46f-0436-5d2c-88b4-262cb539b2f3",
+        "f2f730bd-1239-5bb2-903a-72a70168e7fe"
+      ]
+    },
+    {
+      "numero": "82-0464",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "83-0208/PR/EDD"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1982-04-06",
+      "date_remplacant": "1983-02-14",
+      "objet_partage": "accessoires electrique energie redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 83-0208/PR/EDD portant modification des tarifs de vente d’énergie électrique et de redevances accessoires.",
+      "fiches": 9,
+      "titre": "Arrêté n° 82-0464/PR/RI portant modification des tarifs de vente d’énergie électrique et des redevances access | Art. 1e",
+      "ids": [
+        "430df5b5-d0e6-5ef4-8ece-2e5e4899e348",
+        "4788e747-6d83-5555-91d7-1a29ddaec381",
+        "5df69fce-0dbb-52d0-8024-28856c691c0f",
+        "72956c14-de8e-5271-b4b0-a9e7e389d188",
+        "7cb6518b-973f-5117-94bd-6b66b0d80484",
+        "88a72fdf-9d32-59cb-a235-60480ff17cf8",
+        "95e91a4b-a441-59ed-ac3a-2aa111892043",
+        "a1b84a50-5f55-564f-b6c7-5ced9d4d5417",
+        "e13064f5-cbbc-52cf-8bcf-19f2bb917705"
+      ]
+    },
+    {
+      "numero": "2001-0474",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2016-199/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2001-06-26",
+      "date_remplacant": "2016-03-22",
+      "objet_partage": "accessoires electrique energie mern redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 2016-199/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Accessoires.",
+      "fiches": 8,
+      "titre": "Arrêté n° 2001-0474/PR/MERN portant modification des Tarifs de Vente d’Énergie Électrique et des Redevances Ac | Art. 1e",
+      "ids": [
+        "11567a55-8343-5455-9cd7-c600d28f2311",
+        "1f3802ba-eabf-53db-85ca-e7400cb5e0e2",
+        "53b5da6b-2110-5437-8d26-b830d0392921",
+        "58aa0492-57d7-5c2d-b44c-0f3e369768a4",
+        "598ce9d9-bb64-58b3-a331-4dbeebc724e5",
+        "8d3b3c25-e657-5539-80c2-63744444ff9e",
+        "9ccd7f77-0766-507a-8240-f633e4f0e8e5",
+        "e7d05cb9-3be3-513b-b012-e9d787c77ea0"
+      ]
+    },
+    {
+      "numero": "2005-0486",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2016-199/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2005-08-31",
+      "date_remplacant": "2016-03-22",
+      "objet_partage": "accessoires electrique energie mern redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 2016-199/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Accessoires.",
+      "fiches": 8,
+      "titre": "Arrêté n° 2005-0486/PR/MERN Portant modification des Tarifs de vente d’Énergie Électrique et des Redevances Ac | Art. 6 ",
+      "ids": [
+        "0010d49c-5db1-5853-b02c-29b979b26361",
+        "5768a5bb-d7cb-59b8-89ad-c932e313f771",
+        "7e2bbf79-f04b-56df-9c2a-f209d884d94c",
+        "81a41743-a8ea-5260-abdd-1076874e6121",
+        "8471a7df-f006-5b2e-a902-a637e67c5fe6",
+        "afd6e3c3-6904-51c6-a7c0-e4677dc5f37b",
+        "c450dc74-5692-5c08-9d10-fa9dde31926e",
+        "f9b0e914-607c-54db-9b5b-a624332bb0f0"
+      ]
+    },
+    {
+      "numero": "2007-0629",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2016-199/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2007-07-16",
+      "date_remplacant": "2016-03-22",
+      "objet_partage": "accessoires electrique energie mern redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 2016-199/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Accessoires.",
+      "fiches": 8,
+      "titre": "Arrêté n° 2007-0629/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Ac | Art. 16",
+      "ids": [
+        "291306c7-b24f-5a63-a621-2e90759fb866",
+        "2ec09079-f35d-5f04-8fd0-4ead4e6c6890",
+        "6ec46a19-f0df-5537-87b8-9bbf3daec68c",
+        "7eb71267-776e-53ff-8f9d-1e47dad0f0f8",
+        "7fe25924-95c6-590d-ad8e-9833a684bda5",
+        "97bd7f09-c29b-53c0-a800-e786ead83271",
+        "9eb383d8-2d4f-59eb-9b43-4c3d55ec744c",
+        "d832e642-4def-5dcc-b2e9-8dca143c7080"
+      ]
+    },
+    {
+      "numero": "2014-285",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2016-199/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2014-03-31",
+      "date_remplacant": "2016-03-22",
+      "objet_partage": "accessoires electrique energie mern redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 2016-199/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Accessoires.",
+      "fiches": 8,
+      "titre": "Arrêté n° 2014-285/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Acc | Art. 9 ",
+      "ids": [
+        "1ffab520-f674-56d4-8455-25b4b61b19fe",
+        "25a2464b-667d-56e6-9d2a-17a55d9409d6",
+        "3b62895a-1c1d-5904-a3c2-c21fd47ba3fe",
+        "58ffcb7a-aa24-5666-8978-e948d1c66647",
+        "59976337-78f7-5699-9bf3-ed4ea23fb398",
+        "927c20d8-be7c-5632-a91a-ac15fbcf8723",
+        "a3b16e09-0c30-50e1-8dd4-053f6197ad2c",
+        "e747b9d5-71a1-579e-a685-836f86462230"
+      ]
+    },
+    {
+      "numero": "90-0453",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1990-05-16",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 3,
+      "titre": "Arrêté n° 90-0453/PR/MCTT/EPF fixant les prix CAF des hydrocarbures vendus au détail. | Art. 2",
+      "ids": [
+        "09ddb36b-fc4d-5ac3-92d8-b6cef93b1c29",
+        "7e2cff7c-4ab8-51e7-941a-f84f38a054e0",
+        "df59241a-4540-5d7b-ad81-c1fa5a0ab4da"
+      ]
+    },
+    {
+      "numero": "80-1830",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0359/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1980-12-28",
+      "date_remplacant": "1993-04-12",
+      "objet_partage": "aeronautiques applicables compter janvier mctt pour redevances taux",
+      "titre_remplacant": "Arrêté n° 93-0359/PR/MCTT fixant les taux des redevances Aéronautiques applicables pour compter du 1er janvier 1993.",
+      "fiches": 3,
+      "titre": "Arrêté n° 80-1830/PR/MCTT fixant les Taux des Redevances aéronautiques applicables pour compter du 31 janvier  | Art. 8 ",
+      "ids": [
+        "1d0ef227-8a51-590e-938d-5d80cfd5fc5f",
+        "7e958cf9-cd19-562e-9b6d-94535ebd8e66",
+        "afa8d097-6860-5702-a3e4-becf947bdd4c"
+      ]
+    },
+    {
+      "numero": "80-0063",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "83-0169/MCTT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1980-01-10",
+      "date_remplacant": "1983-02-02",
+      "objet_partage": "detail hydrocarbures maxima mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 83-0169/MCTT/EPH fixant les prix maxima des hydrocarbures vendus au détail.",
+      "fiches": 3,
+      "titre": "Arrêté n° 80-0063/PR/MCTT Arrêté fixant les prix maxima des hydrocarbures vendus au détail",
+      "ids": [
+        "156d296a-039c-56aa-a4b2-25cb3e9dc632",
+        "6da4ae85-da9e-5e58-ae4f-8b2ab9906ee5",
+        "e226866c-2067-5322-8a71-99846120a441"
+      ]
+    },
+    {
+      "numero": "80-0063",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "83-0169/MCTT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1980-01-10",
+      "date_remplacant": "1983-02-02",
+      "objet_partage": "detail hydrocarbures maxima mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 83-0169/MCTT/EPH fixant les prix maxima des hydrocarbures vendus au détail.",
+      "fiches": 3,
+      "titre": "Arrêté n° 80-0063/PR/MCTT Arrêté fixant les prix maxima des hydrocarbures vendus au détail",
+      "ids": [
+        "156d296a-039c-56aa-a4b2-25cb3e9dc632",
+        "6da4ae85-da9e-5e58-ae4f-8b2ab9906ee5",
+        "e226866c-2067-5322-8a71-99846120a441"
+      ]
+    },
+    {
+      "numero": "80-0063",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "83-0169/MCTT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1980-01-10",
+      "date_remplacant": "1983-02-02",
+      "objet_partage": "detail hydrocarbures maxima mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 83-0169/MCTT/EPH fixant les prix maxima des hydrocarbures vendus au détail.",
+      "fiches": 3,
+      "titre": "Arrêté n° 80-0063/PR/MCTT Arrêté fixant les prix maxima des hydrocarbures vendus au détail",
+      "ids": [
+        "156d296a-039c-56aa-a4b2-25cb3e9dc632",
+        "6da4ae85-da9e-5e58-ae4f-8b2ab9906ee5",
+        "e226866c-2067-5322-8a71-99846120a441"
+      ]
+    },
+    {
+      "numero": "85-1623",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1985-12-28",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 85-1623/PR/MCTT modifiant l’arrêté n° 85-0562 fixant les prix CIF des hydrocarbures vendus au détail | Art. 1e",
+      "ids": [
+        "37731ad7-7855-52f6-9ec2-5afeade9ff24",
+        "666b8290-3fb3-568a-9f0b-fa538285ba8d"
+      ]
+    },
+    {
+      "numero": "89-1211",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1989-10-02",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 89-1211/PR/MCTT fixant les prix CAF des Hydrocarbures vendus au détail. | Art. 1er à 3",
+      "ids": [
+        "6bd573ae-a692-5893-8500-bbca9fa20623",
+        "dbd61749-96d8-54a1-a4fb-0c63dff69e95"
+      ]
+    },
+    {
+      "numero": "89-1211",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1989-10-10",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 89-1211/PR/MCTT fixant les prix CAF des Hydrocarbures vendus au détail. | Art. 1er à 3",
+      "ids": [
+        "6bd573ae-a692-5893-8500-bbca9fa20623",
+        "dbd61749-96d8-54a1-a4fb-0c63dff69e95"
+      ]
+    },
+    {
+      "numero": "92-0078",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1992-01-25",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 92-0078/PR/MCTT fixant les prix CAF des hydrocarbures vendus au détail.",
+      "ids": [
+        "260afdc4-34bf-500e-8d1f-2c865d04bc5d",
+        "f2694adf-d166-55df-b36a-cdf13318221a"
+      ]
+    },
+    {
+      "numero": "92-0731",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1992-08-01",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 92-0731/PR/MCTT/EPH fixant les prix CAF des hydrocarbures vendus au détail. | Art. 1 à 3",
+      "ids": [
+        "1db368c5-4e34-5f9d-bd1a-a287de1864af",
+        "d47f256a-3c39-5176-a4ac-17a6849b83de"
+      ]
+    },
+    {
+      "numero": "92-0731",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1992-08-01",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 92-0731/PR/MCTT/EPH fixant les prix CAF des hydrocarbures vendus au détail. | Art. 1 à 3",
+      "ids": [
+        "1db368c5-4e34-5f9d-bd1a-a287de1864af",
+        "d47f256a-3c39-5176-a4ac-17a6849b83de"
+      ]
+    },
+    {
+      "numero": "93-0779",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1993-08-02",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 93-0779/PR/MEC/EPH Fixant les prix CAF des Hydrocarbures vendus au détail. | Art. 1 à 2",
+      "ids": [
+        "612191f5-c938-5c41-9226-10b6f975b1f5",
+        "b641827a-92f2-5fb3-9f43-291b179d6a03"
+      ]
+    },
+    {
+      "numero": "97-0145",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1997-02-11",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 97-0145/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "ids": [
+        "1471645b-8bee-5ec0-8f29-8488dc175ba7",
+        "4409c652-b968-5c64-a8ac-7b61d63791a6"
+      ]
+    },
+    {
+      "numero": "97-0145",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1997-02-11",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 97-0145/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "ids": [
+        "1471645b-8bee-5ec0-8f29-8488dc175ba7",
+        "4409c652-b968-5c64-a8ac-7b61d63791a6"
+      ]
+    },
+    {
+      "numero": "80-0594",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "81-0126/PR/PORT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1980-04-05",
+      "date_remplacant": "1981-01-27",
+      "objet_partage": "commerce dans manutention maxima operations port tarifs",
+      "titre_remplacant": "Arrêté n° 81-0126/PR/PORT fixant les tarifs maxima des opérations de manutention dans le port de Commerce de Djibouti.",
+      "fiches": 2,
+      "titre": "Arrêté n° 80-0594/PR fixant les tarifs maxima des opérations de manutention dans le port de commerce de Djibou (1/2)",
+      "ids": [
+        "4690ee07-858c-574e-b707-0d06612d75a4",
+        "c82c108a-f924-50e5-ad3e-428085da5890"
+      ]
+    },
+    {
+      "numero": "2006-0098",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2007-0212/PR/MID"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2006-04-05",
+      "date_remplacant": "2007-11-10",
+      "objet_partage": "allouees indemnites locaux representants",
+      "titre_remplacant": "Décret n° 2007-0212/PR/MID portant modification du Décret n° 2006-0098/PR/MID fixant les indemnités allouées aux représe",
+      "fiches": 1,
+      "titre": "Décret n° 2006-0098/PR/MID fixant les indemnités allouées aux représentants locaux. | Art. 1er à 9",
+      "ids": [
+        "79c93193-a090-5ea9-a237-89c7468a9a0a"
+      ]
+    },
+    {
+      "numero": "82-0840",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "88-1071/PR/MEN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1982-06-22",
+      "date_remplacant": "1988-10-01",
+      "objet_partage": "degre ecole effectuees enseignants enseignement etablissements heures normale personnels remuneration second supplementaires taux technique",
+      "titre_remplacant": "Arrêté n° 88-1071/PR/MEN fixant le taux de rémunération des heures supplémentaires effectuées par les personnels enseign",
+      "fiches": 1,
+      "titre": "Arrêté n° 82-0840/PR/EN fixant les taux de rémunération des heures supplémentaires effectuées par les personne | Art. 1e",
+      "ids": [
+        "393cde40-b387-577f-88d7-aa16b9b0280c"
+      ]
+    },
+    {
+      "numero": "79-0984",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "82-0842/PR/TP"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1979-08-16",
+      "date_remplacant": "1982-06-22",
+      "objet_partage": "controles electriques installations interieurs tarifs",
+      "titre_remplacant": "Arrêté n° 82-0842/PR/TP fixant les tarifs des contrôles des installations électriques intérieurs.",
+      "fiches": 1,
+      "titre": "Arrêté n° 79-0984/PR/TP fixant les tarifs des contrôles des installations électriques intérieurs.",
+      "ids": [
+        "8ee49da2-b839-550c-b065-cd79e3da05e9"
+      ]
+    },
+    {
+      "numero": "94-030",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "96-0744/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1994-04-24",
+      "date_remplacant": "1996-11-12",
+      "objet_partage": "detail hydrocarbures prix vendu",
+      "titre_remplacant": "Arrêté n° 96-0744/PR/MCT/EPH fixant les prix des hydrocarbures vendu au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 94-030/PR/MEC/EPH fixant les prix des hydrocarbures vendu au détail.",
+      "ids": [
+        "7c0112c8-c774-5b74-8980-e0ac646f7c97"
+      ]
+    },
+    {
+      "numero": "85-0562",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1985-05-02",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 85-0562/PR/MCTT/EPH Fixant les prix CIF des hydrocarbures vendus au détail. | Art. Premier à 3",
+      "ids": [
+        "ee5fff3a-530e-599b-81ae-4a98aa813a42"
+      ]
+    },
+    {
+      "numero": "90-0071",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1990-01-27",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 90-0071/PR/MCTT/EPH fixant les prix CAF des hydrocarbures vendus au détail. | Art. 1er à 3",
+      "ids": [
+        "871fe6b8-8861-54cb-8ec9-f45b39112ac5"
+      ]
+    },
+    {
+      "numero": "90-1084",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1990-10-15",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 90-1084/PR/MCTT fixant les prix CAF des Hydrocarbures vendus au détail. | Art. 1er à 3",
+      "ids": [
+        "ebcc77a4-f4e3-52d2-918c-ceaebde3eec1"
+      ]
+    },
+    {
+      "numero": "91-0082",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1991-01-19",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 91-0082/PR/MCTT/EPH fixant les prix CAF des Hydrocarbures vendus au détail.",
+      "ids": [
+        "58d62056-61d3-5848-abeb-06305962edf4"
+      ]
+    },
+    {
+      "numero": "91-0498",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1991-05-12",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 91-0498/PR/MCTT fixant les prix CAF des Hydrocarbures vendus au détail.",
+      "ids": [
+        "8ef967cf-ec83-5e07-b097-d105777cf93d"
+      ]
+    },
+    {
+      "numero": "91-0764",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1991-08-06",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 91-0764/PR/MCTT/EPH fixant les prix CAF des Hydrocarbures vendus au détail. | Art. 1 à 3",
+      "ids": [
+        "983768d2-3624-5a71-b8be-006b7f717ccb"
+      ]
+    },
+    {
+      "numero": "92-0456",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1992-05-11",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 92-0456/PR/MCTT fixant les prix CAF des Hydrocarbures vendus au détail.",
+      "ids": [
+        "c434d4c6-09e7-55f3-bee1-ecb3dfc4ee66"
+      ]
+    },
+    {
+      "numero": "93-0006",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1993-01-25",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 93-0006/PR/MCTT/EPH fixant les prix CAF des hydrocarbures vendus au détail.",
+      "ids": [
+        "ff6f79e1-4a07-5727-88f0-11ca27ec1528"
+      ]
+    },
+    {
+      "numero": "89-0716",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1989-06-17",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 89-0716/PR fixant les prix CIF des Hydrocarbures vendus au détail. | Art. 1er à 3",
+      "ids": [
+        "5531e184-3e11-5fab-91b9-36956ffd5a53"
+      ]
+    },
+    {
+      "numero": "93-0666",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1993-06-29",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 93-0666/PR/MEC fixant les prix CAF des hydrocarbures vendus au détail.",
+      "ids": [
+        "2f200e5c-62f2-5970-90b8-26eaa4657e19"
+      ]
+    },
+    {
+      "numero": "94-0852",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1994-09-17",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 94-0852/PR/MEC/EPH fixant les prix des hydrocarbures vendus en détail.",
+      "ids": [
+        "d7392111-f689-51d9-bdb1-54dbce3bd344"
+      ]
+    },
+    {
+      "numero": "95-0700",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1995-07-01",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 95-0700/PR/MC/EPH fixant les Prix des hydrocarbures vendus au détail. | Art. 1er à 2",
+      "ids": [
+        "2dcd972d-3337-5c8e-90c0-9f2ad0aec737"
+      ]
+    },
+    {
+      "numero": "95-0880",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1995-10-09",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 95-0880/PR/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "ids": [
+        "9273a5ac-ecad-5851-be73-e3ce51238a35"
+      ]
+    },
+    {
+      "numero": "77-0641",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "81-0105/PR/RG"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1977-12-21",
+      "date_remplacant": "1981-01-26",
+      "objet_partage": "cessions eaux regie tarification",
+      "titre_remplacant": "Arrêté n° 81-0105/PR/RG portant tarification des cessions d’eau par la Régie des Eaux de Djibouti.",
+      "fiches": 1,
+      "titre": "Arrêté n° 77-0641/PR/MRI portant tarification des cessions d’eau par la Régie des eaux de Djibouti. | Art. 1er à 3",
+      "ids": [
+        "8aca3be5-f4a4-51f7-b15c-7b39af54386c"
+      ]
+    }
+  ],
+  "abrogations_tacites": [
+    {
+      "numero": "81-0867",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "83-0208/PR/EDD"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1981-07-12",
+      "date_remplacant": "1983-02-14",
+      "objet_partage": "accessoires electrique energie redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 83-0208/PR/EDD portant modification des tarifs de vente d’énergie électrique et de redevances accessoires.",
+      "fiches": 18,
+      "titre": "Arrêté n° 81-0867/PR/MRI portant modification des tarifs de vente d’énergie électrique et des redevances acces | Art. 4 ",
+      "ids": [
+        "00add692-28fb-5bf1-9b8a-63adc41f6337",
+        "2538e6c0-373a-544d-95ce-b628677d2d88",
+        "3389c8ba-29e5-5383-b1db-a8f0cdd2bb9d",
+        "39998c60-d16d-58a4-a477-a59bff437fac",
+        "49357a13-bc3d-532e-bb04-82742c702c45",
+        "6aff439c-189e-528f-9a57-e84aa555ca71",
+        "90422d03-e35e-5c27-8c43-f94716e78362",
+        "b4e5afcc-5844-57c9-929e-219711c2ef13",
+        "b55d5265-fcda-5856-afa8-bd6aa874b8e2",
+        "c0ea0d8f-e357-51dd-bdab-4747ab8c1d44",
+        "c3977536-b036-59b6-a700-1fd7c4e1d9a5",
+        "c73ba39e-e93f-59c8-a871-f01c9968d5c4",
+        "cea37e6d-939e-53e0-b6f8-242f4e482979",
+        "cff548d5-2450-57fe-97ed-1284b14d64cb",
+        "d7201003-65cf-51e7-b2bd-30db86c3e9e0",
+        "d98d198b-c021-5df5-8ddf-65fa9c4b5198",
+        "e17ed092-533a-55db-bbf8-82f3237cd489",
+        "f33a2d79-2e31-5905-8ddd-724af2076d65"
+      ]
+    },
+    {
+      "numero": "81-0867",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "83-0208/PR/EDD"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1981-07-12",
+      "date_remplacant": "1983-02-14",
+      "objet_partage": "accessoires electrique energie redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 83-0208/PR/EDD portant modification des tarifs de vente d’énergie électrique et de redevances accessoires.",
+      "fiches": 18,
+      "titre": "Arrêté n° 81-0867/PR/MRI portant modification des tarifs de vente d’énergie électrique et des redevances acces | Art. 4 ",
+      "ids": [
+        "00add692-28fb-5bf1-9b8a-63adc41f6337",
+        "2538e6c0-373a-544d-95ce-b628677d2d88",
+        "3389c8ba-29e5-5383-b1db-a8f0cdd2bb9d",
+        "39998c60-d16d-58a4-a477-a59bff437fac",
+        "49357a13-bc3d-532e-bb04-82742c702c45",
+        "6aff439c-189e-528f-9a57-e84aa555ca71",
+        "90422d03-e35e-5c27-8c43-f94716e78362",
+        "b4e5afcc-5844-57c9-929e-219711c2ef13",
+        "b55d5265-fcda-5856-afa8-bd6aa874b8e2",
+        "c0ea0d8f-e357-51dd-bdab-4747ab8c1d44",
+        "c3977536-b036-59b6-a700-1fd7c4e1d9a5",
+        "c73ba39e-e93f-59c8-a871-f01c9968d5c4",
+        "cea37e6d-939e-53e0-b6f8-242f4e482979",
+        "cff548d5-2450-57fe-97ed-1284b14d64cb",
+        "d7201003-65cf-51e7-b2bd-30db86c3e9e0",
+        "d98d198b-c021-5df5-8ddf-65fa9c4b5198",
+        "e17ed092-533a-55db-bbf8-82f3237cd489",
+        "f33a2d79-2e31-5905-8ddd-724af2076d65"
+      ]
+    },
+    {
+      "numero": "2000-0002",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2016-199/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2000-01-02",
+      "date_remplacant": "2016-03-22",
+      "objet_partage": "accessoires electrique energie mern redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 2016-199/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Accessoires.",
+      "fiches": 17,
+      "titre": "Arrêté n° 2000-0002 /MERN abrogeant l’arrêté n° 83-0208/PR/ED portant modification des tarifs de vente d’énerg | Art. 5 ",
+      "ids": [
+        "0ae1945f-3695-5240-a828-efc9be613fb9",
+        "17537240-563e-5e2f-98d0-b2393ca904b6",
+        "1ba1ed17-f47b-5b33-9222-50f6fc80e184",
+        "3d86b681-e80c-5a59-83a5-8503aa7b0d03",
+        "3e1b37c0-2d4a-5e16-99e4-4743070d82d2",
+        "4932f628-1fd6-5d5a-a187-42735fe57531",
+        "547fee2b-4e83-5459-9a03-e1e6f113c24b",
+        "773a8fb4-0dda-57ca-bd90-69026975a65c",
+        "7be09acd-f2c2-5cfc-81b8-794a8b2ec041",
+        "8e284e94-c829-549e-bd23-10c80aa6e37f",
+        "b449835b-c9a1-560a-bebf-2100a53812db",
+        "c2204cfd-6ae7-513a-a84d-de541ab928cd",
+        "c70e74ee-6451-5f12-b818-b2312ee3f5b9",
+        "ce4f90a3-b483-56f3-9308-2efc9897422b",
+        "d97f1f0e-4bec-5b36-b2f1-388feba8b111",
+        "f09797d8-358b-56d7-87f9-76422f2daa01",
+        "fc98f143-fd6c-589e-8bf2-0ea8ca8b50b4"
+      ]
+    },
+    {
+      "numero": "2009-0293",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2016-199/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2009-04-11",
+      "date_remplacant": "2016-03-22",
+      "objet_partage": "accessoires electrique energie mern redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 2016-199/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Accessoires.",
+      "fiches": 9,
+      "titre": "Arrêté n° 2009-0293/PR/MERN portant modification des Tarifs de Vente d’Energie Electrique et des Redevances Ac | Art. 20",
+      "ids": [
+        "01eb1871-751c-5de8-8326-7a7ef0082062",
+        "0516a399-5865-5a3b-b238-6c4787f9cc9f",
+        "1e047a82-a111-5401-ad34-f6dfd7b905f7",
+        "2a5de614-a231-5794-a054-078a83f80a93",
+        "43eea459-2349-59c1-9d39-28521150fd84",
+        "976bfda8-398a-57c4-b2ed-16cb046729d3",
+        "c6fee587-d44b-59fd-868c-0ca909449594",
+        "e6066c9f-43a5-5d3e-bb27-a46a40a1607d",
+        "facf25b6-ffde-5e38-8171-7cea2626568c"
+      ]
+    },
+    {
+      "numero": "2010-0059",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2016-199/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2010-01-23",
+      "date_remplacant": "2016-03-22",
+      "objet_partage": "accessoires electrique energie mern redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 2016-199/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Accessoires.",
+      "fiches": 9,
+      "titre": "Arrêté n° 2010-0059/PR/MERN portant modification des Tarifs de Vente d’Energie Electrique et des Redevances Ac | Art. 11",
+      "ids": [
+        "06380903-9cac-5f4f-8e8c-382b89b8a9a8",
+        "19c850c7-d540-57b7-b2a7-8b1e07cd8005",
+        "36a65670-d1fb-5fc1-b6d6-8cf887362daa",
+        "95dac443-5d70-5483-a731-ef5d809a4165",
+        "a470de6b-aac9-57b6-9547-0cad0ef9756a",
+        "c7dd3a2a-b0c2-55dd-b19a-6b297baf9995",
+        "d80476ca-fa85-51fe-87de-e3c8a0e0adb0",
+        "e43fb46f-0436-5d2c-88b4-262cb539b2f3",
+        "f2f730bd-1239-5bb2-903a-72a70168e7fe"
+      ]
+    },
+    {
+      "numero": "82-0464",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "83-0208/PR/EDD"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1982-04-06",
+      "date_remplacant": "1983-02-14",
+      "objet_partage": "accessoires electrique energie redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 83-0208/PR/EDD portant modification des tarifs de vente d’énergie électrique et de redevances accessoires.",
+      "fiches": 9,
+      "titre": "Arrêté n° 82-0464/PR/RI portant modification des tarifs de vente d’énergie électrique et des redevances access | Art. 1e",
+      "ids": [
+        "430df5b5-d0e6-5ef4-8ece-2e5e4899e348",
+        "4788e747-6d83-5555-91d7-1a29ddaec381",
+        "5df69fce-0dbb-52d0-8024-28856c691c0f",
+        "72956c14-de8e-5271-b4b0-a9e7e389d188",
+        "7cb6518b-973f-5117-94bd-6b66b0d80484",
+        "88a72fdf-9d32-59cb-a235-60480ff17cf8",
+        "95e91a4b-a441-59ed-ac3a-2aa111892043",
+        "a1b84a50-5f55-564f-b6c7-5ced9d4d5417",
+        "e13064f5-cbbc-52cf-8bcf-19f2bb917705"
+      ]
+    },
+    {
+      "numero": "2001-0474",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2016-199/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2001-06-26",
+      "date_remplacant": "2016-03-22",
+      "objet_partage": "accessoires electrique energie mern redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 2016-199/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Accessoires.",
+      "fiches": 8,
+      "titre": "Arrêté n° 2001-0474/PR/MERN portant modification des Tarifs de Vente d’Énergie Électrique et des Redevances Ac | Art. 1e",
+      "ids": [
+        "11567a55-8343-5455-9cd7-c600d28f2311",
+        "1f3802ba-eabf-53db-85ca-e7400cb5e0e2",
+        "53b5da6b-2110-5437-8d26-b830d0392921",
+        "58aa0492-57d7-5c2d-b44c-0f3e369768a4",
+        "598ce9d9-bb64-58b3-a331-4dbeebc724e5",
+        "8d3b3c25-e657-5539-80c2-63744444ff9e",
+        "9ccd7f77-0766-507a-8240-f633e4f0e8e5",
+        "e7d05cb9-3be3-513b-b012-e9d787c77ea0"
+      ]
+    },
+    {
+      "numero": "2005-0486",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2016-199/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2005-08-31",
+      "date_remplacant": "2016-03-22",
+      "objet_partage": "accessoires electrique energie mern redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 2016-199/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Accessoires.",
+      "fiches": 8,
+      "titre": "Arrêté n° 2005-0486/PR/MERN Portant modification des Tarifs de vente d’Énergie Électrique et des Redevances Ac | Art. 6 ",
+      "ids": [
+        "0010d49c-5db1-5853-b02c-29b979b26361",
+        "5768a5bb-d7cb-59b8-89ad-c932e313f771",
+        "7e2bbf79-f04b-56df-9c2a-f209d884d94c",
+        "81a41743-a8ea-5260-abdd-1076874e6121",
+        "8471a7df-f006-5b2e-a902-a637e67c5fe6",
+        "afd6e3c3-6904-51c6-a7c0-e4677dc5f37b",
+        "c450dc74-5692-5c08-9d10-fa9dde31926e",
+        "f9b0e914-607c-54db-9b5b-a624332bb0f0"
+      ]
+    },
+    {
+      "numero": "2007-0629",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2016-199/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2007-07-16",
+      "date_remplacant": "2016-03-22",
+      "objet_partage": "accessoires electrique energie mern redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 2016-199/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Accessoires.",
+      "fiches": 8,
+      "titre": "Arrêté n° 2007-0629/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Ac | Art. 16",
+      "ids": [
+        "291306c7-b24f-5a63-a621-2e90759fb866",
+        "2ec09079-f35d-5f04-8fd0-4ead4e6c6890",
+        "6ec46a19-f0df-5537-87b8-9bbf3daec68c",
+        "7eb71267-776e-53ff-8f9d-1e47dad0f0f8",
+        "7fe25924-95c6-590d-ad8e-9833a684bda5",
+        "97bd7f09-c29b-53c0-a800-e786ead83271",
+        "9eb383d8-2d4f-59eb-9b43-4c3d55ec744c",
+        "d832e642-4def-5dcc-b2e9-8dca143c7080"
+      ]
+    },
+    {
+      "numero": "2014-285",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2016-199/PR/MERN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2014-03-31",
+      "date_remplacant": "2016-03-22",
+      "objet_partage": "accessoires electrique energie mern redevances tarifs vente",
+      "titre_remplacant": "Arrêté n° 2016-199/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Accessoires.",
+      "fiches": 8,
+      "titre": "Arrêté n° 2014-285/PR/MERN portant modification des Tarifs de vente d’Energie Electrique et des Redevances Acc | Art. 9 ",
+      "ids": [
+        "1ffab520-f674-56d4-8455-25b4b61b19fe",
+        "25a2464b-667d-56e6-9d2a-17a55d9409d6",
+        "3b62895a-1c1d-5904-a3c2-c21fd47ba3fe",
+        "58ffcb7a-aa24-5666-8978-e948d1c66647",
+        "59976337-78f7-5699-9bf3-ed4ea23fb398",
+        "927c20d8-be7c-5632-a91a-ac15fbcf8723",
+        "a3b16e09-0c30-50e1-8dd4-053f6197ad2c",
+        "e747b9d5-71a1-579e-a685-836f86462230"
+      ]
+    },
+    {
+      "numero": "90-0453",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1990-05-16",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 3,
+      "titre": "Arrêté n° 90-0453/PR/MCTT/EPF fixant les prix CAF des hydrocarbures vendus au détail. | Art. 2",
+      "ids": [
+        "09ddb36b-fc4d-5ac3-92d8-b6cef93b1c29",
+        "7e2cff7c-4ab8-51e7-941a-f84f38a054e0",
+        "df59241a-4540-5d7b-ad81-c1fa5a0ab4da"
+      ]
+    },
+    {
+      "numero": "80-1830",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0359/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1980-12-28",
+      "date_remplacant": "1993-04-12",
+      "objet_partage": "aeronautiques applicables compter janvier mctt pour redevances taux",
+      "titre_remplacant": "Arrêté n° 93-0359/PR/MCTT fixant les taux des redevances Aéronautiques applicables pour compter du 1er janvier 1993.",
+      "fiches": 3,
+      "titre": "Arrêté n° 80-1830/PR/MCTT fixant les Taux des Redevances aéronautiques applicables pour compter du 31 janvier  | Art. 8 ",
+      "ids": [
+        "1d0ef227-8a51-590e-938d-5d80cfd5fc5f",
+        "7e958cf9-cd19-562e-9b6d-94535ebd8e66",
+        "afa8d097-6860-5702-a3e4-becf947bdd4c"
+      ]
+    },
+    {
+      "numero": "80-0063",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "83-0169/MCTT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1980-01-10",
+      "date_remplacant": "1983-02-02",
+      "objet_partage": "detail hydrocarbures maxima mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 83-0169/MCTT/EPH fixant les prix maxima des hydrocarbures vendus au détail.",
+      "fiches": 3,
+      "titre": "Arrêté n° 80-0063/PR/MCTT Arrêté fixant les prix maxima des hydrocarbures vendus au détail",
+      "ids": [
+        "156d296a-039c-56aa-a4b2-25cb3e9dc632",
+        "6da4ae85-da9e-5e58-ae4f-8b2ab9906ee5",
+        "e226866c-2067-5322-8a71-99846120a441"
+      ]
+    },
+    {
+      "numero": "80-0063",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "83-0169/MCTT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1980-01-10",
+      "date_remplacant": "1983-02-02",
+      "objet_partage": "detail hydrocarbures maxima mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 83-0169/MCTT/EPH fixant les prix maxima des hydrocarbures vendus au détail.",
+      "fiches": 3,
+      "titre": "Arrêté n° 80-0063/PR/MCTT Arrêté fixant les prix maxima des hydrocarbures vendus au détail",
+      "ids": [
+        "156d296a-039c-56aa-a4b2-25cb3e9dc632",
+        "6da4ae85-da9e-5e58-ae4f-8b2ab9906ee5",
+        "e226866c-2067-5322-8a71-99846120a441"
+      ]
+    },
+    {
+      "numero": "80-0063",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "83-0169/MCTT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1980-01-10",
+      "date_remplacant": "1983-02-02",
+      "objet_partage": "detail hydrocarbures maxima mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 83-0169/MCTT/EPH fixant les prix maxima des hydrocarbures vendus au détail.",
+      "fiches": 3,
+      "titre": "Arrêté n° 80-0063/PR/MCTT Arrêté fixant les prix maxima des hydrocarbures vendus au détail",
+      "ids": [
+        "156d296a-039c-56aa-a4b2-25cb3e9dc632",
+        "6da4ae85-da9e-5e58-ae4f-8b2ab9906ee5",
+        "e226866c-2067-5322-8a71-99846120a441"
+      ]
+    },
+    {
+      "numero": "85-1623",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1985-12-28",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 85-1623/PR/MCTT modifiant l’arrêté n° 85-0562 fixant les prix CIF des hydrocarbures vendus au détail | Art. 1e",
+      "ids": [
+        "37731ad7-7855-52f6-9ec2-5afeade9ff24",
+        "666b8290-3fb3-568a-9f0b-fa538285ba8d"
+      ]
+    },
+    {
+      "numero": "89-1211",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1989-10-02",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 89-1211/PR/MCTT fixant les prix CAF des Hydrocarbures vendus au détail. | Art. 1er à 3",
+      "ids": [
+        "6bd573ae-a692-5893-8500-bbca9fa20623",
+        "dbd61749-96d8-54a1-a4fb-0c63dff69e95"
+      ]
+    },
+    {
+      "numero": "89-1211",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1989-10-10",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 89-1211/PR/MCTT fixant les prix CAF des Hydrocarbures vendus au détail. | Art. 1er à 3",
+      "ids": [
+        "6bd573ae-a692-5893-8500-bbca9fa20623",
+        "dbd61749-96d8-54a1-a4fb-0c63dff69e95"
+      ]
+    },
+    {
+      "numero": "92-0078",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1992-01-25",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 92-0078/PR/MCTT fixant les prix CAF des hydrocarbures vendus au détail.",
+      "ids": [
+        "260afdc4-34bf-500e-8d1f-2c865d04bc5d",
+        "f2694adf-d166-55df-b36a-cdf13318221a"
+      ]
+    },
+    {
+      "numero": "92-0731",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1992-08-01",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 92-0731/PR/MCTT/EPH fixant les prix CAF des hydrocarbures vendus au détail. | Art. 1 à 3",
+      "ids": [
+        "1db368c5-4e34-5f9d-bd1a-a287de1864af",
+        "d47f256a-3c39-5176-a4ac-17a6849b83de"
+      ]
+    },
+    {
+      "numero": "92-0731",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1992-08-01",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 92-0731/PR/MCTT/EPH fixant les prix CAF des hydrocarbures vendus au détail. | Art. 1 à 3",
+      "ids": [
+        "1db368c5-4e34-5f9d-bd1a-a287de1864af",
+        "d47f256a-3c39-5176-a4ac-17a6849b83de"
+      ]
+    },
+    {
+      "numero": "93-0779",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1993-08-02",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 93-0779/PR/MEC/EPH Fixant les prix CAF des Hydrocarbures vendus au détail. | Art. 1 à 2",
+      "ids": [
+        "612191f5-c938-5c41-9226-10b6f975b1f5",
+        "b641827a-92f2-5fb3-9f43-291b179d6a03"
+      ]
+    },
+    {
+      "numero": "97-0145",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1997-02-11",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 97-0145/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "ids": [
+        "1471645b-8bee-5ec0-8f29-8488dc175ba7",
+        "4409c652-b968-5c64-a8ac-7b61d63791a6"
+      ]
+    },
+    {
+      "numero": "97-0145",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1997-02-11",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 2,
+      "titre": "Arrêté n° 97-0145/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "ids": [
+        "1471645b-8bee-5ec0-8f29-8488dc175ba7",
+        "4409c652-b968-5c64-a8ac-7b61d63791a6"
+      ]
+    },
+    {
+      "numero": "80-0594",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "81-0126/PR/PORT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1980-04-05",
+      "date_remplacant": "1981-01-27",
+      "objet_partage": "commerce dans manutention maxima operations port tarifs",
+      "titre_remplacant": "Arrêté n° 81-0126/PR/PORT fixant les tarifs maxima des opérations de manutention dans le port de Commerce de Djibouti.",
+      "fiches": 2,
+      "titre": "Arrêté n° 80-0594/PR fixant les tarifs maxima des opérations de manutention dans le port de commerce de Djibou (1/2)",
+      "ids": [
+        "4690ee07-858c-574e-b707-0d06612d75a4",
+        "c82c108a-f924-50e5-ad3e-428085da5890"
+      ]
+    },
+    {
+      "numero": "2006-0098",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "2007-0212/PR/MID"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "2006-04-05",
+      "date_remplacant": "2007-11-10",
+      "objet_partage": "allouees indemnites locaux representants",
+      "titre_remplacant": "Décret n° 2007-0212/PR/MID portant modification du Décret n° 2006-0098/PR/MID fixant les indemnités allouées aux représe",
+      "fiches": 1,
+      "titre": "Décret n° 2006-0098/PR/MID fixant les indemnités allouées aux représentants locaux. | Art. 1er à 9",
+      "ids": [
+        "79c93193-a090-5ea9-a237-89c7468a9a0a"
+      ]
+    },
+    {
+      "numero": "82-0840",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "88-1071/PR/MEN"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1982-06-22",
+      "date_remplacant": "1988-10-01",
+      "objet_partage": "degre ecole effectuees enseignants enseignement etablissements heures normale personnels remuneration second supplementaires taux technique",
+      "titre_remplacant": "Arrêté n° 88-1071/PR/MEN fixant le taux de rémunération des heures supplémentaires effectuées par les personnels enseign",
+      "fiches": 1,
+      "titre": "Arrêté n° 82-0840/PR/EN fixant les taux de rémunération des heures supplémentaires effectuées par les personne | Art. 1e",
+      "ids": [
+        "393cde40-b387-577f-88d7-aa16b9b0280c"
+      ]
+    },
+    {
+      "numero": "79-0984",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "82-0842/PR/TP"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1979-08-16",
+      "date_remplacant": "1982-06-22",
+      "objet_partage": "controles electriques installations interieurs tarifs",
+      "titre_remplacant": "Arrêté n° 82-0842/PR/TP fixant les tarifs des contrôles des installations électriques intérieurs.",
+      "fiches": 1,
+      "titre": "Arrêté n° 79-0984/PR/TP fixant les tarifs des contrôles des installations électriques intérieurs.",
+      "ids": [
+        "8ee49da2-b839-550c-b065-cd79e3da05e9"
+      ]
+    },
+    {
+      "numero": "94-030",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "96-0744/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1994-04-24",
+      "date_remplacant": "1996-11-12",
+      "objet_partage": "detail hydrocarbures prix vendu",
+      "titre_remplacant": "Arrêté n° 96-0744/PR/MCT/EPH fixant les prix des hydrocarbures vendu au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 94-030/PR/MEC/EPH fixant les prix des hydrocarbures vendu au détail.",
+      "ids": [
+        "7c0112c8-c774-5b74-8980-e0ac646f7c97"
+      ]
+    },
+    {
+      "numero": "85-0562",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1985-05-02",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 85-0562/PR/MCTT/EPH Fixant les prix CIF des hydrocarbures vendus au détail. | Art. Premier à 3",
+      "ids": [
+        "ee5fff3a-530e-599b-81ae-4a98aa813a42"
+      ]
+    },
+    {
+      "numero": "90-0071",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1990-01-27",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 90-0071/PR/MCTT/EPH fixant les prix CAF des hydrocarbures vendus au détail. | Art. 1er à 3",
+      "ids": [
+        "871fe6b8-8861-54cb-8ec9-f45b39112ac5"
+      ]
+    },
+    {
+      "numero": "90-1084",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1990-10-15",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 90-1084/PR/MCTT fixant les prix CAF des Hydrocarbures vendus au détail. | Art. 1er à 3",
+      "ids": [
+        "ebcc77a4-f4e3-52d2-918c-ceaebde3eec1"
+      ]
+    },
+    {
+      "numero": "91-0082",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1991-01-19",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 91-0082/PR/MCTT/EPH fixant les prix CAF des Hydrocarbures vendus au détail.",
+      "ids": [
+        "58d62056-61d3-5848-abeb-06305962edf4"
+      ]
+    },
+    {
+      "numero": "91-0498",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1991-05-12",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 91-0498/PR/MCTT fixant les prix CAF des Hydrocarbures vendus au détail.",
+      "ids": [
+        "8ef967cf-ec83-5e07-b097-d105777cf93d"
+      ]
+    },
+    {
+      "numero": "91-0764",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1991-08-06",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 91-0764/PR/MCTT/EPH fixant les prix CAF des Hydrocarbures vendus au détail. | Art. 1 à 3",
+      "ids": [
+        "983768d2-3624-5a71-b8be-006b7f717ccb"
+      ]
+    },
+    {
+      "numero": "92-0456",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1992-05-11",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 92-0456/PR/MCTT fixant les prix CAF des Hydrocarbures vendus au détail.",
+      "ids": [
+        "c434d4c6-09e7-55f3-bee1-ecb3dfc4ee66"
+      ]
+    },
+    {
+      "numero": "93-0006",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "93-0303/PR/MCTT"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1993-01-25",
+      "date_remplacant": "1993-03-30",
+      "objet_partage": "detail hydrocarbures mctt prix vendus",
+      "titre_remplacant": "Arrêté n° 93-0303/PR/MCTT Fixant les prix CAF des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 93-0006/PR/MCTT/EPH fixant les prix CAF des hydrocarbures vendus au détail.",
+      "ids": [
+        "ff6f79e1-4a07-5727-88f0-11ca27ec1528"
+      ]
+    },
+    {
+      "numero": "89-0716",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1989-06-17",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 89-0716/PR fixant les prix CIF des Hydrocarbures vendus au détail. | Art. 1er à 3",
+      "ids": [
+        "5531e184-3e11-5fab-91b9-36956ffd5a53"
+      ]
+    },
+    {
+      "numero": "93-0666",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1993-06-29",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 93-0666/PR/MEC fixant les prix CAF des hydrocarbures vendus au détail.",
+      "ids": [
+        "2f200e5c-62f2-5970-90b8-26eaa4657e19"
+      ]
+    },
+    {
+      "numero": "94-0852",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1994-09-17",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 94-0852/PR/MEC/EPH fixant les prix des hydrocarbures vendus en détail.",
+      "ids": [
+        "d7392111-f689-51d9-bdb1-54dbce3bd344"
+      ]
+    },
+    {
+      "numero": "95-0700",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1995-07-01",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 95-0700/PR/MC/EPH fixant les Prix des hydrocarbures vendus au détail. | Art. 1er à 2",
+      "ids": [
+        "2dcd972d-3337-5c8e-90c0-9f2ad0aec737"
+      ]
+    },
+    {
+      "numero": "95-0880",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "97-0838/PR/MCT/EPH"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1995-10-09",
+      "date_remplacant": "1997-12-27",
+      "objet_partage": "detail hydrocarbures prix vendus",
+      "titre_remplacant": "Arrêté n° 97-0838/PR/MCT/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "fiches": 1,
+      "titre": "Arrêté n° 95-0880/PR/EPH fixant les prix des hydrocarbures vendus au détail.",
+      "ids": [
+        "9273a5ac-ecad-5851-be73-e3ce51238a35"
+      ]
+    },
+    {
+      "numero": "77-0641",
+      "relation": "remplace_tacitement",
+      "perime_par": [
+        "81-0105/PR/RG"
+      ],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 0,
+      "date": "1977-12-21",
+      "date_remplacant": "1981-01-26",
+      "objet_partage": "cessions eaux regie tarification",
+      "titre_remplacant": "Arrêté n° 81-0105/PR/RG portant tarification des cessions d’eau par la Régie des Eaux de Djibouti.",
+      "fiches": 1,
+      "titre": "Arrêté n° 77-0641/PR/MRI portant tarification des cessions d’eau par la Régie des eaux de Djibouti. | Art. 1er à 3",
+      "ids": [
+        "8aca3be5-f4a4-51f7-b15c-7b39af54386c"
+      ]
+    }
+  ],
+  "a_relire_a_la_main": [
+    {
+      "numero": "78-065",
+      "relation": "modifie",
+      "perime_par": [],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 4,
+      "fiches": 9,
+      "titre": "Décret n° 78-065/SG/CG relatif aux logements administratifs | Art. 10 à 15",
+      "ids": [
+        "1ff2f9d2-3dc3-5a5a-8e9f-a2ffa0d37813",
+        "2053f1a4-2c01-57f2-b5df-4bf9fc66d60a",
+        "57faaefd-dd06-5ed8-a220-b82cc7491446",
+        "83b24e3f-1b21-5f58-995a-90b23f8635fc",
+        "98b225aa-5338-568d-b5fd-5c2a68de0045",
+        "d2dde504-371a-5734-83a9-c92f57ebc77e",
+        "e6c08f3c-7ac9-5639-ae5b-15deb8ad384e",
+        "eff3590a-0aa7-5323-b0c8-f56d5a24fd48",
+        "f67b13ca-a3b8-562d-a446-9b73d3134ed8"
+      ]
+    },
+    {
+      "numero": "2008-0103",
+      "relation": "abroge",
+      "perime_par": [],
+      "ecartes_car_anterieurs": [],
+      "signale_fois": 4,
+      "fiches": 8,
+      "titre": "Décret n° 2008-0103/PR/MJAP portant création de la Commission Nationale des Droits de l’Homme (CNDH). | Art. 11",
+      "ids": [
+        "11a3a533-631c-5258-b594-c7c6a9f848a1",
+        "1860a2fa-bfb9-5018-ab75-bb2004256faf",
+        "5bafc79a-59af-50b9-abda-c0be3f0a0304",
+        "686966b6-ec8e-5797-9480-dfed0f892b65",
+        "95a8bb8b-c618-528e-8373-2090424877a1",
+        "962eb281-c85d-53f3-ad60-a1a061760076",
+        "df990d29-f563-5519-a114-faad2acf3455",
+        "e5bdee1d-50bd-54b8-929d-9662bf0a385e"
+      ]
+    }
+  ]
+}

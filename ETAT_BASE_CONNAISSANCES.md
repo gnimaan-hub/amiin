@@ -87,6 +87,67 @@ Détail et règles dans [`kb_schema.py`](kb_schema.py). En résumé :
 - **Établissements** : `nom`, `categorie`, `sous_categorie`, `quartier`, `ville_region`, `adresse`, `telephone`, `email`, `site_web`, `horaires`, `statut`, `latitude`/`longitude` (nombres). Noms lus par l'API et l'app : ne pas renommer.
 - Supprimés : `selector` (résidu de scraping), `url` factices des lois (contenaient le nom du code), valeurs « nan ».
 
+### Statut juridique des textes (depuis le 09/12/2026)
+
+Deux champs, posés par [`tools/detecter_textes_perimes.py`](tools/detecter_textes_perimes.py) et
+transmis à Claude par `build_context()` d'`amiin_api.py` :
+
+- `statut_juridique` : jeu fermé de trois valeurs. `abroge` (plus aucune valeur, le citer est une
+  faute), `modifie` (toujours en vigueur pour ce que la modification n'a pas touché), et
+  `remplace_tacitement` (aucun texte ne déclare l'abrogation, mais un texte postérieur fixe les
+  mêmes montants — constat déduit de la chronologie, pas une abrogation écrite).
+- `perime_par` : la **référence complète** du ou des textes qui le périment, jamais un numéro nu.
+  Un numéro nu ne désigne pas un texte : 877 numéros du fonds du Journal officiel (4,7 %) sont
+  portés par des textes différents, et `2020-084` désigne à la fois un décret sur un projet solaire
+  et un arrêté sur les bourses d'excellence.
+
+Aucun statut n'écarte une fiche de la recherche : le constat est posé dans le payload et c'est
+Claude qui en est informé. Décider à sa place qu'un texte ne mérite pas d'être lu, sur la foi d'une
+expression régulière, serait un pouvoir mal placé — et un texte modifié reste en vigueur pour le
+reste, donc l'écarter serait une faute plus grave que le silence.
+
+**Rien n'est encore écrit en base.** Le relevé du 09/12/2026 propose 12 textes / 66 fiches
+(0,73 % de la base) et met 1 texte de côté pour relecture humaine (décret 2008-0103, 8 fiches,
+signalé abrogé trois fois sans qu'aucun texte identifié ne l'abroge).
+
+### Moisson du Journal officiel (09/12/2026)
+
+`data_jo/textes.jsonl` — **58 226 textes, 110 Mo, hors git**, moissonnés par
+[`tools/moissonner_journal_officiel.py`](tools/moissonner_journal_officiel.py) depuis l'API
+WordPress du site (reprise automatique, tri par identifiant croissant pour qu'une publication en
+cours de moisson ne décale pas la pagination).
+
+Cette moisson est **sur le disque uniquement**. Elle n'est pas indexée dans la base et ne doit pas
+être confondue avec elle. Elle sert à voir les relations d'abrogation dont le texte abrogeant n'est
+pas en base — sans elle, le détecteur ne trouvait que 7 textes périmés au lieu de 12.
+
+Ce que le fonds contient, mesuré :
+
+| | |
+|---|---|
+| Antérieurs à l'indépendance (27/06/1977) | 79,6 % (46 338 textes) |
+| Arrêtés / décisions / décrets / lois | 38,9 % / 39,5 % / 9,9 % / 5,9 % |
+| Titres n'énonçant aucun objet | 31,5 % |
+| Corps quasi vide (< 200 caractères) | 7,6 % |
+| Relations d'abrogation ou de modification numérotées | 205 (0,18 % avant 1977, 1,70 % sur 2000-2014) |
+| Objets tarifés par plusieurs textes sans lien d'abrogation | 27 (dont 2 touchent la base) |
+
+**L'indexer n'est pas possible aujourd'hui** : 24 M de jetons Jina, alors qu'il reste 1,81 M sur la
+clé — ré-embarquer les seules 9 051 fiches actuelles en demanderait déjà 3,81 M. Et ce ne serait pas
+souhaitable sans mesure : quatre textes coloniaux pour un texte djiboutien, un tiers de titres sans
+objet, et une base multipliée par huit où le droit écraserait les fiches pratiques.
+
+### Index de payload (12 depuis le 09/12/2026)
+
+- 10 index `keyword` : `theme`, `type`, `category`, `source`, `url`, `original_id`, `categorie`,
+  `sous_categorie`, `quartier`, `ville_region`. Ils servent aux filtres d'écriture (remplacement
+  d'un lot entier par `theme`, suppression par `url`) ; la recherche ne s'en sert pas encore.
+- 2 index plein texte (`text`, tokenizer `WORD`, `min_token_len=1`, `lowercase`) sur `document` et
+  `title`, créés par [`tools/creer_index_texte.py`](tools/creer_index_texte.py). Ils permettent la
+  recherche par mots exacts d'`amiin_api.py` (`RECHERCHE_HYBRIDE`), qui filtre la recherche
+  vectorielle sur les fiches citant une référence administrative (PROC-29, 212/AN/07, article 148).
+  `min_token_len=1` est nécessaire : sans lui, le jeton `29` de « PROC-29 » serait écarté.
+
 ---
 
 ## Inventaire local vs base (audit du 30/11/2026)

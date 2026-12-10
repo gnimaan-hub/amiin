@@ -66,3 +66,10 @@ Amiin_Migration_Cloud_Documentation.pdf
 
 # Sauvegardes Qdrant (vecteurs + payloads, lourdes)
 _backups_qdrant/
+
+# Archives de mise en securite hors du PC (lourdes)
+_hors_pc/
+_surveillance.log
+
+# Moisson du Journal officiel (58 226 textes, ~90 Mo)
+data_jo/

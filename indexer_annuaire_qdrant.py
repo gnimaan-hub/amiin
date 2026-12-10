@@ -32,6 +32,7 @@ from uuid import uuid5, UUID
 from dotenv import load_dotenv
 
 import kb_schema
+import embeddings as E   # fournisseur et collection actifs (Voyage 4 depuis le 10/12/2026)
 
 load_dotenv()
 
@@ -39,9 +40,8 @@ load_dotenv()
 
 QDRANT_URL        = os.environ["QDRANT_URL"].rstrip("/")
 QDRANT_API_KEY    = os.environ.get("QDRANT_API_KEY", "")
-QDRANT_COLLECTION = "djibouti_knowledge"
-JINA_API_KEY      = os.environ["JINA_API_KEY"]
-JINA_MODEL        = "jina-embeddings-v3"
+QDRANT_COLLECTION = E.collection_active()
+JINA_MODEL        = E.modele_actif()     # ancien nom : modèle d'embedding actif
 JINA_DIM          = 1024
 
 _qdrant_headers = {"api-key": QDRANT_API_KEY, "Content-Type": "application/json"}
@@ -227,16 +227,8 @@ def load_from_csv(path: str) -> list:
 
 def jina_embed_batch(texts: list, task: str = "retrieval.passage") -> list:
     """Embed un batch de textes. Retourne list[list[float]]."""
-    resp = requests.post(
-        "https://api.jina.ai/v1/embeddings",
-        headers={"Authorization": f"Bearer {JINA_API_KEY}", "Content-Type": "application/json"},
-        json={"model": JINA_MODEL, "input": texts, "task": task},
-        timeout=30,
-    )
-    resp.raise_for_status()
-    data = resp.json()
-    tokens = data.get("usage", {}).get("total_tokens", 0)
-    return [item["embedding"] for item in data["data"]], tokens
+    # Nom historique : passe par embeddings.py (Voyage ou Jina selon la config).
+    return E.vectoriser(texts, "document" if task == "retrieval.passage" else "query")
 
 
 # ── Nettoyage des anciens vecteurs annuaire ───────────────────────────────────

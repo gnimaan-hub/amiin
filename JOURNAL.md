@@ -4,6 +4,11 @@ Suivi chronologique des changements apportés au projet (backend + app Flutter).
 Chaque entrée indique **quoi**, **pourquoi**, **les fichiers touchés**, **ce qui
 reste à vérifier** et **les actions manuelles** éventuelles.
 
+Ce journal-ci couvre le backend et l'app. La base de connaissances a le sien,
+`JOURNAL_AUDIT_RAG.md` : état de la base, mises en sécurité, chantiers de l'audit
+RAG et scores de référence avant/après. Il est écrit dans un doc Claude et copié
+dans le dépôt par `tools/journal_audit_en_markdown.py`.
+
 Feuille de route en cours (priorités avant l'intégration des paiements) :
 
 1. **APK publiable** — identifiant, signature, R8, sauvegardes, permissions ✅ (code fait, build à valider)
@@ -1759,3 +1764,203 @@ préexistantes), `flutter test` **96 passés**.
       puis produire une note qui suit le plan, avec les sections rendues en petites capitales.
 - [ ] Vérifier sur quelques réponses de démarches qu'« e-gouv » n'apparaît plus, ni dans le
       texte, ni dans les sources.
+
+## 2026-12-09 — Comparaison Jina v3 / Voyage 4 sur une copie de la base
+
+**Pourquoi** : Jina est jugé trop limité (quotas). Voyage 4 offre 200 M jetons gratuits par
+modèle et des vecteurs compatibles dans toute la famille 4 (documents en `large`, questions
+dans n'importe quel modèle 4).
+
+**Ce qui a été fait** (production intacte : ni `amiin_api.py`, ni `djibouti_knowledge`) :
+- `embeddings.py` : appels Jina et Voyage en un seul endroit. Clé Atlas → hôte
+  `https://ai.mongodb.com/v1/embeddings` (défaut) ; `VOYAGE_API_URL` pour une clé de l'ancien
+  tableau de bord Voyage.
+- `tools/construire_collection_voyage.py` : copie `djibouti_knowledge_voyage4` (mêmes
+  identifiants et payloads, vecteurs `voyage-4-large` en mode document, 1024 dims, cosinus,
+  mêmes index). 9 051 fiches, **4 477 030 jetons**, 14 min, dans le quota gratuit.
+  Manifeste : `docs/collection_djibouti_knowledge_voyage4.json`.
+- `tests/rag_eval/score.py --embeddings voyage [--modele-question …]` : même pipeline de
+  production, seul l'embedding change ; refuse un modèle sur la mauvaise collection et une
+  collection sans index plein texte ; mesure la latence d'embedding.
+- `tests/test_embeddings_voyage.py` : 15 tests hors réseau.
+- Compte Atlas : moyen de paiement ajouté, collecte « Help Improve Voyage AI Models » sur Off.
+
+**Résultats** (219 questions, sans reformulation, même jour) —
+`tests/rag_eval/resultats/ab_2026-12-09_*.json` :
+
+| Questions avec | Retenues | Pool 30 | Introuvables | Latence p50 / p95 (depuis le PC) |
+|---|---:|---:|---:|---|
+| Jina v3 (production) | 95,0 % | 95,4 % | 10 | 0,74 s / 1,22 s |
+| **voyage-4-large** | **97,7 %** | **98,2 %** | **4** | 1,26 s / 2,05 s |
+| voyage-4-lite | 93,2 % | 95,9 % | 9 | 1,22 s / 2,08 s |
+
+- `voyage-4-large` contre Jina : 8 questions gagnées, 2 perdues (`onead-02`, `code-04`).
+  `mal_ecrites` 77,8 → 100 %, `sujet_dans_le_titre` 83,3 → 100 %. Test de signe sur 10
+  bascules : p ≈ 0,11, pas significatif au seuil de 5 % à lui seul.
+- Avec Voyage, un seuil de pertinence apparaît (bonnes p95 0,600 < hors-sujet p05 0,631 →
+  0,615), absent avec Jina. Seulement 16 distances hors-sujet : à confirmer.
+- `voyage-4-lite` pour les questions : moins bon que Jina et pas plus rapide → écarté.
+- Langues (8 questions so/ar) : 62,5 % pour Jina comme pour `large` sans reformulation.
+
+**Reste à vérifier avant toute bascule** :
+- [ ] Relevé `--reformulation` des deux bras (fidèle à la production).
+- [ ] Latence mesurée depuis Render, pas depuis le PC (réseau Fortinet).
+- [ ] Recalibrer le seuil annuaire `distance <= 1.4` (`amiin_api.py`) pour Voyage.
+- [ ] Faire passer tous les scripts d'ingestion par `embeddings.py` avant de basculer, sinon
+      des vecteurs Jina finiraient dans une collection Voyage.
+
+## 2026-12-10 — Bascule vers Voyage 4 large, Jina gardé en sauvegarde
+
+**Pourquoi** : la comparaison du 09/12 (ci-dessus) et la vérification avec reformulation
+(ci-dessous) donnent Voyage au moins égal à Jina, nettement meilleur dans le pool ; surtout,
+il ne restait que **1,8 M jetons** sur la clé Jina, ce qui interdisait tout nouveau lot
+(le Journal officiel depuis l'indépendance en demande ~9 M).
+
+### Vérifications faites avant la bascule
+- **Relevé avec reformulation** (conditions de production, 219 questions) —
+  `tests/rag_eval/resultats/ab_2026-12-09_{jina,voyage-4-large}_reform.json` :
+
+  | | Retenues | Pool 30 | Rang moyen | Introuvables | Latence p50 / p95 (PC) |
+  |---|---:|---:|---:|---:|---|
+  | Jina v3 | 97,3 % | 95,4 % | 1,7 | 10 | 0,78 s / 1,07 s |
+  | **voyage-4-large** | **97,7 %** | **98,2 %** | **1,5** | **4** | 1,20 s / 2,11 s |
+
+  La reformulation comble l'essentiel de l'écart sur les fiches retenues (+0,4 point) ;
+  le pool garde +2,8 points. 6 gagnées (`onead-07`, `onead-09`, `code-03`, `ann-07`,
+  `titre-07`, `titre-11`), 5 perdues (`cnss-13`, `onead-02`, `trans-13`, `code-04`,
+  `mal-03`) — dont deux, `onead-02` et `trans-13`, ramènent pourtant la bonne fiche
+  (« Abonnement ONEAD », « Direction des Mines… ») : attentes trop étroites, à revoir.
+  Langues so/ar : 100 % des deux côtés. **Le seuil de pertinence vu sans reformulation
+  disparaît avec elle** (bonnes p95 0,600, hors-sujet p05 0,298) : il reste abandonné.
+- **Ingestion** : tous les scripts qui écrivent dans la base passent par `embeddings.py`
+  (`lot_commun.py`, les 7 `scraper_*.py` et `indexer_*.py` qui vectorisent, `tools/normaliser_base.py`,
+  `tools/ajouter_titre_au_texte.py`) ; collection et modèle viennent de
+  `embeddings.collection_active()` / `vectoriser()`. Plus aucun appel direct à `api.jina.ai`
+  hors d'`embeddings.py`. Les sauvegardes avant écriture visent la collection active.
+- **Seuil annuaire** : `distance <= 1.4` (aucun filtre réel) devient `ANNUAIRE_DISTANCE_MAX`,
+  0,85 avec Voyage (1,4 conservé pour Jina). Mesuré sur 40 recherches réelles (dont somali et
+  arabe) et 10 hors sujet (`tools/mesurer_seuil_annuaire.py`,
+  `tests/rag_eval/resultats/seuil_annuaire_voyage_2026-12-10.json`) : pire résultat légitime
+  0,836, donc 0,85 garde 100 % des résultats utiles et retire 19 % des résultats hors sujet.
+  Aucun seuil ne sépare une recherche hors sujet d'une vraie (meilleurs résultats 0,641 contre
+  0,743) : le seuil coupe la traîne, il ne détecte pas l'absence de réponse.
+- **Latence depuis Render** : impossible à mesurer d'ici (pas d'accès au tableau de bord ni de
+  clé Voyage sur Render). `/v1/chat/health` renvoie désormais `embed_provider`, `collection`
+  et `embed_latency_ms` (p50/p95 des 200 derniers appels vus par le serveur) : la mesure se
+  lit après le déploiement, sans rien ajouter.
+
+### Ce qui change dans le code
+- `embeddings.py` : `fournisseur_actif()` (Voyage dès que `VOYAGE_API_KEY` existe, sinon Jina ;
+  `EMBEDDINGS_PROVIDER` force), `collection_active()` (voyage → `djibouti_knowledge_voyage4`,
+  jina → `djibouti_knowledge` ; refuse une collection incompatible), `vectoriser()` (lots
+  découpés ici, ordre garanti).
+- `amiin_api.py` : `_embed_batch()` remplace `_jina_embed_batch()` (2 essais, 15 s), clé
+  `embed_api_key`, `EMBED_PROVIDER` / `EMBED_MODEL` / `QDRANT_COLLECTION` lus d'`embeddings.py`,
+  latences exposées par `/health`, seuil annuaire réglable.
+- `usage.py` : tarif d'embedding selon le fournisseur (0,12 $/M Voyage, 0,05 $/M Jina ;
+  `EMBED_USD_PER_MILLION` force). La colonne `jina_tokens` compte désormais les jetons
+  d'embedding quel que soit le fournisseur.
+- `Dockerfile` : copie `embeddings.py` (sans lui, l'API ne démarrerait pas sur Render).
+- `render.yaml` : `VOYAGE_API_KEY` ajoutée, `EMBEDDINGS_PROVIDER` et `ANNUAIRE_DISTANCE_MAX`
+  documentées.
+- `tests/rag_eval/score.py` : impose le fournisseur du bras mesuré à l'API au lieu de remplacer
+  sa fonction d'embedding.
+- Nouveaux : `tools/synchroniser_sauvegarde_jina.py` (remet la collection Jina au niveau de la
+  collection active), `tools/mesurer_seuil_annuaire.py`, 10 tests dans
+  `tests/test_embeddings_voyage.py`. Suite complète : **280 passés, 21 ignorés**.
+- Vérifié de bout en bout en local : `run_pipeline` répond juste avec Voyage
+  (`voyage-4-large` sur `djibouti_knowledge_voyage4`, 9 051 fiches) **et** avec
+  `EMBEDDINGS_PROVIDER=jina` (repli sur `djibouti_knowledge`).
+
+### Sauvegardes
+- `_backups_qdrant/djibouti_knowledge_2026-12-09_2336.jsonl.gz` : collection Jina complète
+  (vecteurs + payloads), état d'avant bascule.
+- `_backups_qdrant/djibouti_knowledge_voyage4_2026-12-09_2343.jsonl.gz` : collection Voyage,
+  même contenu (9 051 fiches), avant tout ajout.
+- La collection Jina `djibouti_knowledge` reste **intacte sur Qdrant** : `synchroniser_sauvegarde_jina.py`
+  constate 0 écart le 10/12 à 0 h.
+
+### Mise en production (à faire par toi — aucun accès Render ici)
+1. Render → amiin-api → Environment : ajouter `VOYAGE_API_KEY` (la clé Atlas du `.env`).
+   Garder `JINA_API_KEY`.
+2. Déployer la branche qui contient ce travail.
+3. Vérifier `GET /v1/chat/health` : `embed_provider: "voyage"`,
+   `collection: "djibouti_knowledge_voyage4"`. Après quelques questions, lire
+   `embed_latency_ms` (la mesure de latence depuis Render).
+
+### Retour arrière
+- **Immédiat, sans redéployer** : Render → `EMBEDDINGS_PROVIDER=jina`. L'API repart sur Jina
+  et `djibouti_knowledge`, telle qu'avant la bascule.
+- Si des fiches ont été ajoutées à la collection Voyage depuis la bascule, elles manquent à
+  la sauvegarde Jina : `python tools/synchroniser_sauvegarde_jina.py` (constat) puis
+  `--appliquer` (revectorise en Jina ce qui manque, retire ce qui a disparu). ⚠ Le fonds du
+  Journal officiel (~9 M jetons, ci-dessous) dépasse le quota Jina restant : en cas de retour à
+  Jina, l'API repartirait sans lui.
+- Restaurer un fichier : `python tools/qdrant_backup.py restore <fichier> --collection <nom> --force`.
+
+## 2026-12-10 — Journal officiel depuis l'indépendance indexé (collection Voyage)
+
+**Quoi** : `tools/ingerer_journal_officiel.py` indexe la moisson du JO (`data_jo/textes.jsonl`)
+depuis le 27/06/1977 dans `djibouti_knowledge_voyage4`, sous `theme=jo_fonds`.
+**21 575 fiches** issues de **10 081 textes**, **9 695 586 jetons Voyage** (quota gratuit),
+28 min. Base Voyage : 9 051 → **30 626 fiches**. Sauvegarde avant écriture :
+`_backups_qdrant/djibouti_knowledge_voyage4_2026-12-09_2356.jsonl.gz`.
+Journal d'ingestion : `data_jo/fonds_ingestion.log` ; rapport : `data_jo/fonds_rapport.json`.
+
+**Sélection** (règles du journal RAG appliquées) :
+- année = celle du **numéro** du texte, pas la date de parution (concordantes dans 69 % des cas
+  seulement) ; numéro à deux chiffres → siècle le plus proche de la parution (« 45-… » = 1945) ;
+  46 316 textes antérieurs à l'indépendance ou sans date exploitable ;
+- écartés : 379 textes déjà en base par un lot thématique (même URL), 384 quasi vides
+  (< 200 caractères), 1 054 actes individuels (carrière des agents, bourses, naturalisations,
+  mises en mission, bureaux de vote : des noms de particuliers, aucune question d'usager),
+  12 codes déjà en base dans leur version consolidée (Code du travail 2006, Code de la famille
+  2002, Code minier 1994 et 2016, Code de la route 1980, loi de 1986 sur les sociétés
+  commerciales remplacée par le Code de commerce…). Les lois qui **modifient** un code restent.
+- répartition : 1977-79 1 320 textes, 1980-89 1 846, 1990-99 1 406, 2000-09 1 690,
+  2010-19 2 045, 2020-26 1 911.
+
+**Mesure, et correction indispensable** (219 questions, Voyage, reformulation) :
+
+| Réglage | Retenues | Pool 30 | Places prises par le JO |
+|---|---:|---:|---:|
+| Avant le JO | 97,7 % | 98,2 % | — |
+| JO à égalité | **94,1 %** | 97,3 % | 174 / 876 (20 %) |
+| Pénalité 0,05 | 97,3 % | 97,7 % | 31 |
+| **Pénalité 0,10 (retenue)** | **97,7 %** | 97,7 % | 1 |
+| Pénalité 0,20 | 97,3 % | 97,7 % | 1 |
+
+À égalité, le JO évinçait les fiches rédigées au profit de textes anciens (décrets
+d'attributions de 2011 à 2021 devant celui de 2026, aménagement de 1997 du Code du travail de
+1952, un arrêté 2026-105 sur une expropriation devant le décret 2026-105 des attributions).
+`amiin_api._search_with_embedding` fait désormais deux recherches en un aller-retour
+(`search_batch`) — fiches rédigées / fonds du JO — et ajoute `PENALITE_JO` (0,10 par défaut,
+réglable sur Render) à la distance des fiches du JO. Contrôle sur 10 questions dont seul le JO
+a la réponse (sûreté nucléaire, objets spatiaux, PPP, aviation civile, affaires maritimes,
+système de paiement…) : le JO en sert **7** à 0,10 (9 à 0, 2 à 0,20), les 3 autres trouvent leur
+réponse dans des fiches déjà en base. `PENALITE_JO=0` revient à la recherche d'avant.
+Les deux pertes restantes à 0,10 (`edd-01`, `soc-03`) ne viennent pas du JO : non-déterminisme
+de la reformulation Haiku (fiches retenues sans aucune fiche JO). Rapports :
+`tests/rag_eval/resultats/ab_2026-12-10_*.json`. Test ajouté. Suite : **298 passés**.
+
+**Retour arrière** : `python tools/ingerer_journal_officiel.py --retirer` retire les 21 575
+fiches `jo_fonds` (aucune autre n'est touchée) ; ou `PENALITE_JO=5` les rend invisibles sans
+rien effacer. Le fonds n'est **pas** dans la sauvegarde Jina (quota Jina insuffisant).
+
+**Correctif du même jour** : la refonte 2008 du Code général des impôts (loi 42/AN/08, écrite
+« Code Générale » au JO) avait échappé au filtre des codes déjà en base : ses **223 fiches**
+ont été retirées (doublon d'une version ancienne du CGI consolidé), filtre corrigé et testé.
+Fonds du JO : **21 352 fiches**, base Voyage : **30 403 fiches**.
+
+**Textes périmés remarqués sur la base Voyage** (`tools/detecter_textes_perimes.py --ecrire`,
+après sauvegarde `_backups_qdrant/djibouti_knowledge_voyage4_2026-12-10_*.jsonl.gz`) :
+**120 textes, 697 fiches** (2,3 % de la base) contre 12 textes / 66 fiches avant le JO —
+66 textes `modifie`, 43 `remplace_tacitement` (tarifs, prix des hydrocarbures, eau…),
+11 `abroge`. Seuls `statut_juridique` et `perime_par` sont posés ; constat complet (identifiants
+compris, pour défaire) : `tests/rag_eval/resultats/textes_perimes_2026-12-10_voyage_applique.json`.
+Toujours à relire à la main : décret 78-065 (logements administratifs, 9 fiches) et décret
+2008-0103 (CNDH, 8 fiches). La collection Jina garde ses 66 marques du 09/12.
+
+**Reste à faire** :
+- [ ] Les questions du jeu d'évaluation ne visent que des fiches rédigées : ajouter un lot de
+      questions dont seul le JO a la réponse, pour suivre ce que le JO apporte.

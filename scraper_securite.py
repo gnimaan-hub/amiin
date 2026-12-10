@@ -207,10 +207,8 @@ def nettoyer_spam(dry_run: bool):
         return
     for p in cibles:
         p.payload["document"] = SPAM.sub("", p.payload["document"]).strip()
-    r = requests.post("https://api.jina.ai/v1/embeddings", headers={"Authorization": f"Bearer {os.environ['JINA_API_KEY']}"},
-                      json={"model": "jina-embeddings-v3", "input": [p.payload["document"] for p in cibles], "task": "retrieval.passage"}, timeout=120)
-    r.raise_for_status()
-    c.upsert(L.COL, [PointStruct(id=p.id, vector=e["embedding"], payload=p.payload) for p, e in zip(cibles, r.json()["data"])], wait=True)
+    vecs = L.E.vectoriser_documents([p.payload["document"] for p in cibles])   # embeddings.py
+    c.upsert(L.COL, [PointStruct(id=p.id, vector=v, payload=p.payload) for p, v in zip(cibles, vecs)], wait=True)
     print(f"  {len(cibles)} fiches nettoyées et ré-indexées : " + " ; ".join(p.payload.get("title", "")[:60] for p in cibles))
 
 
