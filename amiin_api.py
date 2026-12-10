@@ -9,6 +9,7 @@ import os
 import io
 import hmac
 import json
+import re
 import math
 import time
 import uuid
@@ -877,8 +878,11 @@ def _search_with_embedding(embedding: list, top_k: int, category: str = None,
             with_payload=True
         )
         return [_hit_en_fiche(hit) for hit in hits]
-    # Deux recherches en un seul aller-retour : les fiches rédigées d'un côté,
-    # le fonds du Journal officiel de l'autre, puis fusion avec la pénalité.
+    # Deux recherches en un seul aller-retour : les fiches hors JO d'un côté,
+    # le fonds du Journal officiel de l'autre, puis fusion avec la pénalité de
+    # niveau. Le côté hors JO prend MARGE_NIVEAU_3 fiches de plus : les textes
+    # abrogés ou dépassés qu'il contient sont pénalisés eux aussi, et il faut
+    # de quoi les remplacer.
     from qdrant_client.models import SearchRequest
     jo = FieldCondition(key="theme", match=MatchValue(value=THEME_FONDS_JO))
     base = query_filter or Filter()
@@ -887,11 +891,12 @@ def _search_with_embedding(embedding: list, top_k: int, category: str = None,
     seulement_jo = Filter(must=list(_en_liste(base.must)) + [jo], should=base.should,
                           must_not=base.must_not)
     reponses = qdrant_client.search_batch(collection_name=QDRANT_COLLECTION, requests=[
-        SearchRequest(vector=embedding, limit=top_k, filter=hors_jo, with_payload=True),
+        SearchRequest(vector=embedding, limit=top_k + MARGE_NIVEAU_3, filter=hors_jo, with_payload=True),
         SearchRequest(vector=embedding, limit=top_k, filter=seulement_jo, with_payload=True),
     ])
-    fiches = [_hit_en_fiche(h) for h in reponses[0]]
-    fiches += [_hit_en_fiche(h, PENALITE_JO) for h in reponses[1]]
+    fiches = [_hit_en_fiche(h) for reponse in reponses for h in reponse]
+    for fiche in fiches:
+        fiche['distance'] += penalite_niveau(fiche['metadata'])
     return sorted(fiches, key=lambda c: c['distance'])[:top_k]
 
 
@@ -906,6 +911,61 @@ def _search_with_embedding(embedding: list, top_k: int, category: str = None,
 # PENALITE_JO=0 : recherche d'avant, une seule requête, JO traité à égalité.
 THEME_FONDS_JO = 'jo_fonds'
 PENALITE_JO = float(os.environ.get('PENALITE_JO', '0.10'))
+
+# ── Niveaux de source (10/12/2026) ───────────────────────────────────────────
+# Toutes les fiches ne se valent pas pour répondre à un usager :
+#   1  fiche rédigée : démarche, page d'organisme, annuaire, synthèse Amiin ;
+#   2  texte juridique en vigueur : article de code, réglementation sectorielle ;
+#   3  texte qu'il ne faut pas servir en premier : fonds du JO (texte
+#      d'origine, souvent modifié depuis) et tout texte marqué abrogé ou
+#      dépassé par tools/detecter_textes_perimes.py, où qu'il soit indexé.
+# Le niveau 3 porte PENALITE_JO, le niveau 2 PENALITE_NIVEAU_2 (0 : les codes
+# en vigueur restent à égalité avec les fiches, comme mesuré jusqu'ici).
+# Un texte seulement « modifié » reste en vigueur : il n'est pas niveau 3.
+STATUTS_NIVEAU_3 = {"abroge", "remplace_tacitement"}
+TYPES_NIVEAU_2 = {"loi_article", "reglementation"}
+PENALITE_NIVEAU_2 = float(os.environ.get('PENALITE_NIVEAU_2', '0'))
+MARGE_NIVEAU_3 = 4
+# Plafond : au plus MAX_FICHES_NIVEAU_3 fiches de niveau 3 parmi celles
+# envoyées à Claude, tant qu'il reste d'autres candidates. Filet de sécurité
+# si la pénalité est un jour mal réglée : un texte ancien ne peut plus occuper
+# toute la réponse. Sans autre candidate (question à laquelle seul le JO
+# répond), les places restantes lui reviennent quand même.
+MAX_FICHES_NIVEAU_3 = int(os.environ.get('MAX_FICHES_NIVEAU_3', '2'))
+
+
+def niveau_source(meta: dict) -> int:
+    if meta.get('theme') == THEME_FONDS_JO or meta.get('statut_juridique') in STATUTS_NIVEAU_3:
+        return 3
+    if meta.get('type') in TYPES_NIVEAU_2:
+        return 2
+    return 1
+
+
+def penalite_niveau(meta: dict) -> float:
+    niveau = niveau_source(meta)
+    if niveau == 3:
+        return max(PENALITE_JO, 0.0)
+    if niveau == 2:
+        return PENALITE_NIVEAU_2
+    return 0.0
+
+
+def selectionner_finales(fiches, n: int = None) -> list:
+    """Les n meilleures fiches par distance, niveau 3 plafonné à MAX_FICHES_NIVEAU_3."""
+    n = TOP_K_FINAL if n is None else n
+    retenues, en_attente, niveau_3 = [], [], 0
+    for fiche in sorted(fiches, key=lambda c: c['distance']):
+        if len(retenues) >= n:
+            break
+        if niveau_source(fiche['metadata']) == 3:
+            if niveau_3 >= MAX_FICHES_NIVEAU_3:
+                en_attente.append(fiche)
+                continue
+            niveau_3 += 1
+        retenues.append(fiche)
+    retenues += en_attente[:n - len(retenues)]
+    return sorted(retenues, key=lambda c: c['distance'])
 
 
 def _en_liste(valeur) -> list:
@@ -1085,7 +1145,7 @@ def build_context(chunks: list) -> str:
         meta = chunk['metadata']
         parts.append(
             f"[Source {i}: {_display_source(meta.get('source'))} | {meta.get('title', '')} | {meta.get('category', '')}"
-            f"{_mention_statut(meta)}]\n"
+            f"{_mention_statut(meta)}{_mention_origine(meta)}]\n"
             f"{chunk['document']}"
         )
     return '\n\n---\n\n'.join(parts)
@@ -1117,6 +1177,35 @@ _MENTIONS_STATUT = {
                            "tard, sans abroger celui-ci. Ne jamais donner ces "
                            "montants comme actuels ; renvoyer a {par}",
 }
+
+
+# Origine d'une fiche du fonds du JO, dite à Claude (10/12/2026) : ces textes
+# sont indexés tels que parus, sans les modifications ultérieures. Sans le dire,
+# Claude présente un arrêté de 1983 comme le droit d'aujourd'hui.
+_RE_ANNEE_4 = re.compile(r"n\s*°\s*(\d{4})\s*[-/]")
+_RE_ANNEE_2 = re.compile(r"(?:/AN/|n\s*°\s*)(\d{2})(?:[-/]|\b)")
+
+
+def _annee_texte(titre: str):
+    m = _RE_ANNEE_4.search(titre or "")
+    if m and 1945 <= int(m.group(1)) <= 2100:
+        return int(m.group(1))
+    m = _RE_ANNEE_2.search(titre or "")
+    if m:
+        a = int(m.group(1))
+        return 2000 + a if a <= 40 else 1900 + a
+    return None
+
+
+def _mention_origine(meta: dict) -> str:
+    """Mention d'origine pour une fiche du fonds du JO, ou ''."""
+    if meta.get('theme') != THEME_FONDS_JO:
+        return ""
+    annee = _annee_texte(meta.get('loi') or meta.get('title'))
+    de = " de %d" % annee if annee else ""
+    return (" | Journal officiel, texte d'origine%s tel que paru : il a pu etre "
+            "modifie ou abroge depuis. Preferer une fiche pratique ou un texte plus "
+            "recent s'il y en a ; sinon donner l'annee du texte" % de)
 
 
 def _mention_statut(meta: dict) -> str:
@@ -1662,9 +1751,9 @@ def run_pipeline(query: str, history=None, expand: bool = True, system: str = No
                         cid = chunk['id']
                         if cid not in all_chunks or chunk['distance'] < all_chunks[cid]['distance']:
                             all_chunks[cid] = chunk
-            chunks = sorted(all_chunks.values(), key=lambda c: c['distance'])[:TOP_K_FINAL]
+            chunks = selectionner_finales(all_chunks.values())
         else:
-            chunks = _search_with_embedding(direct_embedding, TOP_K_FINAL)
+            chunks = selectionner_finales(_search_with_embedding(direct_embedding, TOP_K))
 
         chunks = fusionner_references(query, direct_embedding, chunks)
         context = build_context(chunks)
@@ -1775,9 +1864,9 @@ async def _stream_pipeline(query: str, history=None, expand: bool = True, system
                         cid = chunk['id']
                         if cid not in all_chunks or chunk['distance'] < all_chunks[cid]['distance']:
                             all_chunks[cid] = chunk
-            chunks = sorted(all_chunks.values(), key=lambda c: c['distance'])[:TOP_K_FINAL]
+            chunks = selectionner_finales(all_chunks.values())
         else:
-            chunks = await loop.run_in_executor(None, _search_with_embedding, direct_embedding, TOP_K_FINAL)
+            chunks = selectionner_finales(await loop.run_in_executor(None, _search_with_embedding, direct_embedding, TOP_K))
 
         # La recherche par mots exacts fait un appel Qdrant : hors de la boucle
         # d'événements, comme les autres appels réseau de ce pipeline.
