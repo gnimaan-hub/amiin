@@ -19,30 +19,56 @@ const _kAccessToken  = 'access_token';
 const _kRefreshToken = 'refresh_token';
 const _kUserId       = 'user_id';
 const _kEmail        = 'user_email';
+const _kPhone        = 'user_phone';
 const _kDisplayName  = 'user_display_name';
 const _kEmailVerified = 'user_email_verified';
+const _kPhoneVerified = 'user_phone_verified';
 const _kRole          = 'user_role';
 
 // ── Modèle utilisateur ────────────────────────────────────────────────────────
 
 class AuthUser {
   final String id;
-  final String email;
+  /// E-mail du compte, ou null pour un compte créé par numéro de téléphone.
+  final String? email;
+  /// Numéro de téléphone (E.164), ou null pour un compte créé par e-mail.
+  final String? phone;
   final String displayName;
   /// Adresse vérifiée (ou vérification non exigée par le serveur). Tant que
   /// c'est faux, le routeur envoie sur /verify-email.
   final bool emailVerified;
+  /// Numéro vérifié (vrai dès la création pour un compte téléphone).
+  final bool phoneVerified;
   /// 'user' | 'admin' (admin : aucune limite d'usage côté serveur).
   final String role;
   const AuthUser({
     required this.id,
-    required this.email,
+    this.email,
+    this.phone,
     required this.displayName,
     this.emailVerified = true,
+    this.phoneVerified = false,
     this.role = 'user',
   });
 
   bool get isAdmin => role == 'admin';
+
+  /// Identifiant affichable : numéro ou e-mail selon le canal du compte.
+  String get identifier => phone ?? email ?? '';
+}
+
+/// Résultat de l'étape 1 de l'inscription (envoi du code).
+class SignupStartResult {
+  final String channel;      // 'phone' | 'email'
+  final String identifier;   // identifiant canonique (E.164 ou e-mail minuscule)
+  /// Code renvoyé par le serveur tant que la passerelle SMS n'est pas branchée
+  /// (affordance de développement — null en production).
+  final String? devCode;
+  const SignupStartResult({
+    required this.channel,
+    required this.identifier,
+    this.devCode,
+  });
 }
 
 /// Session ouverte sur un appareil (Réglages › Sécurité).
@@ -229,6 +255,64 @@ class AuthService extends ChangeNotifier {
       'email': email,
       'password': password,
     }, options: Options(headers: await IntegrityService.headers('login', email)));
+    await _handleTokens(resp.data as Map<String, dynamic>);
+  }
+
+  /// Connexion par numéro de téléphone OU adresse e-mail (un seul champ).
+  Future<void> loginWith({
+    required String identifier,
+    required String password,
+  }) async {
+    final resp = await _authDio.post('/auth/login', data: {
+      'identifier': identifier,
+      'password': password,
+    }, options: Options(headers: await IntegrityService.headers('login', identifier)));
+    await _handleTokens(resp.data as Map<String, dynamic>);
+  }
+
+  // ── Inscription en 4 temps (téléphone ou e-mail, code à 6 chiffres) ────────
+
+  /// Étape 1 : envoie un code de vérification à l'identifiant (numéro/e-mail).
+  Future<SignupStartResult> signupStart(String identifier) =>
+      _signupSend('/auth/signup/start', identifier);
+
+  /// Renvoie un nouveau code (serveur : 1/min, 5/h par identifiant).
+  Future<SignupStartResult> signupResend(String identifier) =>
+      _signupSend('/auth/signup/resend', identifier);
+
+  Future<SignupStartResult> _signupSend(String path, String identifier) async {
+    final resp = await _authDio.post(path, data: {'identifier': identifier});
+    final d = resp.data as Map<String, dynamic>;
+    return SignupStartResult(
+      channel: d['channel'] as String,
+      identifier: d['identifier'] as String,
+      devCode: d['dev_code'] as String?,
+    );
+  }
+
+  /// Étape 2 : vérifie le code et retourne un ticket d'inscription (jeton court).
+  Future<String> signupVerify({
+    required String identifier,
+    required String code,
+  }) async {
+    final resp = await _authDio.post('/auth/signup/verify',
+        data: {'identifier': identifier, 'code': code});
+    return resp.data['ticket'] as String;
+  }
+
+  /// Étape 3 : crée le compte (déjà vérifié) à partir du ticket et du mot de
+  /// passe, puis ouvre la session. `identifier` sert à l'attestation d'intégrité.
+  Future<void> signupComplete({
+    required String ticket,
+    required String identifier,
+    required String password,
+    String displayName = '',
+  }) async {
+    final resp = await _authDio.post('/auth/signup/complete', data: {
+      'ticket': ticket,
+      'password': password,
+      'display_name': displayName,
+    }, options: Options(headers: await IntegrityService.headers('signup', identifier)));
     await _handleTokens(resp.data as Map<String, dynamic>);
   }
 
@@ -454,26 +538,35 @@ class AuthService extends ChangeNotifier {
 
   Future<void> _cacheUser(AuthUser u) async {
     await _storage.write(key: _kUserId,      value: u.id);
-    await _storage.write(key: _kEmail,       value: u.email);
+    await _storage.write(key: _kEmail,       value: u.email ?? '');
+    await _storage.write(key: _kPhone,       value: u.phone ?? '');
     await _storage.write(key: _kDisplayName, value: u.displayName);
     await _storage.write(key: _kEmailVerified, value: u.emailVerified ? '1' : '0');
+    await _storage.write(key: _kPhoneVerified, value: u.phoneVerified ? '1' : '0');
     await _storage.write(key: _kRole,          value: u.role);
   }
 
   Future<AuthUser?> _cachedUser() async {
     final id    = await _storage.read(key: _kUserId);
     final email = await _storage.read(key: _kEmail);
+    final phone = await _storage.read(key: _kPhone);
     final name  = await _storage.read(key: _kDisplayName);
     final verified = await _storage.read(key: _kEmailVerified);
+    final phoneVerified = await _storage.read(key: _kPhoneVerified);
     final role  = await _storage.read(key: _kRole);
-    if (id == null || email == null) return null;
+    // Un compte a au moins un identifiant (e-mail ou téléphone).
+    final emailVal = (email == null || email.isEmpty) ? null : email;
+    final phoneVal = (phone == null || phone.isEmpty) ? null : phone;
+    if (id == null || (emailVal == null && phoneVal == null)) return null;
     return AuthUser(
       id: id,
-      email: email,
-      displayName: name ?? email.split('@')[0],
+      email: emailVal,
+      phone: phoneVal,
+      displayName: name ?? emailVal?.split('@')[0] ?? phoneVal ?? 'Mon compte',
       // Absent (cache d'une version précédente) : considéré vérifié, la
       // validation de session en arrière-plan corrige aussitôt.
       emailVerified: verified != '0',
+      phoneVerified: phoneVerified == '1',
       role: role ?? 'user',
     );
   }
@@ -486,17 +579,21 @@ class AuthService extends ChangeNotifier {
     _storage.delete(key: _kRefreshToken),
     _storage.delete(key: _kUserId),
     _storage.delete(key: _kEmail),
+    _storage.delete(key: _kPhone),
     _storage.delete(key: _kDisplayName),
     _storage.delete(key: _kEmailVerified),
+    _storage.delete(key: _kPhoneVerified),
     _storage.delete(key: _kRole),
   ]);
 
   AuthUser _parseUser(Map<String, dynamic> d) => AuthUser(
     id:            d['id']           as String,
-    email:         d['email']        as String,
+    email:         d['email']        as String?,
+    phone:         d['phone']        as String?,
     displayName:   d['display_name'] as String,
     // Champs absents sur un serveur plus ancien : comportement d'avant.
     emailVerified: d['email_verified'] as bool? ?? true,
+    phoneVerified: d['phone_verified'] as bool? ?? false,
     role:          d['role']         as String? ?? 'user',
   );
 }

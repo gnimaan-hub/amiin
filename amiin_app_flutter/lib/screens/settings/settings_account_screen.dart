@@ -19,6 +19,7 @@ class SettingsAccountScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final auth = context.watch<AuthService>();
     final email = auth.currentUser?.email ?? '';
+    final phone = auth.currentUser?.phone ?? '';
     final displayName = auth.currentUser?.displayName ?? '';
 
     return Scaffold(
@@ -37,11 +38,18 @@ class SettingsAccountScreen extends StatelessWidget {
 
                     const SettingsSection('Informations'),
                     SettingCard(children: [
-                      SettingRow(
-                        icon: Icons.email_outlined,
-                        label: 'Adresse e-mail',
-                        value: email,
-                      ),
+                      if (phone.isNotEmpty)
+                        SettingRow(
+                          icon: Icons.phone_outlined,
+                          label: 'Numéro de téléphone',
+                          value: phone,
+                        ),
+                      if (email.isNotEmpty)
+                        SettingRow(
+                          icon: Icons.email_outlined,
+                          label: 'Adresse e-mail',
+                          value: email,
+                        ),
                       SettingRow(
                         icon: Icons.badge_outlined,
                         label: 'Nom d\'utilisateur',

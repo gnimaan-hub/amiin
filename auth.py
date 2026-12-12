@@ -21,6 +21,7 @@ Variables d'environnement liées aux comptes :
 """
 
 import os
+import re
 import hmac
 import time
 import uuid
@@ -66,6 +67,70 @@ ACCESS_TTL     = timedelta(minutes=30)
 REFRESH_TTL    = timedelta(days=30)
 REFRESH_REUSE_GRACE = timedelta(seconds=60)
 DATABASE_URL   = os.environ.get("DATABASE_URL", "")
+
+# ── Inscription par téléphone / e-mail (code à 6 chiffres, « vérifier d'abord ») ──
+# Indicatif par défaut : Djibouti. Les numéros locaux (8 chiffres) sont
+# préfixés automatiquement. Format canonique : E.164 (+253XXXXXXXX).
+DEFAULT_COUNTRY_CODE = os.environ.get("DEFAULT_COUNTRY_CODE", "+253")
+_PHONE_RE = re.compile(r"^\+\d{8,15}$")
+
+SIGNUP_CODE_TTL     = timedelta(minutes=10)
+SIGNUP_MAX_ATTEMPTS = 5
+# Jeton court prouvant qu'un identifiant vient d'être vérifié ; échangé à
+# l'étape « mot de passe » contre un vrai compte.
+SIGNUP_TICKET_TTL   = timedelta(minutes=20)
+
+# Tant que la passerelle SMS n'est pas branchée, renvoyer le code dans la
+# réponse (et le journaliser) permet de tester le parcours de bout en bout.
+# À REMETTRE À "off" dès que l'envoi de SMS fonctionne.
+AUTH_DEV_OTP = os.environ.get("AUTH_DEV_OTP", "").strip().lower() in ("1", "true", "on", "oui")
+
+
+def normalize_phone(raw: str) -> Optional[str]:
+    """Numéro saisi → E.164 (+253XXXXXXXX), ou None si invalide."""
+    s = re.sub(r"[\s().\-]", "", raw or "")
+    if s.startswith("00"):
+        s = "+" + s[2:]
+    if not s.startswith("+"):
+        s = DEFAULT_COUNTRY_CODE + s.lstrip("0")
+    return s if _PHONE_RE.match(s) else None
+
+
+def _valid_email(addr: str) -> bool:
+    name, parsed = parseaddr(addr or "")
+    return bool(parsed) and "@" in parsed and "." in parsed.split("@")[-1]
+
+
+def _canon_identifier(raw: str) -> tuple:
+    """(canal, identifiant canonique) à partir d'une saisie libre.
+    E-mail si '@' est présent, sinon numéro de téléphone. Lève 422 si invalide."""
+    raw = (raw or "").strip()
+    if "@" in raw:
+        email = raw.lower()
+        if not _valid_email(email):
+            raise HTTPException(status_code=422, detail="Adresse e-mail invalide.")
+        return "email", email
+    phone = normalize_phone(raw)
+    if not phone:
+        raise HTTPException(status_code=422, detail="Numéro de téléphone invalide.")
+    return "phone", phone
+
+
+def sms_configured() -> bool:
+    """La passerelle SMS sera branchée plus tard (variable SMS_PROVIDER)."""
+    return bool(os.environ.get("SMS_PROVIDER"))
+
+
+def _send_sms(to: str, code: str) -> None:
+    """Envoi du SMS de vérification. La passerelle n'étant pas encore branchée,
+    on journalise seulement. Quand le SMS n'est pas configuré, le code est
+    visible dans les logs du serveur pour permettre les tests."""
+    if sms_configured():
+        # TODO: brancher ici la passerelle SMS (Twilio / agrégateur / Waafi).
+        logging.info("SMS de vérification à envoyer vers %s", to)
+        return
+    logging.warning("SMS non configuré — code de vérification pour %s : %s", to, code)
+
 
 bearer  = HTTPBearer(auto_error=False)
 router  = APIRouter(prefix="/auth", tags=["auth"])
@@ -214,13 +279,11 @@ class RegisterRequest(BaseModel):
 
 
 class LoginRequest(BaseModel):
-    email: str = Field(max_length=254)
+    # `identifier` (numéro OU e-mail) est le champ moderne ; `email` reste
+    # accepté pour compatibilité avec d'anciennes versions de l'app.
+    identifier: Optional[str] = Field(default=None, max_length=254)
+    email: Optional[str] = Field(default=None, max_length=254)
     password: str = Field(max_length=128)
-
-    @field_validator("email")
-    @classmethod
-    def _email_lower(cls, v: str) -> str:
-        return v.strip().lower()
 
 
 class TokenResponse(BaseModel):
@@ -232,10 +295,12 @@ class TokenResponse(BaseModel):
 
 class UserResponse(BaseModel):
     id: str
-    email: str
+    email: Optional[str] = None
+    phone: Optional[str] = None
     display_name: str
     created_at: str
     email_verified: bool = True
+    phone_verified: bool = False
     role: str = "user"
 
 
@@ -343,11 +408,13 @@ def email_verification_required() -> bool:
 
 
 def _effective_verified(row: dict) -> bool:
-    """Vérification « effective » : un admin ou un mode sans vérification
-    valent une adresse vérifiée."""
+    """Vérification « effective » : un admin, un mode sans vérification, une
+    adresse e-mail vérifiée — ou un compte créé et vérifié par téléphone, qui
+    n'a aucune adresse e-mail à vérifier — valent « vérifié »."""
     return (not email_verification_required()
             or row.get("role") == "admin"
-            or bool(row.get("email_verified")))
+            or bool(row.get("email_verified"))
+            or (not row.get("email") and bool(row.get("phone_verified"))))
 
 
 def ensure_auth_schema() -> None:
@@ -393,6 +460,28 @@ def ensure_auth_schema() -> None:
                     expires_at TIMESTAMPTZ NOT NULL,
                     attempts   INTEGER NOT NULL DEFAULT 0
                 )""")
+            # ── Inscription / connexion par téléphone ───────────────────────
+            # Un compte peut désormais être identifié par e-mail OU par numéro.
+            # L'e-mail devient donc facultatif (comptes téléphone sans e-mail).
+            cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS phone TEXT")
+            cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS phone_verified "
+                        "BOOLEAN NOT NULL DEFAULT FALSE")
+            cur.execute("ALTER TABLE users ALTER COLUMN email DROP NOT NULL")
+            # UNIQUE partiel : un numéro au plus par compte, NULL autorisés en nombre.
+            cur.execute("CREATE UNIQUE INDEX IF NOT EXISTS users_phone_key "
+                        "ON users (phone) WHERE phone IS NOT NULL")
+            # Codes de vérification d'inscription, indexés par l'identifiant
+            # (e-mail ou numéro) car le compte n'existe pas encore.
+            cur.execute("""
+                CREATE TABLE IF NOT EXISTS signup_codes (
+                    identifier TEXT PRIMARY KEY,
+                    channel    TEXT NOT NULL,
+                    code_hash  TEXT NOT NULL,
+                    expires_at TIMESTAMPTZ NOT NULL,
+                    attempts   INTEGER NOT NULL DEFAULT 0,
+                    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+                )""")
+            cur.execute("DELETE FROM signup_codes WHERE expires_at < NOW() - INTERVAL '1 day'")
             cur.execute("""
                 CREATE TABLE IF NOT EXISTS auth_rate_events (
                     key TEXT NOT NULL,
@@ -474,8 +563,8 @@ def _user_status(user_id: str) -> Optional[dict]:
     try:
         with _get_conn() as conn:
             with conn.cursor() as cur:
-                cur.execute("SELECT is_active, email_verified, role FROM users WHERE id = %s",
-                            (user_id,))
+                cur.execute("SELECT is_active, email, email_verified, phone_verified, role "
+                            "FROM users WHERE id = %s", (user_id,))
                 row = cur.fetchone()
     except Exception:
         logging.exception("Lecture de l'état du compte impossible")
@@ -556,30 +645,44 @@ def register(body: RegisterRequest, request: Request, background: BackgroundTask
 @router.post("/login", response_model=TokenResponse)
 def login(body: LoginRequest, request: Request):
     _hit(f"login:{_client_ip(request)}", max_calls=30, window_s=60)
-    too_many = HTTPException(status_code=429, detail="Trop de tentatives — réessayez dans 15 minutes.")
+    bad_creds = HTTPException(status_code=401,
+                             detail="Identifiant ou mot de passe incorrect.")
+    raw = (body.identifier or body.email or "").strip()
+    if not raw:
+        raise HTTPException(status_code=422, detail="Identifiant requis.")
+    # Un identifiant mal formé ne doit pas trahir plus qu'un couple erroné.
+    try:
+        channel, ident = _canon_identifier(raw)
+    except HTTPException:
+        raise bad_creds
+    col = "email" if channel == "email" else "phone"
+
+    too_many = HTTPException(status_code=429,
+                            detail="Trop de tentatives — réessayez dans 15 minutes.")
     with _get_conn() as conn:
         with conn.cursor() as cur:
-            if _login_failures_exceeded(cur, body.email):
+            if _login_failures_exceeded(cur, ident):
                 raise too_many
             cur.execute(
-                "SELECT id::text, password_hash, is_active FROM users WHERE email = %s",
-                (body.email,),
+                f"SELECT id::text, password_hash, is_active FROM users WHERE {col} = %s",
+                (ident,),
             )
             row = cur.fetchone()
             ok = bool(row) and verify_password(body.password, row["password_hash"])
             if not ok:
-                _db_record(cur, f"login_fail:{body.email}")
+                _db_record(cur, f"login_fail:{ident}")
 
     if not ok:
-        raise HTTPException(status_code=401, detail="Email ou mot de passe incorrect.")
+        raise bad_creds
     if not row["is_active"]:
         raise HTTPException(status_code=403, detail="Compte désactivé.")
 
     # Après le mot de passe : pas d'appel à Google pour une tentative ratée
-    attest = integrity.check(request, "login", body.email,
-                             is_admin_email=body.email in admin_emails())
+    attest = integrity.check(request, "login", ident,
+                             is_admin_email=(channel == "email" and ident in admin_emails()))
     uid = row["id"]
-    return _new_tokens(uid, body.email, request, integrity_status=attest)
+    return _new_tokens(uid, ident if channel == "email" else "", request,
+                       integrity_status=attest)
 
 
 @router.post("/refresh", response_model=TokenResponse)
@@ -708,16 +811,19 @@ def me(current_user: dict = Depends(get_current_user)):
     return _user_response(row)
 
 
-_USER_COLS = "id::text, email, display_name, created_at, email_verified, role"
+_USER_COLS = ("id::text, email, phone, display_name, created_at, "
+              "email_verified, phone_verified, role")
 
 
 def _user_response(row: dict) -> UserResponse:
     return UserResponse(
         id=row["id"],
-        email=row["email"],
+        email=row.get("email"),
+        phone=row.get("phone"),
         display_name=row["display_name"],
         created_at=row["created_at"].isoformat(),
         email_verified=_effective_verified(row),
+        phone_verified=bool(row.get("phone_verified")),
         role=row.get("role") or "user",
     )
 
@@ -1028,6 +1134,218 @@ def verify_email(body: VerifyEmailRequest, current_user: dict = Depends(get_curr
     if not row:
         raise HTTPException(status_code=404, detail="Utilisateur introuvable.")
     return _user_response(row)
+
+
+# ── Inscription par téléphone ou e-mail (code à 6 chiffres, vérifier d'abord) ──
+# Parcours en 4 temps, calqué sur l'app de référence :
+#   1. /signup/start    : l'identifiant (numéro ou e-mail) reçoit un code.
+#   2. /signup/verify   : le code est vérifié → un « ticket » court est délivré.
+#   3. /signup/complete : ticket + mot de passe → le compte est créé (vérifié).
+#   4. (côté app) écran « compte prêt ».
+# Le compte n'existe qu'une fois l'identifiant prouvé : pas de comptes
+# fantômes non vérifiés. L'identifiant est déjà vérifié à la création.
+
+def _make_signup_ticket(channel: str, identifier: str) -> str:
+    now = datetime.now(tz=timezone.utc)
+    return jwt.encode(
+        {"purpose": "signup", "channel": channel, "identifier": identifier,
+         "iat": now, "exp": now + SIGNUP_TICKET_TTL},
+        JWT_SECRET, algorithm=JWT_ALGORITHM)
+
+
+def _read_signup_ticket(token: str) -> dict:
+    expired = HTTPException(status_code=400,
+                            detail="Vérification expirée — recommencez l'inscription.")
+    try:
+        payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM],
+                             options={"require": ["exp"]})
+    except jwt.PyJWTError:
+        raise expired
+    if payload.get("purpose") != "signup" or not payload.get("identifier"):
+        raise HTTPException(status_code=400, detail="Jeton d'inscription invalide.")
+    return payload
+
+
+def _identifier_taken(cur, channel: str, identifier: str) -> bool:
+    col = "email" if channel == "email" else "phone"
+    cur.execute(f"SELECT 1 FROM users WHERE {col} = %s", (identifier,))
+    return cur.fetchone() is not None
+
+
+def _send_signup_email(to: str, code: str) -> None:
+    _send_email(
+        to, f"Amiin — votre code de vérification : {code}",
+        f"Bienvenue sur Amiin !\n\nVotre code de vérification est : {code}\n\n"
+        "Saisissez-le dans l'application pour créer votre compte. Il est "
+        "valable 10 minutes.\n\nSi vous n'êtes pas à l'origine de cette "
+        "demande, ignorez ce message.\n\n— Amiin",
+    )
+
+
+class SignupStartRequest(BaseModel):
+    identifier: str = Field(max_length=254)
+
+
+class SignupVerifyRequest(BaseModel):
+    identifier: str = Field(max_length=254)
+    code: str = Field(pattern=r"^\d{6}$")
+
+
+class SignupResendRequest(BaseModel):
+    identifier: str = Field(max_length=254)
+
+
+class SignupCompleteRequest(BaseModel):
+    ticket: str
+    password: str = Field(max_length=128)
+    display_name: str = Field("", max_length=60)
+
+    @field_validator("password")
+    @classmethod
+    def _pw_len(cls, v: str) -> str:
+        if len(v) < 8:
+            raise ValueError("Le mot de passe doit comporter au moins 8 caractères.")
+        return v
+
+
+class SignupTicketResponse(BaseModel):
+    ticket: str
+
+
+def _issue_signup_code(cur, identifier: str, channel: str) -> str:
+    code = f"{secrets.randbelow(10**6):06d}"
+    cur.execute(
+        """INSERT INTO signup_codes (identifier, channel, code_hash, expires_at, attempts)
+           VALUES (%s, %s, %s, %s, 0)
+           ON CONFLICT (identifier) DO UPDATE
+           SET channel = EXCLUDED.channel, code_hash = EXCLUDED.code_hash,
+               expires_at = EXCLUDED.expires_at, attempts = 0,
+               created_at = NOW()""",
+        (identifier, channel, _hash_code("signup", identifier, code),
+         datetime.now(tz=timezone.utc) + SIGNUP_CODE_TTL),
+    )
+    return code
+
+
+def _signup_send(identifier: str, channel: str, request: Request,
+                 background: BackgroundTasks, resend: bool) -> dict:
+    """Génère et envoie un code (création ou renvoi). Facteur commun à
+    /signup/start et /signup/resend."""
+    _hit(f"signup_ip:{_client_ip(request)}", max_calls=30, window_s=3600)
+    with _get_conn() as conn:
+        with conn.cursor() as cur:
+            # Compte déjà existant : message clair (409) avant toute limite de
+            # fréquence, et sans envoyer de SMS/e-mail. L'énumération reste
+            # bornée par la limite par IP (30/h) posée juste au-dessus.
+            if _identifier_taken(cur, channel, identifier):
+                raise HTTPException(
+                    status_code=409,
+                    detail=("Ce numéro est déjà utilisé." if channel == "phone"
+                            else "Cette adresse e-mail est déjà utilisée."))
+            _db_hit(cur, f"signup_min:{identifier}", max_calls=1, window_s=60,
+                    detail="Patientez une minute avant de redemander un code.")
+            _db_hit(cur, f"signup_hour:{identifier}", max_calls=5, window_s=3600,
+                    detail="Trop de codes demandés — réessayez dans une heure.")
+            code = _issue_signup_code(cur, identifier, channel)
+        conn.commit()
+
+    if channel == "email":
+        if mail_configured():
+            background.add_task(_send_signup_email, identifier, code)
+        else:
+            logging.warning("E-mail non configuré — code d'inscription pour %s : %s",
+                            identifier, code)
+    else:
+        _send_sms(identifier, code)
+
+    out = {"channel": channel, "identifier": identifier,
+           "detail": "Un code de vérification vient d'être envoyé."}
+    # Affordance de développement : tant que le canal d'envoi réel n'est pas
+    # configuré (SMS pas encore branché, ou e-mail non configuré en local), on
+    # renvoie le code pour pouvoir tester le parcours de bout en bout.
+    # En production (SMS + e-mail configurés), aucun code n'est renvoyé.
+    delivery_ready = sms_configured() if channel == "phone" else mail_configured()
+    if AUTH_DEV_OTP or not delivery_ready:
+        out["dev_code"] = code
+    return out
+
+
+@router.post("/signup/start", status_code=202)
+def signup_start(body: SignupStartRequest, request: Request, background: BackgroundTasks):
+    channel, identifier = _canon_identifier(body.identifier)
+    return _signup_send(identifier, channel, request, background, resend=False)
+
+
+@router.post("/signup/resend", status_code=202)
+def signup_resend(body: SignupResendRequest, request: Request, background: BackgroundTasks):
+    channel, identifier = _canon_identifier(body.identifier)
+    return _signup_send(identifier, channel, request, background, resend=True)
+
+
+@router.post("/signup/verify", response_model=SignupTicketResponse)
+def signup_verify(body: SignupVerifyRequest, request: Request):
+    _hit(f"signup_verify_ip:{_client_ip(request)}", max_calls=60, window_s=3600)
+    channel, identifier = _canon_identifier(body.identifier)
+    invalid = HTTPException(status_code=400, detail="Code invalide ou expiré.")
+    with _get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT channel, code_hash, expires_at, attempts FROM signup_codes "
+                "WHERE identifier = %s", (identifier,))
+            row = cur.fetchone()
+            if (not row or row["attempts"] >= SIGNUP_MAX_ATTEMPTS
+                    or row["expires_at"] < datetime.now(tz=timezone.utc)):
+                raise invalid
+            if not hmac.compare_digest(row["code_hash"],
+                                       _hash_code("signup", identifier, body.code)):
+                cur.execute("UPDATE signup_codes SET attempts = attempts + 1 "
+                            "WHERE identifier = %s", (identifier,))
+                conn.commit()
+                raise invalid
+            cur.execute("DELETE FROM signup_codes WHERE identifier = %s", (identifier,))
+        conn.commit()
+    return SignupTicketResponse(ticket=_make_signup_ticket(row["channel"], identifier))
+
+
+@router.post("/signup/complete", response_model=TokenResponse, status_code=201)
+def signup_complete(body: SignupCompleteRequest, request: Request):
+    payload = _read_signup_ticket(body.ticket)
+    channel    = payload["channel"]
+    identifier = payload["identifier"]
+    _hit(f"signup_complete_ip:{_client_ip(request)}", max_calls=20, window_s=3600)
+
+    pw_hash = hash_password(body.password)
+    is_email = channel == "email"
+    admin = is_email and identifier in admin_emails()
+    role = "admin" if admin else "user"
+    display = body.display_name.strip()
+    if not display:
+        display = identifier.split("@")[0] if is_email else "Mon compte"
+
+    try:
+        with _get_conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO users
+                       (email, phone, password_hash, display_name, role,
+                        email_verified, phone_verified)
+                       VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING id::text""",
+                    (identifier if is_email else None,
+                     None if is_email else identifier,
+                     pw_hash, display, role, is_email, not is_email),
+                )
+                uid = cur.fetchone()["id"]
+            conn.commit()
+    except psycopg2.errors.UniqueViolation:
+        raise HTTPException(
+            status_code=409,
+            detail=("Ce numéro est déjà utilisé." if not is_email
+                    else "Cette adresse e-mail est déjà utilisée."))
+
+    attest = integrity.check(request, "signup", identifier,
+                             is_admin_email=admin)
+    return _new_tokens(uid, identifier if is_email else "", request,
+                       integrity_status=attest)
 
 
 # ── Appareils connectés ────────────────────────────────────────────────────────

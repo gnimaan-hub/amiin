@@ -19,10 +19,14 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  static const String _dialCode = '+253';
+
   final _formKey   = GlobalKey<FormState>();
   final _emailCtrl = TextEditingController();
+  final _phoneCtrl = TextEditingController();
   final _passCtrl  = TextEditingController();
 
+  bool    _phoneChannel = true; // Téléphone par défaut (comme l'inscription)
   bool    _loading      = false;
   bool    _showPassword = false;
   String? _error;
@@ -30,17 +34,38 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void dispose() {
     _emailCtrl.dispose();
+    _phoneCtrl.dispose();
     _passCtrl.dispose();
     super.dispose();
   }
 
+  String? _validateIdentifier() {
+    if (_phoneChannel) {
+      final d = _phoneCtrl.text.trim();
+      if (d.isEmpty) return 'Entrez votre numéro de téléphone.';
+      if (d.length < 6) return 'Ce numéro semble trop court.';
+    } else {
+      final e = _emailCtrl.text.trim();
+      if (e.isEmpty) return 'Entrez votre adresse e-mail.';
+      if (!e.contains('@') || !e.contains('.')) return 'Adresse e-mail invalide.';
+    }
+    return null;
+  }
+
   Future<void> _submit() async {
+    final idErr = _validateIdentifier();
+    if (idErr != null) { setState(() => _error = idErr); return; }
     if (!(_formKey.currentState?.validate() ?? false)) return;
+
+    final identifier = _phoneChannel
+        ? '$_dialCode${_phoneCtrl.text.trim()}'
+        : _emailCtrl.text.trim();
+
     setState(() { _loading = true; _error = null; });
     try {
-      await authService.login(
-        email:    _emailCtrl.text.trim(),
-        password: _passCtrl.text,
+      await authService.loginWith(
+        identifier: identifier,
+        password:   _passCtrl.text,
       );
       // GoRouter redirige automatiquement vers /home via refreshListenable
     } on DioException catch (e) {
@@ -95,21 +120,29 @@ class _LoginScreenState extends State<LoginScreen> {
                     color: ColorsAmiin.onDark.withValues(alpha: 0.45),
                   ),
                 ),
-                const SizedBox(height: 40),
+                const SizedBox(height: 36),
 
-                // ── Email ─────────────────────────────────────────────────
-                AuthDarkField(
-                  controller: _emailCtrl,
-                  label: 'Adresse e-mail',
-                  hint: 'vous@example.com',
-                  keyboardType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.next,
-                  validator: (v) {
-                    if (v == null || v.trim().isEmpty) return 'Champ requis';
-                    if (!v.contains('@')) return 'Email invalide';
-                    return null;
-                  },
+                // ── Bascule Téléphone / E-mail ────────────────────────────
+                AuthChannelToggle(
+                  phone: _phoneChannel,
+                  onChanged: (p) => setState(() { _phoneChannel = p; _error = null; }),
                 ),
+                const SizedBox(height: 18),
+
+                // ── Identifiant (numéro ou e-mail) ────────────────────────
+                if (_phoneChannel)
+                  AuthPhoneField(
+                    controller: _phoneCtrl,
+                    dialCode: _dialCode,
+                  )
+                else
+                  AuthDarkField(
+                    controller: _emailCtrl,
+                    label: 'Adresse e-mail',
+                    hint: 'vous@example.com',
+                    keyboardType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.next,
+                  ),
                 const SizedBox(height: 14),
 
                 // ── Mot de passe ──────────────────────────────────────────
