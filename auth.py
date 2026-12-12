@@ -116,20 +116,78 @@ def _canon_identifier(raw: str) -> tuple:
     return "phone", phone
 
 
+# ── Envoi du code par téléphone : WhatsApp d'abord, SMS en repli ────────────────
+# Priorité de canaux voulue pour le contexte djiboutien : WhatsApp (data, bonne
+# délivrabilité, moins cher) en premier, SMS en secours pour les rares comptes
+# sans WhatsApp. L'ordre est configurable via OTP_CHANNEL_ORDER="whatsapp,sms".
+# Chaque canal se branche plus tard via sa propre variable d'environnement et
+# n'a qu'un seul point d'intégration (les fonctions _send_* ci-dessous) ; tant
+# qu'aucun canal n'est configuré, le code est journalisé pour permettre les tests.
+OTP_CHANNEL_ORDER = [
+    c.strip().lower()
+    for c in os.environ.get("OTP_CHANNEL_ORDER", "whatsapp,sms").split(",")
+    if c.strip().lower() in ("whatsapp", "sms")
+] or ["whatsapp", "sms"]
+
+
+def whatsapp_configured() -> bool:
+    """Passerelle WhatsApp branchée (variable WHATSAPP_PROVIDER)."""
+    return bool(os.environ.get("WHATSAPP_PROVIDER"))
+
+
 def sms_configured() -> bool:
-    """La passerelle SMS sera branchée plus tard (variable SMS_PROVIDER)."""
+    """Passerelle SMS branchée (variable SMS_PROVIDER)."""
     return bool(os.environ.get("SMS_PROVIDER"))
 
 
-def _send_sms(to: str, code: str) -> None:
-    """Envoi du SMS de vérification. La passerelle n'étant pas encore branchée,
-    on journalise seulement. Quand le SMS n'est pas configuré, le code est
-    visible dans les logs du serveur pour permettre les tests."""
-    if sms_configured():
-        # TODO: brancher ici la passerelle SMS (Twilio / agrégateur / Waafi).
-        logging.info("SMS de vérification à envoyer vers %s", to)
-        return
-    logging.warning("SMS non configuré — code de vérification pour %s : %s", to, code)
+def phone_delivery_configured() -> bool:
+    """Vrai dès qu'au moins un canal téléphone (WhatsApp ou SMS) est branché."""
+    return whatsapp_configured() or sms_configured()
+
+
+def _send_whatsapp(to: str, code: str) -> bool:
+    """Envoi du code par WhatsApp. Retourne True si remis au fournisseur.
+    Passerelle pas encore branchée → False (on passera au repli SMS)."""
+    if not whatsapp_configured():
+        return False
+    # TODO: brancher ici la passerelle WhatsApp (Twilio Verify canal « whatsapp »,
+    #   ou Meta Cloud API). Identifiants lus dans les variables d'environnement,
+    #   jamais en dur. Ajouter le host du fournisseur à l'allowlist réseau.
+    logging.info("WhatsApp de vérification à envoyer vers %s", to)
+    return True
+
+
+def _send_sms(to: str, code: str) -> bool:
+    """Envoi du code par SMS (canal de repli). Retourne True si remis au
+    fournisseur. Passerelle pas encore branchée → False."""
+    if not sms_configured():
+        return False
+    # TODO: brancher ici la passerelle SMS (Twilio, agrégateur, ou route directe
+    #   Djibouti Telecom à volume établi). Identifiants en variables d'env.
+    logging.info("SMS de vérification à envoyer vers %s", to)
+    return True
+
+
+_PHONE_SENDERS = {"whatsapp": _send_whatsapp, "sms": _send_sms}
+
+
+def _deliver_phone_code(to: str, code: str) -> Optional[str]:
+    """Essaie les canaux téléphone dans l'ordre de priorité (WhatsApp puis SMS)
+    et s'arrête au premier qui accepte le message. Retourne le canal utilisé,
+    ou None si aucun canal n'est branché (mode test : code visible dans les logs).
+
+    NB : le repli se fait ici au niveau de la remise au fournisseur. Un repli
+    fondé sur l'accusé de réception réel (WhatsApp non remis → SMS) demandera,
+    quand le service sera branché, d'écouter les webhooks de statut du
+    fournisseur ; c'est une évolution de ces fonctions _send_*, pas du parcours."""
+    for channel in OTP_CHANNEL_ORDER:
+        sender = _PHONE_SENDERS.get(channel)
+        if sender and sender(to, code):
+            return channel
+    logging.warning(
+        "Aucun canal téléphone configuré — code de vérification pour %s : %s",
+        to, code)
+    return None
 
 
 bearer  = HTTPBearer(auto_error=False)
@@ -1256,15 +1314,18 @@ def _signup_send(identifier: str, channel: str, request: Request,
             logging.warning("E-mail non configuré — code d'inscription pour %s : %s",
                             identifier, code)
     else:
-        _send_sms(identifier, code)
+        # Téléphone : WhatsApp d'abord, SMS en repli. Envoi non bloquant pour
+        # ne pas faire dépendre l'inscription de la latence du fournisseur.
+        background.add_task(_deliver_phone_code, identifier, code)
 
     out = {"channel": channel, "identifier": identifier,
            "detail": "Un code de vérification vient d'être envoyé."}
-    # Affordance de développement : tant que le canal d'envoi réel n'est pas
-    # configuré (SMS pas encore branché, ou e-mail non configuré en local), on
-    # renvoie le code pour pouvoir tester le parcours de bout en bout.
-    # En production (SMS + e-mail configurés), aucun code n'est renvoyé.
-    delivery_ready = sms_configured() if channel == "phone" else mail_configured()
+    # Affordance de développement : tant qu'aucun canal d'envoi réel n'est
+    # configuré (ni WhatsApp ni SMS branchés, ou e-mail non configuré en local),
+    # on renvoie le code pour pouvoir tester le parcours de bout en bout.
+    # En production (canal téléphone + e-mail configurés), aucun code n'est renvoyé.
+    delivery_ready = (phone_delivery_configured() if channel == "phone"
+                      else mail_configured())
     if AUTH_DEV_OTP or not delivery_ready:
         out["dev_code"] = code
     return out

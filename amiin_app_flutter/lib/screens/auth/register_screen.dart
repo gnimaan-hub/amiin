@@ -1,6 +1,6 @@
 // ─── RegisterScreen — assistant d'inscription en 4 étapes ─────────────────────
 // Parcours calqué sur l'app de référence, adapté à Amiin (4 étapes, sans
-// paiement) : 1) identifiant (téléphone ou e-mail) → code par SMS/e-mail,
+// paiement) : 1) identifiant (téléphone ou e-mail) → code par WhatsApp/SMS ou e-mail,
 // 2) saisie du code, 3) mot de passe, 4) compte prêt.
 // Le compte n'est créé qu'une fois l'identifiant vérifié (« vérifier d'abord »).
 
@@ -42,7 +42,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   String  _channel    = 'phone';   // renseigné par le serveur à l'étape 1
   String  _identifier = '';        // identifiant canonique (E.164 / e-mail)
   String? _ticket;                 // jeton d'inscription (après vérif. du code)
-  String? _devCode;                // code renvoyé tant que le SMS n'est pas branché
+  String? _devCode;                // code renvoyé tant que l'envoi n'est pas branché
 
   bool    _loading = false;
   bool    _showPass = false;
@@ -303,7 +303,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             onSubmitted: (_) => _sendCode(),
           ),
           const SizedBox(height: 10),
-          _hint('Vous recevez un code par SMS. Il s\'inscrit tout seul.'),
+          _hint('Vous recevez un code par WhatsApp (ou SMS).'),
         ] else ...[
           const AuthFieldLabel('Adresse e-mail'),
           AuthDarkField(
@@ -337,7 +337,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Widget _codeStep() {
     final isPhone = _channel == 'phone';
     final sub = isPhone
-        ? 'Envoyé par SMS au $_identifier. Il s\'inscrit tout seul dès que le message arrive.'
+        ? 'Envoyé par WhatsApp (ou SMS) au $_identifier.'
         : 'Envoyé par e-mail à $_identifier.';
     return Column(
       key: const ValueKey('code'),
@@ -502,7 +502,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             const Icon(Icons.construction, size: 16, color: ColorsAmiin.ocreMid),
             const SizedBox(width: 8),
             Expanded(
-              child: Text('Mode test (SMS non branché) — code : $code',
+              child: Text('Mode test (envoi non branché) — code : $code',
                   style: TextStyle(
                     fontFamily: FontFamily.sans, fontSize: 13,
                     color: ColorsAmiin.ocreLt)),
